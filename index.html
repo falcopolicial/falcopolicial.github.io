@@ -37,6 +37,22 @@ aside{background:#080809;border-right:1px solid var(--line);padding:22px 16px;po
 .menu .badge{margin-left:auto;background:#fff;color:var(--red);font:700 13px var(--bd);border-radius:20px;padding:1px 8px}
 .menu a:not(.on) .badge{background:var(--red);color:#fff}
 #login{position:fixed;inset:0;z-index:50;background:#0b0b0c;display:flex;align-items:center;justify-content:center;padding:24px}#login[hidden]{display:none}.lbox{max-width:360px;text-align:center}.lbox svg{width:180px;height:180px}.lbox h1{margin:12px 0 8px}.lbox p{margin:0 0 18px;line-height:1.45}.lbox .pri{width:100%;padding:14px}
+.wkg{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.wd{display:flex;flex-direction:column;gap:8px}
+.wh{background:#000;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.wh b{display:block;font-family:var(--hd);font-size:18px;text-transform:uppercase}.wh span{font-size:12px;color:var(--mut)}
+.wd.hoje .wh{background:#d98a12;border-color:#d98a12;color:#111}.wd.hoje .wh span{color:#2a1a00}
+.pc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;position:relative}
+.pc:hover{border-color:#55555c}.pc .pt{font-weight:700;font-size:14px;line-height:1.25}.pc .ps{font-size:12.5px;color:var(--mut);line-height:1.3;margin:3px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pm{display:inline-block;font:700 12px var(--bd);background:rgba(255,255,255,.08);border-radius:20px;padding:2px 9px;margin-right:4px}
+.pc.t-rev{background:#2b2614;border-color:#5a4c1c}.pc.t-sim{background:#1d1a2e;border-color:#3d3566}.pc.t-red{background:#12222e;border-color:#24475e}
+.pc.ok{background:#173a22;border-color:#2f7a45}.pc.ok .ps{color:#bfe3c8}
+.pc.atr{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.pc.mov{opacity:.45;cursor:default}.pc .mv{background:rgba(224,38,47,.2);color:var(--red2)}
+.pc.folga{cursor:default;text-align:center;border-style:dashed;background:none}
+.wd.pass .wh{opacity:.7}
+.hj{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.card.alert{border-color:var(--red)}
+
 #sync{font-size:13px;color:var(--mut);margin-top:auto;line-height:1.4}
 main{padding:28px clamp(16px,3vw,40px) 96px;max-width:1280px;width:100%}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
@@ -268,7 +284,7 @@ function semana(ini){const fim=add(ini,6);const ss=[...S.sessoes.values()].filte
 /* ---------- navegação ---------- */
 const AREAS={
  painel:{t:'Painel',subs:null},
- estudo:{t:'Estudo',subs:[['ciclo','Ciclo'],['edital','Edital'],['reforco','Reforço']]},
+ estudo:{t:'Estudo',subs:[['semana','Metas da semana'],['ciclo','Ciclo'],['edital','Edital'],['reforco','Reforço']]},
  revisao:{t:'Revisão',subs:[['hoje','Revisões'],['erros','Caderno de erros']]},
  desempenho:{t:'Desempenho',subs:[['semana','Semana'],['simulados','Simulados'],['redacao','Redação'],['taf','TAF']]},
  ajustes:{t:'Ajustes',subs:null}
@@ -315,11 +331,113 @@ views.painel=()=>{
  </div>
  <div class="card c4"><h3>Meta da semana</h3><div class="row" style="justify-content:center;margin-bottom:14px">${ring(w.min/meta,hfmt(w.min),'de '+hfmt(meta))}</div>
   <div class="stats"><div class="stat"><div class="k">Sequência</div><div class="v">${stk}</div><div class="s">dias seguidos</div></div><div class="stat"><div class="k">Acerto na semana</div><div class="v ${w.q&&pct(w.ac,w.q)<70?'red':''}">${w.q?pct(w.ac,w.q)+'%':'—'}</div><div class="s">${w.q} questões</div></div></div></div>
+ ${(()=>{if(!ciclo().length)return'';AUL=aulasPlano(plano().itens);const L=(plano().itens[t]||[]);return`<div class="card c12"><h3>Plano de hoje <span class="n">${hfmt(L.filter(x=>x.ok).reduce((a,x)=>a+x.min,0))} de ${hfmt(L.reduce((a,x)=>a+(x.mov?0:x.min),0))}</span></h3>${L.length?`<div class="hj">${L.map(x=>cardPlano(x,t,t)).join('')}</div>`:'<div class="empty">Dia de folga.</div>'}<p class="sm" style="margin-top:10px"><a href="#estudo-semana">Ver a semana e replanejar</a></p></div>`})()}
  <div class="card c6"><h3>Revisões de hoje <span class="n ${rv.length?'r':''}">${rv.length}</span></h3>${rv.length?`<ul class="list">${rv.slice(0,4).map(revItem).join('')}</ul>${rv.length>4?`<p class="sm" style="margin-top:10px"><a href="#revisao-hoje">Ver as ${rv.length} revisões</a></p>`:''}`:'<div class="empty">Nada vencendo hoje.</div>'}</div>
  <div class="card c6"><h3>Fila de reforço <span class="n ${f.length?'r':''}">${f.length}</span></h3>${f.length?`<ul class="list">${f.slice(0,4).map(a=>`<li><div><div>${esc(a.nome)}</div><div class="xs mut">${esc(a.m)}</div></div><div class="row"><span class="pill r">${pct(a.ac,a.q)}%</span><span class="pill">+${metaRef(pct(a.ac,a.q))} questões</span></div></li>`).join('')}</ul>`:'<div class="empty">Nenhum assunto abaixo de 70%.</div>'}</div>
  <div class="card c12"><h3>Avanço no edital</h3>${av.length?`<div class="grid">${av.map(([m,o])=>{const p=pct(o.ac,o.q);return`<div class="prog c6"><div class="nm"><span>${esc(m)}</span><span class="mut">${o.e}/${o.t} aulas${p!=null?` · <span class="${p<70?'red':'okc'}">${p}%</span>`:''}</span></div><div class="bar" style="grid-column:1/-1"><i class="${o.e/o.t>=1?'g':'r'}" style="width:${Math.max(o.e/o.t*100,o.e?2:0)}%"></i></div></div>`}).join('')}</div>`:'<div class="empty">Importe as aulas do Gran em Estudo › Edital para acompanhar o avanço.</div>'}</div>
  </div>`};
 function revItem({a,r}){const t=today();return`<li><div><div><span class="pill ${r.due<t?'r':''}">R${r.n}</span> ${esc(a.nome)}</div><div class="xs mut">${esc(a.m)}${r.due<t?' · atrasada desde '+br(r.due):''} ${a.gran?'· '+glink(a.gran,'PDF'):''}${TEC[a.gran]&&TEC[a.gran][0]?' · '+tlink(a.gran,'TEC'):''}</div></div><button class="sm" data-a="rev" data-id="${esc(a.id)}" data-n="${r.n}">Concluir</button></li>`}
+
+
+/* ---------- metas da semana ---------- */
+const DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const TEMAS=[
+ ['Como o policial-militar do Distrito Federal pode contribuir para o combate aos crimes contra a dignidade sexual?','PMDF · Soldado · 2018 · Iades'],
+ ['O tempo utilizado na internet é prejudicial para as pessoas ou é uma necessidade do mundo contemporâneo?','PMGO · Soldado · 2022 · Instituto AOCP'],
+ ['Efeitos positivos e negativos na relação médico-paciente por meio de informações na internet','PMTO · 2018 · Instituto AOCP'],
+ ['Eficiência policial e direitos do cidadão','Polícia Federal · 2019 · Cebraspe'],
+ ['O papel da Polícia Federal no aprimoramento da democracia brasileira','Polícia Federal · 2018 · Cebraspe'],
+ ['O combate às infrações de trânsito nas rodovias brasileiras','PRF · 2018 · Cebraspe'],
+ ['A intolerância nas relações sociais contemporâneas: a cultura do ódio','CBM-AL · 2017 · Cebraspe'],
+ ['Segurança pública: dever do Estado, direito e responsabilidade de todos','Depen · 2015 · Cebraspe'],
+ ['Segurança pública: polícia e políticas públicas','Depen · 2015 · Cebraspe'],
+ ['A realidade prisional feminina no Brasil','SERES-PE · 2017 · Cebraspe'],
+ ['Urbanização da sociedade contemporânea','SDS-PE · 2016 · Cebraspe'],
+ ['Crimes de guerra','SDS-PE · 2016 · Cebraspe'],
+ ['A civilização contemporânea e o terrorismo','Polícia Federal · 2014 · Cebraspe'],
+ ['A tecnologia e o cotidiano policial','PC-RS · 2018 · Fundatec'],
+ ['Combate às desigualdades sociais','Polícia Civil · 2017 · Ibade'],
+ ['O uso de balas de borracha em manifestações','PMSP · 2015 · Vunesp'],
+ ['A proibição de bailes funk nas vias públicas','PMSP · 2014 · Vunesp'],
+ ['Policiais devem prestar socorro às vítimas?','PMSP · 2013 · Vunesp'],
+ ['A religiosidade entre policiais','PMSP · 2012 · Vunesp'],
+ ['É possível planejar a nossa vida em um mundo tão incerto?','PMSP · 2011 · Vunesp']
+];
+function temaLivre(k=0){const us=new Set([...S.redacoes.values()].map(r=>(r.tema||'').trim().toLowerCase()));const L=TEMAS.filter(t=>!us.has(t[0].toLowerCase()));return(L.length?L:TEMAS)[k%(L.length||TEMAS.length)]}
+function diasMin(){const c=cfg();if(Array.isArray(c.diasH)&&c.diasH.length===7)return c.diasH.map(x=>Math.round((+x||0)*60));const tot=(+c.horasSemana||20)*60,b=Math.max(30,Math.round(tot/6.5/30)*30);return[b,b,b,b,b,b,Math.max(0,Math.round((tot-b*6)/30)*30)]}
+function semN(ini){return Math.round((pd(ini)-pd(monday(cfg().inicio||ini)))/6048e5)}
+function eventos(ini){const f=cfg().fase??1,par=semN(ini)%2===0,ev={},a=(d,o)=>(ev[d]=ev[d]||[]).push(o);
+ if(f===1&&par)a(6,{t:'red',min:60});
+ if(f>=2)a(6,{t:'red',min:60});
+ if(f>=3)a(2,{t:'red',min:60});
+ if(f===2&&par)a(5,{t:'sim',min:270});
+ if(f>=3)a(5,{t:'sim',min:270});
+ if(f>=4)a(2,{t:'sim',min:270});
+ return ev}
+function regraFase(){const f=cfg().fase??1;return[
+ 'Fase 0: 1 simulado diagnóstico e 1 redação diagnóstica.',
+ 'Fase 1: redação a cada 15 dias (domingo). Simulados ainda não.',
+ 'Fase 2: redação toda semana (domingo) e simulado a cada 15 dias (sábado).',
+ 'Fase 3: redação 2 vezes por semana (quarta e domingo) e simulado toda semana (sábado).',
+ 'Fase 4: redação 2 vezes por semana e 2 simulados por semana (quarta e sábado).'][f]}
+/* gera os blocos a partir de "from" até domingo, seguindo o ciclo a partir de st.pos */
+function gerar(ini,from,st,usado={},comRev={}){const c=ciclo(),cap=diasMin(),ev=eventos(ini),itens={};
+ if(!c.length)return{itens,end:st};
+ let pos=(st.pos||0)%c.length,rest=c[pos].h*60-(st.parcial||0);if(rest<=0){pos=(pos+1)%c.length;rest=c[pos].h*60}
+ const filas={},fila=m=>filas[m]||(filas[m]=[...S.assuntos.values()].filter(a=>a.m===m&&!a.estudado&&a.o!=null&&!(st.usadas||new Set()).has(a.gran)).sort((x,y)=>x.o-y.o));
+ let cur=fila(c[pos].m)[0]||null;
+ for(let d=0;d<7;d++){const dt=add(ini,d);if(dt<from)continue;let left=cap[d]-(usado[dt]||0);const L=[];
+  if(cap[d]>0&&!comRev[dt]){L.push({id:uid(),t:'rev',min:30});left-=30}
+  if(!st.semEventos||dt>from)(ev[d]||[]).forEach(e=>{L.push({id:uid(),...e});left-=e.min});
+  let g=0;while(left>=25&&g++<60){const m=c[pos].m,ch=Math.min(rest,left),ult=ch>=rest;
+   L.push({id:uid(),t:'bl',m,min:Math.round(ch),bi:pos,ult,gid:cur?.gran||null,aula:cur?.nome||''});
+   left-=ch;rest-=ch;
+   if(rest<=0){if(cur)fila(m).shift();pos=(pos+1)%c.length;rest=c[pos].h*60;cur=fila(c[pos].m)[0]||null}}
+  itens[dt]=L}
+ return{itens,end:{pos,parcial:c[pos].h*60-rest}}}
+function plano(){const c=cfg(),ini=monday(today());
+ if(!c.plano||c.plano.ini!==ini){const g=gerar(ini,today(),{pos:c.pos||0,parcial:0});S.cfg={...S.cfg,plano:{ini,itens:g.itens,ger:today()}};setTimeout(saveCfg,0)}
+ return S.cfg.plano}
+function parcial(p){const c=ciclo();if(!c.length)return 0;const pos=(cfg().pos||0)%c.length;let acc=0;Object.keys(p.itens).sort().forEach(d=>p.itens[d].forEach(it=>{if(it.t!=='bl'||!it.ok)return;if(it.ult)acc=0;else if(it.bi===pos)acc+=it.min}));return acc}
+function replanejar(){const p=plano(),t=today(),it={},atras=[],usado={},comRev={};
+ Object.keys(p.itens).sort().forEach(d=>{const L=p.itens[d];
+  if(d<t){it[d]=L.map(x=>{if(!x.ok&&(x.t==='sim'||x.t==='red')){atras.push({...x,id:uid(),de:d});return{...x,mov:1}}return x.ok?x:{...x,mov:1}})}
+  else{const ok=L.filter(x=>x.ok);it[d]=ok;usado[d]=ok.reduce((a,x)=>a+x.min,0);if(ok.some(x=>x.t==='rev'))comRev[d]=1;
+   if(d===t)L.filter(x=>!x.ok&&(x.t==='sim'||x.t==='red')).forEach(x=>atras.push(x))}});
+ const g=gerar(p.ini,t,{pos:cfg().pos||0,parcial:parcial(p),semEventos:true},usado,comRev);
+ Object.entries(g.itens).forEach(([d,L])=>{it[d]=[...(it[d]||[]),...L]});
+ if(atras.length){it[t]=[...(it[t]||[]).filter(x=>x.ok||x.t==='rev'),...atras,...(it[t]||[]).filter(x=>!x.ok&&x.t!=='rev')]}
+ S.cfg={...S.cfg,plano:{...p,itens:it,rep:t}};saveCfg();toast('Semana replanejada a partir de hoje.')}
+function marcarPlano(m,d,ex){const p=cfg()?.plano;if(!p)return;const L=p.itens[d];if(!L)return;const x=L.find(i=>i.t==='bl'&&!i.ok&&i.m===m);if(!x)return;
+ S.cfg={...S.cfg,plano:{...p,itens:{...p.itens,[d]:L.map(i=>i===x?{...i,...(ex||{}),ok:1}:i)}}};saveCfg()}
+function itemPlano(id){const p=cfg()?.plano;if(!p)return null;for(const[d,L]of Object.entries(p.itens)){const x=L.find(i=>i.id===id);if(x)return{d,x}}return null}
+let wkp=0;
+function aulasPlano(itens,base){const fil={},q=m=>fil[m]||(fil[m]=[...S.assuntos.values()].filter(a=>a.m===m&&!a.estudado&&a.o!=null&&!(base||new Set()).has(a.gran)).sort((x,y)=>x.o-y.o)),out={};let open=null;
+ Object.keys(itens).sort().forEach(d=>itens[d].forEach(x=>{if(x.t!=='bl'||x.mov)return;
+  if(x.ok){open=x.ult?null:{bi:x.bi,a:x.aula?{nome:x.aula,gran:x.gid}:null};return}
+  const a=(open&&open.bi===x.bi&&open.a)?open.a:(q(x.m).shift()||null);
+  out[x.id]=a;open=x.ult?null:{bi:x.bi,a}}));return out}
+let AUL={};
+function cardPlano(x,d,t){const au=x.ok?(x.aula?{nome:x.aula}:null):(AUL[x.id]||null);const tit=x.t==='rev'?'Revisão':x.t==='sim'?'Simulado':x.t==='red'?'Redação':x.m;
+ const sub=x.t==='rev'?'Revisões do dia e caderno de erros':x.t==='sim'?'Prova completa, no tempo real, com redação':x.t==='red'?(x.tema||temaLivre(x.t==='red'&&d>t?1:0)[0]):(au?(x.ult?'':'Parte · ')+au.nome:(x.ok?'Feito':'Próxima aula da matéria'));
+ const st=x.ok?'ok':x.mov?'mov':(d<t?'atr':'');
+ return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${x.ok?'✓ ':''}${esc(sub)}</div><span class="pm">${x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
+views['estudo-semana']=()=>{if(!ciclo().length)return header('Estudo','Metas da semana',segs())+'<div class="empty">Monte o ciclo em Ajustes primeiro.</div>';
+ const p=plano(),t=today();let ini=p.ini,itens=p.itens,prev=false;
+ if(wkp>0){ini=add(p.ini,7);const us=new Set();let pos=cfg().pos||0,par=parcial(p);
+  const sim=gerar(p.ini,t,{pos,parcial:par});Object.values(sim.itens).flat().forEach(x=>x.gid&&us.add(x.gid));
+  itens=gerar(ini,ini,{...sim.end,usadas:us}).itens;Object.values(itens).flat().forEach(x=>x.prev=1);prev=true}
+ AUL=prev?aulasPlano(itens,new Set(Object.values(aulasPlano(p.itens)).filter(Boolean).map(a=>a.gran))):aulasPlano(itens);
+ const all=Object.values(itens).flat(),tot=all.reduce((a,x)=>a+(x.mov?0:x.min),0),feito=all.filter(x=>x.ok).reduce((a,x)=>a+x.min,0);
+ const atr=!prev&&Object.entries(itens).some(([d,L])=>d<t&&L.some(x=>!x.ok&&!x.mov));
+ return header('Estudo','Metas da semana',segs())+`<div class="grid">
+ <div class="card c12"><div class="row" style="justify-content:space-between;align-items:center"><div style="flex:1;min-width:220px"><div class="row" style="justify-content:space-between"><span class="mut sm">Progresso da semana</span><b>${hfmt(feito)} de ${hfmt(tot)}</b></div><div class="bar" style="margin-top:8px"><i class="g" style="width:${tot?Math.min(100,feito/tot*100):0}%"></i></div></div></div>
+ <div class="row" style="justify-content:center;margin-top:18px;gap:12px"><button class="sm" data-a="wkp-" ${wkp?'':'disabled'}>← Semana atual</button><div style="text-align:center"><b class="hd" style="font-size:22px">${br(ini).slice(0,5)} a ${br(add(ini,6)).slice(0,5)}</b><div><span class="pill ${prev?'':'g'}">${prev?'prévia':'semana atual'}</span></div></div><button class="sm" data-a="wkp+" ${wkp?'disabled':''}>Próxima semana →</button></div></div>
+ ${prev?'':`<div class="card c12 ${atr?'alert':''}"><div class="row" style="justify-content:space-between;align-items:center;gap:12px"><div style="flex:1;min-width:240px">${atr?'<b class="red">Ficou matéria para trás.</b> ':''}<span class="sm mut">Não deu para estudar algum dia? Toque em Replanejar: o que ficou para trás vem para hoje, na ordem do ciclo, e o resto da semana se ajusta. O que você já fez continua marcado.</span></div><button class="pri" data-a="replan">Replanejar a partir de hoje</button></div></div>`}
+ <div class="c12 wkg">${[0,1,2,3,4,5,6].map(i=>{const d=add(ini,i),L=itens[d]||[];return`<div class="wd ${d===t?'hoje':''} ${d<t&&!prev?'pass':''}"><div class="wh"><b>${DIAS[i]}</b><span>${br(d).slice(0,5)}</span></div>${L.length?L.map(x=>cardPlano(x,d,t)).join(''):'<div class="pc folga"><div class="ps">Folga</div></div>'}</div>`}).join('')}</div>
+ <div class="card c6"><h3>Como usar</h3><ol class="steps"><li>Toque num bloco para registrar a sessão. Ele fica verde.</li><li>Laranja é hoje. Vermelho é o que passou e não foi feito.</li><li>Faltou um dia: Replanejar. O ciclo continua de onde você parou.</li><li>Horas de cada dia: em Ajustes.</li></ol></div>
+ <div class="card c6"><h3>Redações e simulados</h3><p class="sm">${regraFase()}</p><p class="sm mut">Os temas vêm do banco de temas reais em Desempenho › Redação.</p></div>
+ </div>`};
 
 views['estudo-ciclo']=()=>{const c=ciclo(),p=(cfg().pos||0)%Math.max(1,c.length),tot=c.reduce((a,x)=>a+ +x.h,0);
  return header('Estudo','Ciclo de estudos',segs())+`<div class="grid"><div class="card c7"><h3>Volta ${(cfg().voltas||0)+1} <span class="n">${String(tot).replace('.',',')} h por volta</span></h3>
@@ -368,7 +486,9 @@ views['desempenho-simulados']=()=>{const all=[...S.simulados.values()].sort((a,b
 views['desempenho-redacao']=()=>{const all=[...S.redacoes.values()].sort((a,b)=>a.data.localeCompare(b.data));
  return header('Desempenho','Redação',segs()+`<button class="pri" data-a="red-open">Nova redação</button>`)+`<div class="grid"><div class="card c8"><h3>Evolução</h3>${chart(all.slice(-16),x=>pct(x.nota,x.max),x=>x.tema,70)||'<div class="empty">Nenhuma redação ainda. A primeira é a diagnóstica.</div>'}
  ${all.length?`<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Tema</th><th class="n">Nota</th><th class="n">%</th><th class="n">Erros</th><th></th></tr></thead><tbody>${all.slice().reverse().map(x=>`<tr><td>${br(x.data)}</td><td>${esc(x.tema)}</td><td class="n">${x.nota}/${x.max}</td><td class="n ${pct(x.nota,x.max)<70?'red':'okc'}">${pct(x.nota,x.max)}%</td><td class="n">${x.erros??''}</td><td><button class="sm ghost" data-a="del-r" data-id="${esc(x.id)}" aria-label="Apagar">✕</button></td></tr>`).join('')}</tbody></table></div>`:''}</div>
- <div class="card c4"><h3>Estrutura de 30 linhas</h3><ol class="steps"><li>Introdução (5–6): contexto, tese e 2 argumentos.</li><li>Desenvolvimento 1 (8–9): argumento + dado, lei ou exemplo.</li><li>Desenvolvimento 2 (8–9): mesmo formato.</li><li>Conclusão (5–6): tese + proposta (quem, o quê, como).</li></ol><p class="xs mut" style="margin-top:12px">Cebraspe: nota = conteúdo − 4 × erros ÷ linhas. Com 30 linhas, cada erro tira ~0,13. Meta: 70% em 3 redações seguidas.</p></div></div>`};
+ <div class="card c4"><h3>Estrutura de 30 linhas</h3><ol class="steps"><li>Introdução (5–6): contexto, tese e 2 argumentos.</li><li>Desenvolvimento 1 (8–9): argumento + dado, lei ou exemplo.</li><li>Desenvolvimento 2 (8–9): mesmo formato.</li><li>Conclusão (5–6): tese + proposta (quem, o quê, como).</li></ol><p class="xs mut" style="margin-top:12px">Cebraspe: nota = conteúdo − 4 × erros ÷ linhas. Com 30 linhas, cada erro tira ~0,13. Meta: 70% em 3 redações seguidas.</p></div><div class="card c12"><h3>Banco de temas reais <span class="n">${TEMAS.length}</span></h3><p class="sm mut">Temas que já caíram em concursos policiais. Os dois primeiros são da última prova de soldado da PMDF e da PMGO. Toque em "Escrever" para lançar a redação já com o tema.</p><p class="sm"><b>Quando fazer:</b> ${regraFase()} As datas aparecem em Estudo › Metas da semana.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Tema</th><th>Onde caiu</th><th></th></tr></thead><tbody>${TEMAS.map((t,i)=>{const feito=[...S.redacoes.values()].some(r=>(r.tema||'').trim().toLowerCase()===t[0].toLowerCase());return`<tr><td data-l="Tema">${esc(t[0])}${feito?' <span class="pill g">feito</span>':''}</td><td data-l="Onde caiu" class="mut">${esc(t[1])}</td><td><button class="sm" data-a="red-tema" data-i="${i}">Escrever</button></td></tr>`}).join('')}</tbody></table></div></div>
+ </div>`};
 
 views['desempenho-taf']=()=>{const sx=cfg().sexo||'M',T=TAF[sx],all=[...S.taf.values()].sort((a,b)=>a.data.localeCompare(b.data)),last=all[all.length-1];
  return header('Desempenho','Teste físico (TAF)',segs()+`<button class="pri" data-a="taf-open">Novo teste</button>`)+`<div class="grid"><div class="card c7"><h3>Último teste ${last?'<span class="n">'+br(last.data)+'</span>':''}</h3>
@@ -379,6 +499,7 @@ views['desempenho-taf']=()=>{const sx=cfg().sexo||'M',T=TAF[sx],all=[...S.taf.va
 views.ajustes=()=>{const c=cfg()||{};const cic=c.ciclo||[];
  return header('Configuração','Ajustes')+`<div class="grid"><div class="card c7"><h3>Plano</h3>
  <div class="f"><label>Fase atual<select id="c-f">${FASES.map((f,i)=>`<option value="${i}" ${i==(c.fase??1)?'selected':''}>${f}</option>`).join('')}</select></label><label>Meta de horas por semana<input id="c-h" type="number" min="1" value="${esc(c.horasSemana??20)}"></label><label>Sexo (TAF)<select id="c-s"><option value="M" ${c.sexo!=='F'?'selected':''}>Masculino</option><option value="F" ${c.sexo==='F'?'selected':''}>Feminino</option></select></label><label>Data da prova (quando sair)<input id="c-p" type="date" value="${esc(c.prova||'')}"></label></div>
+ <h3 style="margin-top:8px">Horas de estudo por dia</h3><p class="xs mut">Usadas em Metas da semana. Depois de mudar, toque em Replanejar lá.</p><div class="f" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${DIAS.map((n,i)=>`<label>${n}<input id="c-d${i}" type="number" min="0" max="16" step="0.5" value="${diasMin()[i]/60}"></label>`).join('')}</div>
  <h3 style="margin-top:8px">Ciclo</h3><div style="display:grid;gap:8px;margin-bottom:12px">${cic.map((x,i)=>`<div class="row" style="flex-wrap:nowrap"><span class="hd mut" style="width:24px">${i+1}</span><select data-ci="${i}" data-k="m" style="flex:3">${opts(MAT,x.m)}</select><input data-ci="${i}" data-k="h" type="number" step="0.5" min="0.5" value="${esc(x.h)}" style="width:80px;flex:none" aria-label="Horas"><button class="sm ghost" data-a="cu" data-i="${i}" aria-label="Subir">↑</button><button class="sm ghost" data-a="cx" data-i="${i}" aria-label="Remover">✕</button></div>`).join('')}</div>
  <div class="row"><button class="sm" data-a="c-add" ${!S.cfg?'disabled':''}>+ Bloco</button><select id="c-pre" style="width:auto;flex:1">${opts(Object.keys(PRESETS))}</select><button class="sm" data-a="c-pre" ${!S.cfg?'disabled':''}>Usar modelo</button></div>
  <div class="row" style="margin-top:18px"><button class="pri" data-a="save-c" ${!S.cfg?'disabled':''}>Salvar ajustes</button></div></div>
@@ -391,7 +512,7 @@ function confirmar(t,ok){modal(`<h2>Confirmar</h2><p>${esc(t)}</p>`,ok,'Confirma
 const val=id=>($('#'+id)?.value??'').trim();
 const num=id=>{const v=val(id);return v===''?null:+v};
 
-function regForm(){const b=blocoAtual(),pa=b&&proxAula(b.m);return`<h2>Registrar sessão</h2><p class="sm mut">Os minutos vêm do cronômetro. Assunto e PDF já vêm da missão do dia.</p>
+function regForm(it){const b=it?{m:it.m}:blocoAtual(),pa=it?((AUL[it.id]&&AUL[it.id].gran&&[...S.assuntos.values()].find(a=>a.gran===AUL[it.id].gran))||proxAula(it.m)):b&&proxAula(b.m);return`<h2>Registrar sessão</h2><p class="sm mut">Os minutos vêm do cronômetro. Assunto e PDF já vêm da missão do dia.</p>
  <div class="f"><label>Tipo<select id="r-t"><option value="estudo">Estudo do bloco</option><option value="revisao">Revisão</option><option value="reforco">Reforço</option><option value="questoes">Só questões</option><option value="lei">Lei seca</option></select></label>
  <label>Matéria<select id="r-m">${opts(MAT,b?.m)}</select></label>
  <label class="w">Assunto<input id="r-a" list="dl-a" value="${esc(pa?.nome||'')}" placeholder="Ex.: Direitos e garantias fundamentais"></label>
@@ -399,18 +520,21 @@ function regForm(){const b=blocoAtual(),pa=b&&proxAula(b.m);return`<h2>Registrar
  <label>Minutos<input id="r-min" type="number" min="0" inputmode="numeric" value="${Math.round(tm.acc/60)||''}"></label>
  <label>Questões<input id="r-q" type="number" min="0" inputmode="numeric"></label>
  <label>Acertos<input id="r-ac" type="number" min="0" inputmode="numeric"></label>
- <label class="chk w"><input id="r-fim" type="checkbox" checked> Concluí o bloco: avançar o ciclo</label></div>
+ <label class="chk w"><input id="r-fim" type="checkbox" ${it&&it.ult===false?'':'checked'}> Concluí o bloco: avançar o ciclo</label></div>
  <datalist id="dl-a">${[...S.assuntos.values()].map(a=>`<option value="${esc(a.nome)}">`).join('')}</datalist>`}
 
+let PI=null,REDT='';
+function setOk(id,v,ex){const p=cfg()?.plano;if(!p)return;const it={};Object.entries(p.itens).forEach(([d,L])=>it[d]=L.map(i=>i.id===id?{...i,...(ex||{}),ok:v?1:0}:i));S.cfg={...S.cfg,plano:{...p,itens:it}};saveCfg()}
 const A={
  ob(){S.cfg={ciclo:PRESETS[val('ob-p')].map(([m,h])=>({m,h})),pos:0,voltas:0,horasSemana:num('ob-h')||20,sexo:val('ob-s'),alvo:val('ob-c'),fase:1,inicio:today()};saveCfg();toast('Plano montado. Bons estudos.')},
- 'reg-open'(){modal(regForm(),async()=>{const m=val('r-m'),nome=val('r-a'),min=num('r-min')||0,q=num('r-q')||0,ac=num('r-ac')||0,tipo=val('r-t'),mat=val('r-p'),fim=$('#r-fim').checked;
+ 'reg-open'(){const it=PI;PI=null;modal(regForm(it),async()=>{const m=val('r-m'),nome=val('r-a'),min=num('r-min')||0,q=num('r-q')||0,ac=num('r-ac')||0,tipo=val('r-t'),mat=val('r-p'),fim=$('#r-fim').checked;
   if(!min&&!q){toast('Informe os minutos ou as questões.');return false}if(ac>q){toast('Acertos não podem passar das questões.');return false}
   const t=today();await put('sessoes',{id:uid(),data:t,ts:Date.now(),tipo,m,assunto:nome,material:mat,min,q,ac});
   if(nome){let a=findAssunto(m,nome);a=a?{...a,revs:[...(a.revs||[])]}:{id:uid(),m,nome,material:'',q:0,ac:0,revs:[]};
    a.q=(a.q||0)+q;a.ac=(a.ac||0)+ac;if(mat)a.material=mat;
    if(!a.estudado&&(tipo==='estudo'||tipo==='questoes')){a.estudado=t;a.revs=[{n:1,due:add(t,1)},{n:2,due:add(t,7)},{n:3,due:add(t,30)}]}
    await put('assuntos',a)}
+  {const fa=nome?findAssunto(m,nome):null;if(it&&it.id&&it.d)setOk(it.id,1,{aula:nome,gid:fa?.gran||null});else if(tipo==='estudo'||tipo==='questoes')marcarPlano(m,t,{aula:nome,gid:fa?.gran||null})}
   if(tipo==='estudo'&&fim)avancar();
   tm.on=false;tm.acc=0;tm.left=tm.foco*60;tm.fase='foco';render();
   const p=pct(ac,q);toast(p==null?'Sessão salva.':`Sessão salva: ${p}%. ${decisao(p)}.`)})},
@@ -430,16 +554,23 @@ const A={
  'e-del'(b){confirmar('Apagar esta entrada?',()=>del('erros',b.dataset.id))},
  'sim-open'(){modal(`<h2>Novo simulado</h2><div class="f"><label>Data<input id="s-d" type="date" value="${today()}"></label><label class="w">Nome<input id="s-n" placeholder="Ex.: PMDF 2023 (prova anterior)"></label><label>Questões<input id="s-t" type="number" min="1" value="80"></label><label>Acertos<input id="s-a" type="number" min="0"></label></div>`,()=>{const t=num('s-t'),a=num('s-a');if(!t||a==null||a>t){toast('Confira questões e acertos.');return false}put('simulados',{id:uid(),data:val('s-d')||today(),nome:val('s-n')||'Simulado',total:t,ac:a})})},
  'del-s'(b){confirmar('Apagar este simulado?',()=>del('simulados',b.dataset.id))},
- 'red-open'(){modal(`<h2>Nova redação</h2><div class="f"><label>Data<input id="d-d" type="date" value="${today()}"></label><label class="w">Tema<input id="d-t"></label><label>Nota<input id="d-n" type="number" min="0" step="0.1"></label><label>Nota máxima<input id="d-m" type="number" min="1" value="20"></label><label>Erros de português<input id="d-e" type="number" min="0"></label><label>Linhas escritas<input id="d-l" type="number" min="0" max="30" value="30"></label></div>`,()=>{const n=num('d-n'),m=num('d-m');if(n==null||!m||n>m){toast('Confira a nota.');return false}put('redacoes',{id:uid(),data:val('d-d')||today(),tema:val('d-t')||'Sem tema',nota:n,max:m,erros:num('d-e'),linhas:num('d-l')})})},
+ 'red-open'(){const _rt=REDT;REDT='';modal(`<h2>Nova redação</h2><div class="f"><label>Data<input id="d-d" type="date" value="${today()}"></label><label class="w">Tema<input id="d-t" value="${esc(_rt)}"></label><label>Nota<input id="d-n" type="number" min="0" step="0.1"></label><label>Nota máxima<input id="d-m" type="number" min="1" value="20"></label><label>Erros de português<input id="d-e" type="number" min="0"></label><label>Linhas escritas<input id="d-l" type="number" min="0" max="30" value="30"></label></div>`,()=>{const n=num('d-n'),m=num('d-m');if(n==null||!m||n>m){toast('Confira a nota.');return false}REDT='';put('redacoes',{id:uid(),data:val('d-d')||today(),tema:val('d-t')||'Sem tema',nota:n,max:m,erros:num('d-e'),linhas:num('d-l')})})},
  'del-r'(b){confirmar('Apagar esta redação?',()=>del('redacoes',b.dataset.id))},
  'taf-open'(){const T=TAF[cfg().sexo||'M'];modal(`<h2>Novo teste físico</h2><div class="f"><label class="w">Data<input id="t-d" type="date" value="${today()}"></label>${T.map(([k,n])=>`<label>${n}<input id="t-${k}" type="number" min="0" inputmode="numeric"></label>`).join('')}</div>`,()=>{const o={id:uid(),data:val('t-d')||today()};let any=0;T.forEach(([k])=>{const v=num('t-'+k);if(v!=null){o[k]=v;any=1}});if(!any){toast('Preencha ao menos um teste.');return false}put('taf',o)})},
  'del-t'(b){confirmar('Apagar este teste?',()=>del('taf',b.dataset.id))},
- 'save-c'(){S.cfg={...S.cfg,fase:+val('c-f'),horasSemana:num('c-h')||20,sexo:val('c-s'),prova:val('c-p')||null,ciclo:readCyc()};S.cfg.pos=Math.min(S.cfg.pos||0,Math.max(0,S.cfg.ciclo.length-1));document.activeElement?.blur();saveCfg();toast('Ajustes salvos.')},
+ 'save-c'(){const dh=DIAS.map((_,i)=>Math.max(0,num('c-d'+i)??0));S.cfg={...S.cfg,diasH:dh,fase:+val('c-f'),horasSemana:num('c-h')||20,sexo:val('c-s'),prova:val('c-p')||null,ciclo:readCyc()};S.cfg.pos=Math.min(S.cfg.pos||0,Math.max(0,S.cfg.ciclo.length-1));document.activeElement?.blur();saveCfg();toast('Ajustes salvos.')},
  'c-add'(){S.cfg={...S.cfg,ciclo:[...readCyc(),{m:MAT[0],h:1}]};saveCfg()},
  cu(b){const c=readCyc(),i=+b.dataset.i;if(i>0){[c[i-1],c[i]]=[c[i],c[i-1]];S.cfg={...S.cfg,ciclo:c};saveCfg()}},
  cx(b){const c=readCyc();c.splice(+b.dataset.i,1);S.cfg={...S.cfg,ciclo:c,pos:0};saveCfg()},
  'c-pre'(){const k=val('c-pre');confirmar(`Trocar o ciclo pelo modelo "${k}"? O ciclo volta ao bloco 1.`,()=>{S.cfg={...S.cfg,ciclo:PRESETS[k].map(([m,h])=>({m,h})),pos:0};saveCfg()})},
  pular(){avancar()},
+ pi(b){const f=itemPlano(b.dataset.id);if(!f)return;const{d,x}=f;
+  if(x.t==='bl'){if(x.ok)return confirmar('Desmarcar este bloco como feito?',()=>setOk(x.id,0));PI={...x,d};return A['reg-open']()}
+  if(x.ok)return confirmar('Desmarcar como feito?',()=>setOk(x.id,0));
+  setOk(x.id,1);if(x.t==='red'){REDT=x.tema||temaLivre()[0];A['red-open']()}else if(x.t==='sim'){A['sim-open']()}else toast('Revisão marcada como feita.')},
+ replan(){confirmar('Replanejar a semana a partir de hoje? O que ficou para trás vem para hoje, na ordem do ciclo.',replanejar)},
+ 'wkp-'(){wkp=0;render()},'wkp+'(){wkp=1;render()},
+ 'red-tema'(b){REDT=TEMAS[+b.dataset.i][0];A['red-open']()},
  voltar(){const c=ciclo();if(!c.length)return;S.cfg={...S.cfg,pos:((S.cfg.pos||0)-1+c.length)%c.length};saveCfg()},
  'wk-'(){wk=add(wk||monday(today()),-7);render()},'wk+'(){wk=add(wk||monday(today()),7);render()},
  async bk(){const o={cfg:S.cfg};COLS.forEach(c=>o[c]=[...S[c].values()]);try{await navigator.clipboard.writeText(JSON.stringify(o));toast('Cópia copiada. Cole num arquivo de notas.')}catch(e){toast('Não consegui copiar neste aparelho.')}},
