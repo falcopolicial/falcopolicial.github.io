@@ -1,0 +1,4 @@
+.fx-intro{position:fixed;inset:0;z-index:1000;background:#0D1520;display:grid;place-items:center;cursor:pointer}
+.fx-svg{width:clamp(120px,30vmin,250px);height:auto;overflow:visible}
+.fx-logo,.fx-sheen{transform-box:view-box;transform-origin:213.5px 213.5px}
+.fx-sheen{transform-origin:213px 213px}
