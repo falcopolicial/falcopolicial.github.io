@@ -573,7 +573,7 @@ function stPill(e){const c=e.st==='ni'?'':e.st==='ta'?'':'g';return`<span class=
 function pgBar(e){if(!e.efT)return'<span class="xs mut">sem total de páginas</span>';return`<div class="pgb"><div class="bar"><i class="${e.pp>=100?'g':''}" style="width:${Math.max(e.pp,e.lidas?2:0)}%"></i></div><span class="xs">${e.lidas}/${e.efT} p. · ${e.pp}%</span></div>`}
 
 
-const FBCFG={"apiKey": "AIzaSyDu_RX3eXnJQ7T6iRKsl3OZoatp8Rsyz1s", "authDomain": "mentoria-pm.firebaseapp.com", "projectId": "mentoria-pm", "storageBucket": "mentoria-pm.firebasestorage.app", "messagingSenderId": "872083595239", "appId": "1:872083595239:web:3b6684217e21857540e742"};
+const FBCFG={apiKey:"demo",projectId:"demo-falco",authDomain:"localhost",appId:"demo"};
 let auth=null,unsubs=[],DONO=false,ACC={ped:[],ok:[]};
 async function boot(){
  render();
