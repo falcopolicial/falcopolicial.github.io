@@ -19,5 +19,7 @@ if seedf:
     sd=open(seedf).read().replace('falco_homolog_db','falco_demo_db').replace('__UID__','demo').replace('__LEG__','false')
     bar='<script>'+sd+'</script>\n'+bar
 s=s.replace('</body>',bar+'</body>',1)
+s,k=re.subn(r'const FBCFG=\{.*?\};','const FBCFG={apiKey:"demo",projectId:"demo-falco",authDomain:"localhost",appId:"demo"};',s,count=1,flags=re.S)
+assert k==1 and 'mentoria-pm' not in s
 s=re.sub(r'<title>[^<]*</title>','<title>FALCO · Demonstração</title>',s,count=1)
 open(out,'w').write(s);print(len(s))
