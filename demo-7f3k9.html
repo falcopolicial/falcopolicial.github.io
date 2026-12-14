@@ -53,6 +53,10 @@ aside{background:#080809;border-right:1px solid var(--line);padding:22px 16px;po
 .hj{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .card.alert{border-color:var(--red)}
 
+.frase{margin:6px 0 18px;padding:0;font:700 24px/1.2 var(--hd);text-transform:uppercase;color:var(--ink);letter-spacing:.01em}
+.frase::before{content:"“";color:var(--red);margin-right:2px}.frase::after{content:"”";color:var(--red);margin-left:2px}
+.fdia{border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(224,38,47,.14),transparent);padding:10px 16px;border-radius:0 10px 10px 0;margin-bottom:18px;font:700 20px/1.25 var(--hd);text-transform:uppercase}
+.fdia span{display:block;font:600 11px var(--bd);letter-spacing:.14em;color:var(--red2);margin-bottom:2px}
 #sync{font-size:13px;color:var(--mut);margin-top:auto;line-height:1.4}
 main{padding:28px clamp(16px,3vw,40px) 96px;max-width:1280px;width:100%}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
@@ -203,7 +207,7 @@ const fa=()=>auth;fa.GoogleAuthProvider=function(){this.setCustomParameters=()=>
 window.firebase={initializeApp(){},auth:fa,firestore:()=>fs};window.__store=store})();
 </script>
 <div id="demo" style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#d98a12;color:#111;text-align:center;font:600 13px Barlow,sans-serif;padding:6px">DEMONSTRAÇÃO com dados fictícios. Nada é salvo.</div>
-<div id="login" hidden><div class="lbox"><svg><use href="#emb"/></svg><h1>Mentoria PM</h1><p>Entre com o seu Gmail para ver seus dados em qualquer aparelho.</p><button class="pri" id="lgo">Entrar com Google</button><p class="xs mut" id="lmsg"></p></div></div>
+<div id="login" hidden><div class="lbox"><svg><use href="#emb"/></svg><blockquote id="lfr" class="frase"></blockquote><p class="sm mut">Entre com o seu Gmail para ver seus dados em qualquer aparelho.</p><button class="pri" id="lgo">Entrar com Google</button><p class="xs mut" id="lmsg"></p></div></div>
 <dialog id="dlg"><form id="dlgf"></form></dialog>
 <script>
 {
@@ -261,7 +265,7 @@ async function boot(){
  render();
  firebase.initializeApp(FBCFG);auth=firebase.auth();const fs=firebase.firestore();
  try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
- const L=$('#login'),msg=$('#lmsg');
+ const L=$('#login'),msg=$('#lmsg');$('#lfr').textContent=FRASES[(FR0+1)%FRASES.length];
  $('#lgo').onclick=async()=>{msg.textContent='';const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await auth.signInWithPopup(p)}catch(e){if(e&&/popup/.test(e.code||''))auth.signInWithRedirect(p);else msg.textContent='Não consegui entrar ('+(e&&e.code||'erro')+'). Tente de novo.'}};
  auth.getRedirectResult().catch(e=>{msg.textContent='Não consegui entrar ('+(e&&e.code||'erro')+').'});
@@ -329,7 +333,7 @@ views.painel=()=>{
  const pa=b&&proxAula(b.m),rv=revsHoje(),f=fila(),av=avanco(),stk=streak();
  const prova=cfg().prova?Math.ceil((pd(cfg().prova)-pd(t))/864e5):null;
  const dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
- return header(dt,'Missão de hoje',prova!=null?`<div class="stat" style="text-align:right"><div class="k">Prova em</div><div class="v red">${prova} dias</div></div>`:'')+
+ return `<div class="fdia"><span>Lembre-se</span>${esc(fraseDia())}</div>`+header(dt,'Missão de hoje',prova!=null?`<div class="stat" style="text-align:right"><div class="k">Prova em</div><div class="v red">${prova} dias</div></div>`:'')+
  `<div class="grid">
  <div class="card mission c8"><svg class="wm"><use href="#emb"/></svg>
   ${b?`<div class="lab">${esc(FASES[cfg().fase??1])} · bloco ${b.i+1} de ${ciclo().length} · volta ${(cfg().voltas||0)+1}</div>
@@ -349,6 +353,8 @@ function revItem({a,r}){const t=today();return`<li><div><div><span class="pill $
 
 
 /* ---------- metas da semana ---------- */
+const FRASES=["Ninguém vai estudar por você. A farda não aceita procuração.", "Você não está cansado. Está desacostumado. Abre o PDF.", "Hoje é um dia difícil? Ótimo. Na rua, todos serão.", "O concorrente que vai tirar a sua vaga já começou a estudar hoje.", "Motivação acaba em 15 minutos. Disciplina termina a prova.", "Se fosse fácil, a farda não teria o peso que tem.", "Cada questão errada hoje é uma que você não erra no dia da prova.", "Você prometeu para alguém que ia passar. Lembra quem?", "Desculpa não marca ponto no gabarito.", "Um bloco agora. Só um. Depois você decide se para.", "A vaga não é de quem quer. É de quem aguenta.", "O cansaço passa. A reprovação dura até o próximo edital.", "Seu ‘amanhã eu começo’ já tem quantos meses?", "Na prova não existe ‘eu sabia, mas esqueci’. Revisa.", "Quem treina só quando tem vontade vira reserva.", "Tropa de elite não nasce pronta. É moldada todo dia, no tédio.", "O celular pode esperar 50 minutos. Sua aprovação não pode esperar mais um ano.", "Você não precisa estar inspirado. Precisa estar sentado.", "Errar no simulado é treino. Errar na prova é escolha que você fez hoje.", "Ninguém lembra das horas que você estudou. Todo mundo vai lembrar da sua posse.", "Faltou um dia? Replaneja e volta. Faltar dois é hábito.", "A dor da disciplina pesa gramas. A do arrependimento pesa toneladas.", "Você quer a farda ou quer o conforto? As duas coisas não cabem no mesmo dia.", "Constância vence talento quando o talento não é constante.", "Termina o que começou. É isso que a corporação espera de você.", "Quem desiste no 3º mês entrega a vaga para quem chegou no 12º.", "Seu nome no Diário Oficial começa com o bloco de hoje.", "Faça hoje o que o você aprovado agradeceria.", "Não negocia com a preguiça. Ela sempre ganha a conversa.", "Disciplina é lembrar o que você quer mais do que o que você quer agora."];
+const FR0=Math.floor(Math.random()*FRASES.length);const fraseDia=()=>FRASES[FR0];
 const DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
 const TEMAS=[
  ['Como o policial-militar do Distrito Federal pode contribuir para o combate aos crimes contra a dignidade sexual?','PMDF · Soldado · 2018 · Iades'],
