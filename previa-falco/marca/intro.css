@@ -2,3 +2,7 @@
 .fx-svg{width:clamp(120px,30vmin,250px);height:auto;overflow:visible}
 .fx-logo,.fx-sheen{transform-box:view-box;transform-origin:213.5px 213.5px}
 .fx-sheen{transform-origin:213px 213px}
+.fx2-stage{display:grid;place-items:center;will-change:transform}
+.fx2 .fx-svg{width:clamp(130px,32vmin,270px)}
+.fx2-body,.fx2-glow{transform-box:view-box;transform-origin:213.5px 213.5px}
+.fx2-sheen,.fx2-spec,.fx2-rim{transform-box:view-box;transform-origin:213px 213px}
