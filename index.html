@@ -198,7 +198,7 @@ dialog h2{margin-bottom:6px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<div id="login" hidden><div class="lbox"><svg><use href="#emb"/></svg><blockquote id="lfr" class="frase"></blockquote><p class="sm mut">Entre com o seu Gmail para ver seus dados em qualquer aparelho.</p><button class="pri" id="lgo">Entrar com Google</button><p class="xs mut" id="lmsg"></p></div></div>
+<div id="login" hidden><div class="lbox"><svg><use href="#emb"/></svg><blockquote id="lfr" class="frase"></blockquote><p class="sm mut">Entre com o seu Gmail para ver seus dados em qualquer aparelho.</p><button class="pri" id="lgo">Entrar com Google</button><div id="lpend" hidden><p class="sm"><b>Acesso pendente.</b> Seu pedido foi enviado para o administrador da mentoria. Assim que for aprovado, é só abrir o site de novo.</p><p class="xs mut" id="lpe"></p><button id="lsair" class="ghost">Sair e usar outra conta</button></div><p class="xs mut" id="lmsg"></p></div></div>
 <dialog id="dlg"><form id="dlgf"></form></dialog>
 <script>
 {
@@ -251,7 +251,7 @@ function saveCfg(){render();if(mode==='db'){const body=JSON.parse(JSON.stringify
 function fail(e){toast(e&&(e.code==='quota_exceeded'||e.code==='resource-exhausted')?'Espaço cheio: apague registros antigos.':'Não consegui salvar agora. Tente de novo.')}
 
 const FBCFG={"apiKey": "AIzaSyDu_RX3eXnJQ7T6iRKsl3OZoatp8Rsyz1s", "authDomain": "mentoria-pm.firebaseapp.com", "projectId": "mentoria-pm", "storageBucket": "mentoria-pm.firebasestorage.app", "messagingSenderId": "872083595239", "appId": "1:872083595239:web:3b6684217e21857540e742"};
-let auth=null,unsubs=[];
+let auth=null,unsubs=[],DONO=false,ACC={ped:[],ok:[]};
 async function boot(){
  render();
  firebase.initializeApp(FBCFG);auth=firebase.auth();const fs=firebase.firestore();
@@ -260,9 +260,21 @@ async function boot(){
  $('#lgo').onclick=async()=>{msg.textContent='';const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await auth.signInWithPopup(p)}catch(e){if(e&&/popup/.test(e.code||''))auth.signInWithRedirect(p);else msg.textContent='Não consegui entrar ('+(e&&e.code||'erro')+'). Tente de novo.'}};
  auth.getRedirectResult().catch(e=>{msg.textContent='Não consegui entrar ('+(e&&e.code||'erro')+').'});
- auth.onAuthStateChanged(u=>{
-  unsubs.forEach(f=>f());unsubs=[];S.cfg=null;S.ready=false;COLS.forEach(c=>S[c].clear());
-  if(!u){L.hidden=false;render();return}
+ $('#lsair').onclick=()=>auth.signOut();
+ auth.onAuthStateChanged(async u=>{
+  unsubs.forEach(f=>f());unsubs=[];S.cfg=null;S.ready=false;COLS.forEach(c=>S[c].clear());DONO=false;ACC={ped:[],ok:[]};
+  const pend=on=>{$('#lgo').style.display=on?'none':'';$('#lmsg').previousElementSibling&&0;document.querySelector('.lbox > p.sm').style.display=on?'none':'';$('#lpend').hidden=!on};
+  if(!u){pend(false);L.hidden=false;render();return}
+  const em=(u.email||'').toLowerCase(),key='mpm_ok_'+u.uid;let ok=false;
+  try{const dn=await fs.collection('admin').doc('dono').get();
+   if(!dn.exists){await fs.collection('admin').doc('dono').set({uid:u.uid,email:em,desde:today()});DONO=true}else DONO=dn.data().uid===u.uid;
+   ok=DONO;if(!ok){const ac=await fs.collection('acesso').doc(em).get();ok=ac.exists&&ac.data().ok===true}
+   if(ok)localStorage.setItem(key,'1');else localStorage.removeItem(key);
+  }catch(e){ok=(e&&e.code==='permission-denied')||localStorage.getItem(key)==='1'}
+  if(!ok){try{await fs.collection('pedidos').doc(u.uid).set({uid:u.uid,email:em,nome:u.displayName||'',data:today()})}catch(e){}
+   $('#lpe').textContent='Conta: '+em;pend(true);L.hidden=false;render();return}
+  pend(false);
+  if(DONO){unsubs.push(fs.collection('pedidos').onSnapshot(s=>{ACC.ped=s.docs.map(d=>d.data());render()},()=>{}));unsubs.push(fs.collection('acesso').onSnapshot(s=>{ACC.ok=s.docs.map(d=>({...d.data(),email:d.id}));render()},()=>{}))}
   L.hidden=true;mode='db';db=fs;root=fs.collection('users').doc(u.uid);
   $('#sync').textContent='Carregando seus dados…';
   const tm=setTimeout(()=>{if(!S.ready){S.ready=true;$('#sync').textContent='Sem internet: usando o que já estava salvo neste aparelho.';render()}},8000);
@@ -370,7 +382,7 @@ const TEMAS=[
  ['É possível planejar a nossa vida em um mundo tão incerto?','PMSP · 2011 · Vunesp']
 ];
 function temaLivre(k=0){const us=new Set([...S.redacoes.values()].map(r=>(r.tema||'').trim().toLowerCase()));const L=TEMAS.filter(t=>!us.has(t[0].toLowerCase()));return(L.length?L:TEMAS)[k%(L.length||TEMAS.length)]}
-function diasMin(){const c=cfg();if(Array.isArray(c.diasH)&&c.diasH.length===7)return c.diasH.map(x=>Math.round((+x||0)*60));const tot=(+c.horasSemana||20)*60,b=Math.max(30,Math.round(tot/6.5/30)*30);return[b,b,b,b,b,b,Math.max(0,Math.round((tot-b*6)/30)*30)]}
+function diasMin(){const c=cfg()||{};if(Array.isArray(c.diasH)&&c.diasH.length===7)return c.diasH.map(x=>Math.round((+x||0)*60));const tot=(+c.horasSemana||20)*60,b=Math.max(30,Math.round(tot/6.5/30)*30);return[b,b,b,b,b,b,Math.max(0,Math.round((tot-b*6)/30)*30)]}
 function semN(ini){return Math.round((pd(ini)-pd(monday(cfg().inicio||ini)))/6048e5)}
 function eventos(ini){const f=cfg().fase??1,par=semN(ini)%2===0,ev={},a=(d,o)=>(ev[d]=ev[d]||[]).push(o);
  if(f===1&&par)a(6,{t:'red',min:60});
@@ -509,6 +521,10 @@ views.ajustes=()=>{const c=cfg()||{};const cic=c.ciclo||[];
  <h3 style="margin-top:8px">Ciclo</h3><div style="display:grid;gap:8px;margin-bottom:12px">${cic.map((x,i)=>`<div class="row" style="flex-wrap:nowrap"><span class="hd mut" style="width:24px">${i+1}</span><select data-ci="${i}" data-k="m" style="flex:3">${opts(MAT,x.m)}</select><input data-ci="${i}" data-k="h" type="number" step="0.5" min="0.5" value="${esc(x.h)}" style="width:80px;flex:none" aria-label="Horas"><button class="sm ghost" data-a="cu" data-i="${i}" aria-label="Subir">↑</button><button class="sm ghost" data-a="cx" data-i="${i}" aria-label="Remover">✕</button></div>`).join('')}</div>
  <div class="row"><button class="sm" data-a="c-add" ${!S.cfg?'disabled':''}>+ Bloco</button><select id="c-pre" style="width:auto;flex:1">${opts(Object.keys(PRESETS))}</select><button class="sm" data-a="c-pre" ${!S.cfg?'disabled':''}>Usar modelo</button></div>
  <div class="row" style="margin-top:18px"><button class="pri" data-a="save-c" ${!S.cfg?'disabled':''}>Salvar ajustes</button></div></div>
+ ${DONO?`<div class="card c12"><h3>Acessos à mentoria <span class="n ${ACC.ped.length?'r':''}">${ACC.ped.length} pendente${ACC.ped.length===1?'':'s'}</span></h3><p class="sm mut">Só entra quem você aprovar. Quem tentar entrar sem aprovação aparece aqui. Cada pessoa vê apenas os próprios dados.</p>
+ ${ACC.ped.length?`<h3 style="margin-top:6px">Pedidos</h3><ul class="list">${ACC.ped.map(p=>`<li><div><div>${esc(p.nome||p.email)}</div><div class="xs mut">${esc(p.email)} · pediu em ${br(p.data||'')}</div></div><div class="row"><button class="sm pri" data-a="ac-ok" data-e="${esc(p.email)}" data-u="${esc(p.uid)}">Aprovar</button><button class="sm ghost" data-a="ac-no" data-u="${esc(p.uid)}">Recusar</button></div></li>`).join('')}</ul>`:''}
+ <h3 style="margin-top:14px">Aprovados <span class="n">${ACC.ok.filter(x=>x.ok).length}</span></h3>${ACC.ok.filter(x=>x.ok).length?`<ul class="list">${ACC.ok.filter(x=>x.ok).map(p=>`<li><div><div>${esc(p.nome||p.email)}</div><div class="xs mut">${esc(p.email)}${p.desde?' · desde '+br(p.desde):''}</div></div><button class="sm ghost" data-a="ac-rm" data-e="${esc(p.email)}">Remover acesso</button></li>`).join('')}</ul>`:'<div class="empty">Ninguém aprovado ainda.</div>'}
+ <div class="row" style="margin-top:14px"><input id="ac-em" type="email" placeholder="email@gmail.com" style="flex:1;min-width:200px"><button data-a="ac-add">Liberar e-mail</button></div><p class="xs mut" style="margin-top:6px">Libere o Gmail da pessoa antes e mande o link para ela: ela entra direto, sem esperar aprovação.</p></div>`:''}
  <div class="card c5"><h3>Seus dados</h3><p class="sm">${mode==='db'?'Salvos na nuvem, na sua conta Google'+(auth&&auth.currentUser?' ('+esc(auth.currentUser.email)+')':'')+'. Abra o mesmo link no tablet, celular ou computador e tudo aparece de onde você parou.':'Modo local: os dados ficam só neste navegador. Faça a cópia de segurança de vez em quando.'}</p>
  <button data-a="bk">Copiar cópia de segurança</button> <button class="sm ghost" data-a="sair">Sair da conta</button><label style="margin-top:16px">Restaurar uma cópia<textarea id="bk-in" placeholder="Cole aqui o texto copiado"></textarea></label><button class="sm" data-a="bk-in" style="margin-top:8px">Restaurar</button></div></div>`};
 
@@ -570,6 +586,10 @@ const A={
  cx(b){const c=readCyc();c.splice(+b.dataset.i,1);S.cfg={...S.cfg,ciclo:c,pos:0};saveCfg()},
  'c-pre'(){const k=val('c-pre');confirmar(`Trocar o ciclo pelo modelo "${k}"? O ciclo volta ao bloco 1.`,()=>{S.cfg={...S.cfg,ciclo:PRESETS[k].map(([m,h])=>({m,h})),pos:0};saveCfg()})},
  pular(){avancar()},
+ async 'ac-ok'(b){const fs=firebase.firestore(),em=b.dataset.e.toLowerCase(),p=ACC.ped.find(x=>x.uid===b.dataset.u)||{};try{await fs.collection('acesso').doc(em).set({ok:true,nome:p.nome||'',desde:today()});await fs.collection('pedidos').doc(b.dataset.u).delete();toast('Acesso liberado para '+em+'.')}catch(e){toast('Não consegui aprovar. Confira as regras do Firebase.')}},
+ 'ac-no'(b){confirmar('Recusar este pedido?',async()=>{try{await firebase.firestore().collection('pedidos').doc(b.dataset.u).delete()}catch(e){toast('Não consegui recusar.')}})},
+ 'ac-rm'(b){confirmar('Remover o acesso de '+b.dataset.e+'? A pessoa não entra mais, mas os dados dela continuam guardados.',async()=>{try{await firebase.firestore().collection('acesso').doc(b.dataset.e).delete();toast('Acesso removido.')}catch(e){toast('Não consegui remover.')}})},
+ async 'ac-add'(){const em=val('ac-em').toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return toast('Digite um e-mail válido.');try{await firebase.firestore().collection('acesso').doc(em).set({ok:true,nome:'',desde:today()});$('#ac-em').value='';toast('E-mail liberado.')}catch(e){toast('Não consegui liberar. Confira as regras do Firebase.')}},
  pi(b){const f=itemPlano(b.dataset.id);if(!f)return;const{d,x}=f;
   if(x.t==='bl'){if(x.ok)return confirmar('Desmarcar este bloco como feito?',()=>setOk(x.id,0));PI={...x,d};return A['reg-open']()}
   if(x.ok)return confirmar('Desmarcar como feito?',()=>setOk(x.id,0));
