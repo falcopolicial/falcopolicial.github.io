@@ -1,0 +1,51 @@
+rules_version = '2';
+// FALCO · regras do Firestore (etapa 0)
+// - Cada pessoa lê e grava só os próprios dados (users/{uid}).
+// - Só entra quem é o dono ou tem acesso/{email}.ok == true.
+// - O dono é definido à mão no console (admin/dono); o app não consegue se declarar dono.
+// - Tudo o que não está listado aqui é negado.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function logado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function email() { return request.auth.token.email.lower(); }
+    function donoPath() { return /databases/$(db)/documents/admin/dono; }
+    function isDono() {
+      return logado() && exists(donoPath()) && get(donoPath()).data.uid == request.auth.uid;
+    }
+    function acessoPath() { return /databases/$(db)/documents/acesso/$(email()); }
+    function aprovado() {
+      return isDono() || (logado() && exists(acessoPath()) && get(acessoPath()).data.ok == true);
+    }
+
+    match /admin/dono {
+      allow read: if logado();
+      allow write: if false;            // criado só pelo console do Firebase
+    }
+
+    match /acesso/{em} {
+      allow read: if isDono() || (logado() && email() == em);
+      allow create, update: if isDono()
+        && em == em.lower()
+        && request.resource.data.keys().hasOnly(['ok', 'nome', 'desde'])
+        && request.resource.data.ok is bool;
+      allow delete: if isDono();
+    }
+
+    match /pedidos/{uid} {
+      allow read: if isDono() || (logado() && request.auth.uid == uid);
+      allow create, update: if logado()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'nome', 'data'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == email()
+        && request.resource.data.nome is string && request.resource.data.nome.size() < 200;
+      allow delete: if isDono() || (logado() && request.auth.uid == uid);
+    }
+
+    match /users/{uid}/{document=**} {
+      allow read, write: if logado() && request.auth.uid == uid && aprovado();
+    }
+  }
+}

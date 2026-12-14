@@ -1,0 +1,25 @@
+const H=require('/tmp/e1/h.js');const {sleep,waitFor,list,getDoc,go,submit}=H;
+const page=process.argv[2]||'index.html';const out={};
+(async()=>{const srv=await H.serve();const b=await H.browser();
+ const fresh=async()=>{await H.seedBase();const p=await H.device(b,H.ALUNO,{page});await H.onboard(p);await sleep(2500);return p};
+ const ss=()=>list('/users/aluno/sessoes'),ass=()=>list('/users/aluno/assuntos'),cfg=()=>getDoc('/users/aluno');
+ const reg=async(p,f)=>{await go(p,'painel');await p.click('.mission [data-a=reg-open]');await sleep(300);await f();await submit(p);await sleep(2500)};
+ let p=await fresh();let c=await cfg();const t=Object.keys(c.plano.itens).sort().find(d=>c.plano.itens[d].length)||'';
+ out.T1_revisao_no_dia1=(c.plano.itens[new Date().toISOString().slice(0,10)]||[]).some(x=>x.t==='rev')||Object.values(c.plano.itens).flat().some(x=>x.t==='rev');
+ await reg(p,async()=>{await p.fill('#r-min','10');await p.fill('#r-q','1');await p.fill('#r-ac','1');await p.uncheck('#r-fim')});
+ out.T15_toast=await p.$eval('#toast',e=>e.textContent);out.T3_10min_marca_estudado=(await ass()).filter(a=>a.estudado).length===1;
+ await reg(p,async()=>{await p.selectOption('#r-t','questoes');await p.selectOption('#r-m','Direito Penal');const a=(await ass()).filter(x=>x.m==='Direito Penal').sort((x,y)=>x.o-y.o)[0];await p.fill('#r-a',a.nome);await p.fill('#r-q','5');await p.fill('#r-ac','2');await p.uncheck('#r-fim')});
+ out.T2_questoes_marcam_estudado=(await ass()).filter(a=>a.estudado&&a.m==='Direito Penal').length===1;
+ const pos0=(await cfg()).pos||0;
+ await reg(p,async()=>{await p.selectOption('#r-t','estudo');await p.selectOption('#r-m','Inglês');await p.fill('#r-a','Inglês livre');await p.fill('#r-min','30')});
+ out.T6_outra_materia_avanca_ciclo=((await cfg()).pos||0)!==pos0;
+ const lp=(await ass()).filter(x=>x.m==='Língua Portuguesa'&&!x.estudado).sort((x,y)=>x.o-y.o)[0];
+ await reg(p,async()=>{await p.selectOption('#r-m','Língua Portuguesa');await p.fill('#r-a',lp.nome+' (pdf)');await p.fill('#r-min','50');await p.uncheck('#r-fim')});
+ out.T28_cria_orfao=(await ass()).some(a=>a.nome===lp.nome+' (pdf)');
+ const n0=(await ss()).length;await go(p,'painel');await p.click('.mission [data-a=reg-open]');await sleep(300);await p.fill('#r-min','20');await p.uncheck('#r-fim');
+ await p.evaluate(()=>{const b=document.querySelector('#dlg button[type=submit]');b.click();b.click()});await sleep(3000);out.T29_duplo_clique_sessoes=(await ss()).length-n0;
+ await go(p,'ajustes');await p.selectOption('#c-f','3');await p.click('[data-a=save-c]');await sleep(800);await go(p,'estudo-semana');await p.click('[data-a=replan]');await sleep(300);await submit(p);await sleep(2500);
+ c=await cfg();const sab=Object.keys(c.plano.itens).sort()[5];const L=(c.plano.itens[sab]||[]);out.T7_sabado_fase3_min=L.reduce((a,x)=>a+x.min,0)+' (sim '+L.filter(x=>x.t==='sim').length+')';
+ const sim=await p.$('.pc.t-sim');if(sim){const id=await sim.getAttribute('data-id');await sim.click();await sleep(300);await p.click('#dlg [data-close]');await sleep(1500);c=await cfg();
+  const inl=Object.values(c.plano.itens).flat().find(x=>x.id===id);out.T8_simulado_cancelado_fica_feito=!!((c.planoMarks||{})[id]?.ok||inl?.ok)}
+ out.errs=p.errs;console.log(JSON.stringify(out));await b.close();srv.close();process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});

@@ -48,7 +48,7 @@ aside{background:var(--bg2);border-right:1px solid var(--line2);padding:24px 14p
 .menu a.on svg{color:var(--gold)}
 .menu a.on::before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
 .menu .badge{margin-left:auto;background:var(--gold);color:var(--gold-ink);font:700 12px var(--bd);border-radius:20px;padding:1px 8px}
-#sync{font-size:12.5px;color:var(--mut);margin-top:auto;line-height:1.45;padding:0 6px}
+#sync{font-size:12.5px;color:var(--mut);margin-top:auto;line-height:1.45;padding:0 6px}#sync.sy-f a{color:var(--red2);font-weight:600}#sync.sy-p{color:var(--ink)}
 .afoot{font:600 10px var(--bd);letter-spacing:.2em;text-transform:uppercase;color:#4B5B70;padding:12px 6px 0;border-top:1px solid var(--line2)}
 /* cabeçalho cinematográfico */
 .col{position:relative;isolation:isolate}
@@ -377,55 +377,132 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clea
 const monday=s=>{const d=pd(s);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return ds(d)};
 
 /* ---------- armazenamento ---------- */
+/* Cada gravação entra numa fila deste aparelho (SY.out) até o servidor confirmar.
+   pend = aguardando internet; fail = recusada pelo Firebase (fica guardada para tentar de novo).
+   Nada é dado como salvo antes da confirmação do servidor. */
 const LS='mentoriaPM.v1';
 function lsSave(){if(mode!=='local')return;try{const o={cfg:S.cfg};COLS.forEach(c=>o[c]=[...S[c].values()]);localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
 function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(!o)return;S.cfg=o.cfg||null;COLS.forEach(c=>(o[c]||[]).forEach(x=>S[c].set(x.id,x)))}catch(e){}}
 const qs={};
-async function put(col,obj){S[col].set(obj.id,obj);render();if(mode==='db'){try{await root.collection(col).doc(obj.id).set(JSON.parse(JSON.stringify(obj)))}catch(e){fail(e)}}else lsSave()}
-async function del(col,id){S[col].delete(id);render();if(mode==='db'){try{await root.collection(col).doc(id).delete()}catch(e){fail(e)}}else lsSave()}
-let cfgBusy=Promise.resolve();
-function saveCfg(){render();if(mode==='db'){const body=JSON.parse(JSON.stringify(S.cfg));cfgBusy=cfgBusy.then(()=>root.set(body)).catch(fail)}else lsSave()}
-function fail(e){toast(e&&(e.code==='quota_exceeded'||e.code==='resource-exhausted')?'Espaço cheio: apague registros antigos.':'Não consegui salvar agora. Tente de novo.')}
+const DEV=(()=>{try{let d=localStorage.getItem('falco_dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('falco_dev',d)}return d}catch(e){return'x'}})();
+const SY={denied:false,uid:null,email:'',srv:false,cfgSrv:false,persist:true,out:{},seen:new Set()};
+const DEL='__falco_del__';
+const clean=o=>JSON.parse(JSON.stringify(o));
+const isNet=e=>!!e&&['unavailable','deadline-exceeded','cancelled','aborted'].includes(e.code);
+const okey=()=>'falco_out_'+SY.uid;
+function outLoad(){try{SY.out=JSON.parse(localStorage.getItem(okey())||'{}')||{}}catch(e){SY.out={}}}
+function outSave(){try{localStorage.setItem(okey(),JSON.stringify(SY.out))}catch(e){}}
+function outSet(k,v){if(v)SY.out[k]=v;else delete SY.out[k];outSave();syncLine()}
+function stOf(col,id){const o=SY.out[col+'/'+id];return o?o.st:'ok'}
+function motivo(e){const c=e&&e.code||'';return c==='permission-denied'?'o Firebase recusou (acesso)':c==='resource-exhausted'?'espaço cheio':'erro '+(c||'desconhecido')}
+/* toFs: converte DEL em FieldValue.delete() */
+function toFs(f){const o={};for(const[k,v]of Object.entries(f))o[k]=v===DEL?firebase.firestore.FieldValue.delete():(v===undefined?null:clean(v));return o}
+function applyPatch(base,f){const o={...(base||{})};for(const[k,v]of Object.entries(f)){const ps=k.split('.');let t=o;for(let i=0;i<ps.length-1;i++){t[ps[i]]={...(t[ps[i]]||{})};t=t[ps[i]]}const l=ps[ps.length-1];if(v===DEL)delete t[l];else t[l]=v===undefined?null:clean(v)}return o}
+/* write: grava e acompanha. Nunca espera a rede para liberar a tela. */
+function write(k,fn,rec){const ts=Date.now()+Math.random();outSet(k,{...rec,st:'pend',ts});
+ const p=Promise.resolve().then(fn).then(()=>{const o=SY.out[k];if(o&&o.ts===ts)outSet(k,null);return true},e=>{const o=SY.out[k];if(o&&o.ts===ts)outSet(k,{...o,st:'fail',err:e&&e.code||'erro'});toast('Não foi salvo: '+motivo(e)+'. Veja o aviso no topo.');render();return false});
+ return p}
+function put(col,obj){obj={...obj,_v:Date.now(),_d:DEV};S[col].set(obj.id,obj);recalc();render();
+ if(mode!=='db'){lsSave();return Promise.resolve(true)}
+ const body=clean(obj);return write(col+'/'+obj.id,()=>root.collection(col).doc(obj.id).set(body),{op:'set',col,id:obj.id,obj:body})}
+function del(col,id){const old=S[col].get(id);S[col].delete(id);recalc();render();
+ if(mode!=='db'){lsSave();return Promise.resolve(true)}
+ return write(col+'/'+id,()=>root.collection(col).doc(id).delete(),{op:'del',col,id,obj:old?clean(old):null})}
+/* patchCfg: grava só os campos alterados da configuração (aceita caminhos "planoMarks.id") */
+function patchCfg(f){f={...f,_v:Date.now()};S.cfg=applyPatch(S.cfg,f);render();
+ if(mode!=='db'){lsSave();return Promise.resolve(true)}
+ const k='cfg/'+Object.keys(f).filter(x=>x!=='_v').sort().join(',');const u=toFs(f);
+ return write(k,()=>root.update(u),{op:'patch',col:'cfg',obj:clean(f)})}
+/* online: responde rápido; transações só são tentadas com rede */
+const online=()=>navigator.onLine!==false;
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'deadline-exceeded'}),ms))]);
+async function srvOk(){if(mode!=='db')return true;if(!online())return false;try{await tmo(root.get({source:'server'}),7000);return true}catch(e){return false}}
+/* mutCfg: lê a configuração do servidor, aplica fn e grava só o que mudou (transação).
+   Sem rede, aplica sobre a cópia local e entra na fila. fn devolve um patch ou null. */
+async function mutCfg(fn,o={}){
+ if(mode==='db'&&online()){try{let p=null;await tmo(db.runTransaction(async tx=>{const d=await tx.get(root);p=fn(d.exists?d.data():null);if(p){p={...p,_v:Date.now()};tx.update(root,toFs(p))}}),9000);if(p){S.cfg=applyPatch(S.cfg,p);render()}return p}
+  catch(e){if(!isNet(e)){toast('Não foi salvo: '+motivo(e)+'.');return null}}}
+ if(o.precisaRede){toast('Precisa de internet para isso. Nada foi alterado.');return null}
+ const p=fn(S.cfg);if(p)patchCfg(p);return p}
+/* mutDoc: o mesmo para um registro (ex.: assunto). fn(atual) devolve o registro novo ou null */
+async function mutDoc(col,id,fn){const ref=mode==='db'?root.collection(col).doc(id):null;
+ if(mode==='db'&&online()){try{let n=null;await tmo(db.runTransaction(async tx=>{const d=await tx.get(ref);const cur=d.exists?{...d.data(),id}:null;n=fn(cur?clean(cur):null);if(n){n={...n,id,_v:Date.now(),_d:DEV};tx.set(ref,clean(n))}}),9000);if(n){S[col].set(id,n);recalc();render()}return n}
+  catch(e){if(!isNet(e)){toast('Não foi salvo: '+motivo(e)+'.');return null}}}
+ const cur=S[col].get(id);const n=fn(cur?clean(cur):null);if(n)put(col,{...n,id});return n}
+/* lote atômico (até 400 operações por lote); usado em zerar e restaurar */
+async function lotes(ops,final){const L=[];for(let i=0;i<ops.length;i+=400)L.push(ops.slice(i,i+400));if(!L.length)L.push([]);
+ for(let i=0;i<L.length;i++){const b=db.batch();L[i].forEach(f=>f(b));if(i===L.length-1&&final)final(b);await b.commit()}}
+/* tenta de novo / descarta o que falhou ou ficou pendente de outra abertura */
+function retry(k){const o=SY.out[k];if(!o)return;
+ if(o.op==='set'){S[o.col].set(o.id,o.obj);put(o.col,o.obj)}else if(o.op==='del')del(o.col,o.id);else if(o.op==='patch')patchCfg(Object.fromEntries(Object.entries(o.obj).filter(([x])=>x!=='_v')))}
+let RPT=null;
+async function replay(){if(mode!=='db')return;clearTimeout(RPT);try{await tmo(db.waitForPendingWrites(),15000)}catch(e){RPT=setTimeout(replay,20000);return}
+ let novo=false;
+ for(const[k,o]of Object.entries(SY.out)){if(o.st!=='pend')continue;if(Date.now()-o.ts<20000){novo=true;continue}
+  try{if(o.op==='patch'){const d=await root.get({source:'server'});if(d.exists&&(d.data()._v||0)>=(o.obj._v||0))outSet(k,null);else retry(k);continue}
+   const d=await root.collection(o.col).doc(o.id).get({source:'server'});
+   if(o.op==='del'){if(!d.exists)outSet(k,null);else retry(k)}
+   else{if(d.exists&&(d.data()._v||0)>=(o.obj._v||0))outSet(k,null);else retry(k)}}catch(e){novo=true}}
+ if(novo)RPT=setTimeout(replay,20000)}
+function syncLine(){const el=$('#sync');if(!el)return;const v=Object.values(SY.out),F=v.filter(o=>o.st==='fail').length,P=v.length-F;
+ el.classList.toggle('sy-f',!!F);el.classList.toggle('sy-p',!F&&!!P);
+ el.classList.toggle('sy-f',!!F||SY.denied);el.innerHTML=SY.denied?'<a href="#ajustes">⚠ O Firebase recusou o acesso aos seus dados. Nada novo está sendo salvo. Saia e entre de novo.</a>':F?`<a href="#ajustes">⚠ ${F} registro${F>1?'s':''} não ${F>1?'foram salvos':'foi salvo'}. Toque para ver.</a>`:P?`${P} registro${P>1?'s':''} aguardando internet. Ficam guardados neste aparelho.`:mode!=='db'?'':SY.srv&&online()?'Tudo salvo e sincronizado ('+esc(SY.email)+').':S.ready?'Sem internet: usando o que já estava salvo neste aparelho.':'Carregando seus dados…'}
+addEventListener('online',()=>{syncLine();replay()});addEventListener('offline',syncLine);
+/* q/ac de cada assunto: base antiga + sessões novas ligadas a ele (recalculado sempre; editar ou apagar sessão corrige sozinho) */
+function aggQ(a){if(a.qBase==null)return{q:+a.q||0,ac:+a.ac||0};let q=+a.qBase||0,ac=+a.acBase||0;S.sessoes.forEach(s=>{if(s.v===2&&s.aid===a.id){q+=+s.q||0;ac+=+s.ac||0}});return{q,ac}}
+function recalc(){S.assuntos.forEach(a=>{if(a.qBase!=null){const g=aggQ(a);a.q=g.q;a.ac=g.ac}})}
 
 const FBCFG={"apiKey": "AIzaSyDu_RX3eXnJQ7T6iRKsl3OZoatp8Rsyz1s", "authDomain": "mentoria-pm.firebaseapp.com", "projectId": "mentoria-pm", "storageBucket": "mentoria-pm.firebasestorage.app", "messagingSenderId": "872083595239", "appId": "1:872083595239:web:3b6684217e21857540e742"};
 let auth=null,unsubs=[],DONO=false,ACC={ped:[],ok:[]};
 async function boot(){
  render();
  firebase.initializeApp(FBCFG);auth=firebase.auth();const fs=firebase.firestore();
- try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
+ if(window.__FALCO_EMU)window.__FALCO_EMU(fs,auth);
+ try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){SY.persist=false}
  const L=$('#login'),msg=$('#lmsg');$('#lfr').innerHTML=frHtml(fraseLogin());
  $('#lgo').onclick=async()=>{msg.textContent='';const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await auth.signInWithPopup(p)}catch(e){if(e&&/popup/.test(e.code||''))auth.signInWithRedirect(p);else msg.textContent='Não consegui entrar ('+(e&&e.code||'erro')+'). Tente de novo.'}};
  auth.getRedirectResult().catch(e=>{msg.textContent='Não consegui entrar ('+(e&&e.code||'erro')+').'});
  $('#lsair').onclick=()=>auth.signOut();
+ const lpt=$('#lpend p.sm'),lptxt=lpt?lpt.innerHTML:'';
  auth.onAuthStateChanged(async u=>{
   unsubs.forEach(f=>f());unsubs=[];S.cfg=null;S.ready=false;COLS.forEach(c=>S[c].clear());DONO=false;ACC={ped:[],ok:[]};
-  const pend=on=>{$('#lgo').style.display=on?'none':'';$('#lmsg').previousElementSibling&&0;document.querySelector('.lbox > p.sm').style.display=on?'none':'';$('#lpend').hidden=!on};
+  SY.srv=false;SY.cfgSrv=false;SY.denied=false;SY.seen=new Set();SY.out={};delete S._tmpPlano;mode='?';root=null;
+  const pend=(on,txt)=>{$('#lgo').style.display=on?'none':'';document.querySelector('.lbox > p.sm').style.display=on?'none':'';$('#lpend').hidden=!on;if(lpt)lpt.innerHTML=txt||lptxt};
   if(!u){pend(false);L.hidden=false;render();return}
-  const em=(u.email||'').toLowerCase(),key='mpm_ok_'+u.uid;let ok=false;
+  const em=(u.email||'').toLowerCase(),key='mpm_ok_'+u.uid;let ok=false,why='';
+  /* Acesso: só libera com confirmação positiva (dono ou acesso.ok === true).
+     Recusa de leitura (permission-denied) NUNCA libera. Sem rede, vale a última aprovação
+     confirmada neste aparelho; o servidor continua barrando pelas regras. */
   try{const dn=await fs.collection('admin').doc('dono').get();
-   if(!dn.exists){await fs.collection('admin').doc('dono').set({uid:u.uid,email:em,desde:today()});DONO=true}else DONO=dn.data().uid===u.uid;
-   ok=DONO;if(!ok){const ac=await fs.collection('acesso').doc(em).get();ok=ac.exists&&ac.data().ok===true}
+   if(!dn.exists){why='semdono'}else{DONO=dn.data().uid===u.uid;ok=DONO;if(!ok){const ac=await fs.collection('acesso').doc(em).get();ok=ac.exists&&ac.data().ok===true}}
    if(ok)localStorage.setItem(key,'1');else localStorage.removeItem(key);
-  }catch(e){ok=(e&&e.code==='permission-denied')||localStorage.getItem(key)==='1'}
-  if(!ok){try{await fs.collection('pedidos').doc(u.uid).set({uid:u.uid,email:em,nome:u.displayName||'',data:today()})}catch(e){}
-   $('#lpe').textContent='Conta: '+em;pend(true);L.hidden=false;render();return}
+  }catch(e){if(isNet(e)&&localStorage.getItem(key)==='1')ok=true;else why=isNet(e)?'rede':'negado'}
+  if(!ok){
+   if(why==='rede'){pend(true,'<b>Sem conexão.</b> Não deu para confirmar o seu acesso. Conecte-se à internet e abra o site de novo.')}
+   else if(why==='semdono'){pend(true,'<b>A FALCO ainda não foi configurada.</b> O administrador precisa concluir a configuração do acesso no Firebase.')}
+   else{try{await fs.collection('pedidos').doc(u.uid).set({uid:u.uid,email:em,nome:(u.displayName||'').slice(0,190),data:today()})}catch(e){}pend(true)}
+   $('#lpe').textContent='Conta: '+em;L.hidden=false;render();return}
   pend(false);
   if(DONO){unsubs.push(fs.collection('pedidos').onSnapshot(s=>{ACC.ped=s.docs.map(d=>d.data());render()},()=>{}));unsubs.push(fs.collection('acesso').onSnapshot(s=>{ACC.ok=s.docs.map(d=>({...d.data(),email:d.id}));render()},()=>{}))}
-  L.hidden=true;mode='db';db=fs;root=fs.collection('users').doc(u.uid);
-  $('#sync').textContent='Carregando seus dados…';
-  const tm=setTimeout(()=>{if(!S.ready){S.ready=true;$('#sync').textContent='Sem internet: usando o que já estava salvo neste aparelho.';render()}},8000);
-  const seen=new Set();const done=(k,snap)=>{if(!snap.metadata.fromCache&&!seen.has(k)){seen.add(k);if(seen.size===COLS.length+1){S.ready=true;clearTimeout(tm);$('#sync').textContent='Sincronizado ('+(u.email||'sua conta')+'): tablet, celular e computador.';render()}}};
-  unsubs.push(root.onSnapshot(s=>{S.cfg=s.exists?{...s.data()}:null;done('cfg',s);render()},e=>{$('#sync').textContent='Erro ao ler seus dados ('+(e&&e.code||'')+').'}));
-  COLS.forEach(c=>unsubs.push(root.collection(c).onSnapshot(s=>{s.docChanges().forEach(ch=>{if(ch.type==='removed')S[c].delete(ch.doc.id);else S[c].set(ch.doc.id,{...ch.doc.data(),id:ch.doc.id})});done(c,s);render()},()=>{})));
+  L.hidden=true;mode='db';db=fs;root=fs.collection('users').doc(u.uid);SY.uid=u.uid;SY.email=u.email||'sua conta';outLoad();
+  syncLine();
+  const tm=setTimeout(()=>{if(!S.ready){S.ready=true;syncLine();render()}},8000);
+  /* pronto só quando a configuração e as 6 coleções vieram do servidor; antes disso nada é gerado nem gravado por conta própria */
+  const done=(k,snap)=>{if(!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites){SY.seen.add(k);if(k==='cfg')SY.cfgSrv=true}
+   if(!SY.srv&&SY.seen.size===COLS.length+1){SY.srv=true;S.ready=true;clearTimeout(tm);setTimeout(afterSync,0)}syncLine()};
+  const err=e=>{$('#sync').textContent='Erro ao ler seus dados ('+(e&&e.code||'')+').';if(e&&e.code==='permission-denied'){localStorage.removeItem(key);SY.denied=true;syncLine()}};
+  unsubs.push(root.onSnapshot({includeMetadataChanges:true},s=>{S.cfg=s.exists?{...s.data()}:null;done('cfg',s);render()},err));
+  COLS.forEach(c=>unsubs.push(root.collection(c).onSnapshot({includeMetadataChanges:true},s=>{s.docChanges().forEach(ch=>{if(ch.type==='removed')S[c].delete(ch.doc.id);else S[c].set(ch.doc.id,{...ch.doc.data(),id:ch.doc.id})});recalc();done(c,s);render()},err)));
  });
 }
-
+/* depois da primeira carga completa: reenvia o que ficou pendente de outra abertura */
+function afterSync(){render();replay()}
 /* ---------- regras do método ---------- */
 function cfg(){return S.cfg}
 function ciclo(){return cfg()?.ciclo||[]}
 function blocoAtual(){const c=ciclo();if(!c.length)return null;const p=(cfg().pos||0)%c.length;return{...c[p],i:p}}
-function avancar(){const c=ciclo();if(!c.length)return;S.cfg={...S.cfg,pos:((S.cfg.pos||0)+1)%c.length,voltas:(S.cfg.voltas||0)+(((S.cfg.pos||0)+1)%c.length===0?1:0)};saveCfg()}
+function avancar(){if(!ciclo().length)return;return mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L)return null;const np=((cur.pos||0)+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0)}})}
 function findAssunto(m,nome){const k=nome.trim().toLowerCase();return[...S.assuntos.values()].find(a=>a.m===m&&a.nome.trim().toLowerCase()===k)}
 function revsHoje(){const t=today(),out=[];S.assuntos.forEach(a=>(a.revs||[]).forEach(r=>{if(!r.done&&r.due<=t)out.push({a,r})}));return out.sort((x,y)=>x.r.due.localeCompare(y.r.due))}
 function proxAula(m){return[...S.assuntos.values()].filter(a=>a.m===m&&!a.estudado&&a.o!=null).sort((x,y)=>x.o-y.o)[0]}
@@ -452,11 +529,12 @@ function render(){
  const el=$('#view');
  if(el.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))return;
  if(!S.ready){el.innerHTML='<div class="boot"><svg aria-hidden="true"><use href="#emb"/></svg>Carregando seus dados</div>';return}
- if(!cfg()&&area!=='ajustes'){el.innerHTML=onboarding();return}
+ if(!cfg()&&area!=='ajustes'){el.innerHTML=(mode!=='db'||SY.cfgSrv)?onboarding():semConexao();return}
  const key=area+(sub?'-'+sub:'');el.innerHTML=(views[key]||views.painel)();
 }
 function go(){const h=location.hash.slice(1);const[a,s]=h.split('-');area=AREAS[a]?a:'painel';const subs=AREAS[area].subs;sub=subs?(subs.find(x=>x[0]===s)||subs[0])[0]:null;render();scrollTo(0,0)}
 
+function semConexao(){return`<div class="grid"><div class="card c7"><h3>Sem conexão</h3><p>Os seus dados ainda não foram carregados neste aparelho. Conecte-se à internet: eles aparecem sozinhos.</p><p class="sm mut">Para proteger o que já está salvo na nuvem, a FALCO não monta um plano novo sem confirmar com o servidor.</p></div></div>`}
 function onboarding(){return`<div class="grid"><div class="card mission c7"><svg class="wm"><use href="#emb"/></svg>
  <div class="lab">Primeiro acesso</div><div class="mat">Monte seu plano</div><p class="mut">Escolha o ciclo e as horas. Dá para mudar tudo depois em Ajustes.</p>
  <div class="f"><label>Ciclo inicial<select id="ob-p">${opts(Object.keys(PRESETS))}</select></label><label>Horas de estudo por semana<input id="ob-h" type="number" min="5" max="70" value="20"></label><label>Sexo (índices do TAF)<select id="ob-s"><option value="M">Masculino</option><option value="F">Feminino</option></select></label><label>Concurso alvo<select id="ob-c"><option>PMDF e PMGO</option><option>PMDF</option><option>PMGO</option></select></label></div>
@@ -475,7 +553,7 @@ views.painel=()=>{
  const dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  return `<div class="fdia"><span>Lembre-se</span>${frHtml(fraseDia({prova,stk,min:w.min,meta,rv:rv.length,m:b&&b.m}))}</div>`+header(dt,'Missão de hoje',prova!=null?`<div class="stat" style="text-align:right"><div class="k">Prova em</div><div class="v red">${prova} dias</div></div>`:'')+
  `<div class="grid">
- <div class="card mission c8"><svg class="wm"><use href="#emb"/></svg>
+ ${avisoOp()}<div class="card mission c8"><svg class="wm"><use href="#emb"/></svg>
   ${b?`<div class="lab">${esc(FASES[cfg().fase??1])} · bloco ${b.i+1} de ${ciclo().length} · volta ${(cfg().voltas||0)+1}</div>
   <div class="mat">${esc(b.m)}</div><div class="meta"><span>${String(b.h).replace('.',',')} h de estudo</span><span>Teoria · questões · caderno de erros</span></div>
   ${pa?pdfBox(pa):'<p class="mut">Sem PDF cadastrado para esta matéria. Importe as aulas em Estudo › Edital.</p>'}
@@ -577,9 +655,24 @@ function gerar(ini,from,st,usado={},comRev={}){const c=ciclo(),cap=diasMin(),ev=
    if(rest<=0){if(cur)fila(m).shift();pos=(pos+1)%c.length;rest=c[pos].h*60;cur=fila(c[pos].m)[0]||null}}
   itens[dt]=L}
  return{itens,end:{pos,parcial:c[pos].h*60-rest}}}
-function plano(){const c=cfg(),ini=monday(today());
- if(!c.plano||c.plano.ini!==ini){const g=gerar(ini,today(),{pos:c.pos||0,parcial:0});S.cfg={...S.cfg,plano:{ini,itens:g.itens,ger:today()}};setTimeout(saveCfg,0)}
- return S.cfg.plano}
+/* Plano da semana. O gerador (gerar) não mudou. O que mudou é como o plano é guardado:
+   - só é gravado depois da carga completa dos dados e por transação (se outro aparelho já gerou, vale o dele);
+   - as marcações de "feito" ficam em planoMarks.{id}, campo a campo, para dois aparelhos não se apagarem;
+   - uma marcação ligada a um registro (ref) só conta enquanto o registro existe e não falhou. */
+let PLG=0;
+function plano(){const c=cfg(),ini=monday(today());let p=c.plano;
+ if(!p||p.ini!==ini){let t=S._tmpPlano;
+  if(!t||t.ini!==ini||(!t.srv&&SY.srv)){const g=gerar(ini,today(),{pos:c.pos||0,parcial:0});t=S._tmpPlano={ini,itens:g.itens,ger:today(),srv:SY.srv}}
+  p=t;
+  if(mode!=='db'){S.cfg={...S.cfg,plano:{ini:t.ini,itens:t.itens,ger:t.ger}};delete S.cfg.planoMarks;delete S._tmpPlano;lsSave();p=S.cfg.plano}
+  else if(SY.srv&&!PLG){PLG=1;const np={ini:t.ini,itens:t.itens,ger:t.ger};
+   mutCfg(cur=>cur&&cur.plano&&cur.plano.ini===ini?null:{plano:np,planoMarks:DEL}).finally(()=>{PLG=0;if(S.cfg?.plano?.ini===ini)delete S._tmpPlano;render()})}}
+ return merged(p)}
+function merged(p){if(!p)return p;const M=cfg()?.planoMarks||{},it={};
+ for(const[d,L]of Object.entries(p.itens||{}))it[d]=L.map(x=>{const m=M[x.id];if(!m)return x;let ok=!!m.ok,st='ok';
+  if(m.ref){const[c,i]=m.ref.split('/');st=stOf(c,i);ok=ok&&st!=='fail'&&(S[c]?.has(i)||st==='pend')}
+  const y={...x,ok:ok?1:0};if(m.ref){y.ref=m.ref;y.st=st}if(m.aula!=null){y.aula=m.aula;y.gid=m.gid||null}return y});
+ return{...p,itens:it,tmp:!cfg()?.plano||cfg().plano.ini!==p.ini}}
 function parcial(p){const c=ciclo();if(!c.length)return 0;const pos=(cfg().pos||0)%c.length;let acc=0;Object.keys(p.itens).sort().forEach(d=>p.itens[d].forEach(it=>{if(it.t!=='bl'||!it.ok)return;if(it.ult)acc=0;else if(it.bi===pos)acc+=it.min}));return acc}
 function replanejar(){const p=plano(),t=today(),it={},atras=[],usado={},comRev={};
  Object.keys(p.itens).sort().forEach(d=>{const L=p.itens[d];
@@ -589,10 +682,10 @@ function replanejar(){const p=plano(),t=today(),it={},atras=[],usado={},comRev={
  const g=gerar(p.ini,t,{pos:cfg().pos||0,parcial:parcial(p),semEventos:true},usado,comRev);
  Object.entries(g.itens).forEach(([d,L])=>{it[d]=[...(it[d]||[]),...L]});
  if(atras.length){it[t]=[...(it[t]||[]).filter(x=>x.ok||x.t==='rev'),...atras,...(it[t]||[]).filter(x=>!x.ok&&x.t!=='rev')]}
- S.cfg={...S.cfg,plano:{...p,itens:it,rep:t}};saveCfg();toast('Semana replanejada a partir de hoje.')}
-function marcarPlano(m,d,ex){const p=cfg()?.plano;if(!p)return;const L=p.itens[d];if(!L)return;const x=L.find(i=>i.t==='bl'&&!i.ok&&i.m===m);if(!x)return;
- S.cfg={...S.cfg,plano:{...p,itens:{...p.itens,[d]:L.map(i=>i===x?{...i,...(ex||{}),ok:1}:i)}}};saveCfg()}
-function itemPlano(id){const p=cfg()?.plano;if(!p)return null;for(const[d,L]of Object.entries(p.itens)){const x=L.find(i=>i.id===id);if(x)return{d,x}}return null}
+ const limpo={};Object.entries(it).forEach(([d,L])=>limpo[d]=L.map(({st,ref,...x})=>x));
+ patchCfg({plano:{ini:p.ini,itens:limpo,ger:p.ger||today(),rep:t}});toast('Semana replanejada a partir de hoje.')}
+function marcarPlano(m,d,ex){const p=plano();const L=p?.itens[d];if(!L)return null;const x=L.find(i=>i.t==='bl'&&!i.ok&&i.m===m);if(!x)return null;setOk(x.id,1,ex);return x.id}
+function itemPlano(id){const p=plano();if(!p)return null;for(const[d,L]of Object.entries(p.itens)){const x=L.find(i=>i.id===id);if(x)return{d,x}}return null}
 let wkp=0;
 function aulasPlano(itens,base){const fil={},q=m=>fil[m]||(fil[m]=[...S.assuntos.values()].filter(a=>a.m===m&&!a.estudado&&a.o!=null&&!(base||new Set()).has(a.gran)).sort((x,y)=>x.o-y.o)),out={};let open=null;
  Object.keys(itens).sort().forEach(d=>itens[d].forEach(x=>{if(x.t!=='bl'||x.mov)return;
@@ -603,7 +696,7 @@ let AUL={};
 function cardPlano(x,d,t){const au=x.ok?(x.aula?{nome:x.aula}:null):(AUL[x.id]||null);const tit=x.t==='rev'?'Revisão':x.t==='sim'?'Simulado':x.t==='red'?'Redação':x.m;
  const sub=x.t==='rev'?'Revisões do dia e caderno de erros':x.t==='sim'?'Prova completa, no tempo real, com redação':x.t==='red'?(x.tema||temaLivre(x.t==='red'&&d>t?1:0)[0]):(au?(x.ult?'':'Parte · ')+au.nome:(x.ok?'Feito':'Próxima aula da matéria'));
  const st=x.ok?'ok':x.mov?'mov':(d<t?'atr':'');
- return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${x.ok?'✓ ':''}${esc(sub)}</div><span class="pm">${x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
+ return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${x.ok?'✓ ':''}${esc(sub)}${x.st==='pend'?' · aguardando internet':x.st==='fail'?' · não foi salvo':''}</div><span class="pm">${x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
 views['estudo-semana']=()=>{if(!ciclo().length)return header('Estudo','Metas da semana',segs())+'<div class="empty">Monte o ciclo em Ajustes primeiro.</div>';
  const p=plano(),t=today();let ini=p.ini,itens=p.itens,prev=false;
  if(wkp>0){ini=add(p.ini,7);const us=new Set();let pos=cfg().pos||0,par=parcial(p);
@@ -657,7 +750,7 @@ views['desempenho-semana']=()=>{const ini=wk||monday(today()),w=semana(ini),meta
  return header('Desempenho','Controle semanal',segs())+`<div class="row sp" style="margin-bottom:16px"><div class="row"><button class="sm" data-a="wk-" aria-label="Semana anterior">‹</button><strong>${br(w.ini)} a ${br(w.fim)}</strong><button class="sm" data-a="wk+" aria-label="Próxima semana">›</button></div><span class="sm mut">Toda segunda, 20 minutos: leia os números e aplique as decisões.</span></div>
  <div class="grid"><div class="card c12"><div class="stats"><div class="stat"><div class="k">Horas</div><div class="v ${w.min<meta*.9?'red':''}">${hfmt(w.min)}</div><div class="s">meta ${hfmt(meta)} · ${cmp(w.min,ant.min,hfmt)}</div></div><div class="stat"><div class="k">Questões</div><div class="v">${w.q}</div><div class="s">${cmp(w.q,ant.q)}</div></div><div class="stat"><div class="k">Acerto</div><div class="v">${w.q?pct(w.ac,w.q)+'%':'—'}</div><div class="s">${ant.q?'antes '+pct(ant.ac,ant.q)+'%':''}</div></div><div class="stat"><div class="k">Dias estudados</div><div class="v ${w.dias<5?'red':''}">${w.dias}/7</div><div class="s">meta: 5 ou mais</div></div></div></div>
  <div class="card c8"><h3>Por matéria</h3>${rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>Matéria</th><th class="n">Horas</th><th class="n">Questões</th><th class="n">Acerto</th><th>Decisão</th></tr></thead><tbody>${rows.map(([m,o])=>{const p=pct(o.ac,o.q);return`<tr><td><strong>${esc(m)}</strong></td><td class="n">${hfmt(o.min)}</td><td class="n">${o.q}</td><td class="n ${p!=null&&p<70?'red':'okc'}">${p??'—'}${p!=null?'%':''}</td><td class="sm">${decisao(p)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Nenhuma sessão nesta semana.</div>'}</div>
- <div class="card c4"><h3>Checklist da segunda</h3><ol class="steps"><li>Horas: ${w.min>=meta*.9?'<span class="okc">meta cumprida</span>':'<span class="red">abaixo de 90%</span>. Três semanas assim: reduza a meta em 20%.'}</li><li>Revisões pendentes: <b>${revsHoje().length}</b>. Faça antes de conteúdo novo.</li><li>Reforço: <b>${fila().length}</b> assuntos na fila.</li><li>Simulado da fase: ${['—','não há','a cada 15 dias','1 por semana','2 por semana no final'][cfg().fase??1]}.</li></ol></div></div>`};
+ <div class="card c4"><h3>Checklist da segunda</h3><ol class="steps"><li>Horas: ${w.min>=meta*.9?'<span class="okc">meta cumprida</span>':'<span class="red">abaixo de 90%</span>. Três semanas assim: reduza a meta em 20%.'}</li><li>Revisões pendentes: <b>${revsHoje().length}</b>. Faça antes de conteúdo novo.</li><li>Reforço: <b>${fila().length}</b> assuntos na fila.</li><li>Simulado da fase: ${['—','não há','a cada 15 dias','1 por semana','2 por semana no final'][cfg().fase??1]}.</li></ol></div>${sessoesCard(w)}</div>`};
 
 function chart(items,val,lab,goal){if(!items.length)return'';return`<div class="chart"><div class="goal" style="bottom:${goal}%"></div>${items.map(x=>{const v=val(x);return`<div class="${v<goal?'r':''}" style="height:${Math.max(2,v)}%" title="${esc(lab(x))}"><span>${v}</span></div>`}).join('')}</div><p class="xs mut">% de acerto. Linha tracejada: meta de ${goal}%. Vermelho: abaixo da meta.</p>`}
 views['desempenho-simulados']=()=>{const all=[...S.simulados.values()].sort((a,b)=>a.data.localeCompare(b.data));
@@ -679,7 +772,7 @@ views['desempenho-taf']=()=>{const sx=cfg().sexo||'M',T=TAF[sx],all=[...S.taf.va
  ${all.length?`<div class="card c12"><h3>Histórico</h3><div class="scroll"><table class="stack"><thead><tr><th>Data</th>${T.map(t=>`<th class="n">${t[1].split(' (')[0]}</th>`).join('')}<th></th></tr></thead><tbody>${all.slice().reverse().map(x=>`<tr><td>${br(x.data)}</td>${T.map(([k])=>`<td class="n">${esc(x[k]??'')}</td>`).join('')}<td><button class="sm ghost" data-a="del-t" data-id="${esc(x.id)}" aria-label="Apagar">✕</button></td></tr>`).join('')}</tbody></table></div></div>`:''}</div>`};
 
 views.ajustes=()=>{const c=cfg()||{};const cic=c.ciclo||[];
- return header('Configuração','Ajustes')+`<div class="grid"><div class="card c7"><h3>Plano</h3>
+ return header('Configuração','Ajustes')+`<div class="grid">${avisoOp()}${outCard()}<div class="card c7"><h3>Plano</h3>
  <div class="f"><label>Fase atual<select id="c-f">${FASES.map((f,i)=>`<option value="${i}" ${i==(c.fase??1)?'selected':''}>${f}</option>`).join('')}</select></label><label>Meta de horas por semana<input id="c-h" type="number" min="1" value="${esc(c.horasSemana??20)}"></label><label>Sexo (TAF)<select id="c-s"><option value="M" ${c.sexo!=='F'?'selected':''}>Masculino</option><option value="F" ${c.sexo==='F'?'selected':''}>Feminino</option></select></label><label>Data da prova (quando sair)<input id="c-p" type="date" value="${esc(c.prova||'')}"></label></div>
  <h3 style="margin-top:8px">Horas de estudo por dia</h3><p class="xs mut">Usadas em Metas da semana. Depois de mudar, toque em Replanejar lá.</p><div class="f" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${DIAS.map((n,i)=>`<label>${n}<input id="c-d${i}" type="number" min="0" max="16" step="0.5" value="${diasMin()[i]/60}"></label>`).join('')}</div>
  <h3 style="margin-top:8px">Ciclo</h3><div style="display:grid;gap:8px;margin-bottom:12px">${cic.map((x,i)=>`<div class="row" style="flex-wrap:nowrap"><span class="hd mut" style="width:24px">${i+1}</span><select data-ci="${i}" data-k="m" style="flex:3">${opts(MAT,x.m)}</select><input data-ci="${i}" data-k="h" type="number" step="0.5" min="0.5" value="${esc(x.h)}" style="width:80px;flex:none" aria-label="Horas"><button class="sm ghost" data-a="cu" data-i="${i}" aria-label="Subir">↑</button><button class="sm ghost" data-a="cx" data-i="${i}" aria-label="Remover">✕</button></div>`).join('')}</div>
@@ -690,83 +783,204 @@ views.ajustes=()=>{const c=cfg()||{};const cic=c.ciclo||[];
  <h3 style="margin-top:14px">Aprovados <span class="n">${ACC.ok.filter(x=>x.ok).length}</span></h3>${ACC.ok.filter(x=>x.ok).length?`<ul class="list">${ACC.ok.filter(x=>x.ok).map(p=>`<li><div><div>${esc(p.nome||p.email)}</div><div class="xs mut">${esc(p.email)}${p.desde?' · desde '+br(p.desde):''}</div></div><button class="sm ghost" data-a="ac-rm" data-e="${esc(p.email)}">Remover acesso</button></li>`).join('')}</ul>`:'<div class="empty">Ninguém aprovado ainda.</div>'}
  <div class="row" style="margin-top:14px"><input id="ac-em" type="email" placeholder="email@gmail.com" style="flex:1;min-width:200px"><button data-a="ac-add">Liberar e-mail</button></div><p class="xs mut" style="margin-top:6px">Libere o Gmail da pessoa antes e mande o link para ela: ela entra direto, sem esperar aprovação.</p></div>`:''}
  <div class="card c5"><h3>Seus dados</h3><p class="sm">${mode==='db'?'Salvos na nuvem, na sua conta Google'+(auth&&auth.currentUser?' ('+esc(auth.currentUser.email)+')':'')+'. Abra o mesmo link no tablet, celular ou computador e tudo aparece de onde você parou.':'Modo local: os dados ficam só neste navegador. Faça a cópia de segurança de vez em quando.'}</p>
- <button data-a="bk">Copiar cópia de segurança</button> <button class="sm ghost" data-a="sair">Sair da conta</button><label style="margin-top:16px">Restaurar uma cópia<textarea id="bk-in" placeholder="Cole aqui o texto copiado"></textarea></label><button class="sm" data-a="bk-in" style="margin-top:8px">Restaurar</button><h3 style="margin-top:28px">Recomeçar o plano</h3><p class="sm mut">Faça a cópia de segurança antes. <b>Voltar o ciclo</b> só leva o ciclo ao bloco 1 e mantém todo o seu histórico. <b>Zerar o progresso</b> apaga sessões, revisões, erros, simulados, redações e TAF; as aulas do Gran continuam cadastradas.</p><div class="row"><button class="sm" data-a="rz-ciclo">Voltar o ciclo ao início</button><button class="sm" data-a="rz-tudo" style="border-color:rgba(229,72,77,.6);color:var(--red2)">Zerar todo o progresso</button></div></div></div>`};
+ <button data-a="bk">Baixar cópia de segurança</button> <button class="sm ghost" data-a="sair">Sair da conta</button><label style="margin-top:16px">Restaurar uma cópia<input id="bk-f" type="file" accept=".json,application/json,text/plain"><textarea id="bk-in" placeholder="Escolha o arquivo acima ou cole aqui o texto copiado"></textarea></label><button class="sm" data-a="bk-in" style="margin-top:8px">Restaurar</button><h3 style="margin-top:28px">Recomeçar o plano</h3><p class="sm mut">Faça a cópia de segurança antes. <b>Voltar o ciclo</b> só leva o ciclo ao bloco 1 e mantém todo o seu histórico. <b>Zerar o progresso</b> apaga sessões, revisões, erros, simulados, redações e TAF; as aulas do Gran continuam cadastradas.</p><div class="row"><button class="sm" data-a="rz-ciclo">Voltar o ciclo ao início</button><button class="sm" data-a="rz-tudo" style="border-color:rgba(229,72,77,.6);color:var(--red2)">Zerar todo o progresso</button></div></div></div>`};
 
 /* ---------- formulários em janela ---------- */
-function modal(html,onSave,saveTxt='Salvar'){const f=$('#dlgf');f.innerHTML=html+`<div class="row" style="margin-top:18px"><button class="pri" type="submit">${saveTxt}</button><button type="button" class="ghost" data-close>Cancelar</button></div>`;const d=$('#dlg');f.onsubmit=async e=>{e.preventDefault();if(await onSave()!==false)d.close()};d.showModal();const first=f.querySelector('input:not([type=checkbox]),select,textarea');if(first&&!matchMedia('(pointer:coarse)').matches)first.focus()}
+function modal(html,onSave,saveTxt='Salvar'){const f=$('#dlgf');f.innerHTML=html+`<div class="row" style="margin-top:18px"><button class="pri" type="submit">${saveTxt}</button><button type="button" class="ghost" data-close>Cancelar</button></div>`;const d=$('#dlg');let busy=false;f.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const bt=f.querySelector('[type=submit]');if(bt)bt.disabled=true;try{if(await onSave()!==false)d.close()}catch(er){toast('Não foi salvo: '+motivo(er)+'.')}finally{busy=false;if(bt)bt.disabled=false}};d.showModal();const first=f.querySelector('input:not([type=checkbox]),select,textarea');if(first&&!matchMedia('(pointer:coarse)').matches)first.focus()}
 function confirmar(t,ok){modal(`<h2>Confirmar</h2><p>${esc(t)}</p>`,ok,'Confirmar')}
 const val=id=>($('#'+id)?.value??'').trim();
 const num=id=>{const v=val(id);return v===''?null:+v};
 
-function regForm(it){const b=it?{m:it.m}:blocoAtual(),pa=it?((AUL[it.id]&&AUL[it.id].gran&&[...S.assuntos.values()].find(a=>a.gran===AUL[it.id].gran))||proxAula(it.m)):b&&proxAula(b.m);return`<h2>Registrar sessão</h2><p class="sm mut">Os minutos vêm do cronômetro. Assunto e PDF já vêm da missão do dia.</p>
- <div class="f"><label>Tipo<select id="r-t"><option value="estudo">Estudo do bloco</option><option value="revisao">Revisão</option><option value="reforco">Reforço</option><option value="questoes">Só questões</option><option value="lei">Lei seca</option></select></label>
- <label>Matéria<select id="r-m">${opts(MAT,b?.m)}</select></label>
- <label class="w">Assunto<input id="r-a" list="dl-a" value="${esc(pa?.nome||'')}" placeholder="Ex.: Direitos e garantias fundamentais"></label>
- <label class="w">PDF / páginas<input id="r-p" value="${esc(pa?.material||'')}" placeholder="Ex.: Gran PDF, p. 12 a 40"></label>
- <label>Minutos<input id="r-min" type="number" min="0" inputmode="numeric" value="${Math.round(tm.acc/60)||''}"></label>
- <label>Questões<input id="r-q" type="number" min="0" inputmode="numeric"></label>
- <label>Acertos<input id="r-ac" type="number" min="0" inputmode="numeric"></label>
- <label class="chk w"><input id="r-fim" type="checkbox" ${it&&it.ult===false?'':'checked'}> Concluí o bloco: avançar o ciclo</label></div>
+function regForm(it,s){const b=it?{m:it.m}:blocoAtual(),pa=s?null:it?((AUL[it.id]&&AUL[it.id].gran&&[...S.assuntos.values()].find(a=>a.gran===AUL[it.id].gran))||proxAula(it.m)):b&&proxAula(b.m);
+ const d0=s?s.data:(it&&it.d&&it.d<today()?it.d:today());
+ return`<h2>${s?'Editar sessão':'Registrar sessão'}</h2><p class="sm mut">${s?'Para trocar a matéria ou o assunto, apague a sessão e registre de novo.':'Os minutos vêm do cronômetro. Assunto e PDF já vêm da missão do dia.'}</p>
+ <div class="f"><label>Tipo<select id="r-t" ${s?'disabled':''}>${[['estudo','Estudo do bloco'],['revisao','Revisão'],['reforco','Reforço'],['questoes','Só questões'],['lei','Lei seca']].map(([v,t])=>`<option value="${v}" ${s&&s.tipo===v?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>Data<input id="r-d" type="date" value="${d0}" max="${today()}" min="${add(today(),-30)}"></label>
+ <label>Matéria<select id="r-m" ${s?'disabled':''}>${opts(MAT,s?s.m:b?.m)}</select></label>
+ <label class="w">Assunto<input id="r-a" list="dl-a" value="${esc(s?s.assunto:pa?.nome||'')}" ${s?'disabled':''} placeholder="Ex.: Direitos e garantias fundamentais"></label>
+ <label class="w">PDF / páginas<input id="r-p" value="${esc(s?s.material:pa?.material||'')}" placeholder="Ex.: Gran PDF, p. 12 a 40"></label>
+ <label>Minutos<input id="r-min" type="number" min="0" inputmode="numeric" value="${s?s.min||'':Math.round(tm.acc/60)||''}"></label>
+ <label>Questões<input id="r-q" type="number" min="0" inputmode="numeric" value="${s?s.q||'':''}"></label>
+ <label>Acertos<input id="r-ac" type="number" min="0" inputmode="numeric" value="${s?s.ac||'':''}"></label>
+ ${s?'':`<label class="chk w"><input id="r-fim" type="checkbox" ${it&&it.ult===false?'':'checked'}> Concluí o bloco: avançar o ciclo</label>
+ <label class="chk w" id="r-rvl" hidden><input id="r-rv" type="checkbox" checked> <span></span></label>
+ <p class="xs w" id="r-hint" style="margin:0"></p>`}</div>
  <datalist id="dl-a">${[...S.assuntos.values()].map(a=>`<option value="${esc(a.nome)}">`).join('')}</datalist>`}
+/* revisão pendente do assunto escrito (para ligar a sessão de revisão à revisão certa) */
+function revPend(m,nome,d){const a=nome?findAssunto(m,nome):null;if(!a)return null;const r=(a.revs||[]).filter(r=>!r.done&&r.due<=d).sort((x,y)=>x.n-y.n)[0];return r?{a,r}:null}
+function regSync(){if(!$('#r-hint'))return;const t=val('r-t'),m=val('r-m'),d=val('r-d')||today(),b=blocoAtual(),fim=$('#r-fim')?.checked;
+ const rp=t==='revisao'?revPend(m,val('r-a'),d):null;$('#r-rvl').hidden=!rp;if(rp)$('#r-rvl span').textContent=`Esta sessão conclui a R${rp.r.n} deste assunto`;
+ $('#r-hint').textContent=t==='estudo'&&fim&&b&&b.m!==m?`O ciclo não vai avançar: o bloco atual é ${b.m}. Para pular o bloco, use Estudo › Ciclo.`:''}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#dlgf')&&['r-a','r-d'].includes(e.target.id))regSync()});
+document.addEventListener('change',e=>{if(['r-t','r-m','r-fim','r-d'].includes(e.target.id))regSync()});
 
 let PI=null,REDT='';
-function setOk(id,v,ex){const p=cfg()?.plano;if(!p)return;const it={};Object.entries(p.itens).forEach(([d,L])=>it[d]=L.map(i=>i.id===id?{...i,...(ex||{}),ok:v?1:0}:i));S.cfg={...S.cfg,plano:{...p,itens:it}};saveCfg()}
+function setOk(id,v,ex){const p=plano();if(!p||p.tmp)return;patchCfg({['planoMarks.'+id]:{...(ex||{}),ok:v?1:0,ts:Date.now()}})}
+/* conclui a revisão n de um registro de assunto (sem duplicar se já estiver feita) */
+function fechaRev(n,r,d,sid){const revs=(n.revs||[]).map(x=>x.n===r&&!x.done?{...x,done:d,...(sid?{sid}:{})}:x);if(r>=3&&!revs.some(x=>x.n===r+1))revs.push({n:r+1,due:add(d,45),de:sid||null});return{...n,revs}}
+const baseQ=a=>a.qBase==null?{qBase:+a.q||0,acBase:+a.ac||0}:{};
+/* grava uma sessão nova (ou reenvio da mesma operação, com o mesmo id) */
+async function salvaSessao(sid,it){const m=val('r-m'),nome=val('r-a'),min=num('r-min')||0,q=num('r-q')||0,ac=num('r-ac')||0,tipo=val('r-t'),mat=val('r-p'),fim=$('#r-fim').checked,d=val('r-d')||today();
+ if(!min&&!q){toast('Informe os minutos ou as questões.');return false}if(ac>q){toast('Acertos não podem passar das questões.');return false}
+ if(d>today()||d<add(today(),-30)){toast('A data precisa estar entre os últimos 30 dias e hoje.');return false}
+ const prev=S.sessoes.get(sid)||SY.out['sessoes/'+sid]?.obj;const fx=prev?.fx?{...prev.fx}:{};
+ let a=nome?findAssunto(m,nome):null;const rv=tipo==='revisao'&&$('#r-rv')&&!$('#r-rvl').hidden&&$('#r-rv').checked?revPend(m,nome,d):null;
+ const s={id:sid,v:2,data:d,ts:prev?.ts||Date.now(),tipo,m,assunto:nome,aid:a?.id||null,material:mat,min,q,ac,item:it?.id||null,fx};
+ if(nome&&!a){a={id:uid(),m,nome,material:'',q:0,ac:0,qBase:0,acBase:0,revs:[]};s.aid=a.id;put('assuntos',a)}
+ S.sessoes.set(sid,s);
+ if(a){const r=await mutDoc('assuntos',a.id,cur=>{let n={...(cur||a),revs:[...((cur||a).revs||[])]};Object.assign(n,baseQ(n));if(mat)n.material=mat;
+   if(!prev&&!n.estudado&&(tipo==='estudo'||tipo==='questoes')){n.estudado=d;n.revs=[{n:1,due:add(d,1)},{n:2,due:add(d,7)},{n:3,due:add(d,30)}];fx.estudado=d;fx.revs=[1,2,3]}
+   if(!prev&&rv){const x=(n.revs||[]).find(x=>x.n===rv.r.n);if(x&&!x.done){n=fechaRev(n,rv.r.n,d,sid);fx.rev=rv.r.n}}
+   const g=aggQ({...n});return{...n,q:g.q,ac:g.ac}});
+  if(r===null){S.sessoes.delete(sid);return false}}
+ /* plano: a sessão marca o item clicado, ou o 1º bloco da mesma matéria naquele dia; a marca fica ligada à sessão */
+ const fa=nome?findAssunto(m,nome):null,ex={aula:nome,gid:fa?.gran||null,ref:'sessoes/'+sid};
+ if(!prev){if(it&&it.id&&it.d){setOk(it.id,1,ex);s.item=it.id}else if(tipo==='estudo'||tipo==='questoes')s.item=marcarPlano(m,d,ex)}
+ /* ciclo: só avança se a sessão for da matéria do bloco atual, e uma vez por sessão */
+ const b=blocoAtual();
+ if(!prev&&tipo==='estudo'&&fim&&b){if(b.m===m){const de=b.i,len=ciclo().length;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0)}});if(p)fx.av={de,len};else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
+  else toast(`Sessão salva. O ciclo não avançou: o bloco atual é ${b.m}.`)}
+ s.fx=fx;put('sessoes',s);
+ tm.on=false;tm.acc=0;tm.left=tm.foco*60;tm.fase='foco';render();
+ const p=pct(ac,q);if(!(tipo==='estudo'&&fim&&b&&b.m!==m))toast(p==null?'Sessão salva.':`Sessão salva: ${p}%. ${decisao(p)}.`)}
+/* consequências de apagar uma sessão: devolve a lista do que muda e a função que aplica */
+function efeitosApagar(s){const out=[],acts=[];const a=s.aid?S.assuntos.get(s.aid):(s.assunto?findAssunto(s.m,s.assunto):null);
+ out.push(`Saem ${hfmt(+s.min||0)} e ${s.q||0} questões (${s.ac||0} acertos) das horas, do acerto e da sequência.`);
+ if(a){const outras=[...S.sessoes.values()].filter(x=>x.id!==s.id&&(x.aid===a.id||(!x.aid&&x.m===a.m&&(x.assunto||'').trim().toLowerCase()===a.nome.trim().toLowerCase()))&&(x.tipo==='estudo'||x.tipo==='questoes'));
+  const criou=s.fx?.estudado||(!s.v&&a.estudado&&a.estudado===s.data&&(s.tipo==='estudo'||s.tipo==='questoes'));
+  if(criou&&a.estudado){const feitas=(a.revs||[]).filter(r=>r.done&&r.n<=3);
+   if(outras.length)out.push(`“${a.nome}” continua marcado como estudado (há outra sessão de estudo dele).`);
+   else if(feitas.length)out.push(`“${a.nome}” continua estudado: ${feitas.map(r=>'R'+r.n).join(', ')} já foi feita.`);
+   else{out.push(`“${a.nome}” volta para “a estudar” e as revisões R1, R2 e R3 pendentes são retiradas (Avanço no edital e Revisões se ajustam).`);acts.push(n=>{const x={...n};delete x.estudado;x.revs=(x.revs||[]).filter(r=>r.done);return x})}}
+  if(s.fx?.rev){const r=(a.revs||[]).find(r=>r.n===s.fx.rev);if(r&&r.sid===s.id){out.push(`A R${s.fx.rev} de “${a.nome}” volta a ficar pendente.`);acts.push(n=>({...n,revs:(n.revs||[]).filter(x=>!(x.n===s.fx.rev+1&&!x.done&&x.de===s.id)).map(x=>x.n===s.fx.rev&&x.sid===s.id?(({done,sid,...y})=>y)(x):x)}))}}
+  if(!s.v)acts.push(n=>{const b=baseQ(n);const qb=(b.qBase??n.qBase)-(+s.q||0),ab=(b.acBase??n.acBase)-(+s.ac||0);return{...n,qBase:qb,acBase:ab}})}
+ const mk=s.item&&(cfg()?.planoMarks||{})[s.item];if(mk&&mk.ref==='sessoes/'+s.id)out.push('O bloco do plano ligado a ela volta a ficar pendente.');
+ let ciclo2=null;if(s.fx?.av){const L=ciclo().length,cur=(cfg().pos||0)%Math.max(1,L);if(L===s.fx.av.len&&cur===(s.fx.av.de+1)%L){out.push(`O ciclo volta para o bloco ${s.fx.av.de+1}.`);ciclo2=s.fx.av}else out.push('O ciclo já andou depois desta sessão e não é mexido. Ajuste em Estudo › Ciclo se precisar.')}
+ return{out,run:async()=>{del('sessoes',s.id);
+  if(a)await mutDoc('assuntos',a.id,n=>{if(!n)return null;let x={...n,...baseQ(n)};x.qBase=x.qBase??0;acts.forEach(f=>x=f(x));S.sessoes.delete(s.id);const g=aggQ(x);return{...x,q:g.q,ac:g.ac}});
+  if(ciclo2)await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(L!==ciclo2.len||((cur.pos||0)%L)!==(ciclo2.de+1)%L)return null;return{pos:ciclo2.de,voltas:Math.max(0,(cur.voltas||0)-((ciclo2.de+1)%L===0?1:0))}});
+  toast('Sessão apagada.')}}}
+/* edição: data, minutos, questões, acertos e material. Matéria/assunto: apagar e registrar de novo. */
+async function salvaEdicao(s0){const d=val('r-d')||s0.data,min=num('r-min')||0,q=num('r-q')||0,ac=num('r-ac')||0,mat=val('r-p');
+ if(!min&&!q){toast('Informe os minutos ou as questões.');return false}if(ac>q){toast('Acertos não podem passar das questões.');return false}
+ if(d>today()||d<add(today(),-30)&&d!==s0.data){toast('A data precisa estar entre os últimos 30 dias e hoje.');return false}
+ const a=s0.aid?S.assuntos.get(s0.aid):(s0.assunto?findAssunto(s0.m,s0.assunto):null);
+ const s={...s0,v:2,aid:a?.id||s0.aid||null,data:d,min,q,ac,material:mat,ed:Date.now()};
+ if(a){const old=s0;const r=await mutDoc('assuntos',a.id,n=>{if(!n)return null;let x={...n,...baseQ(n)};
+   if(!old.v){x.qBase-=(+old.q||0);x.acBase-=(+old.ac||0)}
+   if(s.fx?.estudado&&d!==old.data&&x.estudado===old.data){x.estudado=d;const dt={1:1,2:7,3:30};x.revs=(x.revs||[]).map(r=>!r.done&&(s.fx.revs||[]).includes(r.n)?{...r,due:add(d,dt[r.n])}:r);s.fx={...s.fx,estudado:d}}
+   S.sessoes.set(s.id,s);const g=aggQ(x);return{...x,q:g.q,ac:g.ac}});if(r===null){S.sessoes.set(s0.id,s0);return false}}
+ put('sessoes',s);toast('Sessão corrigida. Horas, acerto e assunto recalculados.')}
+
+/* ---------- cópia, restauração e zerar (com diário de operação) ----------
+   Antes de zerar ou restaurar: cópia automática neste aparelho + arquivo baixado.
+   Durante: cfg.op marca a operação; o último lote apaga a marca. Se parar no meio,
+   o app mostra o aviso com "Concluir" e "Desfazer" (volta à cópia automática). */
+function copia(){const o={app:'FALCO',schema:2,em:new Date().toISOString(),cfg:S.cfg?(({op,...c})=>c)(clean(S.cfg)):null};COLS.forEach(c=>o[c]=[...S[c].values()].map(clean));o.contagem=Object.fromEntries(COLS.map(c=>[c,o[c].length]));return o}
+function baixar(o,nome){try{const u=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch(e){return false}}
+const bkKey=t=>'falco_'+t+'_'+SY.uid;
+function guarda(t,o){try{localStorage.setItem(bkKey(t),JSON.stringify(o));return true}catch(e){return false}}
+function lido(t){try{return JSON.parse(localStorage.getItem(bkKey(t))||'null')}catch(e){return null}}
+function stamp(){const d=new Date();return ds(d)+'-'+pad(d.getHours())+pad(d.getMinutes())}
+/* valida uma cópia antes de restaurar: nada é gravado se algo estiver errado */
+function validaCopia(o){if(!o||typeof o!=='object'||Array.isArray(o))return'O texto não é uma cópia da FALCO.';
+ if(o.cfg!=null&&(typeof o.cfg!=='object'||Array.isArray(o.cfg)))return'A configuração da cópia está danificada.';
+ for(const c of COLS){if(o[c]==null)continue;if(!Array.isArray(o[c]))return`A parte "${c}" da cópia está danificada.`;
+  for(const x of o[c])if(!x||typeof x!=='object'||typeof x.id!=='string'||!/^[\w-]{1,80}$/.test(x.id))return`Há um registro sem código válido em "${c}".`}
+ if(!o.cfg&&!COLS.some(c=>(o[c]||[]).length))return'A cópia está vazia.';return null}
+async function listaSrv(c){const q=await root.collection(c).get({source:'server'});return q.docs.map(d=>d.id)}
+async function execOp(op,pl){const ref=c=>root.collection(c);const fin=b=>b.update(root,{op:firebase.firestore.FieldValue.delete(),_v:Date.now()});
+ if(op.t==='zerar'){const ops=[];for(const c of ['sessoes','erros','simulados','redacoes','taf'])for(const id of await listaSrv(c))ops.push(b=>b.delete(ref(c).doc(id)));
+  for(const id of await listaSrv('assuntos'))ops.push(b=>b.set(ref('assuntos').doc(id),{q:0,ac:0,qBase:0,acBase:0,revs:[],estudado:firebase.firestore.FieldValue.delete(),_v:Date.now()},{merge:true}));
+  await lotes(ops,b=>b.update(root,{pos:0,voltas:0,inicio:today(),plano:firebase.firestore.FieldValue.delete(),planoMarks:firebase.firestore.FieldValue.delete(),op:firebase.firestore.FieldValue.delete(),_v:Date.now()}));return}
+ if(op.t==='restaurar'||op.t==='desfazer'){const o=op.t==='desfazer'?lido('auto'):(pl||lido('rs'));if(!o)throw{code:'sem-copia'};const ops=[];
+  if(op.t==='desfazer'){for(const c of COLS){const tem=new Set((o[c]||[]).map(x=>x.id));for(const id of await listaSrv(c))if(!tem.has(id))ops.push(b=>b.delete(ref(c).doc(id)))}}
+  for(const c of COLS)for(const x of o[c]||[])ops.push(b=>b.set(ref(c).doc(x.id),clean(x)));
+  await lotes(ops,o.cfg?b=>b.set(root,clean({...o.cfg,_v:Date.now()})):fin);return}}
+async function rodaOp(op,pl){if(mode!=='db')return toast('Disponível só com a conta Google.');
+ if(!(await srvOk()))return toast('Precisa de internet para isso. Nada foi alterado.');
+ try{await tmo(root.update({op:{...op,em:Date.now(),dev:DEV}}),9000);S.cfg=applyPatch(S.cfg,{op});render();
+  await execOp(op,pl);toast(op.t==='zerar'?'Progresso zerado. Recomeçando do bloco 1.':op.t==='desfazer'?'Pronto: os dados voltaram à cópia automática.':'Cópia restaurada por completo.')}
+ catch(e){toast(e&&e.code==='sem-copia'?'A cópia desta operação não está neste aparelho. Cole o arquivo em Ajustes › Restaurar.':'A operação parou no meio ('+(e&&e.code||'erro')+'). Use o aviso no topo para concluir ou desfazer.');render()}}
+function avisoOp(){const op=cfg()?.op;if(!op)return'';const nome=op.t==='zerar'?'zerar o progresso':op.t==='desfazer'?'desfazer a restauração':'restaurar a cópia';
+ const temAuto=!!lido('auto'),temRs=!!lido('rs');
+ return`<div class="card c12 alert"><b class="red">A operação de ${nome} não terminou.</b> <span class="sm">Começou em ${new Date(op.em||Date.now()).toLocaleString('pt-BR')}${op.dev&&op.dev!==DEV?' em outro aparelho':''}. Seus dados podem estar pela metade.</span><div class="row" style="margin-top:10px">${op.t!=='desfazer'&&(op.t==='zerar'||temRs)?'<button class="pri sm" data-a="op-fim">Concluir a operação</button>':''}${temAuto?'<button class="sm" data-a="op-undo">Desfazer (voltar à cópia automática)</button>':'<span class="xs mut">A cópia automática ficou no aparelho que começou a operação e no arquivo baixado nele. Para voltar, cole esse arquivo em Ajustes › Restaurar.</span>'}</div></div>`}
+
+const TPS={estudo:'Estudo',revisao:'Revisão',reforco:'Reforço',questoes:'Só questões',lei:'Lei seca'};
+function situacao(col,id){const st=stOf(col,id);return st==='fail'?'<span class="pill r">não salvo</span>':st==='pend'?'<span class="pill">aguardando internet</span>':'<span class="pill g">salvo</span>'}
+function sessoesCard(w){const fl=Object.entries(SY.out).filter(([k,o])=>o.col==='sessoes'&&o.op==='set'&&o.st==='fail'&&!S.sessoes.has(o.id)&&o.obj&&o.obj.data>=w.ini&&o.obj.data<=w.fim).map(([k,o])=>({...o.obj,_k:k}));
+ const L=[...w.ss,...fl].sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0));
+ return`<div class="card c12"><div class="row sp"><h3 style="margin:0">Sessões da semana <span class="n">${L.length}</span></h3><button class="sm" data-a="ss-new">Lançar sessão</button></div><p class="xs mut">Errou um lançamento? Corrija ou apague aqui: horas, acerto, assunto, revisões, plano e ciclo são recalculados. Dá para lançar sessões de até 30 dias atrás.</p>${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Tipo</th><th>Matéria / assunto</th><th class="n">Min</th><th class="n">Acertos</th><th>Situação</th><th></th></tr></thead><tbody>${L.map(s=>`<tr><td>${br(s.data)}</td><td>${TPS[s.tipo]||esc(s.tipo)}</td><td><strong>${esc(s.m)}</strong>${s.assunto?'<div class="xs mut">'+esc(s.assunto)+'</div>':''}</td><td class="n">${+s.min||0}</td><td class="n">${s.q?`${+s.ac||0}/${+s.q}`:'—'}</td><td>${situacao('sessoes',s.id)}</td><td>${s._k?`<button class="sm" data-a="out-re" data-k="${esc(s._k)}">Tentar de novo</button>`:`<div class="row"><button class="sm ghost" data-a="ss-ed" data-id="${esc(s.id)}">Editar</button><button class="sm ghost" data-a="ss-del" data-id="${esc(s.id)}">Apagar</button></div>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nenhuma sessão nesta semana.</div>'}</div>`}
+function outCard(){const L=Object.entries(SY.out);if(!L.length)return'';const NM={sessoes:'Sessão',assuntos:'Assunto',erros:'Caderno de erros',simulados:'Simulado',redacoes:'Redação',taf:'TAF',cfg:'Ajustes / plano'};
+ return`<div class="card c12 ${L.some(([k,o])=>o.st==='fail')?'alert':''}"><h3>Registros deste aparelho ainda não confirmados <span class="n">${L.length}</span></h3><p class="xs mut">“Aguardando internet”: estão guardados aqui e sobem sozinhos quando a conexão voltar. “Não salvo”: o Firebase recusou; tente de novo ou descarte.</p><ul class="list">${L.map(([k,o])=>`<li><div><div>${NM[o.col]||esc(o.col)}${o.op==='del'?' (apagar)':''}${o.obj&&o.obj.data?' · '+br(o.obj.data):''}${o.obj&&o.obj.m?' · '+esc(o.obj.m):''}</div><div class="xs mut">${o.st==='fail'?'<span class="red">não salvo: '+esc(motivo({code:o.err}))+'</span>':'aguardando internet'} · ${new Date(o.ts).toLocaleString('pt-BR')}</div></div>${o.st==='fail'?`<div class="row"><button class="sm" data-a="out-re" data-k="${esc(k)}">Tentar de novo</button><button class="sm ghost" data-a="out-no" data-k="${esc(k)}">Descartar</button></div>`:''}</li>`).join('')}</ul></div>`}
+
 const A={
- 'rz-ciclo'(){confirmar('Voltar o ciclo ao bloco 1? Seu histórico, revisões e desempenho continuam salvos.',()=>{const c=S.cfg;c.pos=0;c.voltas=0;c.inicio=today();delete c.plano;saveCfg();toast('Ciclo reiniciado no bloco 1.')})},
- 'rz-tudo'(){confirmar('Apagar TODO o progresso? Somem sessões, revisões, caderno de erros, simulados, redações e TAF, e o ciclo volta ao bloco 1. As aulas do Gran continuam cadastradas. Não dá para desfazer sem a cópia de segurança.',async()=>{for(const c of ['sessoes','erros','simulados','redacoes','taf'])for(const id of [...S[c].keys()])await del(c,id);for(const a of [...S.assuntos.values()]){const n={...a,q:0,ac:0,revs:[]};delete n.estudado;await put('assuntos',n)}const c=S.cfg;c.pos=0;c.voltas=0;c.inicio=today();delete c.plano;saveCfg();toast('Progresso zerado. Recomeçando do bloco 1.')})},
- ob(){S.cfg={ciclo:PRESETS[val('ob-p')].map(([m,h])=>({m,h})),pos:0,voltas:0,horasSemana:num('ob-h')||20,sexo:val('ob-s'),alvo:val('ob-c'),fase:1,inicio:today()};saveCfg();toast('Plano montado. Bons estudos.')},
- 'reg-open'(){const it=PI;PI=null;modal(regForm(it),async()=>{const m=val('r-m'),nome=val('r-a'),min=num('r-min')||0,q=num('r-q')||0,ac=num('r-ac')||0,tipo=val('r-t'),mat=val('r-p'),fim=$('#r-fim').checked;
-  if(!min&&!q){toast('Informe os minutos ou as questões.');return false}if(ac>q){toast('Acertos não podem passar das questões.');return false}
-  const t=today();await put('sessoes',{id:uid(),data:t,ts:Date.now(),tipo,m,assunto:nome,material:mat,min,q,ac});
-  if(nome){let a=findAssunto(m,nome);a=a?{...a,revs:[...(a.revs||[])]}:{id:uid(),m,nome,material:'',q:0,ac:0,revs:[]};
-   a.q=(a.q||0)+q;a.ac=(a.ac||0)+ac;if(mat)a.material=mat;
-   if(!a.estudado&&(tipo==='estudo'||tipo==='questoes')){a.estudado=t;a.revs=[{n:1,due:add(t,1)},{n:2,due:add(t,7)},{n:3,due:add(t,30)}]}
-   await put('assuntos',a)}
-  {const fa=nome?findAssunto(m,nome):null;if(it&&it.id&&it.d)setOk(it.id,1,{aula:nome,gid:fa?.gran||null});else if(tipo==='estudo'||tipo==='questoes')marcarPlano(m,t,{aula:nome,gid:fa?.gran||null})}
-  if(tipo==='estudo'&&fim)avancar();
-  tm.on=false;tm.acc=0;tm.left=tm.foco*60;tm.fase='foco';render();
-  const p=pct(ac,q);toast(p==null?'Sessão salva.':`Sessão salva: ${p}%. ${decisao(p)}.`)})},
- rev(b){const a=S.assuntos.get(b.dataset.id);if(!a)return;const n=+b.dataset.n;
+ 'rz-ciclo'(){confirmar('Voltar o ciclo ao bloco 1? Seu histórico, revisões e desempenho continuam salvos.',()=>{patchCfg({pos:0,voltas:0,inicio:today(),plano:DEL,planoMarks:DEL});delete S._tmpPlano;toast('Ciclo reiniciado no bloco 1.')})},
+ 'rz-tudo'(){confirmar('Apagar TODO o progresso? Somem sessões, revisões, caderno de erros, simulados, redações e TAF, e o ciclo volta ao bloco 1. As aulas do Gran continuam cadastradas. Antes de apagar, a FALCO baixa uma cópia automática e guarda outra neste aparelho.',async()=>{
+  if(!(await srvOk())){toast('Precisa de internet para zerar. Nada foi apagado.');return false}
+  const c=copia();guarda('auto',c);baixar(c,'falco-copia-antes-de-zerar-'+stamp()+'.json');await rodaOp({t:'zerar'})})},
+ async ob(){const novo={ciclo:PRESETS[val('ob-p')].map(([m,h])=>({m,h})),pos:0,voltas:0,horasSemana:num('ob-h')||20,sexo:val('ob-s'),alvo:val('ob-c'),fase:1,inicio:today(),_v:Date.now()};
+  if(mode!=='db'){S.cfg=novo;lsSave();render();return}
+  if(!SY.cfgSrv)return toast('Sem conexão: não dá para confirmar se você já tem um plano salvo. Conecte-se e tente de novo.');
+  try{let criou=false;await tmo(db.runTransaction(async tx=>{const d=await tx.get(root);if(d.exists)return;tx.set(root,clean(novo));criou=true}),9000);
+   if(!criou)return toast('Esta conta já tem um plano salvo. Ele foi mantido.');S.cfg=novo;render();toast('Plano montado. Bons estudos.')}
+  catch(e){toast('Não consegui criar o plano agora ('+motivo(e)+'). Nada foi gravado.')}},
+ 'reg-open'(){const it=PI;PI=null;const sid=uid();modal(regForm(it),()=>salvaSessao(sid,it));regSync()},
+ 'ss-ed'(b){const s=S.sessoes.get(b.dataset.id);if(!s)return;modal(regForm(null,s),()=>salvaEdicao(s))},
+ 'ss-del'(b){const s=S.sessoes.get(b.dataset.id);if(!s)return;const e=efeitosApagar(s);modal(`<h2>Apagar sessão</h2><p class="sm">${esc(br(s.data))} · ${esc(s.m)}${s.assunto?' · '+esc(s.assunto):''}</p><p class="sm mut">O que muda:</p><ul class="steps">${e.out.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,()=>e.run(),'Apagar')},
+ 'ss-new'(){A['reg-open']()},
+ 'out-re'(b){retry(b.dataset.k);toast('Enviando de novo…')},
+ 'out-no'(b){const k=b.dataset.k,o=SY.out[k];confirmar('Descartar este registro? Ele não foi salvo e vai sumir deste aparelho.',()=>{outSet(k,null);if(o&&o.op==='set'&&!S[o.col]?.has(o.id))render();toast('Descartado.')})},
+ 'op-fim'(){const op=cfg()?.op;if(!op)return;if(op.t==='zerar'){const c=lido('auto');if(!c){const k=copia();guarda('auto',k);baixar(k,'falco-copia-'+stamp()+'.json')}}rodaOp({t:op.t})},
+ 'op-undo'(){confirmar('Voltar seus dados para a cópia automática feita antes da operação? Registros criados depois dela serão apagados.',()=>rodaOp({t:'desfazer'}))},
+ rev(b){const a=S.assuntos.get(b.dataset.id);if(!a)return;const n=+b.dataset.n;const sid='rv'+a.id+'n'+n;
   modal(`<h2>R${n} · ${esc(a.nome)}</h2><p class="sm mut">${esc(a.m)} ${a.gran?'· '+glink(a.gran,'Abrir PDF'):''}${TEC[a.gran]&&TEC[a.gran][0]?' · '+tlink(a.gran,'Caderno no TEC'):''}</p>${TEC[a.gran]&&TEC[a.gran][0]?'<p class="xs mut">Resolva no TEC e lance aqui os números que o caderno mostrar (resolvidas e acertos).</p>':''}<div class="f"><label>Questões<input id="v-q" type="number" min="0" inputmode="numeric"></label><label>Acertos<input id="v-a" type="number" min="0" inputmode="numeric"></label><label>Minutos<input id="v-m" type="number" min="0" inputmode="numeric"></label></div>`,async()=>{
    const q=num('v-q')||0,ac=num('v-a')||0,min=num('v-m')||0,t=today();if(ac>q){toast('Acertos não podem passar das questões.');return false}
-   const revs=a.revs.map(r=>r.n===n?{...r,done:t}:r);if(n>=3&&!revs.some(r=>r.n===n+1))revs.push({n:n+1,due:add(t,45)});
-   await put('assuntos',{...a,revs,q:(a.q||0)+q,ac:(a.ac||0)+ac});
-   if(q||min)await put('sessoes',{id:uid(),data:t,ts:Date.now(),tipo:'revisao',m:a.m,assunto:a.nome,material:'',min,q,ac});
+   const ses=(q||min)?{id:sid,v:2,data:t,ts:Date.now(),tipo:'revisao',m:a.m,assunto:a.nome,aid:a.id,material:'',min,q,ac,fx:{rev:n}}:null;
+   const ja=S.sessoes.get(sid);if(ses)S.sessoes.set(sid,ses);
+   let feita=false;const r=await mutDoc('assuntos',a.id,cur=>{if(!cur)return null;const x=(cur.revs||[]).find(x=>x.n===n);if(!x||x.done){feita=true;return null}let y={...cur,...baseQ(cur)};y=fechaRev(y,n,t,ses?sid:null);const g=aggQ(y);return{...y,q:g.q,ac:g.ac}});
+   if(!r){if(ses&&!ja)S.sessoes.delete(sid);if(feita){toast('Esta revisão já estava concluída (em outro aparelho ou antes).');return}return false}
+   if(ses)put('sessoes',ses);
    const p=pct(ac,q);toast(p!=null&&p<70?`R${n} com ${p}%: vai para o reforço.`:'Revisão concluída.')},'Concluir revisão')},
  'add-a-open'(){modal(`<h2>Novo assunto</h2><div class="f"><label class="w">Matéria<select id="a-m">${opts(MAT,fM||MAT[0])}</select></label><label class="w">Assunto<input id="a-n"></label><label class="w">PDF<input id="a-p" placeholder="Ex.: Aula 05"></label></div>`,()=>{const n=val('a-n');if(!n){toast('Escreva o assunto.');return false}if(findAssunto(val('a-m'),n)){toast('Esse assunto já existe.');return false}put('assuntos',{id:uid(),m:val('a-m'),nome:n,material:val('a-p'),q:0,ac:0,revs:[]})})},
- 'imp-g'(){const novos=GRAN.map(([m,n,p,i,r],o)=>({m,n,p,i,r,o})).filter(x=>!findAssunto(x.m,x.n));if(!novos.length)return toast('As aulas do Gran já estão importadas.');confirmar(`Importar ${novos.length} aulas em PDF do Gran como assuntos?`,async()=>{for(const x of novos)await put('assuntos',{id:uid(),m:x.m,nome:x.n,material:'Gran PDF · '+x.p+' p.',gran:x.i,res:x.r,o:x.o,q:0,ac:0,revs:[]});toast(novos.length+' aulas importadas.')})},
+ 'imp-g'(){const novos=GRAN.map(([m,n,p,i,r],o)=>({m,n,p,i,r,o})).filter(x=>!findAssunto(x.m,x.n));if(!novos.length)return toast('As aulas do Gran já estão importadas.');confirmar(`Importar ${novos.length} aulas em PDF do Gran como assuntos?`,async()=>{for(const x of novos)put('assuntos',{id:uid(),m:x.m,nome:x.n,material:'Gran PDF · '+x.p+' p.',gran:x.i,res:x.r,o:x.o,q:0,ac:0,revs:[]});toast(novos.length+' aulas importadas.')})},
  'del-a'(b){confirmar('Apagar este assunto e as revisões dele?',()=>del('assuntos',b.dataset.id))},
  'err-open'(){modal(`<h2>Novo erro</h2><p class="sm mut">No máximo 3 linhas. A regra certa, não a cópia da aula.</p><div class="f"><label>Matéria<select id="e-m">${opts(MAT,blocoAtual()?.m)}</select></label><label>Causa<select id="e-c">${Object.entries(COD).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('')}</select></label><label class="w">Assunto<input id="e-a" list="dl-a2"></label><label class="w">A regra certa, em uma frase<textarea id="e-r"></textarea></label><label class="w">A pegadinha que te pegou<input id="e-p"></label><label class="w">Fonte (artigo, súmula, questão)<input id="e-f"></label></div><datalist id="dl-a2">${[...S.assuntos.values()].map(a=>`<option value="${esc(a.nome)}">`).join('')}</datalist>`,()=>{const r=val('e-r');if(!r){toast('Escreva a regra certa.');return false}put('erros',{id:uid(),data:today(),m:val('e-m'),cod:val('e-c'),assunto:val('e-a'),regra:r,peg:val('e-p'),fonte:val('e-f'),acertos:0});toast('Salvo no caderno.')})},
  'e-ok'(b){const e=S.erros.get(b.dataset.id);const n=(e.acertos||0)+1;put('erros',{...e,acertos:n,arq:n>=3});if(n>=3)toast('3 acertos seguidos: entrada arquivada.')},
  'e-no'(b){const e=S.erros.get(b.dataset.id);put('erros',{...e,acertos:0})},
  'e-del'(b){confirmar('Apagar esta entrada?',()=>del('erros',b.dataset.id))},
- 'sim-open'(){modal(`<h2>Novo simulado</h2><div class="f"><label>Data<input id="s-d" type="date" value="${today()}"></label><label class="w">Nome<input id="s-n" placeholder="Ex.: PMDF 2023 (prova anterior)"></label><label>Questões<input id="s-t" type="number" min="1" value="80"></label><label>Acertos<input id="s-a" type="number" min="0"></label></div>`,()=>{const t=num('s-t'),a=num('s-a');if(!t||a==null||a>t){toast('Confira questões e acertos.');return false}put('simulados',{id:uid(),data:val('s-d')||today(),nome:val('s-n')||'Simulado',total:t,ac:a})})},
+ 'sim-open'(b,ctx){const id=uid();modal(`<h2>Novo simulado</h2><div class="f"><label>Data<input id="s-d" type="date" value="${today()}"></label><label class="w">Nome<input id="s-n" placeholder="Ex.: PMDF 2023 (prova anterior)"></label><label>Questões<input id="s-t" type="number" min="1" value="80"></label><label>Acertos<input id="s-a" type="number" min="0"></label></div>`,()=>{const t=num('s-t'),a=num('s-a');if(!t||a==null||a>t){toast('Confira questões e acertos.');return false}put('simulados',{id,data:val('s-d')||today(),nome:val('s-n')||'Simulado',total:t,ac:a});if(ctx&&ctx.item)setOk(ctx.item,1,{ref:'simulados/'+id})})},
  'del-s'(b){confirmar('Apagar este simulado?',()=>del('simulados',b.dataset.id))},
- 'red-open'(){const _rt=REDT;REDT='';modal(`<h2>Nova redação</h2><div class="f"><label>Data<input id="d-d" type="date" value="${today()}"></label><label class="w">Tema<input id="d-t" value="${esc(_rt)}"></label><label>Nota<input id="d-n" type="number" min="0" step="0.1"></label><label>Nota máxima<input id="d-m" type="number" min="1" value="20"></label><label>Erros de português<input id="d-e" type="number" min="0"></label><label>Linhas escritas<input id="d-l" type="number" min="0" max="30" value="30"></label></div>`,()=>{const n=num('d-n'),m=num('d-m');if(n==null||!m||n>m){toast('Confira a nota.');return false}REDT='';put('redacoes',{id:uid(),data:val('d-d')||today(),tema:val('d-t')||'Sem tema',nota:n,max:m,erros:num('d-e'),linhas:num('d-l')})})},
+ 'red-open'(b,ctx){const _rt=REDT;REDT='';const id=uid();modal(`<h2>Nova redação</h2><div class="f"><label>Data<input id="d-d" type="date" value="${today()}"></label><label class="w">Tema<input id="d-t" value="${esc(_rt)}"></label><label>Nota<input id="d-n" type="number" min="0" step="0.1"></label><label>Nota máxima<input id="d-m" type="number" min="1" value="20"></label><label>Erros de português<input id="d-e" type="number" min="0"></label><label>Linhas escritas<input id="d-l" type="number" min="0" max="30" value="30"></label></div>`,()=>{const n=num('d-n'),m=num('d-m');if(n==null||!m||n>m){toast('Confira a nota.');return false}REDT='';put('redacoes',{id,data:val('d-d')||today(),tema:val('d-t')||'Sem tema',nota:n,max:m,erros:num('d-e'),linhas:num('d-l')});if(ctx&&ctx.item)setOk(ctx.item,1,{ref:'redacoes/'+id})})},
  'del-r'(b){confirmar('Apagar esta redação?',()=>del('redacoes',b.dataset.id))},
  'taf-open'(){const T=TAF[cfg().sexo||'M'];modal(`<h2>Novo teste físico</h2><div class="f"><label class="w">Data<input id="t-d" type="date" value="${today()}"></label>${T.map(([k,n])=>`<label>${n}<input id="t-${k}" type="number" min="0" inputmode="numeric"></label>`).join('')}</div>`,()=>{const o={id:uid(),data:val('t-d')||today()};let any=0;T.forEach(([k])=>{const v=num('t-'+k);if(v!=null){o[k]=v;any=1}});if(!any){toast('Preencha ao menos um teste.');return false}put('taf',o)})},
  'del-t'(b){confirmar('Apagar este teste?',()=>del('taf',b.dataset.id))},
- 'save-c'(){const dh=DIAS.map((_,i)=>Math.max(0,num('c-d'+i)??0));S.cfg={...S.cfg,diasH:dh,fase:+val('c-f'),horasSemana:num('c-h')||20,sexo:val('c-s'),prova:val('c-p')||null,ciclo:readCyc()};S.cfg.pos=Math.min(S.cfg.pos||0,Math.max(0,S.cfg.ciclo.length-1));document.activeElement?.blur();saveCfg();toast('Ajustes salvos.')},
- 'c-add'(){S.cfg={...S.cfg,ciclo:[...readCyc(),{m:MAT[0],h:1}]};saveCfg()},
- cu(b){const c=readCyc(),i=+b.dataset.i;if(i>0){[c[i-1],c[i]]=[c[i],c[i-1]];S.cfg={...S.cfg,ciclo:c};saveCfg()}},
- cx(b){const c=readCyc();c.splice(+b.dataset.i,1);S.cfg={...S.cfg,ciclo:c,pos:0};saveCfg()},
- 'c-pre'(){const k=val('c-pre');confirmar(`Trocar o ciclo pelo modelo "${k}"? O ciclo volta ao bloco 1.`,()=>{S.cfg={...S.cfg,ciclo:PRESETS[k].map(([m,h])=>({m,h})),pos:0};saveCfg()})},
+ 'save-c'(){const dh=DIAS.map((_,i)=>Math.max(0,num('c-d'+i)??0));const cic=readCyc();document.activeElement?.blur();const c=S.cfg,f={diasH:dh,fase:+val('c-f'),horasSemana:num('c-h')||20,sexo:val('c-s'),prova:val('c-p')||null,ciclo:cic,pos:Math.min(c.pos||0,Math.max(0,cic.length-1))};const atual={...c,diasH:Array.isArray(c.diasH)&&c.diasH.length===7?c.diasH:diasMin().map(x=>x/60),fase:c.fase??1,horasSemana:c.horasSemana??20,sexo:c.sexo||'M',prova:c.prova||null,pos:c.pos||0};const mud=Object.fromEntries(Object.entries(f).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(atual[k])));if(Object.keys(mud).length)patchCfg(mud);toast('Ajustes salvos.')},
+ 'c-add'(){patchCfg({ciclo:[...readCyc(),{m:MAT[0],h:1}]})},
+ cu(b){const c=readCyc(),i=+b.dataset.i;if(i>0){[c[i-1],c[i]]=[c[i],c[i-1]];patchCfg({ciclo:c})}},
+ cx(b){const c=readCyc();c.splice(+b.dataset.i,1);patchCfg({ciclo:c,pos:0})},
+ 'c-pre'(){const k=val('c-pre');confirmar(`Trocar o ciclo pelo modelo "${k}"? O ciclo volta ao bloco 1.`,()=>{patchCfg({ciclo:PRESETS[k].map(([m,h])=>({m,h})),pos:0})})},
  pular(){avancar()},
- async 'ac-ok'(b){const fs=firebase.firestore(),em=b.dataset.e.toLowerCase(),p=ACC.ped.find(x=>x.uid===b.dataset.u)||{};try{await fs.collection('acesso').doc(em).set({ok:true,nome:p.nome||'',desde:today()});await fs.collection('pedidos').doc(b.dataset.u).delete();toast('Acesso liberado para '+em+'.')}catch(e){toast('Não consegui aprovar. Confira as regras do Firebase.')}},
+ async 'ac-ok'(b){const fs=firebase.firestore(),em=b.dataset.e.toLowerCase(),p=ACC.ped.find(x=>x.uid===b.dataset.u)||{};try{const bt=fs.batch();bt.set(fs.collection('acesso').doc(em),{ok:true,nome:(p.nome||'').slice(0,190),desde:today()});bt.delete(fs.collection('pedidos').doc(b.dataset.u));await bt.commit();toast('Acesso liberado para '+em+'.')}catch(e){toast('Não consegui aprovar ('+motivo(e)+').')}},
  'ac-no'(b){confirmar('Recusar este pedido?',async()=>{try{await firebase.firestore().collection('pedidos').doc(b.dataset.u).delete()}catch(e){toast('Não consegui recusar.')}})},
  'ac-rm'(b){confirmar('Remover o acesso de '+b.dataset.e+'? A pessoa não entra mais, mas os dados dela continuam guardados.',async()=>{try{await firebase.firestore().collection('acesso').doc(b.dataset.e).delete();toast('Acesso removido.')}catch(e){toast('Não consegui remover.')}})},
  async 'ac-add'(){const em=val('ac-em').toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return toast('Digite um e-mail válido.');try{await firebase.firestore().collection('acesso').doc(em).set({ok:true,nome:'',desde:today()});$('#ac-em').value='';toast('E-mail liberado.')}catch(e){toast('Não consegui liberar. Confira as regras do Firebase.')}},
  pi(b){const f=itemPlano(b.dataset.id);if(!f)return;const{d,x}=f;
-  if(x.t==='bl'){if(x.ok)return confirmar('Desmarcar este bloco como feito?',()=>setOk(x.id,0));PI={...x,d};return A['reg-open']()}
+  if(x.t==='bl'){if(x.ok)return confirmar('Desmarcar este bloco como feito? A sessão registrada continua salva.',()=>setOk(x.id,0));PI={...x,d};return A['reg-open']()}
   if(x.ok)return confirmar('Desmarcar como feito?',()=>setOk(x.id,0));
-  setOk(x.id,1);if(x.t==='red'){REDT=x.tema||temaLivre()[0];A['red-open']()}else if(x.t==='sim'){A['sim-open']()}else toast('Revisão marcada como feita.')},
+  /* simulado e redação só ficam feitos quando o resultado é salvo; cancelar deixa pendente */
+  if(x.t==='red'){REDT=x.tema||temaLivre()[0];A['red-open'](null,{item:x.id})}else if(x.t==='sim'){A['sim-open'](null,{item:x.id})}else{setOk(x.id,1);toast('Revisão marcada como feita.')}},
  replan(){confirmar('Replanejar a semana a partir de hoje? O que ficou para trás vem para hoje, na ordem do ciclo.',replanejar)},
  'wkp-'(){wkp=0;render()},'wkp+'(){wkp=1;render()},
  'red-tema'(b){REDT=TEMAS[+b.dataset.i][0];A['red-open']()},
- voltar(){const c=ciclo();if(!c.length)return;S.cfg={...S.cfg,pos:((S.cfg.pos||0)-1+c.length)%c.length};saveCfg()},
+ voltar(){if(!ciclo().length)return;mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L)return null;return{pos:((cur.pos||0)-1+L)%L}})},
  'wk-'(){wk=add(wk||monday(today()),-7);render()},'wk+'(){wk=add(wk||monday(today()),7);render()},
- async bk(){const o={cfg:S.cfg};COLS.forEach(c=>o[c]=[...S[c].values()]);try{await navigator.clipboard.writeText(JSON.stringify(o));toast('Cópia copiada. Cole num arquivo de notas.')}catch(e){toast('Não consegui copiar neste aparelho.')}},
- 'bk-in'(){let o;try{o=JSON.parse(val('bk-in'))}catch(e){return toast('Texto inválido.')}confirmar('Restaurar esta cópia? Registros com o mesmo código serão substituídos.',async()=>{if(o.cfg){S.cfg=o.cfg;saveCfg()}for(const c of COLS)for(const x of o[c]||[])if(x&&x.id)await put(c,x);toast('Cópia restaurada.')})},
+ async bk(){const o=copia();const ok=baixar(o,'falco-copia-'+stamp()+'.json');try{await navigator.clipboard.writeText(JSON.stringify(o));toast((ok?'Arquivo baixado e cópia copiada':'Cópia copiada')+'. Guarde em lugar seguro.')}catch(e){toast(ok?'Arquivo da cópia baixado.':'Não consegui copiar neste aparelho.')}},
+ 'bk-in'(){let o;try{o=JSON.parse(val('bk-in'))}catch(e){return toast('Texto inválido.')}const er=validaCopia(o);if(er)return toast(er);
+  const n=COLS.map(c=>`${(o[c]||[]).length} ${c}`).join(', ');
+  confirmar(`Restaurar esta cópia (${n})? Registros com o mesmo código são substituídos e a configuração volta à da cópia. Antes, a FALCO baixa uma cópia dos dados atuais; se algo der errado, dá para desfazer.`,async()=>{
+   if(!(await srvOk())){toast('Precisa de internet para restaurar. Nada foi alterado.');return false}
+   const c=copia();guarda('auto',c);baixar(c,'falco-copia-antes-de-restaurar-'+stamp()+'.json');guarda('rs',o);await rodaOp({t:'restaurar'},o)})},
  'tm-go'(){tm.on=!tm.on;if(tm.on)tm.last=Date.now();render()},
  'tm-rs'(){tm.on=false;tm.acc=0;tm.fase='foco';tm.left=tm.foco*60;render()}
 };
@@ -784,7 +998,8 @@ A.sair=()=>{if(auth)auth.signOut()};
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]')){e.preventDefault();$('#dlg').close();return}const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const f=A[b.dataset.a];if(f)f(b)});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='fM'){fM=t.value;t.blur();render()}else if(t.id==='fE'){fE=t.value;t.blur();render()}else if(t.id==='fC'){fC=t.value;t.blur();render()}
- else if(t.id==='tm-f'){tm.foco=+t.value;if(!tm.on){tm.left=tm.foco*60;tm.fase='foco'}t.blur();render()}});
+ else if(t.id==='bk-f'&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>{$('#bk-in').value=r.result;toast('Arquivo carregado. Toque em Restaurar.')};r.readAsText(t.files[0])}
+  else if(t.id==='tm-f'){tm.foco=+t.value;if(!tm.on){tm.left=tm.foco*60;tm.fase='foco'}t.blur();render()}});
 $('#dlg').addEventListener('close',()=>render());
 addEventListener('hashchange',go);
 go();boot();

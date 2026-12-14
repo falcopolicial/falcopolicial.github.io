@@ -1,0 +1,322 @@
+[
+ {
+  "n": "S1 Dois/três cliques em Salvar geram 1 sessão",
+  "ok": true,
+  "det": "1 sessão(ões)"
+ },
+ {
+  "n": "S1 Questões do assunto contadas uma vez",
+  "ok": true,
+  "det": "q=10 ac=7"
+ },
+ {
+  "n": "S1 Ciclo avançou uma vez só",
+  "ok": true,
+  "det": "pos=1"
+ },
+ {
+  "n": "S2 Sem internet: sessão fica \"aguardando internet\"",
+  "ok": true,
+  "det": "3 registros aguardando internet. Ficam guardados neste aparelho."
+ },
+ {
+  "n": "S2 Reenvio da mesma operação não duplica",
+  "ok": true,
+  "det": "1 sessão(ões)"
+ },
+ {
+  "n": "S2 Assunto com 5 questões (não 10)",
+  "ok": true,
+  "det": "q=5"
+ },
+ {
+  "n": "S2 Fila limpa depois de confirmar",
+  "ok": true,
+  "det": "Tudo salvo e sincronizado (aluno@teste.com)."
+ },
+ {
+  "n": "S3 Modal fecha mesmo sem internet",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S3 Sessão feita sem internet chega ao servidor ao reabrir",
+  "ok": true,
+  "det": "3 registros aguardando internet. Ficam guardados neste aparelho."
+ },
+ {
+  "n": "S3 Indicador volta a \"Tudo salvo\"",
+  "ok": true,
+  "det": "Tudo salvo e sincronizado (aluno@teste.com)."
+ },
+ {
+  "n": "S4 Sessão recusada pelo Firebase: formulário continua aberto com aviso, nada some",
+  "ok": true,
+  "det": "Não foi salvo: o Firebase recusou (acesso)."
+ },
+ {
+  "n": "S4 Nada gravado no servidor",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S4 Gravação recusada aparece no topo (não parece salva)",
+  "ok": true,
+  "det": "⚠ 1 registro não foi salvo. Toque para ver."
+ },
+ {
+  "n": "S4 Registro recusado fica guardado no aparelho com \"não salvo\"",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S4 \"Tentar de novo\" salva depois de liberado",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S4 Aviso some",
+  "ok": true,
+  "det": "Tudo salvo e sincronizado (aluno@teste.com)."
+ },
+ {
+  "n": "S5 Aparelho novo sem conexão não mostra onboarding",
+  "ok": true,
+  "det": "tela de login: Sem conexão. Não deu para confirmar o seu acesso. Conecte-se à internet e abra o site de novo.Conta: aluno@teste.comSair e usar outra conta"
+ },
+ {
+  "n": "S5 Configuração na nuvem intacta",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S6 Dois aparelhos salvando ajustes: nenhum se perde",
+  "ok": true,
+  "det": "fase=2 horas=27"
+ },
+ {
+  "n": "S6 Dois aparelhos marcando blocos: as duas marcas ficam",
+  "ok": true,
+  "det": "2 marcas"
+ },
+ {
+  "n": "S6 Concluir o mesmo bloco em 2 aparelhos avança o ciclo 1 vez",
+  "ok": true,
+  "det": "antes 0, depois 1"
+ },
+ {
+  "n": "S6b Plano da semana gerado uma vez só para os dois aparelhos",
+  "ok": true,
+  "det": "A=[\"mxnq4apoab5wf\",\"mxnq4apo1qfml\",\"mxnq4apo7pxx1\"] B=[\"mxnq4apoab5wf\",\"mxnq4apo1qfml\",\"mxnq4apo7pxx1\"]"
+ },
+ {
+  "n": "S7 Registro: aula estudada, revisões, plano marcado, ciclo avançou",
+  "ok": true,
+  "det": "q=10 pos=1"
+ },
+ {
+  "n": "S7 Edição recalcula assunto (20 questões, 15 acertos) sem duplicar",
+  "ok": true,
+  "det": "q=20 ac=15 min=70"
+ },
+ {
+  "n": "S7 Desempenho da semana mostra 1h10 e 20 questões",
+  "ok": true,
+  "det": "Horas1h10meta 20h · Questões20Acerto75%Dias estudados1/7meta: 5 ou mais"
+ },
+ {
+  "n": "S7 Apagar mostra as consequências antes",
+  "ok": true,
+  "det": "Apagar sessão14/12/2026 · Língua Portuguesa · Compreensão e Interpretação de TextosO que muda:Saem 1h10 e 20 questões (15 acertos) das horas, do acerto e da seq"
+ },
+ {
+  "n": "S7 Apagar: sessão some",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S7 Apagar: assunto volta a 0 questões e \"a estudar\", sem revisões",
+  "ok": true,
+  "det": "{\"q\":0,\"r\":[]}"
+ },
+ {
+  "n": "S7 Apagar: ciclo volta ao bloco 1",
+  "ok": true,
+  "det": "pos=0"
+ },
+ {
+  "n": "S7 Apagar: bloco do plano volta a pendente",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S7 Avanço no edital volta a 0/12 em Português",
+  "ok": true,
+  "det": "Avanço no editalLíngua Portuguesa0/12 aulasDireito Constitucional0/18 aulasDirei"
+ },
+ {
+  "n": "S8 Sessão retroativa fica na data escolhida",
+  "ok": true,
+  "det": "2026-12-11"
+ },
+ {
+  "n": "S8 Estudo e revisões contam da data real (R1 = data + 1)",
+  "ok": true,
+  "det": "{\"n\":1,\"due\":\"2026-12-12\"}"
+ },
+ {
+  "n": "S8 Data futura é recusada",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S8 Mais de 30 dias atrás é recusado",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S9 Aviso no formulário: o ciclo não vai avançar",
+  "ok": true,
+  "det": "O ciclo não vai avançar: o bloco atual é Língua Portuguesa. Para pular o bloco, use Estudo › Ciclo."
+ },
+ {
+  "n": "S9 Matéria diferente do bloco não avança o ciclo",
+  "ok": true,
+  "det": "pos=0"
+ },
+ {
+  "n": "S9 Sessão foi salva",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S10 Cancelar simulado: continua pendente",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S10 Cancelar redação: continua pendente",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S10 Salvar simulado: marca feito ligado ao resultado",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S10 Apagar o resultado devolve o simulado a pendente",
+  "ok": true,
+  "det": "pc t-sim "
+ },
+ {
+  "n": "S11 Cópia de segurança baixa um arquivo válido",
+  "ok": true,
+  "det": "falco-copia-2026-12-14-2029.json"
+ },
+ {
+  "n": "S11 Zerar: tudo zerado e catálogo mantido (111 aulas com vínculo)",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S11 Zerar baixou cópia automática antes",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S11 Restauração devolve exatamente o estado da cópia",
+  "ok": true,
+  "det": "{\"antes\":{\"s\":1,\"a\":3007,\"e\":1,\"pos\":1},\"dep\":{\"s\":1,\"a\":3007,\"e\":1,\"pos\":1}}"
+ },
+ {
+  "n": "S11 Cópia inválida é recusada antes de gravar",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S11 Cópia com registro sem código é recusada",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S12 Operação interrompida: aviso aparece ao abrir",
+  "ok": true,
+  "det": "Lembre-seCombati o bom combate, terminei a corrida, guardei a fé.2 Timóteo 4:7segunda-feir"
+ },
+ {
+  "n": "S12 Estado pela metade confirmado antes de recuperar",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S12 \"Desfazer\" volta exatamente à cópia (as 3 sessões)",
+  "ok": true,
+  "det": "3 sessões"
+ },
+ {
+  "n": "S12 \"Concluir\" termina o zerar por completo",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S12 Catálogo intacto depois de zerar",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S13 Não aprovado fica em \"Acesso pendente\"",
+  "ok": true,
+  "det": "Acesso pendente. Seu pedido foi enviado para o administrador"
+ },
+ {
+  "n": "S13 Pedido de acesso criado",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S13 Não aprovado não tem dados gravados",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S13 Sem dono configurado: ninguém se torna dono pelo app",
+  "ok": true,
+  "det": "A FALCO ainda não foi configurada. O administrador precisa concluir a configuraç"
+ },
+ {
+  "n": "S13 Dono aprova: acesso criado e pedido removido juntos",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S13 Aprovação antiga guardada no aparelho não vale quando o servidor responde \"não\"",
+  "ok": true,
+  "det": "Acesso pendente. Seu pedido foi enviado para o administrador"
+ },
+ {
+  "n": "S14 Importação: 111 assuntos com o mesmo vínculo Gran, ordem, sintéticos e páginas",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "S14 Edital mostra 109 links TEC (111 menos 2 sem caderno)",
+  "ok": true,
+  "det": "109"
+ },
+ {
+  "n": "S15 Sessão de revisão pelo formulário conclui a R1 ligada a ela",
+  "ok": true,
+  "det": " Esta sessão conclui a R1 deste assunto"
+ },
+ {
+  "n": "S15 Apagar essa sessão reabre a R1 e tira as 10 questões",
+  "ok": true,
+  "det": "q=0"
+ },
+ {
+  "n": "S15 Concluir R1 pela lista com 2 cliques: 1 sessão, 5 questões",
+  "ok": true,
+  "det": "sessões=1 q=5"
+ }
+]
