@@ -76,6 +76,7 @@ aside{background:var(--bg2);border-right:1px solid var(--line2);padding:24px 14p
 .pc.t-rev{background:#232319;border-color:#4A4128}.pc.t-sim{background:#1D2238;border-color:#38406A}.pc.t-red{background:#13283A;border-color:#26506E}
 .pc.ok{background:#14302A;border-color:#2C6A52}.pc.ok .ps{color:#B5DCC7}
 .pc.atr{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.pc.and{border-color:var(--gold-b)}.pc.and .ps{color:var(--gold)}
 .pc.mov{opacity:.45;cursor:default}.pc .mv{background:var(--red-t);color:var(--red2)}
 .pc.folga{cursor:default;text-align:center;border-style:dashed;background:none}
 .wd.pass .wh{opacity:.7}
@@ -539,7 +540,8 @@ function EA(a){if(!a)return null;const c=EAC.get(a.id);if(c)return c;
  const e={T,efT,exc,cob,lidas,pp,cont,falta,lac,teo,sint:teo.filter(s=>s.mt==='sint').length,out:teo.filter(s=>s.mt==='out').length,
   ra:teo.filter(s=>s.ra).length,tc,st,leg,fix:fixS.length,fxc:!!fxc,fq,ss,velhas:velhas.length,cad:cadDe(a.gran),
   teoSt:tc?'tc':iniciou?'ta':'ni',fixSt:fxc?'fr':fixS.length?'fa':null,fixPend:!!tc&&!fxc&&cadOk&&!leg};
- const L=leiDe(a);e.lei=L?{c:L.c,p:!!L.p,tot:L.k.length,lidas:L.k.filter(k=>leiLidas().has(k)).length}:null;
+ const L=leiDe(a),cf=leiConf(a);/* cobertura só para correspondência confirmada; provisória fica como consulta */
+ e.lei=L?{c:L.c,p:!!L.p,sit:leiSit(a),tot:cf?L.k.length:0,lidas:cf?L.k.filter(k=>leiLidas().has(k)).length:0}:null;
  e.series=series(a,e);EAC.set(a.id,e);return e}
 /* revisões espaçadas por trecho (etapa 2.1, decisão 2).
    Cada sessão de teoria que acrescenta páginas novas (ou o 1º contato com um material sem páginas) cria um
@@ -598,15 +600,20 @@ const LEIU={"cf:60":"Art. 60","cf:1":"Art. 1º","cf:2":"Art. 2º","cf:3":"Art. 3
    Um mesmo dispositivo usado por várias aulas conta uma vez só; reler não aumenta a cobertura. */
 const LEIBASE=window.FALCO_LEIBASE||'lei/';
 const LEIC={'D':'Correspondência legal direta','P':'Correspondência legal parcial','N':'Não aplicável','V':'Pendente de validação'};
+/* situação da correspondência: confirmada, provisória (consulta complementar), pendente ou não aplicável */
+function leiSit(a){const L=leiDe(a);if(!L)return null;if(L.c==='N')return'na';if(L.c==='V'||!L.d.length)return'pend';return L.p?'prov':'conf'}
+const LEIS={conf:'Correspondência confirmada',prov:'Correspondência provisória',pend:'Correspondência pendente',na:'Não aplicável'};
 function leiDe(a){return a&&a.gran&&LEI[a.gran]||null}
 function leiUsavel(a){const L=leiDe(a);return!!(L&&(L.c==='D'||L.c==='P')&&L.d.length)}
+/* só a confirmada vira etapa da missão e cobertura da aula; a provisória fica como consulta */
+function leiConf(a){return leiSit(a)==='conf'}
 let LDC=null;
 function leiLidas(){if(LDC)return LDC;const m=new Map();[...S.sessoes.values()].filter(s=>okSes(s)&&Array.isArray(s.ld)).sort((x,y)=>x.data.localeCompare(y.data)).forEach(s=>s.ld.forEach(k=>{if(!m.has(k))m.set(k,s.data)}));LDC=m;return m}
 function leiNormas(a){const L=leiDe(a);if(!L)return[];return[...new Set(L.d.map(x=>x[0]))]}
 function leiResumo(a){const L=leiDe(a);if(!L)return'';const nn=leiNormas(a).map(n=>NORMAS[n]?NORMAS[n].c:n);return nn.join(' + ')+(L.k.length?' · '+L.k.length+' dispositivo'+(L.k.length>1?'s':''):'')}
 const LEITX={};
 async function leiTexto(n){if(LEITX[n])return LEITX[n];const r=await fetch(LEIBASE+n+'.json',{cache:'force-cache'});if(!r.ok)throw new Error('http '+r.status);const j=await r.json();LEITX[n]=j;return j}
-function leiAviso(L){return L.p?'<p class="xs tnota">Correspondência provisória: confira com o PDF do Gran. '+esc(L.o)+'</p>':'<p class="xs mut">'+esc(L.o)+'</p>'}
+function leiAviso(L){return L.p?'<p class="xs mut">Consulta complementar: a abrangência desta aula ainda não foi conferida no PDF. A leitura fica no seu histórico, sem contar como cobertura da aula.</p>':'<p class="xs mut">'+esc(L.o)+'</p>'}
 /* leitor: só os dispositivos da aula, com a numeração e a estrutura originais */
 async function leiLer(a){const L=leiDe(a);if(!L)return;const lid=leiLidas();
  modal(`<h2>Lei seca · ${esc(a.nome)}</h2><div id="lei-r"><p class="sm mut">Carregando o texto…</p></div>`,()=>{},'Fechar');$('#dlg').classList.add('wide');
@@ -667,7 +674,7 @@ function msEtapas(m){const a=proxAula(m),E=[];
  revGrupos().filter(g=>g.a.m===m).slice(0,3).forEach(g=>E.push({t:'rev',aid:g.a.id}));
  if(a){const e=EA(a);
   if(!e.tc)E.push({t:'pdf',aid:a.id});
-  if(leiUsavel(a))E.push({t:'lei',aid:a.id});
+  if(leiConf(a))E.push({t:'lei',aid:a.id});
   if(TEC[a.gran]&&TEC[a.gran][0])E.push({t:'q',aid:a.id})}
  const fp=ordAulas(m).filter(x=>x!==a&&EA(x).fixPend)[0];if(fp)E.push({t:'fixp',aid:fp.id,fin:'fix'});
  const rf=fila().filter(x=>x.m===m&&(!a||x.id!==a.id))[0];if(rf)E.push({t:'ref',aid:rf.id,fin:'ref'});
@@ -675,9 +682,11 @@ function msEtapas(m){const a=proxAula(m),E=[];
 function msNova(){const b=blocoAtual();if(!b)return null;const it=itemHoje(b.m),a=proxAula(b.m);
  MS={id:'ms'+uid(),ini:Date.now(),d:today(),m:b.m,bi:b.i,len:ciclo().length,h:b.h,aid:a?.id||null,gran:a?.gran||null,it:it?.id||null,et:msEtapas(b.m),at:null,on:false,last:0,sids:[]};msSalva();return MS}
 function itemHoje(m){const p=plano();const L=(p?.itens||{})[today()]||[];return L.find(x=>x.t==='bl'&&!x.ok&&!x.mov&&x.m===m)||null}
-/* relógio: só a etapa ativa conta; intervalos longos sem o aparelho ativo (mais de 15 min) não contam */
+/* relógio (ajuste 2.1): conta pelo relógio do aparelho enquanto a etapa estiver em andamento, mesmo com a FALCO em
+   segundo plano (você pode estar no PDF baixado, no Gran ou no TEC). Não há pausa automática por inatividade.
+   Proteções: só uma etapa conta por vez; a pausa é manual; o tempo é conferido e pode ser corrigido ao concluir. */
 function msTick(){const M=missao();if(!M||!M.on||M.at==null)return;const now=Date.now(),dt=(now-M.last)/1000;M.last=now;
- if(dt>0&&dt<=900){M.et[M.at].seg+=dt}else if(dt>900){M.on=false;toast('Missão pausada: o aparelho ficou inativo. O tempo parado não foi contado.')}
+ if(dt>0)M.et[M.at].seg+=dt;
  msSalva();const el=$('#ms-clk');if(el)el.textContent=mmss(M.et[M.at].seg);const tt=$('#ms-tot');if(tt)tt.textContent=hfmt(Math.round(msTotal()/60))}
 setInterval(msTick,1000);
 const mmss=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+pad(m):m)+':'+pad(s%60)};
@@ -710,15 +719,15 @@ function missaoCard(b){const M=missao();const ativa=M&&M.d===today()?M:(M?M:null
   ${pa&&!(TEC[pa.gran]&&TEC[pa.gran][0])&&pa.gran?'<p class="xs mut">Esta aula não tem caderno no TEC: as questões ficam para o reforço ou o simulado.</p>':''}
   <div class="row" style="gap:12px"><button class="pri" data-a="ms-ini">Iniciar missão</button><a href="#" class="sm" data-a="reg-open">Registrar outra atividade</a></div>`}
  const M2=ativa,a=S.assuntos.get(M2.aid),feitas=M2.et.filter(x=>x.st==='ok').length;
- return cab+`<div class="meta"><span>Missão em andamento · <span id="ms-tot">${hfmt(Math.round(msTotal()/60))}</span> de ${String(M2.h).replace('.',',')} h</span><span>${feitas} de ${M2.et.length} etapas</span></div>
+ return cab+`<div class="meta"><span>Missão em andamento · <span id="ms-tot">${hfmt(Math.round(msTotal()/60))}</span> agora${parcBloco()?` · ${hfmt(parcBloco())} já registradas neste bloco`:''} · bloco de ${String(M2.h).replace('.',',')} h</span><span>${feitas} de ${M2.et.length} etapas</span></div>
  ${a?pdfBox(a):''}
  <ol class="ms-et">${M2.et.map((x,i)=>{const au=S.assuntos.get(x.aid),on=M2.at===i;return`<li class="${x.st} ${on?'on':''}"><div class="ms-l"><div><b>${ETN[x.t]}</b>${au&&au.id!==M2.aid?' · '+esc(au.nome):''}${x.st==='ok'?' <span class="pill g">feito</span>':x.st==='skip'?' <span class="pill">pulado</span>':''}</div><div class="xs mut">${esc(msObj(x))}</div><div class="xs">${msLinks(x)}</div></div>
   <div class="ms-b">${x.st==='pend'?(on?`<span class="clk" id="ms-clk">${mmss(x.seg)}</span><button class="sm" data-a="ms-pause">${M2.on?'Pausar':'Continuar'}</button><button class="sm pri" data-a="ms-fim" data-i="${i}">Concluir etapa</button><button class="sm ghost" data-a="ms-skip" data-i="${i}">Pular</button>`:`<button class="sm" data-a="ms-go" data-i="${i}">Começar</button><button class="sm ghost" data-a="ms-skip" data-i="${i}">Pular</button>`):x.seg?`<span class="xs mut">${hfmt(msMin(x))}</span>`:''}</div></li>`}).join('')}</ol>
  <div class="row" style="gap:12px;margin-top:12px"><button class="pri" data-a="ms-end">Encerrar missão</button><a href="#" class="sm" data-a="reg-open">Registrar outra atividade</a></div>
- <p class="xs mut" style="margin-top:8px">Pode sair para o Gran ou o TEC e voltar: a missão continua aqui. Só a etapa em andamento conta tempo.</p>`}
+ <p class="xs mut" style="margin-top:8px">Pode sair para o Gran, o TEC ou o PDF baixado e voltar: o tempo da etapa em andamento continua contando até você pausar ou concluir.</p>`}
 /* ---------- conclusão de cada etapa: pede só o que a FALCO não sabe ---------- */
 function msForm(x){const a=S.assuntos.get(x.aid),e=EA(a),min=msMin(x),T=e.T;
- const tmin=`<label>Minutos<input id="g-min" type="number" min="0" inputmode="numeric" value="${min}"></label>`;
+ const tmin=`<label>Minutos<input id="g-min" type="number" min="0" inputmode="numeric" value="${min}"></label>${min>180?`<p class="xs tnota w">O cronômetro ficou ligado ${hfmt(min)}. Se parou no meio, corrija os minutos para o tempo que você estudou de fato.</p>`:''}`;
  if(x.t==='pdf')return`<h2>Estudo do PDF · ${esc(a.nome)}</h2><p class="sm mut">${e.efT?`Você começou na p. ${e.cont||1}. ${e.lidas} de ${e.efT} páginas já registradas.`:'Esta aula não tem total de páginas.'}</p>
   <div class="f"><label>Até que página você estudou?${T?` (de ${T})`:''}<input id="g-pf" type="number" min="1" ${T?'max="'+T+'"':''} inputmode="numeric" autofocus></label>${tmin}
   <label class="chk w"><input id="g-ra" type="checkbox"> Fiz a recuperação ativa no fim (escrevi de memória, sem consultar)</label>
@@ -752,8 +761,9 @@ async function msGrava(x,M){const a=S.assuntos.get(x.aid);if(!a)return false;con
  const s=v3(s0,c);S.sessoes.set(sid,s);EAC.clear();
  const r=await mutDoc('assuntos',a.id,cur=>{let n={...(cur||a)};Object.assign(n,baseQ(n));const g=aggQ({...n});return{...n,q:g.q,ac:g.ac}});
  if(r===null){S.sessoes.delete(sid);EAC.clear();return false}
- /* plano: a 1ª etapa da missão marca o bloco de hoje (o mesmo da missão) */
- if(!M.sids.length&&a.m===M.m){const ex={aula:a.nome,gid:a.gran||null,ref:'sessoes/'+sid};if(M.it&&itemPlano(M.it)){setOk(M.it,1,ex);s.item=M.it}else s.item=marcarPlano(M.m,d,ex)}
+ /* plano (ajuste 2.1): a atividade da missão deixa o bloco de hoje EM ANDAMENTO; ele só fica concluído no
+    encerramento da missão com a conclusão do bloco confirmada */
+ if(a.m===M.m){const ex={aula:a.nome,gid:a.gran||null,ref:'sessoes/'+sid};if(!M.it||!itemPlano(M.it)){const it=itemHoje(M.m);M.it=it?it.id:null}if(M.it){if(!M.sids.length)setAnd(M.it,ex);s.item=M.it}}
  put('sessoes',s);M.sids.push(sid);x.n=(x.n||0)+1;return s}
 function msConclui(i){const M=missao();if(!M)return;const x=M.et[i];if(!x)return;
  if(x.t==='rev'){const a=S.assuntos.get(x.aid),g=revGrupos().find(g=>g.a.id===x.aid);if(!g){x.st='ok';msSalva();render();return toast('As revisões desta aula já estavam concluídas.')}
@@ -764,10 +774,10 @@ function msConclui(i){const M=missao();if(!M)return;const x=M.et[i];if(!x)return
 function msEncerra(){const M=missao();if(!M)return;const b=blocoAtual(),pode=b&&b.m===M.m&&b.i===M.bi&&ciclo().length===M.len,tem=M.sids.length>0;
  const pend=M.et.filter(x=>x.st==='pend'&&x.seg>=60);
  modal(`<h2>Encerrar a missão</h2><p class="sm">${tem?`${M.sids.length} registro(s) salvo(s) nesta missão.`:'Nenhuma etapa foi registrada.'}${pend.length?` Há tempo em etapa não concluída (${pend.map(x=>ETN[x.t]).join(', ')}): conclua a etapa para não perder esse registro.`:''}</p>
- ${pode&&tem?`<label class="chk"><input id="ms-av" type="checkbox" checked> Concluí o bloco de ${esc(M.m)}: avançar o ciclo (a aula continua de onde parei)</label>`:pode?'<p class="xs mut">Sem registro, o bloco não é dado como concluído.</p>':'<p class="xs mut">O ciclo já mudou desde o início da missão: ele não será avançado.</p>'}
+ ${pode&&tem?`<p class="xs mut">Tempo registrado neste bloco: ${hfmt(parcBloco())} de ${String(M.h).replace('.',',')} h.</p><label class="chk"><input id="ms-av" type="checkbox"> Concluí o bloco de ${esc(M.m)}: avançar o ciclo (a aula continua de onde parei)</label><p class="xs mut">Sem marcar, o bloco fica em andamento e a próxima missão continua dele.</p>`:pode?'<p class="xs mut">Sem registro, o bloco não é dado como concluído.</p>':'<p class="xs mut">O ciclo já mudou desde o início da missão: ele não será avançado.</p>'}
  <p class="xs mut">Se só precisa parar agora, feche esta janela: a missão fica guardada e você continua depois.</p>`,async()=>{
   if(pode&&tem&&$('#ms-av')?.checked){const de=M.bi,len=M.len;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0),posTs:Date.now()}});
-   if(p){const last=S.sessoes.get(M.sids[M.sids.length-1]);if(last){put('sessoes',{...last,fx:{...(last.fx||{}),av:{de,len}}})}}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
+   if(p){const last=S.sessoes.get(M.sids[M.sids.length-1]);if(last){put('sessoes',{...last,fx:{...(last.fx||{}),av:{de,len}}});const it=M.it&&itemPlano(M.it)?M.it:null;if(it)setOk(it,1,{aula:last.assunto||'',gid:S.assuntos.get(last.aid)?.gran||null,ref:'sessoes/'+last.id})}}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
   MS=null;msSalva();toast('Missão encerrada.')},'Encerrar')}
 
 
@@ -993,7 +1003,7 @@ function plano(){const c=cfg(),ini=monday(today());let p=c.plano;
 function merged(p){if(!p)return p;const M=cfg()?.planoMarks||{},it={};
  for(const[d,L]of Object.entries(p.itens||{}))it[d]=L.map(x=>{const m=M[x.id];if(!m)return x;let ok=!!m.ok,st='ok';
   if(m.ref){const[c,i]=m.ref.split('/');st=stOf(c,i);ok=ok&&st!=='fail'&&(S[c]?.has(i)||st==='pend')}
-  const y={...x,ok:ok?1:0};if(m.ref){y.ref=m.ref;y.st=st}if(m.aula!=null){y.aula=m.aula;y.gid=m.gid||null}return y});
+  const y={...x,ok:ok?1:0};if(!ok&&m.and){const[c2,i2]=(m.ref||'/').split('/');if(!m.ref||S[c2]?.has(i2)||stOf(c2,i2)==='pend')y.and=1}if(m.ref){y.ref=m.ref;y.st=st}if(m.aula!=null){y.aula=m.aula;y.gid=m.gid||null}return y});
  return{...p,itens:it,tmp:!cfg()?.plano||cfg().plano.ini!==p.ini}}
 function parcial(p){const c=ciclo();if(!c.length)return 0;const pos=(cfg().pos||0)%c.length;let acc=0;Object.keys(p.itens).sort().forEach(d=>p.itens[d].forEach(it=>{if(it.t!=='bl'||!it.ok)return;if(it.ult)acc=0;else if(it.bi===pos)acc+=it.min}));return acc}
 function replanejar(){const p=plano(),t=today(),it={},atras=[],usado={},comRev={};
@@ -1014,8 +1024,8 @@ function aulasPlano(itens){const out={};Object.values(itens).flat().forEach(x=>{
 let AUL={};
 function cardPlano(x,d,t){const au=x.ok?(x.aula?{nome:x.aula}:null):(AUL[x.id]||null);const tit=x.t==='rev'?'Revisão':x.t==='sim'?'Simulado':x.t==='red'?'Redação':x.m;
  const sub=x.t==='rev'?(d===t&&!x.ok&&!revGrupos(d).length?'Nenhuma revisão vencida: use o tempo no bloco do ciclo':'Revisões do dia e caderno de erros'):x.t==='sim'?'Prova completa, no tempo real, com redação':x.t==='red'?(x.tema||temaLivre(x.t==='red'&&d>t?1:0)[0]):(au?(x.ult?'':'Parte · ')+au.nome+(!x.ok&&au.id&&EA(au).cont&&EA(au).efT?' · p. '+EA(au).cont:''):(x.ok?'Feito':'Próxima aula da matéria'));
- const st=x.ok?'ok':x.mov?'mov':(d<t?'atr':'');
- return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${x.ok?'✓ ':''}${esc(sub)}${x.st==='pend'?' · aguardando internet':x.st==='fail'?' · não foi salvo':''}</div><span class="pm">${x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
+ const st=x.ok?'ok':x.and?'and':x.mov?'mov':(d<t?'atr':'');
+ return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${x.ok?'✓ ':x.and?`Em andamento · ${hfmt(minItem(x.id))} de ${hfmt(x.min)} · `:''}${esc(sub)}${x.st==='pend'?' · aguardando internet':x.st==='fail'?' · não foi salvo':''}</div><span class="pm">${x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
 views['estudo-semana']=()=>{if(!ciclo().length)return header('Estudo','Metas da semana',segs())+'<div class="empty">Monte o ciclo em Ajustes primeiro.</div>';
  const p=plano(),t=today();let ini=p.ini,itens=p.itens,prev=false;
  if(wkp>0){ini=add(p.ini,7);const us=new Set();let pos=cfg().pos||0,par=parcial(p);
@@ -1047,7 +1057,7 @@ function pdfBox(a){if(!a)return'';const e=EA(a);
 /* indicadores por matéria, cada um com o seu significado */
 function avanco(){const by={};S.assuntos.forEach(a=>{const e=EA(a),o=by[a.m]||(by[a.m]={t:0,of:0,tc:0,pgT:0,pgL:0,fx:0,fr:0,q:0,ac:0,qr:0,acr:0,rv:0,leg:0});o.t++;
  if(oficial(a)){o.of++;o.pgT+=e.efT||0;o.pgL+=e.lidas}if(e.tc)o.tc++;if(e.leg)o.leg++;if(e.fix)o.fx++;if(e.fxc)o.fr++;o.q+=a.q||0;o.ac+=a.ac||0;
- o.rv+=revsDe(a).filter(r=>r.done).length;const L=leiDe(a);if(L)L.k.forEach(k=>{(o.lk=o.lk||new Set()).add(k)})});
+ o.rv+=revsDe(a).filter(r=>r.done).length;const L=leiDe(a);if(L&&leiConf(a))L.k.forEach(k=>{(o.lk=o.lk||new Set()).add(k)})});
  Object.values(by).forEach(o=>{const k=[...(o.lk||[])];o.lT=k.length;o.lL=k.filter(x=>leiLidas().has(x)).length});
  S.sessoes.forEach(s=>{if(!okSes(s))return;const o=by[s.m];if(!o)return;if(s.esc==='cad'){o.q+=+s.q||0;o.ac+=+s.ac||0}if((s.tipo==='revisao'||s.fin==='rev')&&+s.q>0){o.qr+=+s.q||0;o.acr+=+s.ac||0}});
  return MAT.filter(m=>by[m]).map(m=>[m,by[m]])}
@@ -1059,7 +1069,9 @@ function revItem({a,r}){const t=today(),sc=escopoRev(a,r);return`<li><div><div><
 /* etapa 2.1: aula com progresso antigo não confirmado não gera reforço (decisão 4, como as revisões);
    caderno por abrangência só gera reforço específico da aula depois da teoria concluída (decisão 6):
    antes disso os números ficam como desempenho do caderno */
-function qRef(a){const e=EA(a);if(e.leg||(!e.teo.length&&!e.tc))return{q:0,ac:0};if(TEC[a.gran]&&TEC[a.gran][1]==='A'&&!e.tc)return{q:0,ac:0};let q=+a.qBase||0,ac=+a.acBase||0;if(a.qBase==null){q=+a.q||0;ac=+a.ac||0}
+function qRef(a){const e=EA(a);if(e.leg||(!e.teo.length&&!e.tc))return{q:0,ac:0};/* ajuste 2.1: caderno por abrangência nunca gera reforço específico da aula (não dá para saber de qual aula é cada
+   questão); os números ficam no caderno e nas estatísticas gerais */
+if(TEC[a.gran]&&TEC[a.gran][1]==='A')return{q:0,ac:0};let q=+a.qBase||0,ac=+a.acBase||0;if(a.qBase==null){q=+a.q||0;ac=+a.ac||0}
  S.sessoes.forEach(s=>{if(s.v===2&&s.aid===a.id&&s.esc!=='cad'&&okSes(s)&&a.qBase!=null&&!['diag','prova'].includes(s.fin)){q+=+s.q||0;ac+=+s.ac||0}});return{q,ac}}
 function fila(){return[...S.assuntos.values()].map(a=>({a,...qRef(a)})).filter(x=>x.q>=10&&pct(x.ac,x.q)<70).sort((x,y)=>pct(x.ac,x.q)-pct(y.ac,y.q)).slice(0,15).map(x=>({...x.a,q:x.q,ac:x.ac,abr:TEC[x.a.gran]&&TEC[x.a.gran][1]==='A'}))}
 /* edital verticalizado */
@@ -1072,7 +1084,7 @@ views['estudo-edital']=()=>{const all=[...S.assuntos.values()].filter(a=>!fM||a.
  <div class="card"><div class="row sp" style="margin-bottom:12px"><label style="flex:1;max-width:340px">Matéria<select id="fM"><option value="">Todas as matérias</option>${opts(MAT,fM)}</select></label><div class="row"><span class="sm mut">${all.filter(a=>EA(a).tc).length} de ${all.length} com teoria concluída</span><button class="sm" data-a="add-a-open">Novo assunto</button></div></div>
  ${all.length?`<div class="scroll"><table class="stack"><thead><tr><th>Aula / assunto</th><th>Estado</th><th>Páginas</th><th class="n">Questões</th><th class="n">Acerto</th><th>Revisões</th><th></th></tr></thead><tbody>${all.map(a=>{const e=EA(a),p=pct(a.ac,a.q),R=revsDe(a),fe=R.filter(r=>r.done).length,pe=R.filter(r=>!r.done).sort((x,y)=>x.due.localeCompare(y.due))[0];
   const g=a.m!==last?(last=a.m,`<tr class="grp"><td colspan="7">${esc(a.m)}</td></tr>`):'';
-  return g+`<tr><td>${esc(a.nome)}${oficial(a)?'':' <span class="pill">manual</span>'}<div class="xs">${a.gran?glink(a.gran,'PDF'):esc(a.material||'')}${(a.res||[]).map(x=>' · '+glink(x,'sint.')).join('')}${TEC[a.gran]&&TEC[a.gran][0]?' · '+tlink(a.gran,'TEC'):''}${TEC[a.gran]&&TEC[a.gran][1]==='S'?' · <span class="mut">sem caderno</span>':''}${leiUsavel(a)?` · <a href="#" data-a="lei-ler" data-id="${esc(a.id)}">lei</a>${e.lei.lidas?` <span class="mut">${e.lei.lidas}/${e.lei.tot}</span>`:''}`:''}${cadOutras(a).length?' · <span class="mut">caderno compartilhado</span>':''}</div></td><td>${stPill(e)}${e.fix&&!e.tc?'<div class="xs mut">fixação parcial</div>':''}</td><td>${e.efT?pgBar(e):'<span class="xs mut">—</span>'}${e.cont&&e.st!=='ni'?`<div class="xs mut">continuar na p. ${e.cont}</div>`:''}</td><td class="n">${a.q||0}</td><td class="n">${p==null?'<span class="mut">—</span>':`<span class="${p<70?'red':'okc'}">${p}%</span>`}</td><td class="sm">${fe?`<span class="pill g">${fe} feita${fe>1?'s':''}</span> `:''}${pe?`R${pe.n} ${st(pe)}`:(fe?'':'<span class="xs mut">—</span>')}</td><td><button class="sm" data-a="au-det" data-id="${esc(a.id)}">Detalhes</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Nenhum assunto ainda.</div>'}</div>`};
+  return g+`<tr><td>${esc(a.nome)}${oficial(a)?'':' <span class="pill">manual</span>'}<div class="xs">${a.gran?glink(a.gran,'PDF'):esc(a.material||'')}${(a.res||[]).map(x=>' · '+glink(x,'sint.')).join('')}${TEC[a.gran]&&TEC[a.gran][0]?' · '+tlink(a.gran,'TEC'):''}${TEC[a.gran]&&TEC[a.gran][1]==='S'?' · <span class="mut">sem caderno</span>':''}${leiUsavel(a)?` · <a href="#" data-a="lei-ler" data-id="${esc(a.id)}">lei${leiConf(a)?'':' (consulta)'}</a>${leiConf(a)&&e.lei.lidas?` <span class="mut">${e.lei.lidas}/${e.lei.tot}</span>`:''}`:''}${cadOutras(a).length?' · <span class="mut">caderno compartilhado</span>':''}</div></td><td>${stPill(e)}${e.fix&&!e.tc?'<div class="xs mut">fixação parcial</div>':''}</td><td>${e.efT?pgBar(e):'<span class="xs mut">—</span>'}${e.cont&&e.st!=='ni'?`<div class="xs mut">continuar na p. ${e.cont}</div>`:''}</td><td class="n">${a.q||0}</td><td class="n">${p==null?'<span class="mut">—</span>':`<span class="${p<70?'red':'okc'}">${p}%</span>`}</td><td class="sm">${fe?`<span class="pill g">${fe} feita${fe>1?'s':''}</span> `:''}${pe?`R${pe.n} ${st(pe)}`:(fe?'':'<span class="xs mut">—</span>')}</td><td><button class="sm" data-a="au-det" data-id="${esc(a.id)}">Detalhes</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Nenhum assunto ainda.</div>'}</div>`};
 /* detalhes da aula: estado, páginas, partes dispensadas, legado e histórico */
 function auDet(a){const e=EA(a),T=e.T,R=revsDe(a),ss=e.ss,ant=e.leg?pgAntigas(a):[];
  const sesL=ss.map(s=>`<li><div><div>${br(s.data)} · ${TPS[s.tipo]||esc(s.tipo)}${s.x===3&&s.mt?' · '+MTN[s.mt]:''}${s.pg?' · '+pgTxt([s.pg]):''}${s.ld?' · '+s.ld.length+' dispositivo(s) de lei':''}${s.ms?' · missão':''}${s.tc?' · <b>concluiu a teoria</b>':''}${s.ra?' · recuperação ativa':''}</div><div class="xs mut">${hfmt(+s.min||0)}${+s.q?` · ${s.q} questões (${pct(s.ac,s.q)}%) · ${s.fin?FIN[s.fin]:'finalidade não informada'}${s.esc==='cad'?' · caderno inteiro':''}`:''}${s.fxc?' · concluiu a fixação':''}${s.x!==3?' · registro antigo':''} · ${situacao('sessoes',s.id)}</div></div></li>`).join('');
@@ -1089,7 +1101,7 @@ function auDet(a){const e=EA(a),T=e.T,R=revsDe(a),ss=e.ss,ant=e.leg?pgAntigas(a)
  ${!e.tc&&!e.leg&&e.st!=='ni'?`<div class="row" style="margin:8px 0"><button class="sm" data-a="tc-man" data-id="${esc(a.id)}">Marcar teoria como concluída</button></div>`:''}${a.tc&&!e.teo.some(s=>s.tc)?`<div class="row" style="margin:8px 0"><button class="sm ghost" data-a="tc-des" data-id="${esc(a.id)}">Desfazer a conclusão manual</button></div>`:''}
  ${T?`<h3 style="margin-top:14px">Páginas que não precisam ser lidas</h3><p class="xs mut">Exercícios, gabaritos, índice ou partes complementares. Saem do total, mas não contam como lidas.</p>${(a.px||[]).length?`<ul class="list">${a.px.map((x,i)=>`<li><div>${pgTxt([[x.de,x.ate]])} · ${esc(x.mot||'')}</div><button class="sm ghost" data-a="px-del" data-id="${esc(a.id)}" data-i="${i}" aria-label="Retirar">✕</button></li>`).join('')}</ul>`:''}
  <div class="f"><label>De<input id="px-de" type="number" min="1" max="${T}" inputmode="numeric"></label><label>Até<input id="px-ate" type="number" min="1" max="${T}" inputmode="numeric"></label><label class="w">Motivo<select id="px-m">${opts(['Exercícios / questões comentadas','Gabarito','Índice / sumário','Material complementar','Outro'])}</select></label></div><div class="row" style="margin-top:8px"><button class="sm" data-a="px-add" data-id="${esc(a.id)}">Adicionar intervalo</button></div>`:''}
- ${leiDe(a)?`<h3 style="margin-top:14px">Lei seca</h3><p class="sm">${esc(LEIC[leiDe(a).c])}${leiDe(a).p?' (provisória: conferir com o PDF)':''}${leiUsavel(a)?` · ${esc(leiResumo(a))} · lidos: ${e.lei.lidas} de ${e.lei.tot} · <a href="#" data-a="lei-ler" data-id="${esc(a.id)}">abrir a lei seca</a>`:''}</p><p class="xs mut">${esc(leiDe(a).o)}</p>`:''}
+ ${leiDe(a)?`<h3 style="margin-top:14px">Lei seca</h3><p class="sm">${esc(LEIS[leiSit(a)])}${leiSit(a)==='prov'?' (consulta complementar: abrangência ainda não conferida no PDF)':''}${leiUsavel(a)?` · ${esc(leiResumo(a))}${leiConf(a)?` · lidos: ${e.lei.lidas} de ${e.lei.tot}`:''} · <a href="#" data-a="lei-ler" data-id="${esc(a.id)}">abrir a lei seca</a>`:''}</p><p class="xs mut">${esc(leiDe(a).o)}</p>`:''}
  <h3 style="margin-top:14px">Sessões desta aula <span class="n">${ss.length}</span></h3>${ss.length?`<ul class="list">${sesL}</ul>`:'<p class="sm mut">Nenhuma sessão ainda.</p>'}
  <h3 style="margin-top:14px">Revisões <span class="n">${R.length}</span></h3>${R.length?`<ul class="list">${rvL}</ul>`:'<p class="sm mut">As revisões começam depois da primeira sessão de teoria salva.</p>'}`}
 
@@ -1163,7 +1175,7 @@ function regForm(it,s,pre){const b=it?{m:it.m}:pre?{m:pre.m}:blocoAtual(),m0=s?s
  const mt0=s?(s.mt||''):(pa&&oficial(pa)?'pdf':'');
  const pi0=s?(s.pg?s.pg[0]:''):(e&&e.cont&&mt0==='pdf'?e.cont:''),pf0=s?(s.pg?s.pg[1]:''):'';
  const sel=(id,arr,v,dis)=>`<select id="${id}" ${dis?'disabled':''}>${arr.map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${t}</option>`).join('')}</select>`;
- return`<h2>${s?'Editar sessão':'Registrar outra atividade'}</h2><p class="sm mut">${s?'Para trocar a matéria ou a aula, apague a sessão e registre de novo.':'Para atividades fora da missão do dia. Ela entra no seu histórico, mas só marca o plano e avança o ciclo se for da matéria do bloco atual.'}</p>
+ return`<h2>${s?'Editar sessão':'Registrar outra atividade'}</h2><p class="sm mut">${s?'Para trocar a matéria ou a aula, apague a sessão e registre de novo.':'Para atividades fora da missão do dia. Ela entra no seu histórico. Só conta para o bloco planejado se for a mesma aula da missão; o ciclo só avança se você marcar que concluiu o bloco.'}</p>
  <div class="f"><label>Tipo${sel('r-t',[['estudo','Estudo do bloco'],['revisao','Revisão'],['reforco','Reforço'],['questoes','Só questões'],['lei','Lei seca']],s?s.tipo:(pre&&pre.tipo)||'estudo',!!s)}</label>
  <label>Data<input id="r-d" type="date" value="${d0}" max="${today()}" min="${add(today(),-30)}"></label>
  <label>Matéria<select id="r-m" ${s?'disabled':''}>${opts(MAT,m0)}</select></label>
@@ -1184,7 +1196,7 @@ function regForm(it,s,pre){const b=it?{m:it.m}:pre?{m:pre.m}:blocoAtual(),m0=s?s
  <label id="r-finl">Finalidade das questões${sel('r-fin',[...(s&&!s.fin?[['','Não informada (registro antigo)']]:[]),['fix','Fixação do que estudei'],['diag','Diagnóstico (antes da teoria)'],['rev','Revisão'],['ref','Reforço de dificuldade'],['prova','Treino de prova']],s?(s.fin||''):'')}</label>
  <label class="w" id="r-escl" hidden>Os números deste caderno valem para${sel('r-esc',[['aula','esta aula (sei que as questões são dela)'],['cad','o caderno inteiro (não sei separar por aula)']],s&&s.esc==='cad'?'cad':'aula')}</label>
  <label class="chk w" id="r-fxl" hidden><input id="r-fxc" type="checkbox" ${s&&s.fxc?'checked':''}> Concluí a fixação desta aula</label>
- ${s?'':`<label class="chk w" id="r-fiml"><input id="r-fim" type="checkbox" ${it&&it.ult===false?'':'checked'}> Isto foi o bloco de hoje e concluí: avançar o ciclo (a aula continua de onde parei)</label>
+ ${s?'':`<label class="chk w" id="r-fiml"><input id="r-fim" type="checkbox"> Esta atividade é a missão do bloco atual e concluí o bloco: avançar o ciclo (a aula continua de onde parei)</label>
  <label class="chk w" id="r-rvl" hidden><input id="r-rv" type="checkbox" checked> <span></span></label>`}
  <p class="xs w" id="r-hint" style="margin:0"></p></div>`}
 /* aula escolhida no formulário (ou null); cria=true devolve {novo:nome} para assunto digitado */
@@ -1213,8 +1225,8 @@ function regSync(){if(!$('#r-hint'))return;const t=val('r-t'),m=val('r-m'),d=val
  let info='';if(e){const ou=outras.length?`<div class="xs tnota">Caderno do TEC compartilhado com: ${esc(outras.join('; '))}. Não lance os mesmos números duas vezes.</div>`:'';
   info=`<div class="xs mut">${stPill(e)} ${oficial(a)?'':'<span class="pill">assunto manual</span> '}${T?`${e.lidas} de ${e.efT} páginas lidas${e.cont?` · continuar na <b>p. ${e.cont}</b>`:' · todas as páginas registradas'}${e.lac.length?` · lacunas: ${pgTxt(e.lac)}`:''}`:'sem total de páginas'}${e.sint?` · ${e.sint} sessão(ões) no sintético`:''}</div>${a.gran?`<div class="xs" style="margin-top:4px">${glink(a.gran,'Abrir PDF')}${(a.res||[]).map(r=>' · '+glink(r,'sintético')).join('')}${TEC[a.gran]&&TEC[a.gran][0]?' · '+tlink(a.gran,'Caderno no TEC'):''}</div>${tnota(a.gran)}`:''}${ou}${e.leg?'<div class="xs tnota">Progresso antigo sem páginas: confirme em Estudo › Edital › Detalhes.</div>':''}`}
  $('#r-info').innerHTML=info;
- {const rl=$('#r-lei');const show=t==='lei'&&a&&!a.novo&&leiUsavel(a);const k=show?a.id:'';if(rl.dataset.k!==k){rl.innerHTML=show?leiCampos(a,[]):'';rl.dataset.k=k}rl.hidden=!show;if($('#r-fiml'))$('#r-fiml').hidden=!(t==='estudo'&&b&&b.m===m)}$('#r-tot')&&($('#r-tot').textContent=T?'de '+T:'');
- const h=[];if(t==='estudo'&&fim&&b&&b.m!==m)h.push(`O ciclo não vai avançar: o bloco atual é ${b.m}. Para pular o bloco, use Estudo › Ciclo.`);
+ {const rl=$('#r-lei');const show=t==='lei'&&a&&!a.novo&&leiUsavel(a);const k=show?a.id:'';if(rl.dataset.k!==k){rl.innerHTML=show?leiCampos(a,[]):'';rl.dataset.k=k}rl.hidden=!show;if($('#r-fiml')){const v=t==='estudo'&&b&&b.m===m&&a&&!a.novo&&a.id===aulaPlanejada(m);$('#r-fiml').hidden=!v;if(!v)$('#r-fim').checked=false}}$('#r-tot')&&($('#r-tot').textContent=T?'de '+T:'');
+ const h=[];if(['estudo','questoes','lei'].includes(t)&&b&&!(b.m===m&&a&&!a.novo&&a.id===aulaPlanejada(m)))h.push(`Atividade extra: entra no histórico, mas não conta para o bloco planejado e o ciclo não vai avançar (o bloco atual é ${b.m}${b.m===m&&S.assuntos.get(aulaPlanejada(m))?', aula '+S.assuntos.get(aulaPlanejada(m)).nome:''}).`);
  if(mt&&!a)h.push('Escolha a aula: teoria sem aula não entra no progresso.');
  if(mt==='pdf'&&T&&(pi>T||pf>T))h.push(`Esta aula tem ${T} páginas.`);
  if(mt==='pdf'&&T&&pi&&pf&&e&&cobDep===e.lidas&&pf>=pi)h.push('Essas páginas já estavam registradas: contam como releitura, não como avanço.');
@@ -1237,6 +1249,16 @@ function regCampos(a,s0){const mt=val('r-mt')||null,q=num('r-q')||0,T=a&&!a.novo
  return{mt,pg,tc,ra:!!mt&&$('#r-ra').checked,fin,fxc:!!q&&fin==='fix'&&!$('#r-fxl').hidden&&$('#r-fxc').checked,esc:esc2,cad:esc2?cadDe(a.gran):null}}
 const v3=(s,c)=>{const o={...s,x:3,mt:c.mt,pg:c.pg,tc:c.tc,ra:c.ra,fin:c.fin,fxc:c.fxc,esc:c.esc,cad:c.cad};for(const k of['mt','pg','fin','esc','cad'])if(o[k]==null)delete o[k];for(const k of['tc','ra','fxc'])if(!o[k])delete o[k];return o};
 let PI=null,REDT='';
+/* bloco em andamento: marca só se ainda não há marca; nunca rebaixa um bloco concluído */
+function setAnd(id,ex){const p=plano();if(!p||p.tmp)return;const mk=(cfg()?.planoMarks||{})[id];if(mk&&(mk.ok||mk.and))return;patchCfg({['planoMarks.'+id]:{...(ex||{}),ok:0,and:1,ts:Date.now()}})}
+/* aula planejada para a matéria: a da missão em andamento, ou a próxima aula do edital */
+function aulaPlanejada(m){const M=missao();if(M&&M.m===m&&M.aid)return M.aid;return proxAula(m)?.id||null}
+/* conciliação do registro livre: só corresponde ao bloco planejado se for do mesmo dia, da mesma matéria,
+   da MESMA aula da missão e de uma finalidade do bloco (teoria, questões ou lei). O resto é atividade extra. */
+function corresp(it,m,d,aid,tipo,PA){if(!['estudo','questoes','lei'].includes(tipo)||!aid||aid!==PA)return null;
+ if(it&&it.id&&it.d){const x=itemPlano(it.id);return x&&x.x.t==='bl'&&x.x.m===m&&x.d===d?it.id:null}
+ const L=plano()?.itens?.[d]||[];const x=L.find(i=>i.t==='bl'&&!i.ok&&!i.mov&&i.m===m);return x?x.id:null}
+const minItem=id=>[...S.sessoes.values()].filter(s=>s.item===id&&okSes(s)).reduce((a,s)=>a+(+s.min||0),0);
 function setOk(id,v,ex){const p=plano();if(!p||p.tmp)return;patchCfg({['planoMarks.'+id]:{...(ex||{}),ok:v?1:0,ts:Date.now()}})}
 /* conclui a revisão antiga n de um registro de assunto (sem duplicar se já estiver feita) */
 function fechaRev(n,r,d,sid){const revs=(n.revs||[]).map(x=>x.n===r&&!x.done?{...x,done:d,...(sid?{sid}:{})}:x);if(r>=3&&!revs.some(x=>x.n===r+1))revs.push({n:r+1,due:add(d,45),de:sid||null});return{...n,revs}}
@@ -1244,7 +1266,7 @@ function fechaRev(n,r,d,sid){const revs=(n.revs||[]).map(x=>x.n===r&&!x.done?{..
 function fechaRv(n,r,d,sid){const L=n.rvd||[];if(L.some(x=>x.n===r.n&&(x.s===r.s||(x.ses||[]).some(y=>(r.ses||[]).includes(y)))))return null;return{...n,rvd:[...L,{s:r.s,ses:r.ses||[],n:r.n,done:d,sid:sid||null,...(r.spg&&r.spg.length?{pg:r.spg.map(([de,ate])=>({de,ate}))}:{})}]}}
 const baseQ=a=>a.qBase==null?{qBase:+a.q||0,acBase:+a.ac||0}:{};
 /* grava uma sessão nova (ou reenvio da mesma operação, com o mesmo id) */
-async function salvaSessao(sid,it){const m=val('r-m'),min=num('r-min')||0,q=num('r-q')||0,ac=num('r-ac')||0,tipo=val('r-t'),mat=val('r-p'),fim=$('#r-fim').checked,d=val('r-d')||today();
+async function salvaSessao(sid,it){const PA=aulaPlanejada(val('r-m'));const m=val('r-m'),min=num('r-min')||0,q=num('r-q')||0,ac=num('r-ac')||0,tipo=val('r-t'),mat=val('r-p'),fim=$('#r-fim').checked,d=val('r-d')||today();
  if(!min&&!q){toast('Informe os minutos ou as questões.');return false}if(ac>q){toast('Acertos não podem passar das questões.');return false}
  if(d>today()||d<add(today(),-30)){toast('A data precisa estar entre os últimos 30 dias e hoje.');return false}
  let a=regAula();const c=regCampos(a,null);if(c.erro){toast(c.erro);return false}
@@ -1261,15 +1283,15 @@ async function salvaSessao(sid,it){const m=val('r-m'),min=num('r-min')||0,q=num(
  if(!fx.rev)delete s.rs;
  /* plano: a sessão marca o item clicado, ou o 1º bloco da mesma matéria naquele dia; a marca fica ligada à sessão */
  const ex={aula:a?.nome||'',gid:a?.gran||null,ref:'sessoes/'+sid};
- if(!prev){if(it&&it.id&&it.d){setOk(it.id,1,ex);s.item=it.id}else if(tipo==='estudo'||tipo==='questoes')s.item=marcarPlano(m,d,ex)}
+ let XTRA=false;if(!prev){const ci=corresp(it,m,d,a?.id,tipo,PA);if(ci){s.item=ci;setAnd(ci,ex)}else XTRA=true}
  /* ciclo: só avança se a sessão for da matéria do bloco atual, e uma vez por sessão */
  const b=blocoAtual();
- if(!prev&&tipo==='estudo'&&fim&&b&&!$('#r-fiml').hidden){if(b.m===m){const de=b.i,len=ciclo().length;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0),posTs:Date.now()}});if(p)fx.av={de,len};else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
+ if(!prev&&tipo==='estudo'&&fim&&b&&!$('#r-fiml').hidden&&a&&a.id===PA){if(b.m===m){const de=b.i,len=ciclo().length;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0),posTs:Date.now()}});if(p){fx.av={de,len};if(s.item)setOk(s.item,1,ex)}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
   else toast(`Sessão salva. O ciclo não avançou: o bloco atual é ${b.m}.`)}
  s.fx=fx;put('sessoes',s);
  tm.on=false;tm.acc=0;tm.left=tm.foco*60;tm.fase='foco';render();
  const p=pct(ac,q),e=a?EA(a):null;
- if(!(tipo==='estudo'&&fim&&b&&b.m!==m))toast((p==null?'Sessão salva.':`Sessão salva: ${p}%.${c.fin==='diag'?' Diagnóstico registrado.':' '+decisao(p)+'.'}`)+(e&&c.mt==='pdf'&&e.efT?` ${e.lidas}/${e.efT} páginas${e.tc?' · teoria concluída':e.cont?' · próxima: p. '+e.cont:''}.`:''))}
+ if(!(tipo==='estudo'&&fim&&b&&b.m!==m))toast((XTRA&&!prev?'Atividade extra salva no histórico (não conta para o bloco planejado). ':'')+(p==null?'Sessão salva.':`Sessão salva: ${p}%.${c.fin==='diag'?' Diagnóstico registrado.':' '+decisao(p)+'.'}`)+(e&&c.mt==='pdf'&&e.efT?` ${e.lidas}/${e.efT} páginas${e.tc?' · teoria concluída':e.cont?' · próxima: p. '+e.cont:''}.`:''))}
 /* consequências de apagar ou trocar uma sessão: compara o estado da aula com e sem ela */
 function difAula(a,s,novo){if(!a)return[];const ant=EA(a);const old=S.sessoes.get(s.id);if(novo)S.sessoes.set(s.id,novo);else S.sessoes.delete(s.id);EAC.clear();const dep=EA(a);
  const pa=revsDe(a).filter(r=>!r.done&&!r.leg).length;if(old)S.sessoes.set(s.id,old);else S.sessoes.delete(s.id);EAC.clear();const pb=revsDe(a).filter(r=>!r.done&&!r.leg).length;
