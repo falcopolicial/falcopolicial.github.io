@@ -9,7 +9,7 @@ const syncTxt=p=>p.$eval('#sync',e=>e.textContent);
 const run=async(id,fn)=>{if(only&&!only.split(',').includes(id))return;try{await fn()}catch(e){ok(id+' (erro no teste)',false,e.message)}};
 
 await run('S1',async()=>{const p=await fresh(b);
- await abreReg(p);await p.fill('#r-min','30');await p.fill('#r-q','10');await p.fill('#r-ac','7');
+ await abreReg(p);await p.fill('#r-min','30');await p.fill('#r-q','10');await p.fill('#r-ac','7');await p.check('#r-fim');/* ajuste 2.1: conclusão do bloco não vem marcada */
  await p.evaluate(()=>{const b=document.querySelector('#dlg button[type=submit]');b.click();b.click();b.click()});await sleep(3000);
  const s=await ss();ok('S1 Dois/três cliques em Salvar geram 1 sessão',s.length===1,s.length+' sessão(ões)');
  const a=(await ass()).find(x=>x.q>0);ok('S1 Questões do assunto contadas uma vez',a&&a.q===10&&a.ac===7,a&&`q=${a.q} ac=${a.ac}`);
@@ -66,16 +66,14 @@ await run('S6',async()=>{const A=await fresh(b);const B=await H.device(b);await 
  await go(A,'ajustes');await go(B,'ajustes');await A.selectOption('#c-f','2');await B.fill('#c-h','27');
  await Promise.all([A.click('[data-a=save-c]'),B.click('[data-a=save-c]')]);await sleep(3000);
  let c=await cfg();ok('S6 Dois aparelhos salvando ajustes: nenhum se perde',c.fase===2&&c.horasSemana===27,`fase=${c.fase} horas=${c.horasSemana}`);
- // marcações de blocos diferentes ao mesmo tempo
- await go(A,'estudo-semana');await go(B,'estudo-semana');await sleep(1500);
- /* 2.1: item de hoje da matéria do bloco atual abre a missão guiada, não o formulário; aqui usamos blocos de outros dias */
- const ids=await A.$$eval('.wd:not(.hoje) .pc.t-bl',e=>e.map(x=>x.dataset.id).filter(Boolean));
- await A.evaluate(id=>{document.querySelector(`[data-id="${id}"]`).click()},ids[0]);await B.evaluate(id=>{document.querySelector(`[data-id="${id}"]`).click()},ids[1]);await sleep(500);
- for(const [P,m] of [[A,'30'],[B,'35']]){await P.fill('#r-min',m);if(await P.isVisible('#r-fim'))await P.uncheck('#r-fim')}
+ // ajuste 2.1: registro livre só marca o bloco planejado quando é a aula da missão; dois aparelhos registrando
+ // essa aula ao mesmo tempo deixam o bloco em andamento, com as duas sessões ligadas a ele e sem concluí-lo
+ for(const [P,m] of [[A,'30'],[B,'35']]){await abreReg(P);await P.fill('#r-min',m)}
  await Promise.all([A.click('#dlg button[type=submit]'),B.click('#dlg button[type=submit]')]);await sleep(4000);
- c=await cfg();const mk=c.planoMarks||{};ok('S6 Dois aparelhos marcando blocos: as duas marcas ficam',mk[ids[0]]?.ok===1&&mk[ids[1]]?.ok===1,Object.keys(mk).length+' marcas');
+ c=await cfg();const S2=(await ss()).filter(x=>x.item);const it0=S2[0]&&S2[0].item;const mk=(c.planoMarks||{})[it0]||{};
+ ok('S6 (ajuste) Dois aparelhos registrando a aula da missão: bloco em andamento, as duas sessões ligadas a ele',S2.length===2&&S2.every(x=>x.item===it0)&&mk.and===1&&!mk.ok,JSON.stringify(mk));
  // mesma sessão de bloco nos dois aparelhos com "concluí": o ciclo avança uma vez
- const pos0=(c.pos||0);for(const P of [A,B]){await abreReg(P);await P.fill('#r-min','10')}
+ const pos0=(c.pos||0);for(const P of [A,B]){await abreReg(P);await P.fill('#r-min','10');await P.check('#r-fim')}
  await Promise.all([A.click('#dlg button[type=submit]'),B.click('#dlg button[type=submit]')]);await sleep(5000);
  c=await cfg();ok('S6 Concluir o mesmo bloco em 2 aparelhos avança o ciclo 1 vez',c.pos===pos0+1,`antes ${pos0}, depois ${c.pos}`);
  const plA=JSON.stringify((await A.evaluate(()=>1)));await A.ctx.close();await B.ctx.close()});
@@ -88,7 +86,7 @@ await run('S6b',async()=>{await H.seedBase();const A=await H.device(b);await H.o
  ok('S6b Plano da semana gerado uma vez só para os dois aparelhos',c.plano&&pa===pb,`A=${pa.slice(0,60)} B=${pb.slice(0,60)}`);await A.ctx.close();await B.ctx.close()});
 
 await run('S7',async()=>{const p=await fresh(b);
- await abreReg(p);await p.fill('#r-min','50');await p.fill('#r-q','10');await p.fill('#r-ac','7');await submit(p);await sleep(2500);
+ await abreReg(p);await p.fill('#r-min','50');await p.fill('#r-q','10');await p.fill('#r-ac','7');await p.check('#r-fim');/* ajuste 2.1 */await submit(p);await sleep(2500);
  let s=(await ss())[0];let a=(await ass()).find(x=>x.id===s.aid);let c=await cfg();
  const eA=await p.evaluate(id=>window.__F.EA(id),a.id),rA=await p.evaluate(id=>window.__F.revs(id),a.id);ok('S7 Registro: aula em andamento, revisões, plano marcado, ciclo avançou',eA.st==='ta'&&rA.length===3&&c.pos===1&&(c.planoMarks||{})[s.item]?.ok===1,`q=${a.q} pos=${c.pos}`);
  await go(p,'desempenho-semana');await p.click(`[data-a=ss-ed][data-id="${s.id}"]`);await sleep(300);await p.fill('#r-q','20');await p.fill('#r-ac','15');await p.fill('#r-min','70');await submit(p);await sleep(2500);

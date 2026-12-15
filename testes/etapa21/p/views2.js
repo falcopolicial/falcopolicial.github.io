@@ -15,7 +15,9 @@ function revItem({a,r}){const t=today(),sc=escopoRev(a,r);return`<li><div><div><
 /* etapa 2.1: aula com progresso antigo não confirmado não gera reforço (decisão 4, como as revisões);
    caderno por abrangência só gera reforço específico da aula depois da teoria concluída (decisão 6):
    antes disso os números ficam como desempenho do caderno */
-function qRef(a){const e=EA(a);if(e.leg||(!e.teo.length&&!e.tc))return{q:0,ac:0};if(TEC[a.gran]&&TEC[a.gran][1]==='A'&&!e.tc)return{q:0,ac:0};let q=+a.qBase||0,ac=+a.acBase||0;if(a.qBase==null){q=+a.q||0;ac=+a.ac||0}
+function qRef(a){const e=EA(a);if(e.leg||(!e.teo.length&&!e.tc))return{q:0,ac:0};/* ajuste 2.1: caderno por abrangência nunca gera reforço específico da aula (não dá para saber de qual aula é cada
+   questão); os números ficam no caderno e nas estatísticas gerais */
+if(TEC[a.gran]&&TEC[a.gran][1]==='A')return{q:0,ac:0};let q=+a.qBase||0,ac=+a.acBase||0;if(a.qBase==null){q=+a.q||0;ac=+a.ac||0}
  S.sessoes.forEach(s=>{if(s.v===2&&s.aid===a.id&&s.esc!=='cad'&&okSes(s)&&a.qBase!=null&&!['diag','prova'].includes(s.fin)){q+=+s.q||0;ac+=+s.ac||0}});return{q,ac}}
 function fila(){return[...S.assuntos.values()].map(a=>({a,...qRef(a)})).filter(x=>x.q>=10&&pct(x.ac,x.q)<70).sort((x,y)=>pct(x.ac,x.q)-pct(y.ac,y.q)).slice(0,15).map(x=>({...x.a,q:x.q,ac:x.ac,abr:TEC[x.a.gran]&&TEC[x.a.gran][1]==='A'}))}
 /* edital verticalizado */

@@ -13,7 +13,7 @@ function msEtapas(m){const a=proxAula(m),E=[];
  revGrupos().filter(g=>g.a.m===m).slice(0,3).forEach(g=>E.push({t:'rev',aid:g.a.id}));
  if(a){const e=EA(a);
   if(!e.tc)E.push({t:'pdf',aid:a.id});
-  if(leiUsavel(a))E.push({t:'lei',aid:a.id});
+  if(leiConf(a))E.push({t:'lei',aid:a.id});
   if(TEC[a.gran]&&TEC[a.gran][0])E.push({t:'q',aid:a.id})}
  const fp=ordAulas(m).filter(x=>x!==a&&EA(x).fixPend)[0];if(fp)E.push({t:'fixp',aid:fp.id,fin:'fix'});
  const rf=fila().filter(x=>x.m===m&&(!a||x.id!==a.id))[0];if(rf)E.push({t:'ref',aid:rf.id,fin:'ref'});
@@ -21,9 +21,11 @@ function msEtapas(m){const a=proxAula(m),E=[];
 function msNova(){const b=blocoAtual();if(!b)return null;const it=itemHoje(b.m),a=proxAula(b.m);
  MS={id:'ms'+uid(),ini:Date.now(),d:today(),m:b.m,bi:b.i,len:ciclo().length,h:b.h,aid:a?.id||null,gran:a?.gran||null,it:it?.id||null,et:msEtapas(b.m),at:null,on:false,last:0,sids:[]};msSalva();return MS}
 function itemHoje(m){const p=plano();const L=(p?.itens||{})[today()]||[];return L.find(x=>x.t==='bl'&&!x.ok&&!x.mov&&x.m===m)||null}
-/* relógio: só a etapa ativa conta; intervalos longos sem o aparelho ativo (mais de 15 min) não contam */
+/* relógio (ajuste 2.1): conta pelo relógio do aparelho enquanto a etapa estiver em andamento, mesmo com a FALCO em
+   segundo plano (você pode estar no PDF baixado, no Gran ou no TEC). Não há pausa automática por inatividade.
+   Proteções: só uma etapa conta por vez; a pausa é manual; o tempo é conferido e pode ser corrigido ao concluir. */
 function msTick(){const M=missao();if(!M||!M.on||M.at==null)return;const now=Date.now(),dt=(now-M.last)/1000;M.last=now;
- if(dt>0&&dt<=900){M.et[M.at].seg+=dt}else if(dt>900){M.on=false;toast('Missão pausada: o aparelho ficou inativo. O tempo parado não foi contado.')}
+ if(dt>0)M.et[M.at].seg+=dt;
  msSalva();const el=$('#ms-clk');if(el)el.textContent=mmss(M.et[M.at].seg);const tt=$('#ms-tot');if(tt)tt.textContent=hfmt(Math.round(msTotal()/60))}
 setInterval(msTick,1000);
 const mmss=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+pad(m):m)+':'+pad(s%60)};
@@ -56,15 +58,15 @@ function missaoCard(b){const M=missao();const ativa=M&&M.d===today()?M:(M?M:null
   ${pa&&!(TEC[pa.gran]&&TEC[pa.gran][0])&&pa.gran?'<p class="xs mut">Esta aula não tem caderno no TEC: as questões ficam para o reforço ou o simulado.</p>':''}
   <div class="row" style="gap:12px"><button class="pri" data-a="ms-ini">Iniciar missão</button><a href="#" class="sm" data-a="reg-open">Registrar outra atividade</a></div>`}
  const M2=ativa,a=S.assuntos.get(M2.aid),feitas=M2.et.filter(x=>x.st==='ok').length;
- return cab+`<div class="meta"><span>Missão em andamento · <span id="ms-tot">${hfmt(Math.round(msTotal()/60))}</span> de ${String(M2.h).replace('.',',')} h</span><span>${feitas} de ${M2.et.length} etapas</span></div>
+ return cab+`<div class="meta"><span>Missão em andamento · <span id="ms-tot">${hfmt(Math.round(msTotal()/60))}</span> agora${parcBloco()?` · ${hfmt(parcBloco())} já registradas neste bloco`:''} · bloco de ${String(M2.h).replace('.',',')} h</span><span>${feitas} de ${M2.et.length} etapas</span></div>
  ${a?pdfBox(a):''}
  <ol class="ms-et">${M2.et.map((x,i)=>{const au=S.assuntos.get(x.aid),on=M2.at===i;return`<li class="${x.st} ${on?'on':''}"><div class="ms-l"><div><b>${ETN[x.t]}</b>${au&&au.id!==M2.aid?' · '+esc(au.nome):''}${x.st==='ok'?' <span class="pill g">feito</span>':x.st==='skip'?' <span class="pill">pulado</span>':''}</div><div class="xs mut">${esc(msObj(x))}</div><div class="xs">${msLinks(x)}</div></div>
   <div class="ms-b">${x.st==='pend'?(on?`<span class="clk" id="ms-clk">${mmss(x.seg)}</span><button class="sm" data-a="ms-pause">${M2.on?'Pausar':'Continuar'}</button><button class="sm pri" data-a="ms-fim" data-i="${i}">Concluir etapa</button><button class="sm ghost" data-a="ms-skip" data-i="${i}">Pular</button>`:`<button class="sm" data-a="ms-go" data-i="${i}">Começar</button><button class="sm ghost" data-a="ms-skip" data-i="${i}">Pular</button>`):x.seg?`<span class="xs mut">${hfmt(msMin(x))}</span>`:''}</div></li>`}).join('')}</ol>
  <div class="row" style="gap:12px;margin-top:12px"><button class="pri" data-a="ms-end">Encerrar missão</button><a href="#" class="sm" data-a="reg-open">Registrar outra atividade</a></div>
- <p class="xs mut" style="margin-top:8px">Pode sair para o Gran ou o TEC e voltar: a missão continua aqui. Só a etapa em andamento conta tempo.</p>`}
+ <p class="xs mut" style="margin-top:8px">Pode sair para o Gran, o TEC ou o PDF baixado e voltar: o tempo da etapa em andamento continua contando até você pausar ou concluir.</p>`}
 /* ---------- conclusão de cada etapa: pede só o que a FALCO não sabe ---------- */
 function msForm(x){const a=S.assuntos.get(x.aid),e=EA(a),min=msMin(x),T=e.T;
- const tmin=`<label>Minutos<input id="g-min" type="number" min="0" inputmode="numeric" value="${min}"></label>`;
+ const tmin=`<label>Minutos<input id="g-min" type="number" min="0" inputmode="numeric" value="${min}"></label>${min>180?`<p class="xs tnota w">O cronômetro ficou ligado ${hfmt(min)}. Se parou no meio, corrija os minutos para o tempo que você estudou de fato.</p>`:''}`;
  if(x.t==='pdf')return`<h2>Estudo do PDF · ${esc(a.nome)}</h2><p class="sm mut">${e.efT?`Você começou na p. ${e.cont||1}. ${e.lidas} de ${e.efT} páginas já registradas.`:'Esta aula não tem total de páginas.'}</p>
   <div class="f"><label>Até que página você estudou?${T?` (de ${T})`:''}<input id="g-pf" type="number" min="1" ${T?'max="'+T+'"':''} inputmode="numeric" autofocus></label>${tmin}
   <label class="chk w"><input id="g-ra" type="checkbox"> Fiz a recuperação ativa no fim (escrevi de memória, sem consultar)</label>
@@ -98,8 +100,9 @@ async function msGrava(x,M){const a=S.assuntos.get(x.aid);if(!a)return false;con
  const s=v3(s0,c);S.sessoes.set(sid,s);EAC.clear();
  const r=await mutDoc('assuntos',a.id,cur=>{let n={...(cur||a)};Object.assign(n,baseQ(n));const g=aggQ({...n});return{...n,q:g.q,ac:g.ac}});
  if(r===null){S.sessoes.delete(sid);EAC.clear();return false}
- /* plano: a 1ª etapa da missão marca o bloco de hoje (o mesmo da missão) */
- if(!M.sids.length&&a.m===M.m){const ex={aula:a.nome,gid:a.gran||null,ref:'sessoes/'+sid};if(M.it&&itemPlano(M.it)){setOk(M.it,1,ex);s.item=M.it}else s.item=marcarPlano(M.m,d,ex)}
+ /* plano (ajuste 2.1): a atividade da missão deixa o bloco de hoje EM ANDAMENTO; ele só fica concluído no
+    encerramento da missão com a conclusão do bloco confirmada */
+ if(a.m===M.m){const ex={aula:a.nome,gid:a.gran||null,ref:'sessoes/'+sid};if(!M.it||!itemPlano(M.it)){const it=itemHoje(M.m);M.it=it?it.id:null}if(M.it){if(!M.sids.length)setAnd(M.it,ex);s.item=M.it}}
  put('sessoes',s);M.sids.push(sid);x.n=(x.n||0)+1;return s}
 function msConclui(i){const M=missao();if(!M)return;const x=M.et[i];if(!x)return;
  if(x.t==='rev'){const a=S.assuntos.get(x.aid),g=revGrupos().find(g=>g.a.id===x.aid);if(!g){x.st='ok';msSalva();render();return toast('As revisões desta aula já estavam concluídas.')}
@@ -110,8 +113,8 @@ function msConclui(i){const M=missao();if(!M)return;const x=M.et[i];if(!x)return
 function msEncerra(){const M=missao();if(!M)return;const b=blocoAtual(),pode=b&&b.m===M.m&&b.i===M.bi&&ciclo().length===M.len,tem=M.sids.length>0;
  const pend=M.et.filter(x=>x.st==='pend'&&x.seg>=60);
  modal(`<h2>Encerrar a missão</h2><p class="sm">${tem?`${M.sids.length} registro(s) salvo(s) nesta missão.`:'Nenhuma etapa foi registrada.'}${pend.length?` Há tempo em etapa não concluída (${pend.map(x=>ETN[x.t]).join(', ')}): conclua a etapa para não perder esse registro.`:''}</p>
- ${pode&&tem?`<label class="chk"><input id="ms-av" type="checkbox" checked> Concluí o bloco de ${esc(M.m)}: avançar o ciclo (a aula continua de onde parei)</label>`:pode?'<p class="xs mut">Sem registro, o bloco não é dado como concluído.</p>':'<p class="xs mut">O ciclo já mudou desde o início da missão: ele não será avançado.</p>'}
+ ${pode&&tem?`<p class="xs mut">Tempo registrado neste bloco: ${hfmt(parcBloco())} de ${String(M.h).replace('.',',')} h.</p><label class="chk"><input id="ms-av" type="checkbox"> Concluí o bloco de ${esc(M.m)}: avançar o ciclo (a aula continua de onde parei)</label><p class="xs mut">Sem marcar, o bloco fica em andamento e a próxima missão continua dele.</p>`:pode?'<p class="xs mut">Sem registro, o bloco não é dado como concluído.</p>':'<p class="xs mut">O ciclo já mudou desde o início da missão: ele não será avançado.</p>'}
  <p class="xs mut">Se só precisa parar agora, feche esta janela: a missão fica guardada e você continua depois.</p>`,async()=>{
   if(pode&&tem&&$('#ms-av')?.checked){const de=M.bi,len=M.len;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0),posTs:Date.now()}});
-   if(p){const last=S.sessoes.get(M.sids[M.sids.length-1]);if(last){put('sessoes',{...last,fx:{...(last.fx||{}),av:{de,len}}})}}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
+   if(p){const last=S.sessoes.get(M.sids[M.sids.length-1]);if(last){put('sessoes',{...last,fx:{...(last.fx||{}),av:{de,len}}});const it=M.it&&itemPlano(M.it)?M.it:null;if(it)setOk(it,1,{aula:last.assunto||'',gid:S.assuntos.get(last.aid)?.gran||null,ref:'sessoes/'+last.id})}}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
   MS=null;msSalva();toast('Missão encerrada.')},'Encerrar')}

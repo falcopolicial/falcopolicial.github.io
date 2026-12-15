@@ -2,15 +2,20 @@
    Um mesmo dispositivo usado por várias aulas conta uma vez só; reler não aumenta a cobertura. */
 const LEIBASE=window.FALCO_LEIBASE||'lei/';
 const LEIC={'D':'Correspondência legal direta','P':'Correspondência legal parcial','N':'Não aplicável','V':'Pendente de validação'};
+/* situação da correspondência: confirmada, provisória (consulta complementar), pendente ou não aplicável */
+function leiSit(a){const L=leiDe(a);if(!L)return null;if(L.c==='N')return'na';if(L.c==='V'||!L.d.length)return'pend';return L.p?'prov':'conf'}
+const LEIS={conf:'Correspondência confirmada',prov:'Correspondência provisória',pend:'Correspondência pendente',na:'Não aplicável'};
 function leiDe(a){return a&&a.gran&&LEI[a.gran]||null}
 function leiUsavel(a){const L=leiDe(a);return!!(L&&(L.c==='D'||L.c==='P')&&L.d.length)}
+/* só a confirmada vira etapa da missão e cobertura da aula; a provisória fica como consulta */
+function leiConf(a){return leiSit(a)==='conf'}
 let LDC=null;
 function leiLidas(){if(LDC)return LDC;const m=new Map();[...S.sessoes.values()].filter(s=>okSes(s)&&Array.isArray(s.ld)).sort((x,y)=>x.data.localeCompare(y.data)).forEach(s=>s.ld.forEach(k=>{if(!m.has(k))m.set(k,s.data)}));LDC=m;return m}
 function leiNormas(a){const L=leiDe(a);if(!L)return[];return[...new Set(L.d.map(x=>x[0]))]}
 function leiResumo(a){const L=leiDe(a);if(!L)return'';const nn=leiNormas(a).map(n=>NORMAS[n]?NORMAS[n].c:n);return nn.join(' + ')+(L.k.length?' · '+L.k.length+' dispositivo'+(L.k.length>1?'s':''):'')}
 const LEITX={};
 async function leiTexto(n){if(LEITX[n])return LEITX[n];const r=await fetch(LEIBASE+n+'.json',{cache:'force-cache'});if(!r.ok)throw new Error('http '+r.status);const j=await r.json();LEITX[n]=j;return j}
-function leiAviso(L){return L.p?'<p class="xs tnota">Correspondência provisória: confira com o PDF do Gran. '+esc(L.o)+'</p>':'<p class="xs mut">'+esc(L.o)+'</p>'}
+function leiAviso(L){return L.p?'<p class="xs mut">Consulta complementar: a abrangência desta aula ainda não foi conferida no PDF. A leitura fica no seu histórico, sem contar como cobertura da aula.</p>':'<p class="xs mut">'+esc(L.o)+'</p>'}
 /* leitor: só os dispositivos da aula, com a numeração e a estrutura originais */
 async function leiLer(a){const L=leiDe(a);if(!L)return;const lid=leiLidas();
  modal(`<h2>Lei seca · ${esc(a.nome)}</h2><div id="lei-r"><p class="sm mut">Carregando o texto…</p></div>`,()=>{},'Fechar');$('#dlg').classList.add('wide');

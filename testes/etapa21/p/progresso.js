@@ -46,7 +46,8 @@ function EA(a){if(!a)return null;const c=EAC.get(a.id);if(c)return c;
  const e={T,efT,exc,cob,lidas,pp,cont,falta,lac,teo,sint:teo.filter(s=>s.mt==='sint').length,out:teo.filter(s=>s.mt==='out').length,
   ra:teo.filter(s=>s.ra).length,tc,st,leg,fix:fixS.length,fxc:!!fxc,fq,ss,velhas:velhas.length,cad:cadDe(a.gran),
   teoSt:tc?'tc':iniciou?'ta':'ni',fixSt:fxc?'fr':fixS.length?'fa':null,fixPend:!!tc&&!fxc&&cadOk&&!leg};
- const L=leiDe(a);e.lei=L?{c:L.c,p:!!L.p,tot:L.k.length,lidas:L.k.filter(k=>leiLidas().has(k)).length}:null;
+ const L=leiDe(a),cf=leiConf(a);/* cobertura só para correspondência confirmada; provisória fica como consulta */
+ e.lei=L?{c:L.c,p:!!L.p,sit:leiSit(a),tot:cf?L.k.length:0,lidas:cf?L.k.filter(k=>leiLidas().has(k)).length:0}:null;
  e.series=series(a,e);EAC.set(a.id,e);return e}
 /* revisões espaçadas por trecho (etapa 2.1, decisão 2).
    Cada sessão de teoria que acrescenta páginas novas (ou o 1º contato com um material sem páginas) cria um
