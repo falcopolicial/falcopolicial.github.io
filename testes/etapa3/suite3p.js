@@ -1,7 +1,7 @@
 // Etapa 3 (v2, ajustes da auditoria): testes do núcleo puro do motor (sem navegador, sem Firebase). Dados fictícios.
 // Sai com código 1 se qualquer verificação falhar. FALCO_FORCAR_FALHA=1 acrescenta uma falha proposital (teste da suíte).
 const fs=require('fs');const src=fs.readFileSync('/tmp/e21/p/motor3-puro.js','utf8');
-const K=new Function(src+';return{PAR3,planR,projR,ritmoR,domR,prevR,capR,add3,dif3,med3,seqBloco,fixEst3,leiEst3,ajusteCicloR,viabR}')();
+const K=new Function(src+';return{PAR3,planR,projR,ritmoR,domR,prevR,capR,add3,dif3,med3,seqBloco,fixEst3,leiEst3,ajusteCicloR,viabR,cicloAjR,dataOk3}')();
 const {PAR3:P,planR,projR,ritmoR,domR,prevR,capR,add3,dif3,seqBloco,fixEst3,leiEst3,ajusteCicloR,viabR}=K;
 const R=[];const ok=(n,c,det='')=>{R.push({n,ok:!!c,det:String(det).slice(0,300)});console.log((c?'OK   ':'FALHA')+' | '+n+(det?' | '+String(det).slice(0,220):''))};
 const only=process.argv[2];const run=(id,fn)=>{if(only&&!only.split(',').includes(id))return;try{fn()}catch(e){ok(id+' (erro no teste)',false,e.stack.split('\n').slice(0,2).join(' '))}};
@@ -42,10 +42,10 @@ run('T15',()=>{const d=domR([Q(15,6,'2027-01-04'),Q(15,7,'2027-01-06')],P,{tc:tr
  const d2=domR([Q(20,13,'2027-01-04'),Q(10,8,'2027-01-05')],P,{tc:true});ok('T15 70% com amostra: em desenvolvimento',d2.cls==='dev');
  const d3=domR([Q(30,10,'2027-01-04')],P,{tc:true});ok('T15 30 questões em um só dia: amostra insuficiente (precisa de 2 dias)',d3.cls==='insuf');});
 run('T16',()=>{const d=domR([Q(1,1,'2027-01-04')],P,{tc:true});ok('T16 1 questão certa (100%) não vira “bom desempenho”: amostra insuficiente, confiança baixa',d.cls==='insuf'&&d.p===100&&d.conf==='baixa'&&!d.consol,JSON.stringify(d));});
-run('T17',()=>{const d=domR([Q(20,18,'2027-01-04'),Q(15,13,'2027-01-05')],P,{tc:true});ok('T17 Bom desempenho sem contato posterior: retenção não verificada e não consolidado',d.cls==='bom'&&d.ret.st==='nao'&&!d.consol,JSON.stringify(d));
+run('T17',()=>{/* (final) escopo por questão: questões feitas com a teoria já concluída levam tcAt */const Q=(q,ac,data,fin='fix')=>({q,ac,data,fin,tcAt:true});const d=domR([Q(20,18,'2027-01-04'),Q(15,13,'2027-01-05')],P,{tc:true});ok('T17 Bom desempenho sem contato posterior: retenção não verificada e não consolidado',d.cls==='bom'&&d.ret.st==='nao'&&!d.consol,JSON.stringify(d));
  const d2=domR([Q(20,18,'2027-01-04'),Q(15,13,'2027-01-05'),Q(12,11,'2027-01-15','rev')],P,{tc:true});ok('T17 (v2) Teoria concluída e 12 questões de revisão 11 dias depois (92%): retenção confirmada e conteúdo consolidado',d2.ret.st==='ok'&&d2.consol,JSON.stringify(d2.ret));
  const d3=domR([Q(20,18,'2027-01-04'),Q(15,13,'2027-01-05'),Q(12,5,'2027-01-15','rev')],P,{tc:true});ok('T17 Retenção baixa (42%) depois de 11 dias: não consolidado, mesmo com bom desempenho inicial',d3.ret.st==='baixa'&&!d3.consol,JSON.stringify({cls:d3.cls,p:d3.p,ret:d3.ret}));
- const d4=domR([Q(20,18,'2027-01-04'),Q(15,13,'2027-01-05'),Q(12,11,'2027-01-15','rev')],P,{});ok('T17 (v2) Mesmos acertos sem saber quanto da teoria foi estudado: não consolidado',!d4.consol&&d4.esc==='desconhecido');});
+ const d4=domR([Q(20,18,'2027-01-04'),Q(15,13,'2027-01-05'),Q(12,11,'2027-01-15','rev')].map(({tcAt,...x})=>x),P,{});ok('T17 (v2) Mesmos acertos sem saber quanto da teoria foi estudado: não consolidado',!d4.consol&&d4.esc==='desconhecido');});
 run('T18',()=>{const v=prevR([Q(20,17,'2027-01-04','diag'),Q(15,13,'2027-01-05','diag')],P,null);ok('T18 Diagnóstico de 35 questões em 2 dias com 86% (sem teoria ainda): conhecimento prévio validado',v.st==='valid'&&v.p===86,JSON.stringify(v));
  const d=domR([Q(20,17,'2027-01-04','diag'),Q(15,13,'2027-01-05','diag')].filter(x=>['fix','rev','ref'].includes(x.fin)),P,{});ok('T18 O diagnóstico não entra no desempenho da aula (não é fixação)',d.cls==='sem');});
 run('T19',()=>{const v=prevR([Q(10,10,'2027-01-04','diag')],P,null);ok('T19 Diagnóstico com 10 questões (100%): insuficiente para validar conhecimento prévio',v.st==='insuf');
@@ -159,7 +159,10 @@ run('N10',()=>{const E=EM({aulas:[AU('a3',100,100,{cad:false})],pend:[{t:'fixp',
  ok('N10 Fixações antigas não são esquecidas: a mais antiga vem primeiro, como principal',S[0].aid==='velha'&&S[0].papel==='principal'&&i('media')>0&&i('media')<i('a3'),S.map(x=>x.t+':'+x.aid+':'+x.papel).join(' '));
  ok('N10 Sem parar o edital: a teoria continua no mesmo bloco (pendências antigas usam no máximo 50%)',S.some(x=>x.t==='pdf'&&x.cabe&&x.est>=60),S.map(x=>x.t+x.est).join(' '));
  const E2=EM({aulas:[AU('a3',100,100,{cad:false})],pend:[{t:'fixp',aid:'nova',est:20,desde:'2027-01-02'}]});const S2=seqBloco(E2,60,P,'2027-01-04').seq;
- ok('N10 Pendência recente não passa na frente da teoria',S2[0].t==='pdf',S2.map(x=>x.t+':'+x.aid).join(' '));});
+ /* (correções finais, mudança de expectativa documentada) antes: “pendência recente não passa na frente da teoria”. A auditoria
+    final pediu que a fixação não seja adiada: a fixação de uma aula já concluída vem antes de COMEÇAR a aula nova, limitada a
+    50% do bloco, e a teoria continua no mesmo bloco. Com aula em andamento, a continuidade da leitura segue primeiro (F23). */
+ ok('N10 (final) Pendência recente de aula concluída vem antes de começar a aula nova, sem parar o edital (a teoria ocupa o resto do bloco)',S2[0].t==='q'&&S2[0].aid==='nova'&&S2.some(x=>x.t==='pdf'&&x.cabe&&x.est>=30),S2.map(x=>x.t+':'+x.aid+':'+x.est).join(' '));});
 run('N11',()=>{const E=EM({aulas:[AU('a1',30,60,{cad:false,leiN:8,leiW:1600}),AU('a2',60,60,{cad:false})]});const S1=seqBloco(E,65,P,'2027-01-04').seq;
  ok('N11 Aula concluída sem tempo para a lei: a lei não some, fica pendente',!S1.some(x=>x.t==='lei'&&x.cabe)&&E.pend.some(x=>x.t==='leip'&&x.aid==='a1'),JSON.stringify(E.pend));
  const S2=seqBloco(E,120,P,'2027-01-11').seq;ok('N11 No bloco seguinte (7 dias depois), a lei pendente entra como principal antes da teoria',S2[0].t==='lei'&&S2[0].aid==='a1'&&S2[0].papel==='principal',S2.map(x=>x.t+':'+x.aid+':'+x.papel).join(' '));});
@@ -208,6 +211,99 @@ run('N12p',()=>{const mk=()=>EM({aulas:[AU('a1',30,60,{leiN:3,leiW:300}),AU('a2'
  ok('N12 Missão e projeção do mesmo bloco: mesma sequência executável',JSON.stringify(ms)===JSON.stringify(pj),JSON.stringify({ms,pj}));
  const S=seqBloco(mk(),120,P,'2027-01-04').seq;const tc=S.filter(x=>x.cabe).reduce((s,x)=>s+x.est,0);
  ok('N12 O que é executável cabe no tempo disponível; o que não cabe aparece como opcional',tc<=120&&S.filter(x=>!x.cabe).every(x=>x.papel==='opcional'),tc+' min; '+S.map(x=>x.t+':'+x.papel+':'+x.cabe).join(' '));});
+/* ---------------- correções finais (auditoria): testes metodológicos e operacionais ----------------
+   Cada teste mostra a condição inicial (no nome), o comportamento esperado e o resultado observado (detalhe). */
+const {cicloAjR,dataOk3}=K;
+run('F01',()=>{/* PDF longo: 300 p., 30 p/h (0,5 p/min), bloco de 120 min, aula com caderno */
+ const E=EM({rP:0.5,rQ:null,fixQ:null,aulas:[AU('a1',300,300)]});const L=[];
+ for(let k=0;k<6&&E.aulas.length;k++){L.push(seqBloco(E,120,P,add3('2027-01-04',k)).seq.filter(x=>x.cabe))}
+ const fx=L.map(S=>S.filter(x=>x.why==='fix-trecho').reduce((s,x)=>s+x.est,0)),rd=L.map(S=>S.filter(x=>x.t==='pdf').reduce((s,x)=>s+x.est,0));
+ ok('F01 PDF de 300 p. a 30 p/h em blocos de 120 min: todo bloco em que a aula não termina tem questões do trecho estudado (não vira só teoria)',L.slice(0,4).every(S=>S.some(x=>x.why==='fix-trecho'&&x.nq>0)),'fixação por bloco: '+fx.join(',')+' | leitura: '+rd.join(','));
+ ok('F01 A leitura continua sendo a maior parte do bloco (mín. 55%) e as questões ficam em até 30%',L.slice(0,4).every((S,i)=>rd[i]>=66&&fx[i]<=36),rd.join(',')+' / '+fx.join(','));
+ ok('F01 As questões são do trecho já estudado (marcadas como trecho, com número estimado pela referência inicial de 3 min/q, sem ritmo próprio)',L[0].filter(x=>x.why==='fix-trecho').every(x=>x.trecho&&x.nq===Math.round(x.est/3)),JSON.stringify(L[0]));});
+run('F02',()=>{/* (ajuste de redação do teste: a lei do trecho é proporcional ao trecho lido; com 30 min de lei para 300 p., o 1º bloco
+   (60 p.) daria 6 min, abaixo da atividade mínima de 10 min, e a lei entra a partir do 2º bloco) */
+ const E=EM({rP:0.5,aulas:[AU('a1',300,300,{leiN:12,leiW:3000})]});const L=[];for(let k=0;k<6&&E.aulas.length;k++)L.push(seqBloco(E,120,P,add3('2027-01-04',k)).seq.filter(x=>x.cabe));
+ const ant=L.slice(0,-1).flat().filter(x=>x.why==='lei-trecho'),pos=L[L.length-1].filter(x=>x.t==='lei'&&!x.trecho),tot=ant.concat(pos).reduce((s,x)=>s+x.est,0)+E.pend.filter(x=>x.t==='leip').reduce((s,x)=>s+x.est,0);
+ ok('F02 Aula com lei confirmada (12 dispositivos, ~30 min), aquisição parcial: a lei do trecho entra durante a leitura, antes de a aula terminar, como complementar e em até 15% do bloco',ant.length>=1&&ant.every(x=>x.papel==='complementar'&&x.est<=18),L.map((S,i)=>'bloco'+(i+1)+': '+S.map(x=>x.why+':'+x.est).join(' ')).join(' | '));
+ ok('F02 Lei feita no trecho + lei depois da conclusão = estimativa da aula (30 min), sem repetir nem perder',tot===30,'total '+tot);
+ const E2=EM({rP:0.5,aulas:[AU('a1',300,300)]});const S2=seqBloco(E2,120,P,'2027-01-04').seq;ok('F02 Sem lei confirmada na aula: nenhuma etapa de lei',!S2.some(x=>x.t==='lei'),S2.map(x=>x.why).join(' '));});
+run('F03',()=>{const E=EM({rP:0.5,aulas:[AU('a1',300,300)]});const S=seqBloco(E,20,P,'2027-01-04').seq;
+ ok('F03 Sessão curta (20 min): não força questões depois de cada pequena sessão, só leitura',S.length===1&&S[0].t==='pdf',S.map(x=>x.t+x.est).join(' '));
+ const E2=EM({rP:0.5,aulas:[AU('a1',300,300,{semFix:0})]});seqBloco(E2,60,P,'2027-01-04');const S2=seqBloco(E2,60,P,'2027-01-05').seq;
+ ok('F03 Fixação intermediária só depois de ~40 páginas sem fixação: 1º bloco de 60 min (30 p.) só lê; o 2º (60 p. acumuladas) já fixa',S2.some(x=>x.why==='fix-trecho'),S2.map(x=>x.why+':'+x.est).join(' '));});
+run('F04',()=>{const E=EM({rQ:2,fixQ:40,aulas:[AU('a1',300,300)]});let S=null;for(let k=0;k<3&&!S;k++)S=seqBloco(E,120,P,add3('2027-01-04',k)).seq.find(x=>x.why==='fix-trecho');
+ ok('F04 Número de questões pelo ritmo individual (2 min/q): questões do trecho = tempo de fixação / 2',S&&S.nq===Math.round(S.est/2),JSON.stringify(S));});
+const D=(d)=>'2027-'+d;const QT=(q,ac,data,fin)=>({q,ac,data,fin,tcAt:true});
+run('F05',()=>{const qs=[QT(100,100,D('01-10'),'fix'),QT(100,100,D('01-11'),'fix'),QT(100,100,D('01-25'),'rev'),QT(20,0,D('03-01'),'rev')];const d=domR(qs,P,{tc:true});
+ ok('F05 100/100, 100/100, 100/100 (revisão) e 0/20 (revisão em 01/03): queda recente detectada e o conteúdo deixa de estar consolidado',d.queda&&!d.consol&&d.conf!=='alta',JSON.stringify({p:d.p,rec:d.rec,ret:d.ret,queda:d.queda,consol:d.consol,conf:d.conf}));
+ ok('F05 O acumulado continua visível (94%) separado do recente (0%) e da retenção atual',d.p===94&&d.rec.pe===0&&d.ret.atual.pe===0,JSON.stringify({p:d.p,rec:d.rec,atual:d.ret.atual}));});
+run('F06',()=>{const qs=[QT(100,100,D('01-10'),'fix'),QT(100,100,D('01-11'),'fix'),QT(100,100,D('01-25'),'rev'),QT(1,0,D('03-01'),'rev')];const d=domR(qs,P,{tc:true});
+ ok('F06 Uma questão errada depois de histórico consistente: não derruba o domínio (sem queda, continua consolidado)',!d.queda&&d.consol,JSON.stringify({rec:d.rec,queda:d.queda,consol:d.consol}));
+ const qs2=[QT(100,100,D('01-10'),'fix'),QT(100,100,D('01-11'),'fix'),QT(100,100,D('01-25'),'rev'),QT(8,0,D('03-01'),'rev')];const d2=domR(qs2,P,{tc:true});
+ ok('F06 Poucas questões erradas (8, abaixo da amostra de 10): a janela recente inclui o histórico e não há queda conclusiva',!d2.queda,JSON.stringify(d2.rec));});
+run('F07',()=>{const qs=[QT(100,100,D('01-10'),'fix'),QT(100,100,D('01-11'),'fix'),QT(100,100,D('01-25'),'rev'),QT(20,0,D('03-01'),'rev'),QT(15,13,D('03-03'),'ref'),QT(10,9,D('03-05'),'ref')];const d=domR(qs,P,{tc:true});
+ ok('F07 Recuperação depois do reforço (13/15 e 9/10): a queda deixa de valer e a retenção atual volta a ser boa',!d.queda&&d.ret.st==='ok'&&d.consol,JSON.stringify({rec:d.rec,ret:d.ret,consol:d.consol}));});
+run('F08',()=>{const qs=[{q:20,ac:19,data:D('01-04'),fin:'fix',cob:0.9},{q:20,ac:19,data:D('01-05'),fin:'fix',cob:0.9},{q:15,ac:14,data:D('01-15'),fin:'rev',cob:0.9}];const d=domR(qs,P,{});
+ ok('F08 Questões com 90% da aula lida (consCob 0,9) e ótimo desempenho: escopo parcial, “bom no trecho”, nunca consolidado',d.esc==='parcial'&&d.bomTrecho&&!d.consol&&d.cobAval===0.9,JSON.stringify({esc:d.esc,cobAval:d.cobAval,consol:d.consol}));
+ const qs2=[{q:20,ac:19,data:D('01-04'),fin:'fix',cob:0.3},{q:20,ac:19,data:D('01-05'),fin:'fix',cob:0.3},QT(5,5,D('01-20'),'rev')];const d2=domR(qs2,P,{});
+ ok('F08 Questões de um trecho (30%) e depois a leitura avança: o trecho não consolida a aula inteira (5 questões integrais não bastam)',!d2.consol&&d2.int.cls==='insuf',JSON.stringify({int:d2.int,consol:d2.consol}));});
+run('F09',()=>{const r=QT(15,14,D('01-04'),'fix');const d=domR([r,{...r},{...r}],P,{tc:true});
+ ok('F09 O mesmo registro repetido 3 vezes no mesmo dia: conta uma vez (15 questões), marca 2 suspeitas e não vira amostra',d.q===15&&d.dup===2&&d.cls==='insuf',JSON.stringify({q:d.q,dup:d.dup,cls:d.cls}));
+ const d2=domR([QT(20,18,D('01-04'),'fix'),QT(20,18,D('01-05'),'fix'),QT(12,11,D('01-15'),'rev'),QT(12,11,D('01-15'),'rev')],P,{tc:true});
+ ok('F09 Retenção com registro suspeito de repetição: a cópia não soma e a confiança não chega a alta',d2.dup===1&&d2.ret.q===12&&d2.conf!=='alta',JSON.stringify({dup:d2.dup,ret:d2.ret,conf:d2.conf}));});
+run('F10',()=>{const d=domR([QT(20,16,D('01-04'),'fix'),QT(20,16,D('01-05'),'fix'),{q:30,ac:null,data:D('01-06'),fin:'fix',sa:1,tcAt:true}],P,{tc:true});
+ ok('F10 30 questões sem acertos informados: não contam como erradas (percentual 80% sobre 40), ficam registradas e sinalizadas',d.q===40&&d.p===80&&d.semAc===30,JSON.stringify({q:d.q,p:d.p,semAc:d.semAc}));});
+run('F11',()=>{const v=prevR([Q(20,18,D('01-04'),'diag'),Q(20,18,D('01-04'),'diag')],P,null,D('01-04'));
+ ok('F11 Diagnóstico sem horário no mesmo dia do 1º estudo da teoria: ordem incerta, não vale como conhecimento prévio',v&&v.st!=='valid'&&v.incerto===2,JSON.stringify(v));
+ const v2=prevR([Q(20,18,D('01-02'),'diag'),Q(20,18,D('01-03'),'diag')],P,null,D('01-04'));ok('F11 Diagnóstico sem horário em dias anteriores à teoria: ordem comprovada pela data, conhecimento prévio validado',v2.st==='valid',JSON.stringify(v2));});
+run('F12',()=>{const E=EM({aulas:[],pend:[{t:'fixp',aid:'z',est:40,desde:'2026-12-01'}]});const S=seqBloco(E,10,P,'2027-01-04').seq.filter(x=>x.cabe);
+ ok('F12 Teoria toda concluída, fixação antiga pendente (40 min) e só 10 min: a missão tem 10 min de questões executáveis',S.length===1&&S[0].t==='fixp'&&S[0].est===10&&S[0].parc,JSON.stringify(S));
+ ok('F12 O restante (30 min) continua pendente e rastreável',E.pend.length===1&&E.pend[0].est===30,JSON.stringify(E.pend));});
+run('F13',()=>{const E=EM({aulas:[],pend:[{t:'fixp',aid:'z',est:30,desde:'2027-01-03'},{t:'leip',aid:'z',est:12,desde:'2027-01-03'}]});const S=seqBloco(E,60,P,'2027-01-04').seq.filter(x=>x.cabe);
+ ok('F13 Matéria com teoria concluída e pendências recentes (fixação e lei): o bloco executa as duas',S.some(x=>x.t==='fixp')&&S.some(x=>x.t==='lei')&&E.pend.length===0,S.map(x=>x.t+':'+x.est).join(' '));
+ const E2=EM({aulas:[],pend:[{t:'leip',aid:'z',est:40,desde:'2027-01-03'}]});seqBloco(E2,15,P,'2027-01-04');ok('F13 Lei parcialmente executada (15 de 40 min): o restante (25 min) fica pendente',E2.pend[0]&&E2.pend[0].est===25,JSON.stringify(E2.pend));});
+run('F14',()=>{const E=EM({prot:true,aulas:[AU('a1',60,60)],pend:[{t:'rev',aid:'r1',est:15}]});const S=seqBloco(E,10,P,'2027-01-04').seq;
+ ok('F14 Bloco protegido de 10 min (revisões pendentes no dia): o tempo é de aquisição; a revisão aparece só como opcional',S.find(x=>x.cabe).t==='pdf'&&S.find(x=>x.t==='rev').papel==='opcional',S.map(x=>x.t+':'+x.papel).join(' '));
+ const r=planR(base({cap:[30,30,30,30,30,30,30],rev:dt=>dt==='2027-01-04'?60:0,revAtras:()=>true}),P,mkid());const d0=r.itens['2027-01-04'];
+ ok('F14 No plano, o tempo de avanço reservado num dia com revisões é marcado como protegido',d0.filter(x=>x.t==='bl').every(x=>x.prot),JSON.stringify(d0));
+ const pj=projR([{id:'b',m:'M',min:10,prot:1}],{M:EM({aulas:[AU('a1',60,60)],pend:[{t:'rev',aid:'r1',est:15}]})},P,'2027-01-04').b;
+ ok('F14 Projeção do bloco protegido = missão (só teoria)',pj.length===1&&pj[0].t==='teo',JSON.stringify(pj));});
+run('F15',()=>{const r=planR(base({cap:[0,0,0,0,0,0,0],rev:()=>30,revAtras:()=>true,ev:{5:[{t:'red',min:60}]}}),P,mkid());
+ ok('F15 Disponibilidade zero: nenhum item planejado; revisões e redação vão para o déficit',Object.values(r.itens).every(L=>!L.length)&&r.def.length>0,JSON.stringify(r.def));
+ const r2=planR(base({semRest:0}),P,mkid());ok('F15 Saldo semanal zero: nada planejado',Object.values(r2.itens).every(L=>!L.length));
+ const S=seqBloco(EM({aulas:[AU('a1',60,60)]}),0,P,'2027-01-04').seq;ok('F15 Bloco de 0 min: nenhuma etapa executável',!S.some(x=>x.cabe));});
+run('F16',()=>{const r=planR(base({cap:[180,180,180,180,180,300,0],semRest:240,ev:{5:[{t:'sim',min:270}],3:[{t:'red',min:60}]}}),P,mkid());const tot=Object.values(r.itens).reduce((s,L)=>s+soma(L),0);
+ ok('F16 Eventos (simulado 4h30, redação 1h) com saldo semanal de 4 h: o total não passa de 4 h e o que não cabe fica no déficit',tot<=240&&r.def.some(x=>x.t==='sim'),tot+' | '+JSON.stringify(r.def));});
+run('F17',()=>{const r=planR(base({ciclo:[],rev:dt=>dt==='2027-01-04'?40:0,revAtras:()=>true,ev:{5:[{t:'red',min:60}]}}),P,mkid());const L=Object.values(r.itens).flat();
+ ok('F17 Ciclo vazio com revisões e redação: revisões e evento continuam planejados',L.some(x=>x.t==='rev')&&L.some(x=>x.t==='red')&&!L.some(x=>x.t==='bl'),L.map(x=>x.t+x.min).join(' '));});
+run('F18',()=>{const c=[{m:'A',h:1.7},{m:'B',h:1.3},{m:'C',h:2.15},{m:'D',h:0.85}];const T=c.reduce((s,x)=>s+Math.round(x.h*60),0);
+ const r=cicloAjR(c,{A:1.25,C:0.75,D:1.1});const T2=r.reduce((s,x)=>s+Math.round(x.h*60),0);
+ ok('F18 Ajuste do ciclo com arredondamentos: o total de minutos do ciclo é preservado exatamente',T2===T&&r.every(x=>Number.isInteger(Math.round(x.h*60*1e6)/1e6)),T+' → '+T2+' | '+r.map(x=>x.m+':'+Math.round(x.h*60)).join(' '));});
+run('F19',()=>{const t=['2027-02-30','2027-02-29','2028-02-29','2027-04-31','2027-13-01','2027-1-5','2027-12-31'].map(d=>d+':'+dataOk3(d));
+ ok('F19 Datas inexistentes são rejeitadas (30/02, 29/02/2027, 31/04, mês 13, formato errado); datas reais aceitas',t.join()==='2027-02-30:false,2027-02-29:false,2028-02-29:true,2027-04-31:false,2027-13-01:false,2027-1-5:false,2027-12-31:true',t.join(' '));
+ const d=domR([{q:10,ac:5,data:'2027-02-30',fin:'fix'},{q:'dez',ac:5,data:'2027-02-01',fin:'fix'},{q:NaN,ac:1,data:'2027-02-01',fin:'fix'}],P,{});ok('F19 Questões com data inexistente ou número inválido não entram e são contadas como inválidas',d.q===0&&d.inv===3,JSON.stringify({q:d.q,inv:d.inv}));});
+run('F20',()=>{const mk=()=>EM({prot:true,aulas:[AU('a1',300,300,{leiN:6,leiW:1500})],pend:[{t:'rev',aid:'a0',est:15}]});const E=mk();
+ const ms=seqBloco(E,120,P,'2027-01-04').seq.filter(x=>x.cabe&&!x.fora).map(x=>(x.t==='pdf'?'teo':x.t==='q'?'fix':x.t)+':'+Math.round(x.est));
+ const pj=projR([{id:'b',m:'M',min:120,prot:1}],{M:mk()},P,'2027-01-04').b.map(x=>x.t+':'+x.min);
+ ok('F20 Missão e projeção com bloco protegido e fixação/lei do trecho: mesma sequência e mesmos tempos',JSON.stringify(ms)===JSON.stringify(pj),JSON.stringify({ms,pj}));});
+run('F21',()=>{const E=EM({rQ:null,fixQ:null,aulas:[AU('a1',4,300)]});const S=seqBloco(E,17,P,'2027-01-04').seq.filter(x=>x.cabe);
+ ok('F21 (achado da validação integrada) Item de 17 min, faltam 4 p. (8 min): a sobra de 9 min vira fixação da aula, o resto da fixação fica pendente',S.length===2&&S[1].t==='q'&&S[1].est===9&&E.pend.some(x=>x.t==='fixp'),S.map(x=>x.t+':'+x.est).join(' ')+' | pendente '+JSON.stringify(E.pend));});
+run('F22',()=>{/* aluno novo: sem ritmo de leitura observado */
+ const E=EM({rP:null,rQ:null,fixQ:null,aulas:[AU('a1',250,300,{semFix:50,leiN:28,leiW:6000})]});const S=seqBloco(E,120,P,'2027-01-04').seq.filter(x=>x.cabe);
+ ok('F22 Sem ritmo de leitura ainda (aluno novo), 50 p. já registradas sem fixação: o bloco não vira só teoria; há questões do trecho lido e lei proporcional ao que foi lido',S[0].t==='pdf'&&S[0].pg===null&&S.some(x=>x.why==='fix-trecho')&&S.some(x=>x.why==='lei-trecho'),S.map(x=>x.why+':'+x.est+(x.pg===null?'(páginas não estimadas)':'')).join(' '));
+ const E2=EM({rP:null,aulas:[AU('a1',290,300,{semFix:10})]});const S2=seqBloco(E2,120,P,'2027-01-04').seq;ok('F22 Sem ritmo e com só 10 p. lidas: o bloco é de leitura (nada inventado sobre páginas)',S2.length===1&&S2[0].t==='pdf'&&S2[0].pg===null,S2.map(x=>x.t+':'+x.est).join(' '));});
+run('F23',()=>{/* (achado da validação integrada) a aula terminou no bloco anterior e a fixação/lei ficaram pendentes */
+ const E=EM({rP:null,aulas:[AU('a2',80,80)],pend:[{t:'fixp',aid:'a1',fin:'fix',est:30,desde:'2027-01-04'},{t:'leip',aid:'a1',est:20,desde:'2027-01-04'}]});const S=seqBloco(E,90,P,'2027-01-05').seq.filter(x=>x.cabe);
+ ok('F23 Aula concluída ontem com fixação (30 min) e lei (20 min) pendentes: o bloco de hoje faz a fixação e a lei (até 50% do bloco: 30 + 15 min) ANTES de começar a aula nova; os 5 min de lei que sobram continuam pendentes',S[0].t==='q'&&S[0].aid==='a1'&&S[0].est===30&&S[1].t==='lei'&&S[1].est===15&&S[2].t==='pdf'&&S[2].aid==='a2'&&S[2].est===45&&E.pend.some(x=>x.t==='leip'&&x.est===5),S.map(x=>x.t+':'+x.aid+':'+x.est).join(' '));
+ const E2=EM({rP:null,aulas:[AU('a2',40,80)],pend:[{t:'fixp',aid:'a1',fin:'fix',est:30,desde:'2027-01-04'}]});const S2=seqBloco(E2,60,P,'2027-01-05').seq.filter(x=>x.cabe);
+ ok('F23 Se a aula seguinte já está em andamento, a continuidade da leitura vem primeiro (a pendência recente usa a sobra ou espera)',S2[0].t==='pdf',S2.map(x=>x.t+':'+x.aid+':'+x.est).join(' '));});
+run('F23b',()=>{const E=EM({rP:null,aulas:[AU('a2',80,80)],pend:[{t:'rev',aid:'r',est:24},{t:'fixp',aid:'a1',fin:'fix',est:60,desde:'2027-01-04'}]});const S=seqBloco(E,60,P,'2027-01-05').seq.filter(x=>x.cabe);
+ ok('F23 Com revisão no mesmo bloco (60 min: 24 de revisão), a fixação da aula concluída usa até metade do que resta e a aula nova ainda começa',S.some(x=>x.t==='pdf'&&x.est>=15)&&S.some(x=>x.why==='pos-aula'),S.map(x=>x.t+':'+x.est).join(' '));});
+run('F24',()=>{const mk=()=>EM({aulas:[AU('a1',250,300)],pend:[{t:'ref',aid:'a1',fin:'ref',nivel:'conf',est:30,desde:null}]});const S=seqBloco(mk(),120,P,'2027-01-04').seq.filter(x=>x.cabe);
+ ok('F24 Dificuldade confirmada na aula em andamento (PDF longo): o reforço tem parte garantida do bloco (até 25%) e a leitura continua',S.some(x=>x.t==='ref'&&x.est===30&&x.papel==='principal')&&S.some(x=>x.t==='pdf'&&x.est>=60),S.map(x=>x.t+':'+x.est+':'+x.papel).join(' '));
+ const S2=seqBloco(mk(),20,P,'2027-01-04').seq.filter(x=>x.cabe);ok('F24 Sessão curta (20 min): não força o reforço, só leitura',!S2.some(x=>x.t==='ref'),S2.map(x=>x.t+':'+x.est).join(' '));
+ const E3=EM({aulas:[AU('a1',250,300)],pend:[{t:'ref',aid:'a1',fin:'ref',nivel:'prelim',est:30,desde:null}]});const S3=seqBloco(E3,120,P,'2027-01-04').seq;ok('F24 Sinal preliminar (amostra pequena): reforço só como opcional',S3.filter(x=>x.t==='ref').every(x=>x.papel==='opcional'),S3.map(x=>x.t+':'+x.papel).join(' '));});
 run('N24',()=>{if(process.env.FALCO_FORCAR_FALHA)ok('N24 Falha proposital para testar o código de saída',false);else ok('N24 A suíte sai com código 1 quando há falha (conferido por codigo-saida.sh)',true)});
 
 const f=R.filter(x=>!x.ok).length;console.log(`\nTOTAL ${R.length} verificações · ${R.length-f} OK · ${f} falhas`);if(!process.env.FALCO_FORCAR_FALHA&&!only)fs.writeFileSync('/tmp/e21/suite3p.result.json',JSON.stringify(R,null,1));process.exitCode=f?1:0;

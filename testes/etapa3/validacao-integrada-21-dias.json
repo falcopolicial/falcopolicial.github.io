@@ -1,0 +1,425 @@
+{
+ "tempo": {
+  "planejado": 2564,
+  "missao": 1022,
+  "revisao": 312,
+  "extra": 55,
+  "eventos": 1170,
+  "taf": 180
+ },
+ "porTipo": {
+  "estudo": 974,
+  "questoes:fix": 175,
+  "revisao:rev": 409,
+  "reforco:ref": 30
+ },
+ "revisoes": {
+  "concluida": 44,
+  "futura": 28,
+  "vencida": 0,
+  "suspensa": 0,
+  "cancelada": 0,
+  "sumiu": 0
+ },
+ "etapas": [
+  "pdf:pdf",
+  "rev:rev",
+  "pos-aula:q",
+  "ref:ref"
+ ],
+ "dias": [
+  {
+   "dt": "2027-01-04",
+   "itens": [
+    "taf:20s",
+    "rev:30",
+    "bl:Militar:90p"
+   ],
+   "saldo": [
+    "revisão:90/90",
+    "etapa Comece esta aula: é a próxima do edital nesta matéria.:0/0"
+   ],
+   "et": [
+    "pdf:pdf:90"
+   ]
+  },
+  {
+   "dt": "2027-01-05",
+   "itens": [
+    "bl:Militar:30",
+    "bl:Militar:90"
+   ],
+   "et": [
+    "rev:rev:23",
+    "sem etapa executável no resto do item (7 min)",
+    "pdf:pdf:46",
+    "pdf:pdf:51"
+   ],
+   "saldo": [
+    "etapa Revise antes de avançar: há revisão vencida desta matéria.:97/97",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:51/51",
+    "etapa Comece esta aula: é a próxima do edital nesta matéria.:0/0"
+   ],
+   "parou": 1
+  },
+  {
+   "dt": "2027-01-06",
+   "itens": [
+    "taf:20s",
+    "red:60",
+    "bl:Militar:23p",
+    "bl:Militar:37"
+   ],
+   "saldo": [
+    "red:60/120",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:37/97",
+    "etapa Comece esta aula: é a próxima do edital nesta matéria.:0/60"
+   ],
+   "et": [
+    "pdf:pdf:23",
+    "pdf:pdf:37"
+   ]
+  },
+  {
+   "dt": "2027-01-07",
+   "itens": [
+    "bl:Militar:83",
+    "bl:Portuguesa:37"
+   ],
+   "et": [
+    "rev:rev:10",
+    "pdf:pdf:66",
+    "pos-aula:q:6",
+    "pdf:pdf:23"
+   ],
+   "saldo": [
+    "etapa Revise antes de avançar: há revisão vencida desta matéria.:110/110",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:44/44",
+    "etapa Aula concluída: fixe com questões.:38/38",
+    "etapa Comece esta aula: é a próxima do edital nesta matéria.:15/15"
+   ]
+  },
+  {
+   "dt": "2027-01-08",
+   "itens": [
+    "taf:20s",
+    "rev:45",
+    "bl:Portuguesa:75p"
+   ],
+   "saldo": [
+    "revisão:108/108",
+    "revisão:90/90",
+    "revisão:80/80",
+    "revisão:75/75",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/0"
+   ],
+   "et": [
+    "pdf:pdf:75"
+   ]
+  },
+  {
+   "dt": "2027-01-09",
+   "itens": [
+    "sim:270",
+    "bl:Portuguesa:22p"
+   ],
+   "saldo": [
+    "sim:22/300",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/278"
+   ],
+   "et": [
+    "pdf:pdf:22"
+   ]
+  },
+  {
+   "dt": "2027-01-10",
+   "itens": [
+    "red:60",
+    "bl:Constitucional:60"
+   ],
+   "saldo": [
+    "red:60/120",
+    "etapa Dificuldade confirmada: 38% em 50 questões. Reforce este assunto.:45/105",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/60"
+   ],
+   "et": [
+    "ref:ref:15",
+    "pdf:pdf:45"
+   ]
+  },
+  {
+   "dt": "2027-01-11",
+   "itens": [
+    "taf:20s",
+    "rev:45",
+    "bl:Constitucional:75p"
+   ],
+   "saldo": [
+    "revisão:96/96",
+    "revisão:86/86",
+    "revisão:75/75",
+    "etapa Dificuldade confirmada: 37% em 59 questões. Reforce este assunto.:64/64",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:50/50",
+    "etapa Aula concluída: fixe com questões.:31/31"
+   ],
+   "et": [
+    "ref:ref:11",
+    "pdf:pdf:14",
+    "pos-aula:q:19"
+   ]
+  },
+  {
+   "dt": "2027-01-12",
+   "itens": [
+    "rev:45",
+    "bl:Constitucional:75p"
+   ],
+   "saldo": [
+    "revisão:86/86",
+    "revisão:76/76",
+    "etapa Dificuldade confirmada: 36% em 73 questões. Reforce este assunto.:61/61",
+    "etapa Comece esta aula: é a próxima do edital nesta matéria.:18/18"
+   ],
+   "et": [
+    "ref:ref:15",
+    "pdf:pdf:43"
+   ]
+  },
+  {
+   "dt": "2027-01-13",
+   "itens": [
+    "taf:20s",
+    "red:60",
+    "rev:20",
+    "bl:Constitucional:40p"
+   ],
+   "saldo": [
+    "revisão:102/102",
+    "red:42/102",
+    "etapa Revisão vencida desta matéria: faz parte do tempo de revisão do dia.:31/91",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:15/75",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:15/64"
+   ],
+   "et": [
+    "rev:rev:11",
+    "pdf:pdf:16",
+    "pdf:pdf:11"
+   ]
+  },
+  {
+   "dt": "2027-01-14",
+   "itens": [
+    "rev:20",
+    "bl:Constitucional:32p"
+   ],
+   "saldo": [
+    "revisão:40/40",
+    "etapa Revisão vencida desta matéria: faz parte do tempo de revisão do dia.:30/30",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:15/15",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/0"
+   ],
+   "et": [
+    "rev:rev:10",
+    "pdf:pdf:15",
+    "pdf:pdf:15"
+   ]
+  },
+  {
+   "dt": "2027-01-15",
+   "itens": [
+    "taf:20s",
+    "rev:20",
+    "bl:Constitucional:10p",
+    "bl:Penal:30p"
+   ],
+   "saldo": [
+    "revisão:40/40",
+    "etapa Revisão vencida desta matéria: faz parte do tempo de revisão do dia.:30/30",
+    "etapa Comece esta aula: é a próxima do edital nesta matéria.:0/0"
+   ],
+   "et": [
+    "rev:rev:10",
+    "pdf:pdf:30"
+   ]
+  },
+  {
+   "dt": "2027-01-16",
+   "itens": [
+    "sim:270",
+    "rev:10",
+    "bl:Penal:20p"
+   ],
+   "saldo": [
+    "revisão:290/290",
+    "sim:20/290",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/270"
+   ],
+   "et": [
+    "pdf:pdf:20"
+   ]
+  },
+  {
+   "dt": "2027-01-17",
+   "itens": [
+    "red:60"
+   ],
+   "saldo": [
+    "red:0/120"
+   ]
+  },
+  {
+   "dt": "2027-01-18",
+   "itens": [
+    "taf:20s",
+    "rev:20",
+    "bl:Penal:40p"
+   ],
+   "saldo": [
+    "revisão:47/47",
+    "revisão:40/40",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/0"
+   ],
+   "et": [
+    "pdf:pdf:40"
+   ]
+  },
+  {
+   "dt": "2027-01-19",
+   "itens": [
+    "rev:20",
+    "bl:Penal:40p"
+   ],
+   "saldo": [
+    "revisão:40/40",
+    "etapa Revisão vencida desta matéria: faz parte do tempo de revisão do dia.:30/30",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:10/10",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/0"
+   ],
+   "et": [
+    "rev:rev:10",
+    "pdf:pdf:20",
+    "pdf:pdf:10"
+   ]
+  },
+  {
+   "dt": "2027-01-20",
+   "itens": [
+    "taf:20s",
+    "red:60"
+   ],
+   "saldo": [
+    "red:0/60"
+   ]
+  },
+  {
+   "dt": "2027-01-21",
+   "itens": [
+    "rev:20",
+    "bl:Penal:40p"
+   ],
+   "saldo": [
+    "revisão:40/40",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/0"
+   ],
+   "et": [
+    "pdf:pdf:40"
+   ]
+  },
+  {
+   "dt": "2027-01-22",
+   "itens": [
+    "taf:20s",
+    "bl:Penal:10p",
+    "bl:Portuguesa:50"
+   ],
+   "et": [
+    "pdf:pdf:10",
+    "pdf:pdf:50"
+   ],
+   "saldo": [
+    "etapa Continue esta aula: a teoria ainda está em andamento.:50/50",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/0"
+   ]
+  },
+  {
+   "dt": "2027-01-23",
+   "itens": [
+    "sim:270",
+    "bl:Portuguesa:30"
+   ],
+   "saldo": [
+    "sim:30/300",
+    "etapa Revise antes de avançar: há revisão vencida desta matéria.:17/287",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:0/270"
+   ],
+   "et": [
+    "rev:rev:13",
+    "pdf:pdf:17"
+   ]
+  },
+  {
+   "dt": "2027-01-24",
+   "itens": [
+    "red:60",
+    "rev:20",
+    "bl:Portuguesa:40p"
+   ],
+   "saldo": [
+    "revisão:100/100",
+    "red:40/100",
+    "etapa Revisão vencida desta matéria: faz parte do tempo de revisão do dia.:30/90",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:10/70",
+    "etapa Continue esta aula: a teoria ainda está em andamento.:10/60"
+   ],
+   "et": [
+    "rev:rev:10",
+    "pdf:pdf:20",
+    "pdf:pdf:10"
+   ]
+  }
+ ],
+ "ok": [
+  "V00 Histórico de Constitucional com 38% em 40 questões na aula ATUAL (teoria em andamento): dificuldade reconhecida e reforço da aula atual oferecido | Desempenho crítico · 37,5% em 40 questões, 2 dias (acumulado) · avalia só o trecho estudado (até 51% da teoria quando as questões foram feitas) · Retenção ainda | missão: Revisão vencida desta matéria: faz parte / Dificuldade confirmada: 38% em 40 questõ / Continue esta aula: a teoria ainda está  / Questões do trecho estudado (fixação), s",
+  "V-taf 2027-01-04 TAF pelo cartão do plano: item concluído",
+  "V-taf 2027-01-04 TAF independente registrado: o saldo de estudo do dia não muda | 90 → 90",
+  "V-taf 2027-01-06 TAF pelo cartão do plano: item concluído",
+  "V-taf 2027-01-06 TAF independente registrado: o saldo de estudo do dia não muda | 120 → 120",
+  "V-red 2027-01-06 Redação pelo cartão do plano: item concluído",
+  "V-taf 2027-01-08 TAF pelo cartão do plano: item concluído",
+  "V-taf 2027-01-08 TAF independente registrado: o saldo de estudo do dia não muda | 75 → 75",
+  "V04 Estudo extra lançado pela tela (Administrativo, 16 p., 40 min): gravado no banco | {\"id\":\"mympg6srwqgmg\",\"pg\":[1,16],\"min\":40,\"item\":null}",
+  "V04 Depois do extra, o saldo do dia é recalculado e não passa do que resta do dia | saldo 0 → 0; disponível 120, realizado com extra 160",
+  "V-sim 2027-01-09 Simulado pelo cartão do plano: item concluído",
+  "V05 Correção pela tela (40 → 55 min): o banco mostra 55 min e a marca de edição | {\"min\":55,\"ed\":true}",
+  "V-red 2027-01-10 Redação pelo cartão do plano: item concluído",
+  "V-taf 2027-01-11 TAF pelo cartão do plano: item concluído",
+  "V-taf 2027-01-11 TAF independente registrado: o saldo de estudo do dia não muda | 75 → 75",
+  "V-taf 2027-01-13 TAF pelo cartão do plano: item concluído",
+  "V-taf 2027-01-13 TAF independente registrado: o saldo de estudo do dia não muda | 102 → 102",
+  "V-red 2027-01-13 Redação pelo cartão do plano: item concluído",
+  "V07 Exclusão pela tela: a sessão sai do banco | smyqzrlhknx7see0 · janela mostrou: Apagar sessão11/01/2027 · Direito Constitucional · Conceito e Sentidos de ConstituiçãoO que muda:Saem 0h11 e 4 questões (1 acertos) das horas, do acerto e da sequência.Revisões já feitas continuam no histórico.O bloco do plano ligado a ela volta a ficar pendente.ApagarCancelar",
+  "V07 Depois da exclusão, o desempenho da aula é recalculado sem a sessão | Desempenho crítico · 35,9% em 78 questões, 6 dias (acumulado) · Retenção baixa em contato  → Desempenho crítico · 36,5% em 74 questões, 6 dias (acumulado) · Retenção baixa em contato ",
+  "V10 Mudança de disponibilidade no meio da semana: o plano passa a usar 1 h nos dias úteis | 60,60,60,60,60,300,120",
+  "V-taf 2027-01-15 TAF pelo cartão do plano: item concluído",
+  "V-taf 2027-01-15 TAF independente registrado: o saldo de estudo do dia não muda | 40 → 40",
+  "V-sim 2027-01-16 Simulado pelo cartão do plano: item concluído",
+  "V12 Registro retroativo (ontem, 12 questões sem acertos informados): gravado com a data de ontem e marcado “acertos não informados” | {\"data\":\"2027-01-15\",\"q\":12,\"ac\":0,\"sa\":1}",
+  "V12 Depois do registro retroativo o saldo de hoje continua dentro do disponível | 0 ≤ 270",
+  "V-red 2027-01-17 Redação pelo cartão do plano: item concluído",
+  "V-taf 2027-01-18 TAF pelo cartão do plano: item concluído",
+  "V-taf 2027-01-18 TAF independente registrado: o saldo de estudo do dia não muda | 40 → 40",
+  "V-taf 2027-01-20 TAF pelo cartão do plano: item concluído",
+  "V-taf 2027-01-20 TAF independente registrado: o saldo de estudo do dia não muda | 60 → 60",
+  "V-red 2027-01-20 Redação pelo cartão do plano: item concluído",
+  "V-taf 2027-01-22 TAF pelo cartão do plano: item concluído",
+  "V-taf 2027-01-22 TAF independente registrado: o saldo de estudo do dia não muda | 60 → 60",
+  "V-sim 2027-01-23 Simulado pelo cartão do plano: item concluído",
+  "V-red 2027-01-24 Redação pelo cartão do plano: item concluído",
+  "V-rev Revisões rastreadas por identificador desde a geração: todas continuam localizáveis (concluída, futura, vencida ou suspensa) | {\"concluida\":44,\"futura\":28,\"vencida\":0,\"suspensa\":0,\"cancelada\":0,\"sumiu\":0}",
+  "V-et Houve reforço oferecido e executado para matéria com dificuldade | pdf:pdf,rev:rev,pos-aula:q,ref:ref"
+ ],
+ "falhas": [
+  "V-et A missão exercitou fixação intermediária do trecho | pdf:pdf,rev:rev,pos-aula:q,ref:ref",
+  "V-et A missão exercitou lei (no trecho ou depois da aula) | pdf:pdf,rev:rev,pos-aula:q,ref:ref"
+ ]
+}

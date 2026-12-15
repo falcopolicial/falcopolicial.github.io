@@ -108,13 +108,14 @@ await run('G3',async()=>{const p=await fresh(b);const a1=await idDe(LP1);const d
  ok('T16 1 questão certa: “Amostra insuficiente”, nunca “bom desempenho”',d.cls==='insuf'&&/Amostra insuficiente/.test(tx)&&!/Bom desempenho/.test(tx),tx);
  /* T14 fixação pendente */
  await teo(DC,dc[0].id,dc[0].nome,addD(-5),[1,dc[0].pg||59],60,{tc:true});await sleep(2500);const e0=await EA(p,dc[0].id);const rc=await F(p,m=>window.__F.recom(m),DC);
- ok('T14 Aula concluída sem questões: fixação pendente, sugerida no bloco da matéria',e0.fixPend&&rc.some(x=>x.t==='fixp'&&x.aid===dc[0].id),JSON.stringify({fixPend:e0.fixPend,rc:rc.map(x=>x.t)}));
+ /* (correções finais) a fixação da aula concluída agora vem antes da aula nova e aparece como etapa de questões (t 'q', “Aula concluída: fixe com questões”) ou como pendência (t 'fixp'): mesma intenção */
+ ok('T14 Aula concluída sem questões: fixação pendente, sugerida no bloco da matéria',e0.fixPend&&rc.some(x=>(x.t==='fixp'||x.t==='q')&&x.aid===dc[0].id),JSON.stringify({fixPend:e0.fixPend,rc:rc.map(x=>x.t)}));
  /* T18 conhecimento prévio validado */
  await qst(DC,dc[1].id,dc[1].nome,addD(-3),20,17,'diag');await qst(DC,dc[1].id,dc[1].nome,addD(-2),15,13,'diag');await sleep(2500);
  const pv=await F(p,id=>window.__F.prev(id),dc[1].id);const rc2=await F(p,m=>window.__F.recom(m),DC);const ed=await EA(p,dc[1].id);const rv=await F(p,id=>window.__F.revs(id),dc[1].id);const dd=await F(p,id=>window.__F.dom(id),dc[1].id);
  const pdf=rc2.find(x=>x.t==='pdf');
  ok('T18 Diagnóstico de 35 questões, 2 dias, 86%: conhecimento prévio validado',pv&&pv.st==='valid'&&pv.p===86,JSON.stringify(pv));
- ok('T18 A teoria continua obrigatória: a missão mantém o PDF e sugere leitura objetiva e recuperação ativa',pdf&&pdf.aid===dc[1].id&&/leitura objetiva/.test(pdf.why),pdf&&pdf.why);
+ ok('T18 A teoria continua obrigatória: a missão mantém o PDF e sugere leitura objetiva e recuperação ativa',pdf&&pdf.aid===dc[1].id&&/leitura objetiva/.test(pdf.why),JSON.stringify(rc2));
  ok('T18 O diagnóstico não conclui a teoria, não conta página, não cria revisão e não entra no desempenho',ed.lidas===0&&ed.st!=='tc'&&rv.length===0&&dd.cls==='sem',JSON.stringify({lidas:ed.lidas,st:ed.st,revs:rv.length,dom:dd.cls}));
  /* T19 diagnóstico insuficiente */
  const dpm=await aulasDe('Direito Penal Militar');await qst('Direito Penal Militar',dpm[0].id,dpm[0].nome,addD(-1),10,10,'diag');await sleep(2000);

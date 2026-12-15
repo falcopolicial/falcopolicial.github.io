@@ -95,4 +95,42 @@ func('painel3',"""function painel3(){if(!ciclo().length)return'';const P=P3(),sc
  if(v)L.push(v.sem?`Prova em ${v.dias} dias: ainda sem ritmo suficiente para estimar a cobertura da teoria.`:`Prova em ${v.dias} dias · estimativa parcial, só da teoria: faltam ~${v.pg} p., entre ${hfmt(v.lo)} e ${hfmt(v.hi)} de leitura, para ~${hfmt(v.disp)} que costumam ir para a teoria. ${v.cabe==='sim'?'Tende a caber.':v.cabe==='nao'?'Tende a não caber.':'Incerto.'} Não inclui questões, revisões, lei, simulados, redação e TAF.`);
  return`<details class="card c12"><summary class="sm"><b>Como a FALCO está decidindo</b> <span class="mut">(critérios internos)</span></summary><ul class="steps sm" style="margin-top:8px">${L.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
 """,'function msEncerra(')
+
+# 8. correções finais da auditoria
+# 8a. reforço (fila) com a interpretação única das evidências
+func('qRef',"function qRef(a){return qRef3(a)}\n",'function fila(')
+# 8b. questões sem acertos informados: guarda o registro, marca sa:1 (não vira erro)
+rep("q=num('g-q')||0;ac=num('g-ac')||0;if(!q){","q=num('g-q')||0;ac=num('g-ac')||0;var saM=num('g-ac')==null;if(!q){")
+rep("const s0={id:sid,v:2,data:d,ts:Date.now(),tipo,m:a.m,assunto:a.nome,aid:a.id,material:mat,min,q,ac,item:null,fx:{},ms:M.id,...(ld?{ld}:{})};",
+    "const s0={id:sid,v:2,data:d,ts:Date.now(),tipo,m:a.m,assunto:a.nome,aid:a.id,material:mat,min,q,ac,item:null,fx:{},ms:M.id,...(ld?{ld}:{}),...(q&&typeof saM!=='undefined'&&saM?{sa:1}:{})};")
+rep("const ld=tipo==='lei'?ldSel():[];const s=v3({id:sid,v:2,data:d,ts:prev?.ts||Date.now(),tipo,m,assunto:a?.nome||'',aid:a?.id||null,material:mat,min,q,ac,item:it?.id||null,fx,...(ld.length?{ld}:{})},c);",
+    "const ld=tipo==='lei'?ldSel():[];const s=v3({id:sid,v:2,data:d,ts:prev?.ts||Date.now(),tipo,m,assunto:a?.nome||'',aid:a?.id||null,material:mat,min,q,ac,item:it?.id||null,fx,...(ld.length?{ld}:{}),...(q&&num('r-ac')==null?{sa:1}:{})},c);")
+rep("let s={...s0,v:2,aid:a?.id||s0.aid||null,data:d,min,q,ac,material:mat,ed:Date.now()};",
+    "let s={...s0,v:2,aid:a?.id||s0.aid||null,data:d,min,q,ac,material:mat,ed:Date.now()};if(q&&num('r-ac')==null)s.sa=1;else delete s.sa;")
+# 8c. revisão parcial na missão: conclui só as revisões que cabem no tempo da etapa; as outras continuam pendentes
+rep("return revModal(a,g.rs,{id:M.id,min:msMin(x)},","let rs=g.rs;if(x.parc){const o=[];for(const r of g.rs){if(o.length&&revMinRs3(a,[...o,r])>x.est)break;o.push(r)}rs=o}\n  return revModal(a,rs,{id:M.id,min:msMin(x)},")
+# 8d. TAF dentro das horas de estudo, marcado como feito: consome o tempo de hoje uma vez
+rep("L.filter(keep).forEach(x=>{if(x.t==='rev')comRev[d]=1;if(x.ok){k.push(x);return}",
+    "L.filter(keep).forEach(x=>{if(x.t==='rev')comRev[d]=1;if(x.ok){if(x.t==='taf'&&!x.sep)livre=Math.max(0,livre-x.min);k.push(x);return}")
+# 8e. recálculo automático do saldo de hoje quando o que falta no plano passa do que ainda cabe no dia
+#     (estudo extra, edição, exclusão, revisão a mais). Uma vez por situação (assinatura), sem laço.
+rep("const capMud=!!S.cfg.plano.cap&&S.cfg.plano.cap!==capSig3();if(!perdeu&&!capMud)return;",
+    """const capMud=!!S.cfg.plano.cap&&S.cfg.plano.cap!==capSig3();
+ const capT=capDias3()[(pd(t).getDay()+6)%7],real=minHoje3(),Lh=(p.itens[t]||[]).filter(x=>!x.ok&&!x.mov&&!x.sep);
+ const sal=Lh.reduce((s,x)=>s+Math.max(0,x.min-feitoItem3(x)),0),sig=t+'|'+real+'|'+sal+'|'+capT;
+ const exc=sal>Math.max(0,capT-real)+4&&AR3S!==sig;if(exc)AR3S=sig;
+ if(!perdeu&&!capMud&&!exc)return;""")
+rep("let AR3=0;","let AR3=0,AR3S='';")
+# 8f. missão: quantidade estimada de questões e avanço real no conteúdo ao encerrar
+rep("${x.papel==='opcional'&&x.st==='pend'?","${x.nq&&x.st==='pend'?` <span class=\\\"xs mut\\\">~${x.nq} questões${x.nqRef?' (referência inicial)':''}</span>`:''}${x.papel==='opcional'&&x.st==='pend'?")
+rep("<p class=\"xs mut\">Tempo registrado neste bloco: ${hfmt(parcBloco())} de ${String(M.h).replace('.',',')} h.</p>",
+    "<p class=\"xs mut\">Tempo registrado neste bloco: ${hfmt(parcBloco())} de ${String(M.h).replace('.',',')} h. Avanço real no conteúdo nesta missão: ${msAvanco3(M)}.</p>")
+# 8g. instruções antigas com tempos fixos e ferramentas fora da metodologia: substituídas pela orientação da missão
+rep("""<div class="card"><h3>Regras do ciclo</h3><ol class="steps"><li>Siga a ordem, sem dia fixo. Faltou um dia? Continue de onde parou.</li><li>Blocos de 1 a 2 horas, nunca dois seguidos da mesma área.</li><li>Antes do bloco: revisões do dia e flashcards.</li><li>Só aumente a carga após 3 semanas cumprindo 90% da meta.</li></ol></div>
+ <div class="card"><h3>Protocolo do bloco</h3><ol class="steps"><li>2 min: escreva o que já sabe.</li><li>45–60 min: PDF, grifo mínimo, explique em voz alta.</li><li>10 min: lei seca dos artigos citados.</li><li>40 min: 15–30 questões da banca.</li><li>10 min: caderno de erros.</li><li>8 min: flashcards.</li></ol></div></div></div>`};""",
+"""<div class="card"><h3>Como usar o ciclo</h3><ol class="steps"><li>A missão do dia é a sua orientação: ela já divide o tempo entre teoria, questões, lei e revisões conforme a sua disponibilidade.</li><li>Siga a ordem do ciclo, sem dia fixo. Faltou um dia? A FALCO continua de onde parou.</li><li>Na missão: abra o PDF, as questões ou a lei pelo link da etapa, estude e registre o que fez de verdade (páginas, questões e acertos, dispositivos lidos).</li><li>Não precisa controlar o tempo de cada etapa: a FALCO ajusta as próximas pelo que você registrou.</li></ol></div></div></div>`};""")
+# 8h. a aula do bloco no plano é a da teoria do bloco (a fixação da aula concluída que vem antes não muda a aula indicada)
+rep("const q=PROJ[x.id],id=q&&q[0]&&q[0].aid;","const q=PROJ[x.id],q0=q&&(q.find(s=>s.t==='teo')||q[0]),id=q0&&q0.aid;")
+# 8i. ao concluir a aula no meio da missão, o reforço confirmado também pode entrar nas etapas seguintes
+rep("if(['q','lei','pdf','fixp'].includes(y.t))ad(y)})","if(['q','lei','pdf','fixp','ref'].includes(y.t))ad(y)})")
 open(sys.argv[2],'w').write(s);print('ok',len(s))
