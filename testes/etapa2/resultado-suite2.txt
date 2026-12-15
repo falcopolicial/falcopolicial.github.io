@@ -1,0 +1,97 @@
+OK    | T01 Começo do zero: 1ª aula de Português “não iniciado”, 0 páginas | {"st":"ni","leg":false,"lidas":0,"efT":108,"pp":0,"cont":1,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":0,"teo":0}
+OK    | T01 Missão mostra a 1ª aula e “Comece na p. 1” | 
+  Fase 1 – Base · bloco 1 de 8 · volta 1
+  Língua Portuguesa2 h de estudoTeoria · questões · caderno de erros
+  PDFCompreensão e Interpretação de TextosNão ini
+OK    | T01 Nenhuma revisão e nada no reforço
+OK    | T01 Edital: 0 de 111 com teoria concluída
+OK    | T01 Sem erros no console
+OK    | T02 1ª sessão de teoria: páginas 1-35, teoria em andamento | {"st":"ta","leg":false,"lidas":35,"efT":182,"pp":19,"cont":36,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":1}
+OK    | T02 A 1ª sessão abre uma série de revisões (R1, R2, R3) a partir da data real | [{"n":1,"due":"2026-12-12","done":null,"s":"mxnvff82jxezc","leg":false,"esc":"p. 1–35"},{"n":2,"due":"2026-12-18","done":null,"s":"mxnvff82jxezc","leg":false,"esc":"p. 1–35"},{"n":3,"due":"2027-01-10","done":null,"s":"mx
+OK    | T03 Parcial: aula não concluída e continua sendo a próxima da matéria
+OK    | T04 Retomada em outro dia: o formulário já sugere a p. 36 | 36
+OK    | T04 Depois da 2ª sessão: 80 páginas, continuar na 81, ainda em andamento | {"st":"ta","leg":false,"lidas":80,"efT":182,"pp":44,"cont":81,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":2}
+OK    | T04 Sem fragmentar revisões: continua 1 série com 3 revisões | [{"n":1,"due":"2026-12-12","done":null,"s":"mxnvff82jxezc","leg":false,"esc":"p. 1–80"},{"n":2,"due":"2026-12-18","done":null,"s":"mxnvff82jxezc","leg":false,"esc":"p. 1–80"},{"n":3,"due":"2027-01-10","done":null,"s":"mx
+OK    | T05 Antes da última parte (130/182) a aula segue em andamento | {"st":"ta","leg":false,"lidas":130,"efT":182,"pp":71,"cont":131,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":3}
+OK    | T05 Ao ler a última página registrada a teoria fica concluída (todas as páginas lidas) | {"st":"tc","leg":false,"lidas":182,"efT":182,"pp":100,"cont":null,"tc":{"d":"2026-12-14","por":"paginas","sid":"mxnvfn8wynwmj"},"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":4}
+OK    | T05 A próxima aula da matéria passa a ser outra
+OK    | T05 Conclusão não cria revisões extras (continua 1 série) | [{"n":1,"due":"2026-12-12","done":null,"s":"mxnvff82jxezc","leg":false,"esc":"p. 1–182"},{"n":2,"due":"2026-12-18","done":null,"s":"mxnvff82jxezc","leg":false,"esc":"p. 1–182"},{"n":3,"due":"2027-01-10","done":null,"s":"
+OK    | T05 Sessões gravadas com páginas e vínculo estável à aula (id, não só o nome) | [[1,35],[36,80],[81,130],[131,182]]
+OK    | Sem erros no console
+OK    | T06 Sintético: teoria em andamento sem contar páginas do PDF principal | {"st":"ta","leg":false,"lidas":0,"efT":108,"pp":0,"cont":1,"tc":null,"fix":0,"fxc":false,"sint":1,"lac":[],"series":1,"teo":1}
+OK    | T06 Concluir pelo sintético exige confirmação explícita (sem ela não salva)
+OK    | T06 Com a confirmação: teoria concluída “pelo sintético” e o PDF continua com 0 páginas | {"st":"tc","leg":false,"lidas":0,"efT":108,"pp":0,"cont":1,"tc":{"d":"2026-12-14","por":"sintetico","sid":"mxnvg643th2zd"},"fix":0,"fxc":false,"sint":2,"lac":[],"series":1,"teo":2}
+OK    | T07 Questões antes da teoria: o formulário sugere “Diagnóstico” | diag
+OK    | T07 Diagnóstico não marca a aula como estudada | {"st":"ni","leg":false,"lidas":0,"efT":105,"pp":0,"cont":1,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":0,"teo":0}
+OK    | T07 Diagnóstico não gera revisão
+OK    | T07 Diagnóstico com 40% não entra no reforço (não é falha de retenção)
+OK    | T07 “Fixação” sem teoria estudada é recusada | Fixação é para conteúdo já estudado. Sem teoria registrada desta aula, use “Diagnóstico”.
+OK    | T07 Questões do diagnóstico contam no total do assunto (20)
+OK    | T08 Depois de estudo parcial o formulário sugere “Fixação” | fix
+OK    | T08 Fixação parcial: teoria continua em andamento, fixação registrada | {"st":"ta","leg":false,"lidas":30,"efT":108,"pp":28,"cont":31,"tc":null,"fix":1,"fxc":false,"sint":0,"lac":[],"series":1,"teo":1}
+OK    | T08 Fixação com 60% entra no reforço | [{"id":"mxnvgq7860gdb","q":20,"ac":12}]
+OK    | T08 “Concluí a fixação” só aparece com a teoria concluída
+OK    | T08 Sem teoria concluída a fixação não é dada como realizada
+OK    | T09 Formulário avisa do caderno compartilhado | Teoria concluída 59 de 59 páginas lidas · todas as páginas registradasAbrir PDF · Caderno no TECCaderno do TEC compartilhado com: Classificação e Elementos da Constituição. Não lance os mesmos números
+OK    | T09 Lançado “para o caderno inteiro”: não entra em nenhuma aula sozinha (sem duplicar) | A=0 B=0
+OK    | T09 Total da matéria conta as 20 questões uma vez | ["Direito Constitucional",{"t":18,"of":18,"tc":1,"pgT":1620,"pgL":59,"fx":1,"fr":0,"q":20,"ac":15,"qr":0,"acr":0,"rv":0,"leg":0}]
+OK    | T09 A outra aula não é dada como estudada nem concluída | {"st":"ni","leg":false,"lidas":0,"efT":67,"pp":0,"cont":1,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":0,"teo":0}
+OK    | T09 Atribuído a uma aula específica: só ela recebe (10) | A=10 B=0
+OK    | T09 Sessão do conjunto guarda o caderno (111542474) | "111542474"
+OK    | T10 Aula sem caderno: informa “sem caderno” e não tem link do TEC | <td data-l="Aula / assunto">Demais Instrumentos de Investigação Criminal<div class="xs"><a href="https://www.grancursosonline.com.br/aluno/aula-pdf/curso/codigo/Y9UpPwoKLXY%3D/a/k5M%2FDU3j%2F%2Fw%3D" 
+OK    | T10 Questões de outra fonte são aceitas sem inventar caderno | {"id":"mxnvi1giw1tk2","v":2,"data":"2026-12-14","ts":1797289059941,"tipo":"questoes","m":"Direito Processual Penal","assunto":"Demais Instrumentos de Investigação Criminal","aid":"mxnvhr85e3ydx","material":"","min":20,"q
+OK    | T11 Caderno por abrangência: o formulário avisa que pode haver conteúdo não estudado | Caderno por abrangência: pode ter questões de conteúdo que você ainda não estudou.
+OK    | T11 No reforço aparece a observação de abrangência | EstudoMetas de reforçoMetas da semanaCicloEditalReforçoCadeia de CustódiaDireito Processual Penal · Voltar à teoria e refazer as erradas em 3 dias · caderno por abrangência: pode incluir conteúdo aind
+OK    | T12 Revisão de parte estudada: R1 de hoje com o escopo “p. 1–35” | RevisãoRevisões espaçadasRevisõesCaderno de errosPara hoje 1R1 Compreensão e Interpretação de TextosLíngua Portuguesa · p. 1–35 · PDF · TECConcluir
+ Próximos 7 dias 1R2 Compreensão e Interpretação de 
+OK    | T14 Concluir a R1 com 2 cliques: 1 registro e 1 sessão | [{"s":"mxnvik9e0l18u","ses":["mxnvik9e0l18u"],"n":1,"done":"2026-12-14","sid":"rvmxnvik9e0l18un1"}]
+OK    | T14 Revisão já feita não é concluída de novo pelo formulário | [{"s":"mxnvik9e0l18u","ses":["mxnvik9e0l18u"],"n":1,"done":"2026-12-14","sid":"rvmxnvik9e0l18un1"}]
+OK    | T13 Concluir o PDF com revisão parcial feita: teoria concluída | {"st":"tc","leg":false,"lidas":108,"efT":108,"pp":100,"cont":null,"tc":{"d":"2026-12-14","por":"paginas","sid":"mxnviru4pcr64"},"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":2}
+OK    | T13 Não duplica revisões: a mesma série (R1 feita, R2 e R3 pendentes) | [{"n":1,"due":"2026-12-14","done":"2026-12-14","s":"mxnvik9e0l18u","leg":false,"esc":"p. 1–108"},{"n":2,"due":"2026-12-20","done":null,"s":"mxnvik9e0l18u","leg":false,"esc":"p. 1–108"},{"n":3,"due":"2027-01-12","done":nu
+OK    | T13 A R2 passa a cobrir o PDF inteiro (p. 1–108) | p. 1–108
+OK    | T14 Sessão recusada pelo Firebase não gera revisão nem progresso | []
+OK    | T14 Cancelar: nada gravado e nenhuma revisão
+OK    | T14 Três cliques: 1 sessão e 1 série de revisões
+OK    | T15 Concluir o bloco avança o ciclo sem concluir a aula | pos=1 {"st":"ta","leg":false,"lidas":20,"efT":108,"pp":19,"cont":21,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":1}
+OK    | T15 O ciclo guarda quando mudou de bloco (posTs)
+OK    | T16 Português volta no ciclo: mesma aula, continuar na p. 21 | 
+  Fase 1 – Base · bloco 4 de 8 · volta 1
+  Língua Portuguesa2 h de estudoTeoria · questões · caderno de erros
+  PDFCompreensão e Interpretação de TextosTeoria em andamento Continue na p. 21 · 20 de 1
+OK    | T16 O plano mostra a mesma aula nos blocos de Português ainda não feitos | [{"m":"Língua Portuguesa","ok":true,"a":null},{"m":"Direito Constitucional","ok":false,"a":"mxnvjhumgn0rs"},{"m":"Direito Constitucional","ok":false,"a":"mxnvjhumgn0rs"},{"m":"Direito Penal","ok":false,"a":"mxnvjhvjeqqxa
+OK    | T15 Tempo já feito do bloco atual fica guardado (40 min) para a virada da semana | 40
+OK    | T15 Sessão de outra matéria não avança o bloco atual | O ciclo não vai avançar: o bloco atual é Direito Constitucional. Para pular o bloco, use Estudo › Ciclo.
+OK    | T17 Páginas repetidas não contam de novo (1-35 + 20-40 = 40) | {"st":"ta","leg":false,"lidas":40,"efT":108,"pp":37,"cont":41,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":2}
+OK    | T17 O formulário avisa que é releitura | Essas páginas já estavam registradas: contam como releitura, não como avanço.
+OK    | T17 Estudo de intervalo específico: lacuna 41-59 indicada e continuidade na 71 | {"st":"ta","leg":false,"lidas":51,"efT":108,"pp":47,"cont":71,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[[41,59]],"series":1,"teo":3}
+OK    | T17 Páginas dispensadas (100-108) saem do total sem contar como lidas | {"st":"ta","leg":false,"lidas":51,"efT":99,"pp":52,"cont":71,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[[41,59]],"series":1,"teo":3}
+OK    | T18 Corrigir a sessão (60-70 → 41-70) recalcula páginas, lacunas e continuidade | {"st":"ta","leg":false,"lidas":70,"efT":99,"pp":71,"cont":71,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":3}
+OK    | T19 Apagar mostra o que muda (páginas, estado, revisões feitas no histórico) | Apagar sessão12/12/2026 · Língua Portuguesa · Compreensão e Interpretação de TextosO que muda:Saem 1h e 0 questões (0 acertos) das horas, do acerto e da sequência.Páginas lidas de “Compreensão e Interpretação de Textos”:
+OK    | T19 Progresso comprovado por outras sessões continua (não desfaz tudo) | {"st":"ta","leg":false,"lidas":51,"efT":99,"pp":52,"cont":71,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[[1,19]],"series":1,"teo":2}
+OK    | T19 Sem nenhuma sessão de teoria: aula volta a “não iniciado” e as revisões pendentes saem | {"e":{"st":"ni","leg":false,"lidas":0,"efT":99,"pp":0,"cont":1,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":0,"teo":0},"rv":[{"n":1,"due":"2026-12-14","done":"2026-12-14","s":"mxnvkehgfpwca","leg":false,"esc"
+OK    | T19 A revisão já feita continua no histórico | [{"n":1,"due":"2026-12-14","done":"2026-12-14","s":"mxnvkehgfpwca","leg":false,"esc":""}]
+OK    | T20 Aulas antigas “estudadas” viram progresso legado a confirmar (não 100%) | {"st":"ta","leg":true,"lidas":0,"efT":108,"pp":0,"cont":1,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":0,"teo":0}
+OK    | T20 Migração registrada com versão e contagem (2 aulas legadas) | {"v":2,"em":"2026-12-14","legado":2}
+OK    | T20 Nenhum registro antigo foi reescrito pela migração
+OK    | T20 Revisão antiga já feita (R1) preservada no histórico | [{"n":1,"due":"2026-12-05","done":"2026-12-05","s":"L","leg":true,"esc":""},{"n":2,"due":"2026-12-11","done":null,"s":"L","leg":true,"esc":""},{"n":3,"due":"2027-01-03","done":null,"s":"L","leg":true,"esc":""}]
+OK    | T20 Edital avisa: 2 aulas com progresso antigo a confirmar
+OK    | T20 Detalhes sugerem as páginas achadas no registro antigo (p. 1–40), sem aplicar sozinho | Tipologias e Gêneros TextuaisLíngua Portuguesa · aula do Gran · Abrir PDF · Caderno no TECTEC: questões de 2011 em diante (o assunto tem mais de 10 mil questões)
+ EstadoLegadoteoria em andamento
+ Pági
+OK    | T20 “Parei na página 40”: 40 páginas, continuar na 41, sem inventar sessão | {"st":"ta","leg":false,"lidas":40,"efT":105,"pp":38,"cont":41,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":0,"teo":0}
+OK    | T20 “Não estudei”: aula volta a não iniciada, sessões antigas preservadas | {"st":"ni","leg":false,"lidas":0,"efT":108,"pp":0,"cont":1,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":0,"teo":0}
+OK    | T20 Revisões antigas pendentes de aula não estudada saem da fila; a feita continua | [{"n":1,"due":"2026-12-05","done":"2026-12-05","s":"L","leg":true,"esc":""}]
+OK    | T20 Reabrir não roda a migração de novo
+OK    | T20 Questões antigas preservadas (10 questões, 6 acertos)
+OK    | T21 O celular vê o que o computador registrou (35 p., continuar na 36) | {"st":"ta","leg":false,"lidas":35,"efT":108,"pp":32,"cont":36,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":1}
+OK    | T21 Sem internet o celular sugere a p. 36 e guarda a sessão | 36
+OK    | T21 Quando a conexão volta, o computador vê 60 páginas | {"st":"ta","leg":false,"lidas":60,"efT":108,"pp":56,"cont":61,"tc":null,"fix":0,"fxc":false,"sint":0,"lac":[],"series":1,"teo":2}
+OK    | T21 Dois aparelhos ao mesmo tempo: os dois intervalos ficam gravados | [{"de":100,"ate":104,"mot":"Exercícios / questões comentadas"},{"de":105,"ate":108,"mot":"Exercícios / questões comentadas"}]
+OK    | T22 Importação: 111 aulas com matéria, nome, ordem, PDF e sintéticos idênticos ao catálogo
+OK    | T22 Edital: 109 links do TEC e links do Gran funcionando como antes | 109 TEC, 126 Gran
+OK    | T23 Missão, plano, formulário e semana indicam a mesma aula | {"mis":"Compreensão e Interpretação de Textos","prox":"mxnvmdpau6jra","aul":[{"m":"Língua Portuguesa","ok":false,"a":"mxnvmdpau6jra"},{"m":"Língua Portuguesa","ok":false,"a":"mxnvmdpau6jra"}],"f":"mxnvmdpau6jra","sem":"E
+OK    | T23 Depois de concluir a teoria, todos passam juntos para a aula seguinte | {"mis":"Tipologias e Gêneros Textuais","prox":"mxnvmdpb2mlde","aul":[{"m":"Língua Portuguesa","ok":true,"a":null},{"m":"Língua Portuguesa","ok":false,"a":"mxnvmdpb2mlde"}],"f":"mxnvmdpb2mlde","sem":"EstudoMetas da semana
+OK    | T23 Edital mostra a 1ª aula concluída (1 de 111)
+OK    | T23 Blocos futuros do plano não geram progresso
+
+86/86 verificações OK

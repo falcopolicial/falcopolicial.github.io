@@ -1,0 +1,1633 @@
+[
+{
+"i": 0,
+"m": "Língua Portuguesa",
+"aula": "Compreensão e Interpretação de Textos",
+"gid": "vkugTTdYiig",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 1,
+"m": "Língua Portuguesa",
+"aula": "Tipologias e Gêneros Textuais",
+"gid": "imtZcoCDYN0",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 2,
+"m": "Língua Portuguesa",
+"aula": "Coesão e Coerência, Semântica, Figuras e Vícios de Linguagem, Reescrita",
+"gid": "IuLnBB1xyGs",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 3,
+"m": "Língua Portuguesa",
+"aula": "Fonética, Acentuação Gráfica e Ortografia Oficial",
+"gid": "19dl4R09kgU",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 4,
+"m": "Língua Portuguesa",
+"aula": "Estrutura e Processos de Formação de Palavras",
+"gid": "8GfHz9X3dKQ",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 5,
+"m": "Língua Portuguesa",
+"aula": "Emprego e Sentido das Classes Gramaticais - Parte I",
+"gid": "neIu%2Bqq1mbU",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 6,
+"m": "Língua Portuguesa",
+"aula": "Emprego e Sentido das Classes Gramaticais - Parte II",
+"gid": "gav5pO%2FguWo",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 7,
+"m": "Língua Portuguesa",
+"aula": "A Sintaxe do Período Simples - Parte I",
+"gid": "%2BlkcTB9NMwY",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 8,
+"m": "Língua Portuguesa",
+"aula": "A Sintaxe do Período Simples - Parte II",
+"gid": "RWOCNwF1r0c",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 9,
+"m": "Língua Portuguesa",
+"aula": "As Comunicações Oficiais",
+"gid": "9WEpZGVNqq4",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Baseia-se no Manual de Redação da Presidência da República, que não é lei."
+},
+{
+"i": 10,
+"m": "Língua Portuguesa",
+"aula": "As Comunicações Oficiais, Aspectos Gerais da Redação Oficial",
+"gid": "whk0QNeVFLg",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Baseia-se no Manual de Redação da Presidência da República, que não é lei."
+},
+{
+"i": 11,
+"m": "Língua Portuguesa",
+"aula": "Elementos de Ortografia e Gramática, Técnica Legislativa e Atos Normativos",
+"gid": "XcTJ%2FA%2Fiw3k",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"lc95",
+"1-19"
+]
+],
+"n": 20,
+"obs": "A parte de técnica legislativa corresponde à LC 95/1998; a de ortografia e gramática não tem lei. Conferir no PDF quais artigos o material cobre."
+},
+{
+"i": 12,
+"m": "Inglês",
+"aula": "Vocabulário e Gramática",
+"gid": "xs3LsBy%2FyF0",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 13,
+"m": "Inglês",
+"aula": "Texto",
+"gid": "XGkgwtISDd0",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 14,
+"m": "Inglês",
+"aula": "Lista de Exercícios Comentados CEBRASPE",
+"gid": "%2Fz3eAD6IFxs",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 15,
+"m": "Matemática e Raciocínio Lógico",
+"aula": "Análise Combinatória",
+"gid": "CI5btbnrgZY",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 16,
+"m": "Matemática e Raciocínio Lógico",
+"aula": "Razão e Proporção, Regra de Três e Porcentagem",
+"gid": "pgnBrbqXKqA",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 17,
+"m": "Matemática e Raciocínio Lógico",
+"aula": "Operadores Lógicos Fundamentais",
+"gid": "LeFrHnEMxbg",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 18,
+"m": "Matemática e Raciocínio Lógico",
+"aula": "Raciocínio Lógico Envolvendo Problemas Aritméticos",
+"gid": "J1ZlwUpfcWs",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 19,
+"m": "Matemática e Raciocínio Lógico",
+"aula": "Números Racionais e Reais",
+"gid": "OPCJFJZzfWc",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 20,
+"m": "Atualidades",
+"aula": "Atualidades",
+"gid": "NQvOpbPrieE",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 21,
+"m": "Legislação da PMDF",
+"aula": "Lei 7.289/1984 - Estatuto dos Policiais Militares (parte 1)",
+"gid": "Ojn9Zlf%2BakA",
+"c": "D",
+"prov": 1,
+"d": [
+[
+"l7289",
+"1-145"
+]
+],
+"n": 152,
+"obs": "A aula é a própria lei. A divisão entre a parte 1 e a parte 2 não foi conferida no PDF: as duas apontam para a lei inteira até a conferência."
+},
+{
+"i": 22,
+"m": "Legislação da PMDF",
+"aula": "Lei 7.289/1984 - Estatuto dos Policiais Militares (parte 2)",
+"gid": "ReXcYfzlVck",
+"c": "D",
+"prov": 1,
+"d": [
+[
+"l7289",
+"1-145"
+]
+],
+"n": 152,
+"obs": "A aula é a própria lei. A divisão entre a parte 1 e a parte 2 não foi conferida no PDF: as duas apontam para a lei inteira até a conferência."
+},
+{
+"i": 23,
+"m": "Legislação da PMDF",
+"aula": "Lei 12.086/2009 - Parte I",
+"gid": "u%2FspdhMKem4",
+"c": "D",
+"prov": 1,
+"d": [
+[
+"l12086",
+"1-64"
+]
+],
+"n": 67,
+"obs": "A aula é a própria lei. Indicado o Título I (Polícia Militar do DF, arts. 1º a 64); o Título II trata do Corpo de Bombeiros. Divisão entre as partes I e II pendente de conferência no PDF."
+},
+{
+"i": 24,
+"m": "Legislação da PMDF",
+"aula": "Lei 12.086/2009 - Parte II",
+"gid": "g9MrYzFczWc",
+"c": "D",
+"prov": 1,
+"d": [
+[
+"l12086",
+"1-64"
+]
+],
+"n": 67,
+"obs": "A aula é a própria lei. Indicado o Título I (Polícia Militar do DF, arts. 1º a 64). Divisão entre as partes I e II pendente de conferência no PDF."
+},
+{
+"i": 25,
+"m": "Legislação da PMDF",
+"aula": "Decreto 10.443/2020 - Parte I",
+"gid": "Ro24oPlRkEA",
+"c": "D",
+"prov": 1,
+"d": [
+[
+"d10443",
+"1-55"
+]
+],
+"n": 56,
+"obs": "A aula é o próprio decreto. O catálogo só tem a parte I: quais capítulos ela cobre está pendente de conferência no PDF."
+},
+{
+"i": 26,
+"m": "Legislação da PMDF",
+"aula": "Decreto 88.777/1983 - Regulamento (R-200)",
+"gid": "p9rDTG%2Fyw3M",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"d88777",
+"1-48"
+]
+],
+"n": 48,
+"obs": "A aula é o próprio regulamento. Os arts. 21 e 23 foram alterados depois da publicação original: leia esses dois na fonte oficial."
+},
+{
+"i": 27,
+"m": "Legislação da PMDF",
+"aula": "Lei Orgânica do DF - Título I: Fundamentos da Organização",
+"gid": "0UluF%2BrObBI",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"lodf",
+"1-5"
+]
+],
+"n": 5,
+"obs": "Título I da LODF."
+},
+{
+"i": 28,
+"m": "Legislação da PMDF",
+"aula": "Lei Orgânica do DF - Título II: Organização do DF (parte 1)",
+"gid": "s3%2B9B4fNu2c",
+"c": "D",
+"prov": 1,
+"d": [
+[
+"lodf",
+"6-52"
+]
+],
+"n": 53,
+"obs": "Título II da LODF (arts. 6º a 52). Divisão entre a parte 1 e a parte 2 pendente de conferência no PDF."
+},
+{
+"i": 29,
+"m": "Legislação da PMDF",
+"aula": "Lei Orgânica do DF - Título II: Organização do DF (parte 2)",
+"gid": "xRGA352EldA",
+"c": "D",
+"prov": 1,
+"d": [
+[
+"lodf",
+"6-52"
+]
+],
+"n": 53,
+"obs": "Título II da LODF (arts. 6º a 52). Divisão entre a parte 1 e a parte 2 pendente de conferência no PDF."
+},
+{
+"i": 30,
+"m": "Legislação da PMDF",
+"aula": "Lei Orgânica do DF - Título III: Organização dos Poderes",
+"gid": "9VwjirgWWUQ",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"lodf",
+"53-124-B"
+]
+],
+"n": 97,
+"obs": "Título III da LODF."
+},
+{
+"i": 31,
+"m": "Legislação da PMDF",
+"aula": "Lei Orgânica do DF - Título VI: Ordem Social",
+"gid": "8YZuAa%2B9vXE",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"lodf",
+"200-311"
+]
+],
+"n": 122,
+"obs": "Título VI da LODF (Da Ordem Social e do Meio Ambiente)."
+},
+{
+"i": 32,
+"m": "Direito Constitucional",
+"aula": "Conceito e Sentidos de Constituição",
+"gid": "IqtpAK7BtUE",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Conteúdo doutrinário."
+},
+{
+"i": 33,
+"m": "Direito Constitucional",
+"aula": "Classificação e Elementos da Constituição",
+"gid": "Pk8ADo3znVg",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Conteúdo doutrinário."
+},
+{
+"i": 34,
+"m": "Direito Constitucional",
+"aula": "Aplicabilidade das Normas Constitucionais",
+"gid": "zZLTiwMjHhg",
+"c": "V",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Conteúdo predominantemente doutrinário. Pode citar o art. 5º, § 1º, da CF: conferir no PDF."
+},
+{
+"i": 35,
+"m": "Direito Constitucional",
+"aula": "Poder Constituinte",
+"gid": "LiYL%2BCWoWSI",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cf",
+"60"
+]
+],
+"n": 1,
+"obs": "Parte doutrinária e parte normativa (art. 60, emendas à Constituição). Conferir no PDF."
+},
+{
+"i": 36,
+"m": "Direito Constitucional",
+"aula": "Princípios Fundamentais",
+"gid": "1MjLSpw7eNM",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cf",
+"1-4"
+]
+],
+"n": 4,
+"obs": "Título I da CF."
+},
+{
+"i": 37,
+"m": "Direito Constitucional",
+"aula": "Direitos e Deveres Individuais e Coletivos",
+"gid": "0re4IGTNrYE",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cf",
+"5"
+]
+],
+"n": 7,
+"obs": "Título II, Capítulo I da CF."
+},
+{
+"i": 38,
+"m": "Direito Constitucional",
+"aula": "Teoria Geral dos Direitos e Garantias Fundamentais",
+"gid": "u8%2BBlXGEoRg",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cf",
+"5"
+]
+],
+"n": 7,
+"obs": "Conteúdo em boa parte doutrinário; os §§ 1º a 4º do art. 5º costumam ser cobrados aqui. Conferir no PDF."
+},
+{
+"i": 39,
+"m": "Direito Constitucional",
+"aula": "Organização Político-Administrativa do Estado",
+"gid": "sqDFKK2ksfU",
+"c": "D",
+"prov": 1,
+"d": [
+[
+"cf",
+"18-36"
+]
+],
+"n": 23,
+"obs": "Título III, Capítulos I a VI da CF (organização, União, Estados, Municípios, DF e intervenção). Abrangência pendente de conferência no PDF."
+},
+{
+"i": 40,
+"m": "Direito Constitucional",
+"aula": "Administração Pública",
+"gid": "6n5ct5oOV5s",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cf",
+"37-43"
+]
+],
+"n": 11,
+"obs": "Título III, Capítulo VII da CF."
+},
+{
+"i": 41,
+"m": "Direito Constitucional",
+"aula": "Poder Legislativo",
+"gid": "I3RY%2FqrAJBU",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cf",
+"44-75"
+]
+],
+"n": 32,
+"obs": "Título IV, Capítulo I da CF."
+},
+{
+"i": 42,
+"m": "Direito Constitucional",
+"aula": "Poder Executivo",
+"gid": "Zcg5Dnuj8b0",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cf",
+"76-91"
+]
+],
+"n": 17,
+"obs": "Título IV, Capítulo II da CF."
+},
+{
+"i": 43,
+"m": "Direito Constitucional",
+"aula": "Poder Judiciário",
+"gid": "JB1Tnn9VGHY",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cf",
+"92-126"
+]
+],
+"n": 45,
+"obs": "Título IV, Capítulo III da CF."
+},
+{
+"i": 44,
+"m": "Direito Constitucional",
+"aula": "Funções Essenciais à Justiça",
+"gid": "xvzjSKud8SQ",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cf",
+"127-135"
+]
+],
+"n": 10,
+"obs": "Título IV, Capítulo IV da CF."
+},
+{
+"i": 45,
+"m": "Direito Constitucional",
+"aula": "Defesa do Estado e das Instituições Democráticas",
+"gid": "m61RLqJAnE0",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cf",
+"136-144-B"
+]
+],
+"n": 13,
+"obs": "Título V da CF (inclui a segurança pública, art. 144)."
+},
+{
+"i": 46,
+"m": "Direito Constitucional",
+"aula": "DH - Política Nacional de Direitos Humanos",
+"gid": "%2BC7Ru0c4XL0",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"d7037",
+"*"
+]
+],
+"n": 0,
+"obs": "Corresponde ao PNDH-3 (Decreto 7.037/2009). Não há compilação oficial atualizada: abra a fonte oficial."
+},
+{
+"i": 47,
+"m": "Direito Constitucional",
+"aula": "DH - Declaração Universal de Direitos Humanos",
+"gid": "09UIgNWMCYE",
+"c": "V",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "É um documento internacional da ONU, não uma norma brasileira. A fonte oficial (ONU) não foi conferida daqui."
+},
+{
+"i": 48,
+"m": "Direito Constitucional",
+"aula": "DH - Convenção Americana sobre Direitos Humanos",
+"gid": "eZnPq1y6Ac4",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"d678",
+"1-82"
+]
+],
+"n": 82,
+"obs": "Texto da Convenção, anexo ao Decreto 678/1992."
+},
+{
+"i": 49,
+"m": "Direito Constitucional",
+"aula": "DH - Regras Mínimas da ONU para o Tratamento de Presos",
+"gid": "7yrWjBIzJRM",
+"c": "V",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Resolução da ONU (Regras de Nelson Mandela), não é lei brasileira. A fonte oficial não foi conferida daqui."
+},
+{
+"i": 50,
+"m": "Direito Penal",
+"aula": "Princípios, Fontes e Conflito Aparente de Normas",
+"gid": "ggNy52PnIZM",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"1"
+]
+],
+"n": 1,
+"obs": "Conteúdo em boa parte doutrinário; o art. 1º (legalidade e anterioridade) é a base legal. Conferir no PDF."
+},
+{
+"i": 51,
+"m": "Direito Penal",
+"aula": "Lei Penal no Tempo e no Espaço",
+"gid": "ycCtTRr99hs",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cp",
+"1-12"
+]
+],
+"n": 12,
+"obs": "Título I da Parte Geral do CP."
+},
+{
+"i": 52,
+"m": "Direito Penal",
+"aula": "Teoria do Crime - Introdução",
+"gid": "N27PK6nvsgk",
+"c": "V",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Conteúdo introdutório e doutrinário: correspondência legal não confirmada."
+},
+{
+"i": 53,
+"m": "Direito Penal",
+"aula": "Teoria do Crime - Aspectos Intermediários",
+"gid": "vQH4lrNZ3l8",
+"c": "V",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Conteúdo não identificado só pelo título: conferir no PDF quais artigos do CP (13 a 25) são tratados."
+},
+{
+"i": 54,
+"m": "Direito Penal",
+"aula": "Teoria do Crime - Culpabilidade",
+"gid": "Y%2F8Gsh8ZoaA",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"21-22"
+],
+[
+"cp",
+"26-28"
+]
+],
+"n": 5,
+"obs": "Erro de proibição e coação/obediência (arts. 21 e 22) e imputabilidade (arts. 26 a 28). Conferir no PDF."
+},
+{
+"i": 55,
+"m": "Direito Penal",
+"aula": "Teoria do Crime - Fato Típico",
+"gid": "KytleEY6M6I",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"13-20"
+]
+],
+"n": 8,
+"obs": "Relação de causalidade, tentativa, dolo, culpa e erro de tipo (arts. 13 a 20). Conferir no PDF."
+},
+{
+"i": 56,
+"m": "Direito Penal",
+"aula": "Teoria do Crime - Ilicitude e Excludentes",
+"gid": "zkhArJn%2BPIE",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cp",
+"23-25"
+]
+],
+"n": 3,
+"obs": "Exclusão de ilicitude, estado de necessidade e legítima defesa."
+},
+{
+"i": 57,
+"m": "Direito Penal",
+"aula": "Concurso de Pessoas",
+"gid": "7HNsdbISZzg",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cp",
+"29-31"
+]
+],
+"n": 3,
+"obs": "Título IV da Parte Geral do CP."
+},
+{
+"i": 58,
+"m": "Direito Penal",
+"aula": "Sanção Penal, Penas e Medidas de Segurança",
+"gid": "5Rfn%2FgaUNp0",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"32-76"
+],
+[
+"cp",
+"96-99"
+]
+],
+"n": 49,
+"obs": "Espécies, cominação e aplicação das penas e medidas de segurança. Conferir no PDF se o material inclui sursis, livramento e efeitos da condenação (arts. 77 a 95)."
+},
+{
+"i": 59,
+"m": "Direito Penal",
+"aula": "Concurso de Crimes",
+"gid": "G1UjgOvRmrg",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cp",
+"69-72"
+]
+],
+"n": 4,
+"obs": "Concurso material, formal, crime continuado e multas no concurso."
+},
+{
+"i": 60,
+"m": "Direito Penal",
+"aula": "Crimes contra a Pessoa - Parte I",
+"gid": "JvxDPULVKIQ",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"121-128"
+]
+],
+"n": 12,
+"obs": "Divisão das quatro partes feita pela ordem dos capítulos do CP (Parte I: crimes contra a vida). Pendente de conferência no PDF."
+},
+{
+"i": 61,
+"m": "Direito Penal",
+"aula": "Crimes contra a Pessoa - Parte II",
+"gid": "Wkp5iL%2Fj6Ug",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"129-137"
+]
+],
+"n": 12,
+"obs": "Divisão pela ordem dos capítulos do CP (lesões, periclitação e rixa). Pendente de conferência no PDF."
+},
+{
+"i": 62,
+"m": "Direito Penal",
+"aula": "Crimes contra a Pessoa - Parte III",
+"gid": "2mV%2Fdq1WHks",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"138-145"
+]
+],
+"n": 8,
+"obs": "Divisão pela ordem dos capítulos do CP (crimes contra a honra). Pendente de conferência no PDF."
+},
+{
+"i": 63,
+"m": "Direito Penal",
+"aula": "Crimes contra a Pessoa - Parte IV",
+"gid": "%2BAUm4%2BXu9%2Bk",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"146-154-B"
+]
+],
+"n": 16,
+"obs": "Divisão pela ordem dos capítulos do CP (crimes contra a liberdade individual). Pendente de conferência no PDF."
+},
+{
+"i": 64,
+"m": "Direito Penal",
+"aula": "Crimes contra o Patrimônio - Parte I",
+"gid": "Z86gpr9nJ2A",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"155-160"
+]
+],
+"n": 9,
+"obs": "Divisão pela ordem dos capítulos do CP (furto, roubo e extorsão). Pendente de conferência no PDF."
+},
+{
+"i": 65,
+"m": "Direito Penal",
+"aula": "Crimes contra o Patrimônio - Parte II",
+"gid": "tizHdT1MMWw",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"161-170"
+]
+],
+"n": 11,
+"obs": "Divisão pela ordem dos capítulos do CP (usurpação, dano e apropriação indébita). Pendente de conferência no PDF."
+},
+{
+"i": 66,
+"m": "Direito Penal",
+"aula": "Crimes contra o Patrimônio - Parte III",
+"gid": "CWPGdQecMH4",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cp",
+"171-183-A"
+]
+],
+"n": 16,
+"obs": "Divisão pela ordem dos capítulos do CP (estelionato, receptação e disposições gerais). Pendente de conferência no PDF."
+},
+{
+"i": 67,
+"m": "Direito Penal",
+"aula": "Crimes contra a Dignidade Sexual",
+"gid": "N3h4uT8Lr9I",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cp",
+"213-234-C"
+]
+],
+"n": 34,
+"obs": "Título VI da Parte Especial do CP."
+},
+{
+"i": 68,
+"m": "Direito Penal",
+"aula": "Crimes contra a Incolumidade Pública",
+"gid": "NZYn2d1tq2M",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cp",
+"250-285"
+]
+],
+"n": 36,
+"obs": "Título VIII da Parte Especial do CP."
+},
+{
+"i": 69,
+"m": "Direito Administrativo",
+"aula": "Conceito, Origem e Princípios do Direito Administrativo",
+"gid": "OCsDGix%2FBhc",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cf",
+"37"
+],
+[
+"l9784",
+"2"
+]
+],
+"n": 4,
+"obs": "Conteúdo em parte doutrinário; princípios expressos no art. 37 da CF e no art. 2º da Lei 9.784/99."
+},
+{
+"i": 70,
+"m": "Direito Administrativo",
+"aula": "Poderes Administrativos",
+"gid": "m3cJMMDsv%2B0",
+"c": "V",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Conteúdo predominantemente doutrinário (o conceito legal de poder de polícia está no CTN, não carregado aqui). Conferir no PDF."
+},
+{
+"i": 71,
+"m": "Direito Administrativo",
+"aula": "Organização Administrativa",
+"gid": "SA7zQiQQOXc",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cf",
+"37"
+]
+],
+"n": 3,
+"obs": "Art. 37, XIX e XX, da CF. O Decreto-Lei 200/1967 não foi carregado: conferir no PDF."
+},
+{
+"i": 72,
+"m": "Direito Administrativo",
+"aula": "Atos Administrativos",
+"gid": "8FTha2XH%2BUg",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"l9784",
+"50-55"
+]
+],
+"n": 6,
+"obs": "Conteúdo em boa parte doutrinário; motivação, anulação, revogação e convalidação na Lei 9.784/99 (arts. 50 a 55)."
+},
+{
+"i": 73,
+"m": "Direito Administrativo",
+"aula": "Responsabilidade Civil do Estado",
+"gid": "I49schDjiMU",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cf",
+"37"
+]
+],
+"n": 3,
+"obs": "Art. 37, § 6º, da CF. O Código Civil (art. 43) não foi carregado."
+},
+{
+"i": 74,
+"m": "Direito Administrativo",
+"aula": "Lei 8.429/1992 - Improbidade Administrativa",
+"gid": "MvNDDl07ViE",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"l8429",
+"1-25"
+]
+],
+"n": 35,
+"obs": "A aula é a própria lei."
+},
+{
+"i": 75,
+"m": "Direito Administrativo",
+"aula": "Lei 9.784/1999 - Processo Administrativo",
+"gid": "YViwL9M6Hrw",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"l9784",
+"1-70"
+]
+],
+"n": 80,
+"obs": "A aula é a própria lei."
+},
+{
+"i": 76,
+"m": "Direito Administrativo",
+"aula": "Lei 14.133/2021 - Licitações Públicas",
+"gid": "jvHprQjlXag",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"l14133",
+"1-88"
+]
+],
+"n": 88,
+"obs": "Títulos I e II da lei (disposições preliminares e licitações). Sem compilação oficial atualizada: leia na fonte oficial."
+},
+{
+"i": 77,
+"m": "Direito Administrativo",
+"aula": "Lei 14.133/2021 - Contratos Administrativos",
+"gid": "IQh3odvYKdY",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"l14133",
+"89-154"
+]
+],
+"n": 66,
+"obs": "Título III da lei (contratos). Sem compilação oficial atualizada: leia na fonte oficial."
+},
+{
+"i": 78,
+"m": "Direito Administrativo",
+"aula": "Serviços Públicos",
+"gid": "t6BkQ0uvucQ",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cf",
+"175"
+]
+],
+"n": 1,
+"obs": "Art. 175 da CF. A Lei 8.987/1995 não foi carregada: conferir no PDF."
+},
+{
+"i": 79,
+"m": "Direito Processual Penal",
+"aula": "Conceito, Características, Sistemas e Histórico",
+"gid": "Gufdx%2FAY1XU",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cpp",
+"3-A"
+]
+],
+"n": 1,
+"obs": "Conteúdo em boa parte histórico e doutrinário; o art. 3º-A trata da estrutura acusatória (com decisões do STF sobre o juiz das garantias)."
+},
+{
+"i": 80,
+"m": "Direito Processual Penal",
+"aula": "Princípios Processuais Penais",
+"gid": "n4hTsRp0YEY",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cf",
+"5"
+]
+],
+"n": 7,
+"obs": "Os princípios do processo penal estão em incisos do art. 5º da CF (ex.: LIII a LXVIII). Conferir no PDF."
+},
+{
+"i": 81,
+"m": "Direito Processual Penal",
+"aula": "Lei Processual e suas Fontes",
+"gid": "dGNSPAUuhXo",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpp",
+"1-3"
+]
+],
+"n": 3,
+"obs": "Disposições preliminares do CPP."
+},
+{
+"i": 82,
+"m": "Direito Processual Penal",
+"aula": "Interpretação da Lei Processual Penal",
+"gid": "I7rZv64IZLI",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cpp",
+"3"
+]
+],
+"n": 1,
+"obs": "Art. 3º do CPP; o restante é doutrina."
+},
+{
+"i": 83,
+"m": "Direito Processual Penal",
+"aula": "Inquérito Policial",
+"gid": "ioycv4ePPm4",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpp",
+"4-23"
+]
+],
+"n": 23,
+"obs": "Título II do Livro I do CPP."
+},
+{
+"i": 84,
+"m": "Direito Processual Penal",
+"aula": "Demais Instrumentos de Investigação Criminal",
+"gid": "k5M%2FDU3j%2F%2Fw",
+"c": "V",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Normas não identificadas só pelo título (podem incluir leis especiais). Conferir no PDF."
+},
+{
+"i": 85,
+"m": "Direito Processual Penal",
+"aula": "Ação Penal",
+"gid": "QgUefU72uUo",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpp",
+"24-62"
+]
+],
+"n": 40,
+"obs": "Título III do Livro I do CPP."
+},
+{
+"i": 86,
+"m": "Direito Processual Penal",
+"aula": "Jurisdição e Competência",
+"gid": "feGCFML6qGY",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpp",
+"69-91"
+]
+],
+"n": 23,
+"obs": "Título V do Livro I do CPP."
+},
+{
+"i": 87,
+"m": "Direito Processual Penal",
+"aula": "Teoria Geral das Provas",
+"gid": "GgqZ3ectZGc",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cpp",
+"155-157"
+]
+],
+"n": 3,
+"obs": "Disposições gerais sobre a prova."
+},
+{
+"i": 88,
+"m": "Direito Processual Penal",
+"aula": "Cadeia de Custódia",
+"gid": "%2Bab0x2emWo0",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpp",
+"158-A-158-F"
+]
+],
+"n": 6,
+"obs": "Arts. 158-A a 158-F do CPP."
+},
+{
+"i": 89,
+"m": "Direito Processual Penal",
+"aula": "Provas em Espécie",
+"gid": "bEBXKyVOifw",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cpp",
+"158-250"
+]
+],
+"n": 100,
+"obs": "Título VII do CPP (exame de corpo de delito em diante). Conferir no PDF quais meios de prova o material cobre."
+},
+{
+"i": 90,
+"m": "Direito Processual Penal",
+"aula": "Prisões Cautelares no Código de Processo Penal",
+"gid": "nz9O3E0g4Os",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpp",
+"282-318-B"
+]
+],
+"n": 42,
+"obs": "Título IX do CPP: disposições gerais, flagrante, preventiva e domiciliar."
+},
+{
+"i": 91,
+"m": "Direito Processual Penal",
+"aula": "Prisão Temporária (Lei 7.960/1989)",
+"gid": "Eo77UDKCMnE",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"l7960",
+"1-7"
+]
+],
+"n": 7,
+"obs": "A aula é a própria lei."
+},
+{
+"i": 92,
+"m": "Direito Processual Penal",
+"aula": "Liberdade Provisória e Medidas Cautelares",
+"gid": "51WjPGKu8GQ",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpp",
+"319-350"
+]
+],
+"n": 32,
+"obs": "Medidas cautelares diversas da prisão e liberdade provisória."
+},
+{
+"i": 93,
+"m": "Direito Penal Militar",
+"aula": "Aplicação da Lei Penal Militar",
+"gid": "cH3hgY59fhY",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpm",
+"1-28"
+]
+],
+"n": 28,
+"obs": "Título I da Parte Geral do CPM."
+},
+{
+"i": 94,
+"m": "Direito Penal Militar",
+"aula": "Introdução ao Direito Penal Militar",
+"gid": "M7e9Sypm%2FuM",
+"c": "V",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Conteúdo introdutório: correspondência legal não confirmada."
+},
+{
+"i": 95,
+"m": "Direito Penal Militar",
+"aula": "Do Crime",
+"gid": "Th7GM7kTZvI",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpm",
+"29-47"
+]
+],
+"n": 19,
+"obs": "Título II da Parte Geral do CPM."
+},
+{
+"i": 96,
+"m": "Direito Penal Militar",
+"aula": "Da Imputabilidade Penal",
+"gid": "vN%2BeTJfDdQI",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpm",
+"48-52"
+]
+],
+"n": 5,
+"obs": "Título III da Parte Geral do CPM."
+},
+{
+"i": 97,
+"m": "Direito Penal Militar",
+"aula": "Do Concurso de Agentes",
+"gid": "oeHINTusGDc",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpm",
+"53-54"
+]
+],
+"n": 2,
+"obs": "Título IV da Parte Geral do CPM."
+},
+{
+"i": 98,
+"m": "Direito Penal Militar",
+"aula": "Das Penas",
+"gid": "R6WFmdlHp7g",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cpm",
+"55-109"
+]
+],
+"n": 56,
+"obs": "Título V do CPM. Há três aulas sobre penas no catálogo: a divisão entre elas está pendente de conferência no PDF."
+},
+{
+"i": 99,
+"m": "Direito Penal Militar",
+"aula": "Das Medidas de Segurança",
+"gid": "nZ6Tj6DUJ0Q",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpm",
+"110-120"
+]
+],
+"n": 11,
+"obs": "Título VI da Parte Geral do CPM."
+},
+{
+"i": 100,
+"m": "Direito Penal Militar",
+"aula": "Da Ação Penal",
+"gid": "Ms%2BUNsdaqTo",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cpm",
+"121-122"
+]
+],
+"n": 2,
+"obs": "Título VII da Parte Geral do CPM."
+},
+{
+"i": 101,
+"m": "Direito Penal Militar",
+"aula": "Das Penas no CPM",
+"gid": "SlcM2%2Bcqk4Q",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cpm",
+"55-109"
+]
+],
+"n": 56,
+"obs": "Título V do CPM. Divisão entre as três aulas de penas pendente de conferência no PDF."
+},
+{
+"i": 102,
+"m": "Direito Penal Militar",
+"aula": "Penas e Medidas de Segurança",
+"gid": "usS3ncPmlwU",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cpm",
+"55-120"
+]
+],
+"n": 67,
+"obs": "Títulos V e VI do CPM. Divisão entre as aulas de penas pendente de conferência no PDF."
+},
+{
+"i": 103,
+"m": "Direito Processual Penal Militar",
+"aula": "Aplicação da Lei Processual Penal Militar",
+"gid": "oGV8VldYyAs",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cppm",
+"1-6"
+]
+],
+"n": 6,
+"obs": "Título I do CPPM."
+},
+{
+"i": 104,
+"m": "Direito Processual Penal Militar",
+"aula": "Polícia Judiciária Militar e Inquérito Policial Militar",
+"gid": "6ER3XzS4nOA",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cppm",
+"7-28"
+]
+],
+"n": 23,
+"obs": "Títulos II e III do CPPM."
+},
+{
+"i": 105,
+"m": "Direito Processual Penal Militar",
+"aula": "Ação Penal Militar",
+"gid": "E5vvNjR5GUI",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cppm",
+"29-33"
+]
+],
+"n": 5,
+"obs": "Título IV do CPPM."
+},
+{
+"i": 106,
+"m": "Direito Processual Penal Militar",
+"aula": "Competência, Denúncia e Processos Especiais",
+"gid": "rAh%2FAJDhnfo",
+"c": "P",
+"prov": 1,
+"d": [
+[
+"cppm",
+"77-81"
+],
+[
+"cppm",
+"85-110"
+],
+[
+"cppm",
+"451-498"
+]
+],
+"n": 76,
+"obs": "Denúncia (arts. 77 a 81), competência (arts. 85 a 110) e processos especiais (arts. 451 a 498). Abrangência pendente de conferência no PDF."
+},
+{
+"i": 107,
+"m": "Direito Processual Penal Militar",
+"aula": "Medidas Preventivas e Assecuratórias no CPPM",
+"gid": "6zUo7kd3Fms",
+"c": "D",
+"prov": 0,
+"d": [
+[
+"cppm",
+"170-276"
+]
+],
+"n": 107,
+"obs": "Título XIII do CPPM."
+},
+{
+"i": 108,
+"m": "Criminologia",
+"aula": "Conceitos Essenciais de Criminologia",
+"gid": "6GU1%2B%2FaaAJE",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 109,
+"m": "Criminologia",
+"aula": "Evolução das Escolas Sociológicas na Criminologia",
+"gid": "HNCzWVTf60c",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+},
+{
+"i": 110,
+"m": "Criminologia",
+"aula": "Prevenção Criminal e Modelos de Reação ao Crime",
+"gid": "xzKMaEmGuwY",
+"c": "N",
+"prov": 0,
+"d": [],
+"n": 0,
+"obs": "Sem correspondência com legislação (matéria não jurídica)."
+}
+]

@@ -1,0 +1,35 @@
+OK | aluno aprovado lê os próprios dados
+OK | aluno aprovado grava os próprios dados
+OK | e-mail com maiúsculas no token continua aprovado
+OK | aluno NÃO lê dados de outro usuário
+OK | aluno NÃO grava em outro usuário
+OK | dono NÃO lê dados de aluno
+OK | dono lê os próprios dados
+OK | não aprovado NÃO lê nem os próprios dados
+OK | não aprovado NÃO grava os próprios dados
+OK | acesso com ok:false é bloqueado
+OK | e-mail não verificado é bloqueado
+OK | sem login: nada
+OK | sem login: não lê users
+OK | ninguém se declara dono pelo app
+OK | nem o dono altera admin/dono pelo app
+OK | logado lê admin/dono (para saber se é dono)
+OK | não aprovado NÃO se aprova sozinho
+OK | aluno NÃO aprova outra pessoa
+OK | dono aprova (acesso)
+OK | dono não grava campos extras no acesso
+OK | dono não grava e-mail com maiúsculas
+OK | dono remove acesso
+OK | aluno lê só o próprio acesso
+OK | aluno NÃO lê acesso de outro
+OK | aluno NÃO lista todos os acessos
+OK | dono lista acessos
+OK | não aprovado cria o próprio pedido
+OK | pedido com e-mail de outra pessoa é recusado
+OK | pedido em nome de outro uid é recusado
+OK | pedido com campo extra é recusado
+OK | não aprovado NÃO lista pedidos
+OK | dono lista pedidos
+OK | dono recusa pedido
+OK | coleção desconhecida é negada
+34/34 regras OK
