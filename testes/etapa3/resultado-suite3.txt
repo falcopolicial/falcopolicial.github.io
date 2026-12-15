@@ -1,0 +1,56 @@
+OK    | T01 Aluno do zero: missão da 1ª aula da 1ª matéria do ciclo, página 1, com o motivo curto | 
+  Fase 1 – Base · bloco 1 de 8 · volta 1Língua Portuguesa2 h previstasEstudo do PDF · Questões
+  PDFCompreensão e Interpretação de TextosNão iniciado Comece na p. 1 · 108 páginas0/108 p. · 0%Abrir PDF no GranPDF sintéti
+OK    | T01 Sem histórico, o ritmo é “sem dados suficientes” (nada inventado) |    Como a FALCO está decidindo   (critérios internos)    Ritmo de leitura: ainda sem dados suficientes (precisa de 3 sessões de páginas novas).  Fora do ciclo atual: Legislação da PMDF, Matemática e R
+OK    | T01 Sem revisão vencida, o plano não reserva tempo de revisão | bl,bl,bl,bl,bl,bl,bl,bl,bl,bl,red,bl
+OK    | T01/T03 Nenhum dia da semana passa da disponibilidade informada | []
+OK    | T32 Ver a semana e a projeção não cria sessão nem página lida | {"nS":0,"lidas":0,"st":"ni"}
+OK    | T34 Catálogo preservado no app: 111 aulas e 9.649 páginas | 111 aulas, 9649 p.
+OK    | T34 Mapa legislativo preservado (situações por aula) | {"na":25,"prov":37,"conf":41,"pend":8}
+OK    | T30 Missão, ciclo e plano apontam para o mesmo bloco e a mesma aula | {"m":"Língua Portuguesa","ciclo":"Língua Portuguesa","aid":"mxov60twz85je","prox":"mxov60twz85je","it":"mxov60c3ikp35","hoje":"mxov60c3ikp35","pj":{"t":"teo","aid":"mxov60twz85je","pg":null,"est":0}}
+OK    | T35 Celular (375 px): painel, semana e edital sem rolagem lateral; seções “Como a FALCO decidiu/está decidindo” cabem na tela | painel:375 estudo-semana:375 estudo-edital:375 desempenho-semana:375 det 330 
+OK    | G1 Sem erros de JavaScript
+OK    | T10 Ritmo só aparece com 3 sessões válidas (0 → null, 2 → null, 3 → calculado) | {"r0":null,"r2":null,"r3":{"v":0.49166666666666664,"n":3,"desc":0,"U":59,"M":120,"por":"materia"}}
+OK    | T12 Sessão atípica (50 p. em 5 min) é desconsiderada e o ritmo não muda | {"v":0.49166666666666664,"n":3,"desc":1,"U":59,"M":120,"por":"materia"}
+OK    | T12 Releitura (páginas já lidas) não entra no ritmo de páginas novas | {"v":0.49166666666666664,"n":3,"desc":1,"U":59,"M":120,"por":"materia"}
+OK    | T29 Excluir uma sessão recalcula o ritmo na hora (volta a “sem dados suficientes”) | null
+OK    | T11 Ritmos diferentes por disciplina: Português 60 p/h e Constitucional ~30 p/h, cada um com os próprios dados | {"rLP":{"v":1,"n":3,"desc":0,"U":90,"M":90,"por":"materia"},"rDC":{"v":0.49166666666666664,"n":3,"desc":0,"U":59,"M":120,"por":"materia"}}
+OK    | T05 Aula parcial: 90 de 108 páginas, em andamento, continua na p. 91 | {"st":"ta","lidas":90,"cont":91}
+OK    | T09 Projeção do bloco de hoje: termina a aula (18 p.), fixação e começa a próxima aula no mesmo bloco | [{"t":"teo","aid":"mxov6gbahn7jg","pg":18,"fim":1,"est":0},{"t":"fix","aid":"mxov6gbahn7jg","min":27,"est":0},{"t":"teo","aid":"mxov6gbbd2eo5","pg":75,"est":0}]
+OK    | T09 Blocos de Português na semana mostram aulas diferentes (não a mesma em todos) | "2026-12-15:120,2026-12-17:60,2026-12-18:60 [\"mxov6gbahn7jg\",\"mxov6gbbd2eo5\",\"mxov6gbccempw\"]"
+OK    | T09 A semana mostra a estimativa do conteúdo (“~18 p. · pode concluir a aula”) e marca o futuro como estimativa | /12Língua PortuguesaPara hoje · Compreensão e Interpretação de Textos · p. 91 · ~18 p. · pode concluir a aula + fixação → Tipologias e Gêneros Textuais2hDireito Const | itucionalPara hoje · Parte · Classificação e Elemen
+OK    | T08 Conclusão antecipada da aula: a teoria fica concluída e a fixação pendente | {"st":"tc","tc":{"d":"2026-12-15","por":"paginas","sid":"smxov7070nz3jje1"},"fixPend":true}
+OK    | T09 Sobrando tempo no bloco, a missão acrescenta questões e a próxima aula (opcionais) | ["rev:A1:pend","pdf:A1:ok","q:A1:pend","pdf:A2:pend"]
+OK    | T33 Concluir a aula não avança o ciclo | 0 / 0
+OK    | T33 Encerrar o bloco avança o ciclo uma única vez (inclusive depois de recarregar) | 0 → 1 → 1
+OK    | G2 Sem erros de JavaScript
+OK    | T15 30 questões em 2 dias com 43%: “Desempenho crítico”, com amostra e confiança | Desempenho crítico · 43% em 30 questões, 2 dias · Retenção ainda não verificada · confiança media
+OK    | T15 Antes de estudar a teoria, questões erradas não viram reforço (regra 2.1 mantida)
+OK    | T15/T32 Questões sem teoria não marcam páginas nem concluem a aula | {"lidas":0,"st":"ni"}
+OK    | T15 Com a teoria iniciada e desempenho crítico, a aula entra na fila de reforço
+OK    | T16 1 questão certa: “Amostra insuficiente”, nunca “bom desempenho” | Amostra insuficiente · 100% em 1 questões, 1 dia (precisa de 30+ questões em 2+ dias) · Retenção ainda não verificada · confiança baixa
+OK    | T14 Aula concluída sem questões: fixação pendente, sugerida no bloco da matéria | {"fixPend":true,"rc":["rev","pdf","q","fixp"]}
+OK    | T18 Diagnóstico de 35 questões, 2 dias, 86%: conhecimento prévio validado | {"q":35,"ac":30,"p":86,"dias":2,"st":"valid","em":"2026-12-13"}
+OK    | T18 A teoria continua obrigatória: a missão mantém o PDF e sugere leitura objetiva e recuperação ativa | Comece esta aula: é a próxima do edital nesta matéria. Você já demonstrou conhecimento prévio (86% em 35 questões): faça uma leitura objetiva e a recuperação ativa.
+OK    | T18 O diagnóstico não conclui a teoria, não conta página, não cria revisão e não entra no desempenho | {"lidas":0,"st":"ni","revs":0,"dom":"sem"}
+OK    | T19 Diagnóstico de 10 questões (100%): insuficiente; a missão não fala em conhecimento prévio | {"q":10,"ac":10,"p":100,"dias":1,"st":"insuf","em":"2026-12-14"}
+OK    | T20 Caderno compartilhado: o resultado fica na aula onde foi registrado e não é atribuído à aula parceira | {"x":40,"par":"sem"}
+OK    | T21 Caderno por abrangência: 25% não vira desempenho da aula nem reforço | {"abr":true,"cls":"sem","ta":"Caderno por abrangência: os resultados ficam no caderno e não medem esta aula sozinha."}
+OK    | T22 Lei confirmada: a missão inclui a lei seca da aula e a lei tem unidades a ler | {"lei":"conf","u":28,"rc":["pdf","lei","q"]}
+OK    | T23 Lei provisória: só consulta, sem etapa de lei e sem tempo de lei no plano | {"lei":"prov","u":0,"rc":["pdf","q"]}
+OK    | T24 Aula sem lei: nenhuma etapa nem tempo de lei | {"lei":"na","rc":["rev","pdf","q"]}
+OK    | T22 Base para as futuras revisões da lei existe e começa vazia (sem leitura registrada)
+OK    | G3 Sem erros de JavaScript
+OK    | T13 Lacuna (p. 21–40) é identificada e sugerida depois do trecho atual, sem contar como pendência de páginas excluídas | {"lac":[[21,40]],"rc":["rev","pdf","lac21","q"]}
+OK    | T25 Dia perdido: a semana é replanejada sozinha e o bloco de ontem fica marcado como não feito (não apagado) | [{"id":"zz1","t":"bl","m":"Língua Portuguesa","min":120,"bi":0,"ult":true,"mov":1}]
+OK    | T25 Hoje não recebe a carga de ontem: continua dentro da disponibilidade de hoje | 180 min de 180
+OK    | T25 O ciclo continua da posição real (Português ainda não foi encerrado) | ["rev:undefined:20","bl:Língua Portuguesa:120","bl:Direito Constitucional:40"]
+OK    | T26 Mudar as horas por dia replaneja sozinho e todos os dias futuros cabem em 1 h | 12-14:0 12-15:120 12-16:60 12-17:60 12-18:60 12-19:60 12-20:60
+OK    | T31 O bloco da missão iniciada é preservado no replanejamento | {"it":"mxov86jbexjnk","hoje":["mxov86jbexjnk"]}
+OK    | T27 Atividade extra (90 min de Penal) entra no tempo do dia: o replanejamento não passa da disponibilidade | novo 50 + max(mantido 120, feito 90) ≤ 180
+OK    | T27 Atividade extra não avança o ciclo
+OK    | T36 Outro aparelho recebe o mesmo plano replanejado (mesmos itens e ids) | 1345 / 1345
+OK    | T36 A versão 2.1 abre os dados gravados pela etapa 3 sem erro e sem perder sessões |  3/3
+OK    | G4 Sem erros de JavaScript
+
+TOTAL 52 verificações · 52 OK · 0 falhas

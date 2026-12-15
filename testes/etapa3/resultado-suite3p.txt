@@ -1,0 +1,55 @@
+OK    | T02 Com 30 min por dia, cada dia recebe no máximo 30 min | 30,30,30,30,30,30,30
+OK    | T02 Com 30 min, o bloco atravessa dias: A (2 h) ocupa 4 dias seguidos e só então vem B | [["A30"],["A30"],["A30"],["A30"],["B30"],["B30"],["B30"]]
+OK    | T03 Disponibilidade diferente por dia: cada dia respeita o seu limite e usa o que cabe | 60,240,0,120,30,300,90
+OK    | T04 Limite semanal de 10 h com 4 h/dia em 7 dias: os dias são reduzidos e a soma não passa de 10 h | 85,85,85,85,85,85,85
+OK    | T04 O plano da semana fica dentro do limite semanal | 595
+OK    | T04 Sem limite semanal menor que a soma, nada muda
+OK    | T06 Bloco iniciado ontem (90 de 120 min): hoje só faltam 30 min de A e depois vem B | [{"id":"i1","t":"bl","m":"A","min":30,"bi":0,"ult":true},{"id":"i2","t":"bl","m":"B","min":30,"bi":1,"ult":false}]
+OK    | T07 Mudança de semana: a semana seguinte começa no mesmo bloco e no tempo restante, sem recomeçar o ciclo | {"end":{"pos":3,"parcial":30},"ult":{"id":"i7","t":"bl","m":"D","min":30,"bi":3,"ult":false},"pri":{"id":"i1","t":"bl","m":"D","min":60,"bi":3,"ult":false}}
+OK    | T10 Duas sessões não bastam para o ritmo: estimativa indisponível (null)
+OK    | T10 Três sessões com 60+ min e 30+ páginas: ritmo calculado
+OK    | T10 Três sessões curtas (menos de 60 min no total): null
+OK    | T11 Ritmos diferentes por disciplina: A 0,5 p/min e B 0,17 p/min | 0.5 / 0.16666666666666666
+OK    | T11 Mesmo tempo, conteúdo previsto diferente: 30 p. em A e 10 p. em B | {"a":[{"t":"teo","aid":"a1","pg":30}],"b":[{"t":"teo","aid":"b1","pg":10}]}
+OK    | T12 Sessões atípicas (200 p. em 10 min, 2 p. em 2 h, 15 h) são excluídas e o ritmo fica 0,5 p/min | {"v":0.5,"n":3,"desc":3,"U":60,"M":120}
+OK    | T15 30 questões em 2 dias com 43%: desempenho crítico com amostra suficiente | {"q":30,"ac":13,"p":43,"dias":2,"cls":"crit","conf":"media","am":true,"ret":{"q":0,"ac":0,"p":null,"st":"nao"},"consol":false}
+OK    | T15 70% com amostra: em desenvolvimento
+OK    | T15 30 questões em um só dia: amostra insuficiente (precisa de 2 dias)
+OK    | T16 1 questão certa (100%) não vira “bom desempenho”: amostra insuficiente, confiança baixa | {"q":1,"ac":1,"p":100,"dias":1,"cls":"insuf","conf":"baixa","am":false,"ret":{"q":0,"ac":0,"p":null,"st":"nao"},"consol":false}
+OK    | T17 Bom desempenho sem contato posterior: retenção não verificada e não consolidado | {"q":35,"ac":31,"p":89,"dias":2,"cls":"bom","conf":"media","am":true,"ret":{"q":0,"ac":0,"p":null,"st":"nao"},"consol":false}
+OK    | T17 Com 12 questões de revisão 11 dias depois e 92%: retenção confirmada e conteúdo consolidado | {"q":12,"ac":11,"p":92,"st":"ok"}
+OK    | T17 Retenção baixa (42%) depois de 11 dias: não consolidado, mesmo com bom desempenho inicial | {"cls":"dev","p":77,"ret":{"q":12,"ac":5,"p":42,"st":"baixa"}}
+OK    | T18 Diagnóstico de 35 questões em 2 dias com 86%: conhecimento prévio validado | {"q":35,"ac":30,"p":86,"dias":2,"st":"valid","em":"2027-01-05"}
+OK    | T18 O diagnóstico não entra no desempenho da aula (não é fixação)
+OK    | T19 Diagnóstico com 10 questões (100%): insuficiente para validar conhecimento prévio
+OK    | T19 Sem diagnóstico: nada (null)
+OK    | T25 Dia perdido: o replanejamento a partir de quarta não soma o que faltou de segunda e terça (quarta fica com 2 h) | 2027-01-06:120 2027-01-07:120 2027-01-08:120 2027-01-09:0 2027-01-10:0
+OK    | T26 Mudança de disponibilidade: o novo plano segue os novos limites (60 nos dias úteis, 4 h no sábado) | 60,60,60,60,60,240,0
+OK    | T28 Revisões (5 h) maiores que o dia (1 h): nenhum dia passa de 1 h | 60,60,60,60,60,60,50
+OK    | T28 O que não coube fica no déficit da semana (nada é apagado) | 140 + [{"t":"rev","min":160}]
+OK    | T28 Com 3 h livres, revisão ocupa no máximo 40% do dia e o ciclo continua | ["rev70","bl110"]
+OK    | T28 Sem revisão vencida não existe reserva de tempo para revisão
+OK    | T29 Excluir uma sessão recalcula o ritmo (0,625 → 0,5 p/min) | 0.625 → 0.5
+OK    | T32 A projeção é uma estimativa: não muda o estado de entrada (nenhum progresso gravado)
+OK    | T32/T10 Sem ritmo, a quantidade de páginas fica em aberto e não há transição de aula
+OK    | T09 Aula termina dentro do bloco: fixação, lei e depois a próxima aula, no mesmo bloco | teoa1,fixa1,leia1,teoa2 [{"t":"teo","aid":"a1","pg":20,"fim":1},{"t":"fix","aid":"a1","min":20},{"t":"lei","aid":"a1","min":15},{"t":"teo","aid":"a2","pg":22}]
+OK    | T09 Com pouco tempo depois de concluir, não abre aula nova | [{"t":"teo","aid":"a1","pg":20,"fim":1}]
+OK    | T09 Blocos seguidos da mesma matéria mostram aulas/trechos diferentes (não a mesma aula em todos) | {"x":[{"t":"teo","aid":"a1","pg":60}],"y":[{"t":"teo","aid":"a1","pg":40,"fim":1},{"t":"teo","aid":"a2","pg":20}]}
+OK    | T38 Catálogo fictício (matérias sem nome conhecido): o núcleo funciona só com ids | ["mat-x960","mat-y730","mat-x930","mat-x930","mat-y730"]
+OK    | T38 Projeção com aulas fictícias
+OK    | T39 Mesmo com matérias de peso desigual e pouco tempo (45 min em dias úteis), todas aparecem em 4 semanas | A,B,C,D,E
+OK    | T40 Determinismo: mesmas entradas e mesma data, mesmo plano (inclusive ids)
+OK    | T40 O desempenho não depende da ordem dos registros
+OK    | T40 O ritmo não depende da ordem das sessões
+OK    | T02 Simulado de 4 h num sábado de 2 h não é encaixado acima do limite: fica no déficit | [{"t":"sim","min":240,"nao":1}]
+OK    | T37 30 dias: nenhum dia (hoje nem futuro) foi planejado acima da disponibilidade
+OK    | T37 Depois de 2 faltas seguidas, o dia seguinte não recebe a carga acumulada | [{"dt":"2027-01-05","plan":180,"feito":180},{"dt":"2027-01-06","plan":180,"feito":0},{"dt":"2027-01-07","plan":180,"feito":0},{"dt":"2027-01-08","plan":180,"feito":180},{"dt":"2027-01-09","plan":240,"feito":240}]
+OK    | T37 Mudança de disponibilidade no dia 15: os dias úteis passam a ter no máximo 2 h | 01-18:120 01-19:105 01-20:120 01-21:100 01-22:100
+OK    | T37 Todas as matérias do ciclo tiveram contato no período | {"A":"2027-01-30","B":"2027-02-01","C":"2027-02-01","D":"2027-02-02","E":"2027-01-30"}
+OK    | T37 Só houve progresso onde houve estudo (páginas lidas vêm só de blocos e da atividade extra) | 1380
+OK    | T37 Revisões acumuladas não somem: o que não foi feito continua pendente ou aparece no déficit | revisões geradas 51, feitas 28, pendentes 0, maior déficit 40 min
+OK    | T37 A matéria com dificuldade aparece como crítica só depois de amostra suficiente | {"q":40,"p":40,"cls":"crit","dias":4}
+OK    | T37 A aula longa (300 p.) atravessa vários blocos sem ser dada como concluída antes da hora | B0 252/300
+   simulação: planejado 4245 min, feito 3705 min + extra 60
+
+TOTAL 52 verificações · 52 OK · 0 falhas

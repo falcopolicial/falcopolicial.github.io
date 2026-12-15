@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><script>window.FALCO_LEIBASE='../lei/'</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FALCO · Demonstração</title>
@@ -659,6 +659,201 @@ function revModal(a,rs,ms,cb){const t=today(),sid='rv'+uid();
   put('sessoes',ses);EAC.clear();if(cb)cb(ses);
   const p=pct(ac,q);toast(p!=null&&p<70?`Revisão com ${p}%: a aula vai para o reforço.`:`Revisão concluída (${feitas} ${feitas>1?'itens':'item'}).`)},'Concluir revisão')}
 function grpItem(g){const{a,rs}=g,t=today();return`<li><div><div>${rs.map(r=>`<span class="pill ${r.due<t?'r':''}">R${r.n}</span>`).join(' ')} ${esc(a.nome)}</div><div class="xs mut">${esc(a.m)} · ${esc(rs.map(r=>escopoRev(a,r)||(r.leg?'aula inteira':'')).filter(Boolean).join(' · '))}${g.due<t?' · atrasada desde '+br(g.due):''}${rs.some(r=>r.pend)?' · aguardando internet':''}</div></div><button class="sm" data-a="rev" data-id="${esc(a.id)}">Revisar</button></li>`}
+/* ===================== ETAPA 3: MOTOR METODOLÓGICO CENTRAL (núcleo puro) =====================
+   Camadas da FALCO a partir desta etapa:
+     1. Evidências de aprendizagem: EA(aula) — inalterada, continua sendo a única leitura do histórico.
+     2. Este núcleo: funções puras. Recebem números e listas, devolvem decisões. Não leem o Firebase, o catálogo,
+        nomes de matérias, de aulas ou do concurso. Com as mesmas entradas e a mesma data, a saída é a mesma.
+     3. Adaptador FALCO (motor3.js): monta as entradas a partir do catálogo, do histórico e dos ajustes.
+     4. Telas: painel, missão, semana e registro só exibem o que o motor decidiu.
+   Parâmetros: PAR3. São hipóteses iniciais documentadas, não dados oficiais do concurso; podem ser trocados em
+   cfg().par sem mexer no código. */
+const PAR3={
+ /* desempenho e domínio */
+ crit:60,bom:80,          // abaixo de 60% crítico; 60 a 79% em desenvolvimento; a partir de 80% bom
+ amQ:30,amDias:2,         // amostra mínima para classificar: 30 questões pertinentes em 2 dias distintos
+ retQ:10,retDias:7,       // retenção: 10+ questões de revisão/reforço feitas 7+ dias depois da 1ª fixação
+ prevQ:30,prevDias:2,prevPct:80, // conhecimento prévio: diagnóstico com 30+ questões, 2+ dias, 80%+
+ /* ritmo individual */
+ ritSes:3,ritMin:60,ritPag:30,ritCorte:3, // 3 sessões válidas, 60+ min e 30+ páginas novas; descarta sessões com ritmo 3x acima/abaixo da mediana
+ novaFrac:0.8,            // sessão de leitura só entra no ritmo se 80%+ das páginas forem novas (releitura não conta)
+ maxMin:600,              // sessão com mais de 10 h é tratada como registro inconsistente
+ qMin:3,                  // estimativa inicial: 3 min por questão (com correção) até haver ritmo próprio
+ leiUn:3,                 // estimativa inicial: 3 min por dispositivo (unidade de leitura) até haver ritmo próprio
+ /* orçamento de tempo */
+ revFrac:0.4,             // revisões ocupam no máximo 40% do dia quando dividem o dia com o ciclo
+ revPag:0.5,revMinG:10,revMaxG:45, // estimativa de revisão: 0,5 min por página do trecho, de 10 a 45 min por aula
+ minBloco:25,             // não abre um bloco com menos de 25 min livres no dia
+ minUtil:20,              // tempo mínimo para iniciar uma nova atividade útil dentro do bloco
+ fixFrac:0.25,fixMin:20,  // fixação estimada: 25% do tempo de leitura da aula, no mínimo 20 min
+ semContato:21            // matéria do ciclo sem contato há 21+ dias é sinalizada
+};
+const med3=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),h=b.length>>1;return b.length%2?b[h]:(b[h-1]+b[h])/2};
+const add3=(s,n)=>{const[y,m,d]=s.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d+n));return t.toISOString().slice(0,10)};
+const dif3=(a,b)=>Math.round((Date.UTC(...a.split('-').map((x,i)=>i===1?x-1:+x))-Date.UTC(...b.split('-').map((x,i)=>i===1?x-1:+x)))/864e5);
+
+/* RITMO. am = [{u: unidades (páginas novas, questões ou dispositivos), min}].
+   Fórmula: r = Σu / Σmin das sessões válidas, depois de descartar as atípicas (ritmo da sessão fora de
+   [mediana/3, mediana×3]). Sem 3 sessões válidas, 60 min e o mínimo de unidades: null (estimativa indisponível). */
+function ritmoR(am,P,minU){const ok0=am.filter(x=>x.min>=5&&x.min<=P.maxMin&&x.u>0);if(ok0.length<P.ritSes)return null;
+ const m0=med3(ok0.map(x=>x.u/x.min));const ok=ok0.filter(x=>x.u/x.min<=m0*P.ritCorte&&x.u/x.min>=m0/P.ritCorte);
+ const U=ok.reduce((s,x)=>s+x.u,0),M=ok.reduce((s,x)=>s+x.min,0);if(ok.length<P.ritSes||M<P.ritMin||U<(minU||1))return null;
+ return{v:U/M,n:ok.length,desc:am.length-ok.length,U,M}}
+
+/* DESEMPENHO. qs = questões pertinentes à aula [{q,ac,data,fin}] (o adaptador já tirou caderno inteiro,
+   caderno por abrangência, diagnóstico e treino de prova). Cobertura, fixação, desempenho, retenção e
+   confiança ficam separados: um não deduz o outro. Repetição das mesmas questões não é identificável (o TEC
+   não informa questão a questão): por isso a amostra exige dias distintos e a confiança nunca é "alta" sem 3 dias. */
+function domR(qs,P){const rel=qs.filter(x=>+x.q>0);const q=rel.reduce((s,x)=>s+(+x.q),0),ac=rel.reduce((s,x)=>s+(+x.ac||0),0);
+ const dias=new Set(rel.map(x=>x.data)).size,p=q?Math.round(ac/q*100):null,am=q>=P.amQ&&dias>=P.amDias;
+ const cls=!q?'sem':!am?'insuf':p<P.crit?'crit':p<P.bom?'dev':'bom';
+ const fx=rel.filter(x=>x.fin==='fix').map(x=>x.data).sort()[0]||null;
+ const R=fx?rel.filter(x=>x.fin!=='fix'&&dif3(x.data,fx)>=P.retDias):[];const rq=R.reduce((s,x)=>s+(+x.q),0),rac=R.reduce((s,x)=>s+(+x.ac||0),0),rp=rq?Math.round(rac/rq*100):null;
+ const ret=!rq?'nao':rq<P.retQ?'insuf':rp>=P.bom?'ok':'baixa';
+ const conf=!q?null:am&&dias>=3?'alta':am?'media':'baixa';
+ return{q,ac,p,dias,cls,conf,am,ret:{q:rq,ac:rac,p:rp,st:ret},consol:cls==='bom'&&ret==='ok'}}
+
+/* CONHECIMENTO PRÉVIO. Só diagnóstico específico da aula. Validado exige a mesma amostra do domínio e 80%+.
+   Nunca conclui teoria, nunca vira página lida, nunca gera revisão: só muda a recomendação (leitura objetiva). */
+function prevR(qs,P){const d=qs.filter(x=>x.fin==='diag'&&+x.q>0);const q=d.reduce((s,x)=>s+(+x.q),0),ac=d.reduce((s,x)=>s+(+x.ac||0),0);
+ if(!q)return null;const dias=new Set(d.map(x=>x.data)).size,p=Math.round(ac/q*100);
+ return{q,ac,p,dias,st:q>=P.prevQ&&dias>=P.prevDias&&p>=P.prevPct?'valid':'insuf',em:d.map(x=>x.data).sort().pop()}}
+
+/* CAPACIDADE: a disponibilidade diária vale como limite de cada dia e a semanal como limite da soma. Se a soma dos
+   dias passar do limite semanal, todos os dias são reduzidos na mesma proporção (múltiplos de 5 min). */
+function capR(dias,limSem){const t=dias.reduce((s,x)=>s+x,0);if(!limSem||t<=limSem)return dias.slice();const f=limSem/t;const c=dias.map(x=>Math.floor(x*f/5)*5);return c}
+/* PLANO DA SEMANA. Entradas: ini (segunda), from (primeiro dia a planejar), cap[7] (minutos disponíveis por dia),
+   usado{data:min já feitos}, ev{dia:[eventos da fase]}, semEventos, ciclo[{m,h}], pos, parcial (min já feitos do
+   bloco atual), rev(data)->min de revisão que vencem até a data e ainda não foram planejadas, revAtras(data),
+   pend[eventos que não couberam antes]. Regras, nesta ordem:
+   1. nada passa da capacidade do dia (a soma nunca ultrapassa cap - usado);
+   2. eventos da fase (simulado, redação) entram só se couberem; senão tentam o dia seguinte e, no fim, ficam no déficit;
+   3. revisões vencidas usam até revFrac do dia quando há espaço para o ciclo; num dia curto, só ocupam o dia se
+      já estiverem atrasadas; o que não couber passa para o dia seguinte e aparece no déficit (nunca é apagado);
+   4. o resto do dia segue o ciclo, a partir do bloco atual e do tempo já feito dele (o bloco pode atravessar dias);
+   5. sem revisão vencida não há reserva de revisão. */
+function planR(I,P,nid){const c=I.ciclo||[],it={},def=[];if(!c.length)return{itens:it,end:{pos:0,parcial:0},def};
+ let pos=(I.pos||0)%c.length,rest=c[pos].h*60-(I.parcial||0);if(rest<=0){pos=(pos+1)%c.length;rest=c[pos].h*60}
+ let pend=[...(I.pend||[])],carry=0;
+ for(let d=0;d<7;d++){const dt=add3(I.ini,d);if(dt<I.from)continue;let left=Math.max(0,(I.cap[d]||0)-((I.usado||{})[dt]||0));const L=[];
+  const evs=(!I.semEventos||dt>I.from)?((I.ev||{})[d]||[]):[];const nx=[];
+  for(const e of [...pend,...evs]){if(e.min<=left){L.push({id:nid(),...e});left-=e.min}else nx.push(e)}pend=nx;
+  const need=(I.rev?I.rev(dt):0)+carry;let rv=0;
+  if(need>0&&left>0){if(left>=P.minBloco+P.revMinG)rv=Math.min(need,Math.max(P.revMinG,Math.floor(left*P.revFrac/5)*5));
+   else if(I.revAtras&&I.revAtras(dt))rv=Math.min(need,left);
+   if(rv>0){rv=Math.round(rv);L.push({id:nid(),t:'rev',min:rv});left-=rv}}
+  carry=Math.max(0,need-rv);
+  let g=0;while(left>=Math.min(P.minBloco,rest)&&left>0&&g++<60){const ch=Math.min(rest,left),ult=ch>=rest;
+   L.push({id:nid(),t:'bl',m:c[pos].m,min:Math.round(ch),bi:pos,ult});left-=ch;rest-=ch;
+   if(rest<=0){pos=(pos+1)%c.length;rest=c[pos].h*60}}
+  it[dt]=L}
+ if(carry>0)def.push({t:'rev',min:Math.round(carry)});pend.forEach(e=>def.push({...e,nao:1}));
+ return{itens:it,end:{pos,parcial:c[pos].h*60-rest},def}}
+
+/* PROJEÇÃO do conteúdo dos blocos futuros (o que provavelmente cabe em cada bloco).
+   blocos: [{id,m,min}] em ordem; est[m] = {r: páginas/min ou null, aulas:[{id,rest,tot,cad,lei}]} (aulas ainda
+   sem teoria concluída, na ordem do edital). Sem ritmo conhecido, a quantidade de páginas fica em aberto e não há
+   transição de aula. A projeção nunca grava nada: é recalculada a cada novo registro. */
+function projR(blocos,est,P){const st={},out={};
+ for(const b of blocos){const E=est[b.m];if(!E){out[b.id]=[];continue}const s=st[b.m]||(st[b.m]={i:0,rest:E.aulas.map(a=>a.rest)});
+  let left=b.min;const seq=[];let g=0;
+  while(left>0&&g++<20){const a=E.aulas[s.i];if(!a)break;
+   if(s.rest[s.i]==null||!E.r){seq.push({t:'teo',aid:a.id,pg:null});break}
+   const need=s.rest[s.i]/E.r;
+   if(need>left){const pg=Math.max(0,Math.floor(left*E.r));seq.push({t:'teo',aid:a.id,pg});s.rest[s.i]-=pg;left=0;break}
+   seq.push({t:'teo',aid:a.id,pg:s.rest[s.i],fim:1});left-=need;s.rest[s.i]=0;
+   if(a.cad&&left>=P.minUtil){const fm=Math.min(left,Math.max(P.fixMin,(a.tot||0)/E.r*P.fixFrac));seq.push({t:'fix',aid:a.id,min:Math.round(fm)});left-=fm}
+   if(a.lei>0&&left>=P.minUtil){const lm=Math.min(left,a.lei*P.leiUn);seq.push({t:'lei',aid:a.id,min:Math.round(lm)});left-=lm}
+   s.i++;if(left<P.minUtil)break}
+  out[b.id]=seq}
+ return out}
+
+/* ===================== ETAPA 3: adaptador FALCO -> motor =====================
+   Fronteira entre o núcleo (motor3-puro) e os dados. Tudo o que é específico do concurso atual está em CONC3
+   (catálogo de matérias e aulas, cadernos, lei, prazo e pesos). Para outro concurso (etapa 6) basta outro CONC3:
+   o núcleo não muda. Nada aqui grava dados: só lê EA(aula), sessões, revisões e ajustes. */
+const P3=()=>({...PAR3,...((S.cfg&&S.cfg.par)||{})});
+const CONC3={id:'pmdf-soldado',
+ materias:()=>MAT,aulas:m=>ordAulas(m),paginas:a=>totPag(a),
+ caderno:a=>!!(TEC[a.gran]&&TEC[a.gran][0]),abrangente:a=>!!(TEC[a.gran]&&TEC[a.gran][1]==='A'),
+ lei:a=>leiConf(a)?Math.max(0,(EA(a).lei.tot||0)-(EA(a).lei.lidas||0)):0,
+ peso:m=>(S.cfg&&S.cfg.par&&S.cfg.par.peso&&S.cfg.par.peso[m])||null, // sem peso oficial: null (não inventa)
+ prova:()=>(S.cfg&&S.cfg.prova)||null};
+/* ---- evidências para o ritmo (cache limpo junto com EA) ---- */
+let R3C=null;{const _c=EAC.clear;EAC.clear=()=>{R3C=null;_c()}}
+function amostras3(){if(R3C)return R3C;const P=P3(),o={pdf:[],q:[],lei:[]};
+ S.assuntos.forEach(a=>{const e=EA(a);if(!e)return;const T=e.T;let cov=a.lp&&+a.lp.ate>0?[[1,+a.lp.ate]]:[];
+  e.teo.forEach(s=>{if(s.mt!=='pdf'||!s.pg)return;const pg=clip([[+s.pg[0],+s.pg[1]]],T),tot=plen(pg),nov=plen(menos(pg,cov));cov=uni([...cov,...pg]);
+   if(+s.min>0&&tot>0&&nov>=tot*P.novaFrac)o.pdf.push({m:a.m,u:nov,min:+s.min,d:s.data})})});
+ S.sessoes.forEach(s=>{if(!okSes(s)||!(+s.min>0))return;
+  if(['questoes','reforco'].includes(s.tipo)&&+s.q>0&&s.fin!=='prova')o.q.push({m:s.m,u:+s.q,min:+s.min,d:s.data});
+  if(s.tipo==='lei'&&Array.isArray(s.ld)&&s.ld.length)o.lei.push({m:s.m,u:s.ld.length,min:+s.min,d:s.data})});
+ return R3C=o}
+/* ritmo por matéria quando houver dados suficientes; senão o geral; senão null (estimativa indisponível) */
+function ritmo3(mod,m){const P=P3(),A=amostras3()[mod]||[],mu=mod==='pdf'?P.ritPag:1;const r=m&&ritmoR(A.filter(x=>x.m===m),P,mu);if(r)return{...r,por:'materia'};const g=ritmoR(A,P,mu);return g?{...g,por:'geral'}:null}
+/* ---- desempenho e conhecimento prévio da aula ---- */
+const qsAula3=a=>CONC3.abrangente(a)?[]:EA(a).ss.filter(s=>s.x===3&&+s.q>0&&s.esc!=='cad').map(s=>({q:+s.q,ac:+s.ac||0,data:s.data,fin:s.tipo==='revisao'?'rev':(s.fin||'fix')}));
+function dom3(a){const P=P3(),r=domR(qsAula3(a).filter(x=>['fix','rev','ref'].includes(x.fin)),P);r.abr=CONC3.abrangente(a);return r}
+function prev3(a){return prevR(qsAula3(a),P3())}
+const DOMN={sem:'Sem questões',insuf:'Amostra insuficiente',crit:'Desempenho crítico',dev:'Em desenvolvimento',bom:'Bom desempenho'};
+const RETN={nao:'Retenção ainda não verificada',insuf:'Retenção: poucas questões depois do estudo',ok:'Retenção confirmada em contato posterior',baixa:'Retenção baixa em contato posterior'};
+function domTxt(a){const d=dom3(a),P=P3();if(d.abr)return'Caderno por abrangência: os resultados ficam no caderno e não medem esta aula sozinha.';
+ if(d.cls==='sem')return'Sem questões desta aula ainda.';
+ return`${DOMN[d.cls]}${d.p!=null?` · ${d.p}% em ${d.q} questões, ${d.dias} dia${d.dias>1?'s':''}`:''}${d.cls==='insuf'?` (precisa de ${P.amQ}+ questões em ${P.amDias}+ dias)`:''} · ${RETN[d.ret.st]}${d.consol?' · conteúdo consolidado':''}${d.conf?` · confiança ${d.conf}`:''}`}
+/* ---- revisões: minutos estimados por aula a partir do escopo de páginas ---- */
+const pgsEsc3=t=>{let n=0;String(t||'').replace(/(\d+)\s*[–-]\s*(\d+)/g,(_,a,b)=>{n+=Math.max(0,b-a+1);return''});return n};
+function revMin3(g){const P=P3();const pg=g.rs.reduce((s,r)=>s+pgsEsc3(escopoRev(g.a,r)),0);return Math.max(P.revMinG,Math.min(P.revMaxG,Math.round(pg*P.revPag)||P.revMinG))}
+function revNecessidade3(){const seen=new Set(),t=today();
+ return{rev:dt=>{let m=0;revGrupos(dt<t?t:dt).forEach(g=>{const k=g.a.id+'|'+g.rs.map(r=>r.s+r.n).join(',');if(seen.has(k))return;seen.add(k);m+=revMin3(g)});return m},
+  revAtras:dt=>revGrupos(dt).some(g=>g.rs.some(r=>r.due<dt))}}
+/* ---- gerador da semana (substitui o anterior, mesma assinatura) ---- */
+const capDias3=()=>{const c=S.cfg||{};const dh=Array.isArray(c.diasH)&&c.diasH.length===7;return capR(diasMin(),dh&&c.horasSemana?Math.round(+c.horasSemana*60):null)};
+const capSig3=()=>capDias3().join(',');
+function minHoje3(){const t=today();let m=0;S.sessoes.forEach(s=>{if(okSes(s)&&s.data===t)m+=+s.min||0});return m}
+/* ---- projeção do conteúdo dos blocos ---- */
+let PROJ={};
+function estMat3(m){const r=ritmo3('pdf',m);return{r:r?r.v:null,aulas:CONC3.aulas(m).filter(a=>!EA(a).tc).map(a=>{const e=EA(a);return{id:a.id,rest:e.efT?Math.max(0,e.efT-e.lidas):null,tot:e.efT||null,cad:CONC3.caderno(a),lei:CONC3.lei(a)}})}}
+function projecao3(itens){const t=today(),bl=[];Object.keys(itens).sort().forEach(d=>{if(d<t)return;(itens[d]||[]).forEach(x=>{if(x.t!=='bl'||x.ok||x.mov)return;bl.push({id:x.id,m:x.m,min:Math.max(0,x.min-(x.and?minItem(x.id):0)),d})})});
+ const est={};bl.forEach(b=>{if(!est[b.m])est[b.m]=estMat3(b.m)});const M=missao();
+ if(M&&M.d===t&&M.aid&&est[M.m]){const i=est[M.m].aulas.findIndex(a=>a.id===M.aid);if(i>0)est[M.m].aulas=[est[M.m].aulas[i],...est[M.m].aulas.filter((_,j)=>j!==i)]}
+ const pj=projR(bl,est,P3());bl.forEach(b=>{pj[b.id]=(pj[b.id]||[]).map(s=>({...s,est:b.d>t?1:0}))});return pj}
+function projTxt3(x,d,t){const q=PROJ[x.id];if(!q||!q.length)return'';const A=id=>S.assuntos.get(id);const teo=q.filter(s=>s.t==='teo');
+ const fim=teo.find(s=>s.fim),nx=teo.length>1?A(teo[teo.length-1].aid):null;
+ return`${teo[0].pg?` · ~${teo[0].pg} p.`:''}${fim?' · pode concluir a aula':''}${q.some(s=>s.t==='fix')?' + fixação':''}${q.some(s=>s.t==='lei')?' + lei':''}${nx?` → ${nx.nome}`:''}${d>t?' · estimativa':''}`}
+/* ---- recomendação da matéria (alimenta a missão). Ordem de prioridade dentro do bloco:
+   1 revisões vencidas da matéria (até revFrac do bloco, no mínimo a mais antiga);
+   2 continuidade da teoria da aula atual (aula em andamento antes de aula nova; ordem do edital);
+   3 lacuna anterior à página atual (opcional, depois do trecho atual);
+   4 lei seca confirmada da aula, ainda não lida;
+   5 questões da aula (diagnóstico antes da teoria; fixação depois);
+   6 fixação pendente de aula já concluída (a mais recente);
+   7 reforço por dificuldade consistente (fila de reforço).
+   Desempate: data de vencimento, depois ordem do edital, depois id. Nada aqui é obrigatório: são etapas possíveis. */
+function recom3(m){const P=P3(),E=[],b=blocoAtual(),blocoMin=b&&b.m===m?Math.max(0,b.h*60-parcBloco()):null;
+ let rvMin=0;const lim=Math.max(P.revMinG,(blocoMin||0)*P.revFrac);
+ revGrupos().filter(g=>g.a.m===m).sort((x,y)=>(x.rs[0]?.due||'').localeCompare(y.rs[0]?.due||'')||((x.a.o??1e4)-(y.a.o??1e4))).forEach((g,i)=>{const mm=revMin3(g);if(i===0||rvMin+mm<=lim){rvMin+=mm;E.push({t:'rev',aid:g.a.id,why:'Revise antes de avançar: há revisão vencida desta matéria.'})}});
+ const a=proxAula(m);
+ if(a){const e=EA(a),pv=prev3(a);
+  if(!e.tc){E.push({t:'pdf',aid:a.id,why:(e.st==='ta'?'Continue esta aula: a teoria ainda está em andamento.':'Comece esta aula: é a próxima do edital nesta matéria.')+(pv&&pv.st==='valid'?` Você já demonstrou conhecimento prévio (${pv.p}% em ${pv.q} questões): faça uma leitura objetiva e a recuperação ativa.`:'')});
+   const lac=(e.lac||[])[0];if(lac)E.push({t:'lac',aid:a.id,de:lac[0],ate:lac[1],why:`Há uma lacuna antes da página atual (p. ${lac[0]}–${lac[1]}): recupere quando terminar o trecho de hoje.`})}
+  if(leiConf(a)&&e.lei.lidas<e.lei.tot)E.push({t:'lei',aid:a.id,why:'Leia os dispositivos de lei confirmados desta aula.'});
+  if(CONC3.caderno(a))E.push({t:'q',aid:a.id,why:e.teo.length||e.tc?'Faça questões para fixar o que estudou.':'Questões antes da teoria servem de diagnóstico (não contam como estudo).'})}
+ const fp=CONC3.aulas(m).filter(x=>x!==a&&EA(x).fixPend).sort((x,y)=>(EA(y).tc.d||'').localeCompare(EA(x).tc.d||''))[0];
+ if(fp)E.push({t:'fixp',aid:fp.id,fin:'fix',why:'Faça questões: a teoria foi concluída e a fixação está pendente.'});
+ const rf=fila().filter(x=>x.m===m&&(!a||x.id!==a.id))[0];
+ if(rf)E.push({t:'ref',aid:rf.id,fin:'ref',why:`Reforce este assunto: ${pct(rf.ac,rf.q)}% de acerto em ${rf.q} questões.`});
+ return E}
+/* ---- sinais para a seção secundária ---- */
+function semContato3(){const P=P3(),t=today(),last={};S.sessoes.forEach(s=>{if(okSes(s)&&(!last[s.m]||s.data>last[s.m]))last[s.m]=s.data});
+ const cm=[...new Set(ciclo().map(x=>x.m))];const algum=Object.keys(last).length>0;
+ return{longe:cm.filter(m=>algum&&last[m]&&dif3(t,last[m])>=P.semContato).map(m=>({m,d:last[m]})),fora:MAT.filter(m=>!cm.includes(m)&&CONC3.aulas(m).length)}}
+function viab3(){const pr=CONC3.prova(),t=today();if(!pr||pr<=t)return null;const r=ritmo3('pdf');const cm=[...new Set(ciclo().map(x=>x.m))];
+ let pg=0;cm.forEach(m=>CONC3.aulas(m).forEach(a=>{const e=EA(a);if(!e.tc&&e.efT)pg+=Math.max(0,e.efT-e.lidas)}));
+ const dias=dif3(pr,t),cap=capDias3().reduce((s,x)=>s+x,0)/7*dias;
+ if(!r)return{pg,dias,cap:Math.round(cap),sem:1};const need=pg/r.v;return{pg,dias,cap:Math.round(cap),need:Math.round(need),ok:need<=cap*0.6}}
+/* base para revisões próprias da lei seca (etapa 4): dispositivos confirmados efetivamente lidos e quando */
+function leiBase3(){const L=leiLidas(),o=[];S.assuntos.forEach(a=>{if(!leiConf(a))return;leiDe(a).k.forEach(k=>{if(L.has(k)&&!o.some(x=>x.k===k))o.push({k,lido:L.get(k),aid:a.id})})});return o}
+
 /* ---------- etapa 2.1: missão guiada ----------
    A missão nasce do bloco atual do ciclo e guarda, do início ao fim, a matéria, a aula, o PDF, o caderno, a lei
    e o plano. Cada etapa concluída vira uma sessão salva na hora (interromper não perde nada). O estado da
@@ -668,17 +863,10 @@ const MSK=()=>'falco_ms_'+(SY.uid||'local');
 let MS=null;
 function missao(){if(MS)return MS;try{MS=JSON.parse(localStorage.getItem(MSK())||'null')}catch(e){MS=null}return MS}
 function msSalva(){try{MS?localStorage.setItem(MSK(),JSON.stringify(MS)):localStorage.removeItem(MSK())}catch(e){}}
-const ETN={rev:'Revisão',pdf:'Estudo do PDF',lei:'Leitura da lei seca',q:'Questões',fixp:'Fixação pendente',ref:'Reforço'};
+const ETN={lac:'Lacuna do PDF',rev:'Revisão',pdf:'Estudo do PDF',lei:'Leitura da lei seca',q:'Questões',fixp:'Fixação pendente',ref:'Reforço'};
 /* etapas aplicáveis ao bloco (possibilidades, não obrigação) */
-function msEtapas(m){const a=proxAula(m),E=[];
- revGrupos().filter(g=>g.a.m===m).slice(0,3).forEach(g=>E.push({t:'rev',aid:g.a.id}));
- if(a){const e=EA(a);
-  if(!e.tc)E.push({t:'pdf',aid:a.id});
-  if(leiConf(a))E.push({t:'lei',aid:a.id});
-  if(TEC[a.gran]&&TEC[a.gran][0])E.push({t:'q',aid:a.id})}
- const fp=ordAulas(m).filter(x=>x!==a&&EA(x).fixPend)[0];if(fp)E.push({t:'fixp',aid:fp.id,fin:'fix'});
- const rf=fila().filter(x=>x.m===m&&(!a||x.id!==a.id))[0];if(rf)E.push({t:'ref',aid:rf.id,fin:'ref'});
- return E.map((x,i)=>({...x,i,st:'pend',seg:0}))}
+/* etapas aplicáveis ao bloco: vêm do motor (recom3), na ordem de prioridade documentada */
+function msEtapas(m){return recom3(m).map((x,i)=>({...x,i,st:'pend',seg:0}))}
 function msNova(){const b=blocoAtual();if(!b)return null;const it=itemHoje(b.m),a=proxAula(b.m);
  MS={id:'ms'+uid(),ini:Date.now(),d:today(),m:b.m,bi:b.i,len:ciclo().length,h:b.h,aid:a?.id||null,gran:a?.gran||null,it:it?.id||null,et:msEtapas(b.m),at:null,on:false,last:0,sids:[]};msSalva();return MS}
 function itemHoje(m){const p=plano();const L=(p?.itens||{})[today()]||[];return L.find(x=>x.t==='bl'&&!x.ok&&!x.mov&&x.m===m)||null}
@@ -696,14 +884,15 @@ const msMin=x=>Math.max(1,Math.round(x.seg/60));
 /* finalidade das questões decidida na hora: depois da teoria desta missão já é fixação */
 const msFin=x=>{if(x.fin)return x.fin;const e=EA(S.assuntos.get(x.aid));return e&&(e.teo.length||e.tc||e.leg)?'fix':'diag'};
 function msObj(x){const a=S.assuntos.get(x.aid);if(!a)return'';const e=EA(a);
+ if(x.t==='lac')return`Páginas ${x.de}–${x.ate}, antes da página atual`;
  if(x.t==='pdf')return e.efT?(e.st==='ni'?`Comece na p. ${e.cont||1} · ${e.efT} páginas`:`Continue na p. ${e.cont} · ${e.lidas} de ${e.efT} lidas`):'Estudar a teoria';
  if(x.t==='lei')return`${leiResumo(a)}${e.lei&&e.lei.lidas?` · ${e.lei.lidas} já lidos`:''}`;
- if(x.t==='q')return msFin(x)==='diag'?'Diagnóstico: questões antes da teoria (não marca a aula como estudada)':'Fixação do que você estudou'+(cadOutras(a).length?' · caderno compartilhado':'');
+ if(x.t==='q')return msFin(x)==='diag'?'Diagnóstico: questões antes da teoria (não marca a aula como estudada)':'Fixação do que você estudou'+(cadOutras(a).length?' · caderno compartilhado':'')+(!e.tc&&TEC[a.gran]&&TEC[a.gran][1]!=='A'?' · o caderno pode ter questões de páginas que você ainda não estudou':'');
  if(x.t==='rev'){const g=revGrupos().find(g=>g.a.id===a.id);return g?g.rs.map(r=>'R'+r.n+(escopoRev(a,r)?' '+escopoRev(a,r):'')).join(' · '):'Concluída'}
  if(x.t==='fixp')return'Teoria concluída sem fixação registrada';
  if(x.t==='ref'){const f=fila().find(f=>f.id===a.id);return f?`${pct(f.ac,f.q)}% de acerto · +${metaRef(pct(f.ac,f.q))} questões`:''}return''}
 function msLinks(x){const a=S.assuntos.get(x.aid);if(!a)return'';const L=[];
- if(['pdf','rev'].includes(x.t)&&a.gran)L.push(glink(a.gran,'Abrir PDF'));
+ if(['pdf','rev','lac'].includes(x.t)&&a.gran)L.push(glink(a.gran,'Abrir PDF'));
  if(['lei','rev','pdf'].includes(x.t)&&leiUsavel(a))L.push(`<a href="#" data-a="lei-ler" data-id="${esc(a.id)}">Lei seca</a>`);
  if(['q','fixp','ref','rev'].includes(x.t)&&TEC[a.gran]&&TEC[a.gran][0])L.push(tlink(a.gran,'Questões no TEC'));
  return L.join(' · ')}
@@ -717,6 +906,7 @@ function missaoCard(b){const M=missao();const ativa=M&&M.d===today()?M:(M?M:null
   ${pa?pdfBox(pa):'<p class="mut">Sem PDF cadastrado para esta matéria. Importe as aulas em Estudo › Edital.</p>'}
   ${pa&&L&&!leiUsavel(pa)&&L.c!=='N'?`<p class="xs mut">Lei seca: ${esc(LEIC[L.c].toLowerCase())}. ${esc(L.o)}</p>`:''}
   ${pa&&!(TEC[pa.gran]&&TEC[pa.gran][0])&&pa.gran?'<p class="xs mut">Esta aula não tem caderno no TEC: as questões ficam para o reforço ou o simulado.</p>':''}
+  ${E[0]?`<p class="sm" style="margin:8px 0 0">${esc(E[0].why)}</p>`:''}${decide3(b,pa,E)}
   <div class="row" style="gap:12px"><button class="pri" data-a="ms-ini">Iniciar missão</button><a href="#" class="sm" data-a="reg-open">Registrar outra atividade</a></div>`}
  const M2=ativa,a=S.assuntos.get(M2.aid),feitas=M2.et.filter(x=>x.st==='ok').length;
  return cab+`<div class="meta"><span>Missão em andamento · <span id="ms-tot">${hfmt(Math.round(msTotal()/60))}</span> agora${parcBloco()?` · ${hfmt(parcBloco())} já registradas neste bloco`:''} · bloco de ${String(M2.h).replace('.',',')} h</span><span>${feitas} de ${M2.et.length} etapas</span></div>
@@ -728,11 +918,11 @@ function missaoCard(b){const M=missao();const ativa=M&&M.d===today()?M:(M?M:null
 /* ---------- conclusão de cada etapa: pede só o que a FALCO não sabe ---------- */
 function msForm(x){const a=S.assuntos.get(x.aid),e=EA(a),min=msMin(x),T=e.T;
  const tmin=`<label>Minutos<input id="g-min" type="number" min="0" inputmode="numeric" value="${min}"></label>${min>180?`<p class="xs tnota w">O cronômetro ficou ligado ${hfmt(min)}. Se parou no meio, corrija os minutos para o tempo que você estudou de fato.</p>`:''}`;
- if(x.t==='pdf')return`<h2>Estudo do PDF · ${esc(a.nome)}</h2><p class="sm mut">${e.efT?`Você começou na p. ${e.cont||1}. ${e.lidas} de ${e.efT} páginas já registradas.`:'Esta aula não tem total de páginas.'}</p>
+ if(x.t==='pdf'||x.t==='lac')return`<h2>${x.t==='lac'?'Lacuna do PDF':'Estudo do PDF'} · ${esc(a.nome)}</h2><p class="sm mut">${e.efT?`Você começou na p. ${e.cont||1}. ${e.lidas} de ${e.efT} páginas já registradas.`:'Esta aula não tem total de páginas.'}</p>
   <div class="f"><label>Até que página você estudou?${T?` (de ${T})`:''}<input id="g-pf" type="number" min="1" ${T?'max="'+T+'"':''} inputmode="numeric" autofocus></label>${tmin}
   <label class="chk w"><input id="g-ra" type="checkbox"> Fiz a recuperação ativa no fim (escrevi de memória, sem consultar)</label>
   <details class="w"><summary class="sm">Mais opções</summary><div class="f" style="margin-top:8px">
-   <label>Página inicial<input id="g-pi" type="number" min="1" inputmode="numeric" value="${e.cont||1}"></label>
+   <label>Página inicial<input id="g-pi" type="number" min="1" inputmode="numeric" value="${x.de||e.cont||1}"></label>
    <label>Material<select id="g-mt"><option value="pdf">PDF principal (Gran)</option><option value="sint">PDF sintético</option><option value="out">Outro material</option></select></label>
    <label class="chk w"><input id="g-tc" type="checkbox"> Concluí a teoria desta aula mesmo sem registrar todas as páginas</label>
    <label class="w">Observação<input id="g-ob" placeholder="Ex.: pulei as questões comentadas"></label></div></details></div>`;
@@ -746,7 +936,7 @@ function msForm(x){const a=S.assuntos.get(x.aid),e=EA(a),min=msMin(x),T=e.T;
 /* grava a etapa como sessão (mesmas regras do registro livre) */
 async function msGrava(x,M){const a=S.assuntos.get(x.aid);if(!a)return false;const e=EA(a),min=num('g-min')||0,d=today();
  let c={mt:null,pg:null,tc:false,ra:false,fin:null,fxc:false,esc:null,cad:null},tipo='estudo',q=0,ac=0,ld=null,mat='';
- if(x.t==='pdf'){const mt=val('g-mt')||'pdf';const pf=num('g-pf'),pi=num('g-pi')||e.cont||1;const tcm=$('#g-tc')?.checked;
+ if(x.t==='pdf'||x.t==='lac'){const mt=val('g-mt')||'pdf';const pf=num('g-pf'),pi=num('g-pi')||x.de||e.cont||1;const tcm=$('#g-tc')?.checked;
   if(mt==='pdf'&&e.T){if(!pf&&!tcm){toast('Informe até que página você estudou.');return false}
    if(pf&&(!Number.isInteger(pf)||pf<pi||pf>e.T)){toast(`Confira as páginas: de ${pi} até no máximo ${e.T}.`);return false}}
   c={...c,mt,pg:mt==='pdf'&&pf?[pi,pf]:null,ra:$('#g-ra').checked};mat=val('g-ob')||'';
@@ -768,13 +958,34 @@ async function msGrava(x,M){const a=S.assuntos.get(x.aid);if(!a)return false;con
 function msConclui(i){const M=missao();if(!M)return;const x=M.et[i];if(!x)return;
  if(x.t==='rev'){const a=S.assuntos.get(x.aid),g=revGrupos().find(g=>g.a.id===x.aid);if(!g){x.st='ok';msSalva();render();return toast('As revisões desta aula já estavam concluídas.')}
   return revModal(a,g.rs,{id:M.id,min:msMin(x)},ses=>{x.st='ok';M.at=null;M.on=false;M.sids.push(ses.id);msSalva()})}
- modal(msForm(x),async()=>{const s=await msGrava(x,M);if(!s)return false;x.st='ok';M.at=null;M.on=false;msSalva();EAC.clear();
+ modal(msForm(x),async()=>{const s=await msGrava(x,M);if(!s)return false;x.st='ok';M.at=null;M.on=false;msSalva();EAC.clear();msTransicao3(x,M);
   const a=S.assuntos.get(x.aid),e=EA(a);
   toast(x.t==='pdf'&&e.efT?`Salvo. ${e.lidas}/${e.efT} páginas${e.tc?' · teoria concluída':e.cont?' · próxima vez: p. '+e.cont:''}.`:x.t==='lei'?`Leitura registrada: ${e.lei?e.lei.lidas+' de '+e.lei.tot:''} dispositivos desta aula.`:`Salvo${s.q?': '+pct(s.ac,s.q)+'%':''}.`)},'Salvar etapa')}
+/* aula concluída dentro do bloco: com tempo útil restante, sugere fixação, lei e a próxima aula (opcionais);
+   com pouco tempo, não sugere conteúdo novo. Não avança o ciclo e não conclui nada sozinho. */
+function msTransicao3(x,M){if(!['pdf','lac'].includes(x.t))return;const a=S.assuntos.get(x.aid),e=EA(a);if(!e||!e.tc)return;const P=P3(),rest=Math.max(0,M.h*60-parcBloco());
+ if(rest<P.minUtil){M.pouco=1;msSalva();return}
+ const tem=(t,aid)=>M.et.some(y=>y.t===t&&y.aid===aid&&y.st==='pend');const ad=y=>M.et.push({...y,i:M.et.length,st:'pend',seg:0});
+ if(CONC3.caderno(a)&&!tem('q',a.id))ad({t:'q',aid:a.id,why:'Aula concluída: fixe com questões.'});
+ if(leiConf(a)&&e.lei.lidas<e.lei.tot&&!tem('lei',a.id))ad({t:'lei',aid:a.id,why:'Aula concluída: leia os dispositivos confirmados.'});
+ const nx=proxAula(M.m);if(nx&&nx.id!==a.id&&!tem('pdf',nx.id))ad({t:'pdf',aid:nx.id,why:'Sobrou tempo no bloco: pode iniciar a próxima aula.'});
+ msSalva()}
+/* seção secundária "Como a FALCO decidiu": critérios internos, sem ocupar a tela principal */
+function decide3(b,pa,E){const P=P3(),r=b&&ritmo3('pdf',b.m),e=pa&&EA(pa);
+ const est=r&&e&&e.efT&&!e.tc?`Estimativa para este bloco: cerca de ${Math.max(1,Math.round(Math.min(Math.max(0,e.efT-e.lidas),r.v*Math.max(0,b.h*60-parcBloco()))))} páginas (ritmo de ${Math.round(r.v*60)} p/h ${r.por==='materia'?'nesta matéria':'no geral'}, ${r.n} sessões).`:'Ritmo de leitura ainda sem dados suficientes: o bloco vale pelo tempo, não por um número de páginas.';
+ return`<details class="xs mut" style="margin:6px 0 10px"><summary>Como a FALCO decidiu</summary><ul class="steps" style="margin:6px 0 0">${E.map(x=>`<li><b>${ETN[x.t]}</b>${S.assuntos.get(x.aid)&&x.aid!==pa?.id?' · '+esc(S.assuntos.get(x.aid).nome):''}: ${esc(x.why||'')}</li>`).join('')}<li>${esc(est)}</li>${pa?`<li>Desempenho da aula: ${esc(domTxt(pa))}</li>`:''}${parcBloco()?`<li>Já feito neste bloco: ${hfmt(parcBloco())} de ${String(b.h).replace('.',',')} h.</li>`:''}</ul></details>`}
+function painel3(){if(!ciclo().length)return'';const sc=semContato3(),v=viab3(),r=ritmo3('pdf'),rq=ritmo3('q'),d=(plano().def||[]);const L=[];
+ L.push(r?`Ritmo de leitura: ~${Math.round(r.v*60)} páginas/h (${r.n} sessões válidas${r.desc?`, ${r.desc} atípica(s) desconsiderada(s)`:''}). É estimativa, não meta.`:'Ritmo de leitura: ainda sem dados suficientes (precisa de 3 sessões de páginas novas).');
+ if(rq)L.push(`Ritmo de questões: ~${(1/rq.v).toFixed(1).replace('.',',')} min por questão, com correção.`);
+ if(d.length)L.push('Não coube nesta semana: '+d.map(x=>x.t==='rev'?'revisões (~'+hfmt(x.min)+')':x.t==='sim'?'simulado':'redação').join(', ')+'.');
+ if(sc.longe.length)L.push('Sem contato há mais de '+P3().semContato+' dias: '+sc.longe.map(x=>esc(x.m)).join(', ')+'.');
+ if(sc.fora.length)L.push('Fora do ciclo atual: '+sc.fora.map(esc).join(', ')+'.');
+ if(v)L.push(v.sem?`Prova em ${v.dias} dias: ainda sem ritmo suficiente para estimar a viabilidade.`:`Prova em ${v.dias} dias: a teoria restante do ciclo (~${v.pg} p.) precisa de ~${hfmt(v.need)} de leitura; a disponibilidade no período é de ~${hfmt(v.cap)}${v.ok?'.':'. Atenção: pode não caber junto com questões e revisões.'}`);
+ return`<details class="card c12"><summary class="sm"><b>Como a FALCO está decidindo</b> <span class="mut">(critérios internos)</span></summary><ul class="steps sm" style="margin-top:8px">${L.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
 function msEncerra(){const M=missao();if(!M)return;const b=blocoAtual(),pode=b&&b.m===M.m&&b.i===M.bi&&ciclo().length===M.len,tem=M.sids.length>0;
  const pend=M.et.filter(x=>x.st==='pend'&&x.seg>=60);
  modal(`<h2>Encerrar a missão</h2><p class="sm">${tem?`${M.sids.length} registro(s) salvo(s) nesta missão.`:'Nenhuma etapa foi registrada.'}${pend.length?` Há tempo em etapa não concluída (${pend.map(x=>ETN[x.t]).join(', ')}): conclua a etapa para não perder esse registro.`:''}</p>
- ${pode&&tem?`<p class="xs mut">Tempo registrado neste bloco: ${hfmt(parcBloco())} de ${String(M.h).replace('.',',')} h.</p><label class="chk"><input id="ms-av" type="checkbox"> Concluí o bloco de ${esc(M.m)}: avançar o ciclo (a aula continua de onde parei)</label><p class="xs mut">Sem marcar, o bloco fica em andamento e a próxima missão continua dele.</p>`:pode?'<p class="xs mut">Sem registro, o bloco não é dado como concluído.</p>':'<p class="xs mut">O ciclo já mudou desde o início da missão: ele não será avançado.</p>'}
+ ${pode&&tem?`${M.pouco?'<p class="xs mut">A aula foi concluída e sobrou pouco tempo: não vale começar conteúdo novo agora.</p>':''}<p class="xs mut">Tempo registrado neste bloco: ${hfmt(parcBloco())} de ${String(M.h).replace('.',',')} h.</p><label class="chk"><input id="ms-av" type="checkbox"> Concluí o bloco de ${esc(M.m)}: avançar o ciclo (a aula continua de onde parei)</label><p class="xs mut">Sem marcar, o bloco fica em andamento e a próxima missão continua dele.</p>`:pode?'<p class="xs mut">Sem registro, o bloco não é dado como concluído.</p>':'<p class="xs mut">O ciclo já mudou desde o início da missão: ele não será avançado.</p>'}
  <p class="xs mut">Se só precisa parar agora, feche esta janela: a missão fica guardada e você continua depois.</p>`,async()=>{
   if(pode&&tem&&$('#ms-av')?.checked){const de=M.bi,len=M.len;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0),posTs:Date.now()}});
    if(p){const last=S.sessoes.get(M.sids[M.sids.length-1]);if(last){put('sessoes',{...last,fx:{...(last.fx||{}),av:{de,len}}});const it=M.it&&itemPlano(M.it)?M.it:null;if(it)setOk(it,1,{aula:last.assunto||'',gid:S.assuntos.get(last.aid)?.gran||null,ref:'sessoes/'+last.id})}}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
@@ -841,7 +1052,7 @@ function findAssunto(m,nome){const k=nome.trim().toLowerCase();return[...S.assun
 
 
 const metaRef=p=>p<60?40:p<65?30:20;
-function decisao(p){if(p==null)return'—';if(p<60)return'Voltar à teoria e refazer as erradas em 3 dias';if(p<70)return'Mais 20 questões e revisar o caderno de erros';if(p<=85)return'Seguir em frente';return'Dominado: só revisões'}
+function decisao(p){if(p==null)return'—';const P=P3();if(p<P.crit)return'Desempenho crítico nesta sessão: voltar à teoria e refazer as erradas';if(p<P.bom)return'Em desenvolvimento: mais questões e revisar o caderno de erros';return'Bom resultado nesta sessão: seguir em frente'}
 function semana(ini){const fim=add(ini,6);const ss=[...S.sessoes.values()].filter(s=>s.data>=ini&&s.data<=fim);const min=ss.reduce((a,s)=>a+(+s.min||0),0),q=ss.reduce((a,s)=>a+(+s.q||0),0),ac=ss.reduce((a,s)=>a+(+s.ac||0),0);const dias=new Set(ss.map(s=>s.data)).size;const pm={};ss.forEach(s=>{const o=pm[s.m]||(pm[s.m]={min:0,q:0,ac:0});o.min+=+s.min||0;o.q+=+s.q||0;o.ac+=+s.ac||0});return{ss,min,q,ac,dias,pm,ini,fim}}
 
 /* ---------- navegação ---------- */
@@ -894,6 +1105,7 @@ views.painel=()=>{
  ${(()=>{if(!ciclo().length)return'';AUL=aulasPlano(plano().itens);const L=(plano().itens[t]||[]);return`<div class="card c12"><h3>Plano de hoje <span class="n">${hfmt(L.filter(x=>x.ok).reduce((a,x)=>a+x.min,0))} de ${hfmt(L.reduce((a,x)=>a+(x.mov?0:x.min),0))}</span></h3>${L.length?`<div class="hj">${L.map(x=>cardPlano(x,t,t)).join('')}</div>`:'<div class="empty">Dia de folga.</div>'}<p class="sm" style="margin-top:10px"><a href="#estudo-semana">Ver a semana e replanejar</a></p></div>`})()}
  <div class="card c6"><h3>Revisões de hoje <span class="n ${rv.length?'r':''}">${rv.length}</span></h3>${rv.length?`<ul class="list">${revGrupos().slice(0,4).map(grpItem).join('')}</ul>${revGrupos().length>4?`<p class="sm" style="margin-top:10px"><a href="#revisao-hoje">Ver todas as revisões</a></p>`:''}`:'<div class="empty">Nada vencendo hoje.</div>'}</div>
  <div class="card c6"><h3>Fila de reforço <span class="n ${f.length?'r':''}">${f.length}</span></h3>${f.length?`<ul class="list">${f.slice(0,4).map(a=>`<li><div><div>${esc(a.nome)}</div><div class="xs mut">${esc(a.m)}</div></div><div class="row"><span class="pill r">${pct(a.ac,a.q)}%</span><span class="pill">+${metaRef(pct(a.ac,a.q))} questões</span></div></li>`).join('')}</ul>`:'<div class="empty">Nenhum assunto abaixo de 70%.</div>'}</div>
+ ${painel3()}
  ${avancoCard(av)}
  </div>`};
 
@@ -970,20 +1182,11 @@ function regraFase(){const f=cfg().fase??1;return[
  'Fase 3: redação 2 vezes por semana (quarta e domingo) e simulado toda semana (sábado).',
  'Fase 4: redação 2 vezes por semana e 2 simulados por semana (quarta e sábado).'][f]}
 /* gera os blocos a partir de "from" até domingo, seguindo o ciclo a partir de st.pos */
-function gerar(ini,from,st,usado={},comRev={}){const c=ciclo(),cap=diasMin(),ev=eventos(ini),itens={};const rvDue=precisaRev();
- if(!c.length)return{itens,end:st};
- let pos=(st.pos||0)%c.length,rest=c[pos].h*60-(st.parcial||0);if(rest<=0){pos=(pos+1)%c.length;rest=c[pos].h*60}
- const fila=m=>{const a=proxAula(m);return a?[a]:[]};
- let cur=fila(c[pos].m)[0]||null;
- for(let d=0;d<7;d++){const dt=add(ini,d);if(dt<from)continue;let left=cap[d]-(usado[dt]||0);const L=[];
-  if(cap[d]>0&&!comRev[dt]&&rvDue(dt)){L.push({id:uid(),t:'rev',min:30});left-=30}
-  if(!st.semEventos||dt>from)(ev[d]||[]).forEach(e=>{L.push({id:uid(),...e});left-=e.min});
-  let g=0;while(left>=25&&g++<60){const m=c[pos].m,ch=Math.min(rest,left),ult=ch>=rest;
-   L.push({id:uid(),t:'bl',m,min:Math.round(ch),bi:pos,ult,gid:cur?.gran||null,aula:cur?.nome||''});
-   left-=ch;rest-=ch;
-   if(rest<=0){pos=(pos+1)%c.length;rest=c[pos].h*60;cur=fila(c[pos].m)[0]||null}}
-  itens[dt]=L}
- return{itens,end:{pos,parcial:c[pos].h*60-rest}}}
+/* etapa 3: o gerador passa a ser o núcleo planR (orçamento real do dia, revisão só quando vence, eventos só se
+   couberem). A assinatura é a mesma de antes, para as telas e o replanejamento. */
+function gerar(ini,from,st,usado={},comRev={}){const R=revNecessidade3();
+ return planR({ini,from,cap:capDias3(),usado,ev:eventos(ini),semEventos:st.semEventos,ciclo:ciclo(),pos:st.pos||0,parcial:st.parcial||0,
+  rev:dt=>comRev[dt]?0:R.rev(dt),revAtras:R.revAtras,pend:st.pend||[]},P3(),uid)}
 /* Plano da semana. O gerador (gerar) não mudou. O que mudou é como o plano é guardado:
    - só é gravado depois da carga completa dos dados e por transação (se outro aparelho já gerou, vale o dele);
    - as marcações de "feito" ficam em planoMarks.{id}, campo a campo, para dois aparelhos não se apagarem;
@@ -994,38 +1197,50 @@ let PLG=0;
 function precisaRev(){let min=null,rec=false;const lim=add(today(),-30);S.assuntos.forEach(a=>{const e=EA(a);revsDe(a).forEach(r=>{if(!r.done&&!r.susp&&(!min||r.due<min))min=r.due});if(e.teo.some(s=>s.data>=lim))rec=true});return dt=>rec||(min&&min<=dt)}
 function plano(){const c=cfg(),ini=monday(today());let p=c.plano;
  if(!p||p.ini!==ini){let t=S._tmpPlano;
-  if(!t||t.ini!==ini||(!t.srv&&SY.srv)){const g=gerar(ini,today(),{pos:c.pos||0,parcial:parcBloco()});t=S._tmpPlano={ini,itens:g.itens,ger:today(),srv:SY.srv}}
+  if(!t||t.ini!==ini||(!t.srv&&SY.srv)){const g=gerar(ini,today(),{pos:c.pos||0,parcial:parcBloco()});t=S._tmpPlano={ini,itens:g.itens,ger:today(),srv:SY.srv,cap:capSig3(),def:g.def||[]}}
   p=t;
-  if(mode!=='db'){S.cfg={...S.cfg,plano:{ini:t.ini,itens:t.itens,ger:t.ger}};delete S.cfg.planoMarks;delete S._tmpPlano;lsSave();p=S.cfg.plano}
-  else if(SY.srv&&!PLG){PLG=1;const np={ini:t.ini,itens:t.itens,ger:t.ger};
+  if(mode!=='db'){S.cfg={...S.cfg,plano:{ini:t.ini,itens:t.itens,ger:t.ger,cap:t.cap,def:t.def}};delete S.cfg.planoMarks;delete S._tmpPlano;lsSave();p=S.cfg.plano}
+  else if(SY.srv&&!PLG){PLG=1;const np={ini:t.ini,itens:t.itens,ger:t.ger,cap:t.cap,def:t.def};
    mutCfg(cur=>cur&&cur.plano&&cur.plano.ini===ini?null:{plano:np,planoMarks:DEL}).finally(()=>{PLG=0;if(S.cfg?.plano?.ini===ini)delete S._tmpPlano;render()})}}
- return merged(p)}
+ const r=merged(p);autoRep3(r);return r}
 function merged(p){if(!p)return p;const M=cfg()?.planoMarks||{},it={};
  for(const[d,L]of Object.entries(p.itens||{}))it[d]=L.map(x=>{const m=M[x.id];if(!m)return x;let ok=!!m.ok,st='ok';
   if(m.ref){const[c,i]=m.ref.split('/');st=stOf(c,i);ok=ok&&st!=='fail'&&(S[c]?.has(i)||st==='pend')}
   const y={...x,ok:ok?1:0};if(!ok&&m.and){const[c2,i2]=(m.ref||'/').split('/');if(!m.ref||S[c2]?.has(i2)||stOf(c2,i2)==='pend')y.and=1}if(m.ref){y.ref=m.ref;y.st=st}if(m.aula!=null){y.aula=m.aula;y.gid=m.gid||null}return y});
- return{...p,itens:it,tmp:!cfg()?.plano||cfg().plano.ini!==p.ini}}
+ return{...p,itens:it,tmp:!cfg()?.plano||cfg().plano.ini!==p.ini,def:p.def||[]}}
 function parcial(p){const c=ciclo();if(!c.length)return 0;const pos=(cfg().pos||0)%c.length;let acc=0;Object.keys(p.itens).sort().forEach(d=>p.itens[d].forEach(it=>{if(it.t!=='bl'||!it.ok)return;if(it.ult)acc=0;else if(it.bi===pos)acc+=it.min}));return acc}
-function replanejar(){const p=plano(),t=today(),it={},atras=[],usado={},comRev={};
+/* replanejamento (etapa 3): automático quando um dia passa sem o que estava previsto ou quando a disponibilidade
+   muda; também pelo botão. Não acumula o que ficou para trás no dia seguinte: o ciclo continua da posição real e do
+   tempo já feito do bloco, dentro da capacidade de cada dia. Mantém o que foi feito, o que está em andamento e o
+   bloco da missão iniciada. Simulado e redação que não couberem ficam no déficit da semana (nada some em silêncio). */
+let AR3=0;
+function autoRep3(p){if(AR3||!p||p.tmp||!S.cfg||!S.cfg.plano||S.cfg.plano.ini!==p.ini)return;const t=today();
+ const perdeu=Object.entries(p.itens).some(([d,L])=>d<t&&L.some(x=>(x.t==='bl'||x.t==='rev')&&!x.ok&&!x.and&&!x.mov));
+ const capMud=!!S.cfg.plano.cap&&S.cfg.plano.cap!==capSig3();if(!perdeu&&!capMud)return;
+ AR3=1;setTimeout(()=>{try{replanejar(1)}finally{setTimeout(()=>{AR3=0},50)}},0)}
+function replanejar(auto){const p=plano(),t=today(),it={},usado={},comRev={},pend=[],M=missao();
+ const keep=x=>x.ok||x.and||(M&&M.d===t&&M.it===x.id);const ev=x=>({t:x.t,min:x.min,...(x.tema?{tema:x.tema}:{})});
+ const c=ciclo(),pos=c.length?(cfg().pos||0)%c.length:0;let par=parcBloco();
  Object.keys(p.itens).sort().forEach(d=>{const L=p.itens[d];
-  if(d<t){it[d]=L.map(x=>{if(!x.ok&&(x.t==='sim'||x.t==='red')){atras.push({...x,id:uid(),de:d});return{...x,mov:1}}return x.ok?x:{...x,mov:1}})}
-  else{const ok=L.filter(x=>x.ok);it[d]=ok;usado[d]=ok.reduce((a,x)=>a+x.min,0);if(ok.some(x=>x.t==='rev'))comRev[d]=1;
-   if(d===t)L.filter(x=>!x.ok&&(x.t==='sim'||x.t==='red')).forEach(x=>atras.push(x))}});
- const g=gerar(p.ini,t,{pos:cfg().pos||0,parcial:parcial(p),semEventos:true},usado,comRev);
+  if(d<t){it[d]=L.map(x=>{if(keep(x)||x.mov)return x;if(x.t==='sim'||x.t==='red')pend.push(ev(x));return{...x,mov:1}})}
+  else{const k=L.filter(keep);it[d]=k;usado[d]=k.reduce((a,x)=>a+x.min,0);if(k.some(x=>x.t==='rev'))comRev[d]=1;
+   if(d===t){usado[d]=Math.max(usado[d],minHoje3());L.filter(x=>!keep(x)&&(x.t==='sim'||x.t==='red')).forEach(x=>pend.push(ev(x)));
+    k.forEach(x=>{if(x.t==='bl'&&!x.ok&&x.bi===pos)par+=Math.max(0,x.min-minItem(x.id))})}}});
+ const g=gerar(p.ini,t,{pos:cfg().pos||0,parcial:par,semEventos:true,pend},usado,comRev);
  Object.entries(g.itens).forEach(([d,L])=>{it[d]=[...(it[d]||[]),...L]});
- if(atras.length){it[t]=[...(it[t]||[]).filter(x=>x.ok||x.t==='rev'),...atras,...(it[t]||[]).filter(x=>!x.ok&&x.t!=='rev')]}
- const limpo={};Object.entries(it).forEach(([d,L])=>limpo[d]=L.map(({st,ref,...x})=>x));
- patchCfg({plano:{ini:p.ini,itens:limpo,ger:p.ger||today(),rep:t}});toast('Semana replanejada a partir de hoje.')}
+ const limpo={};Object.entries(it).forEach(([d,L])=>limpo[d]=L.map(({st,ref,and,...x})=>x));
+ patchCfg({plano:{ini:p.ini,itens:limpo,ger:p.ger||t,rep:t,cap:capSig3(),def:g.def||[]}});
+ if(!auto)toast('Semana replanejada a partir de hoje.')}
 function marcarPlano(m,d,ex){const p=plano();const L=p?.itens[d];if(!L)return null;const x=L.find(i=>i.t==='bl'&&!i.ok&&i.m===m);if(!x)return null;setOk(x.id,1,ex);return x.id}
 function itemPlano(id){const p=plano();if(!p)return null;for(const[d,L]of Object.entries(p.itens)){const x=L.find(i=>i.id===id);if(x)return{d,x}}return null}
 let wkp=0;
 /* aula de cada bloco do plano: blocos feitos mostram a aula registrada; os outros, a próxima aula pelo estado real (continuidade) */
-function aulasPlano(itens){const out={};Object.values(itens).flat().forEach(x=>{if(x.t==='bl'&&!x.mov&&!x.ok)out[x.id]=proxAula(x.m)||null});return out}
+function aulasPlano(itens){PROJ=projecao3(itens);const out={};Object.values(itens).flat().forEach(x=>{if(x.t==='bl'&&!x.mov&&!x.ok){const q=PROJ[x.id],id=q&&q[0]&&q[0].aid;out[x.id]=(id&&S.assuntos.get(id))||proxAula(x.m)||null}});return out}
 let AUL={};
 function cardPlano(x,d,t){const au=x.ok?(x.aula?{nome:x.aula}:null):(AUL[x.id]||null);const tit=x.t==='rev'?'Revisão':x.t==='sim'?'Simulado':x.t==='red'?'Redação':x.m;
- const sub=x.t==='rev'?(d===t&&!x.ok&&!revGrupos(d).length?'Nenhuma revisão vencida: use o tempo no bloco do ciclo':'Revisões do dia e caderno de erros'):x.t==='sim'?'Prova completa, no tempo real, com redação':x.t==='red'?(x.tema||temaLivre(x.t==='red'&&d>t?1:0)[0]):(au?(x.ult?'':'Parte · ')+au.nome+(!x.ok&&au.id&&EA(au).cont&&EA(au).efT?' · p. '+EA(au).cont:''):(x.ok?'Feito':'Próxima aula da matéria'));
+ const sub=x.t==='rev'?(d===t&&!x.ok&&!revGrupos(d).length?'Nenhuma revisão vencida: use o tempo no bloco do ciclo':'Revisões do dia e caderno de erros'):x.t==='sim'?'Prova completa, no tempo real, com redação':x.t==='red'?(x.tema||temaLivre(x.t==='red'&&d>t?1:0)[0]):(au?(x.ult?'':'Parte · ')+au.nome+(!x.ok&&au.id&&EA(au).cont&&EA(au).efT?' · p. '+EA(au).cont:'')+(!x.ok?projTxt3(x,d,t):''):(x.ok?'Feito':'Próxima aula da matéria'));
  const st=x.ok?'ok':x.and?'and':x.mov?'mov':(d<t?'atr':'');
- return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${x.ok?'✓ ':x.and?`Em andamento · ${hfmt(minItem(x.id))} de ${hfmt(x.min)} · `:''}${esc(sub)}${x.st==='pend'?' · aguardando internet':x.st==='fail'?' · não foi salvo':''}</div><span class="pm">${x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
+ return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${!x.ok&&!x.and&&!x.mov&&d===t&&x.t==='bl'?'Para hoje · ':''}${x.ok?'✓ ':x.and?`Em andamento · ${hfmt(minItem(x.id))} de ${hfmt(x.min)} · `:''}${esc(sub)}${x.st==='pend'?' · aguardando internet':x.st==='fail'?' · não foi salvo':''}</div><span class="pm">${x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
 views['estudo-semana']=()=>{if(!ciclo().length)return header('Estudo','Metas da semana',segs())+'<div class="empty">Monte o ciclo em Ajustes primeiro.</div>';
  const p=plano(),t=today();let ini=p.ini,itens=p.itens,prev=false;
  if(wkp>0){ini=add(p.ini,7);const us=new Set();let pos=cfg().pos||0,par=parcial(p);
@@ -1037,9 +1252,9 @@ views['estudo-semana']=()=>{if(!ciclo().length)return header('Estudo','Metas da 
  return header('Estudo','Metas da semana',segs())+`<div class="grid">
  <div class="card c12"><div class="row" style="justify-content:space-between;align-items:center"><div style="flex:1;min-width:220px"><div class="row" style="justify-content:space-between"><span class="mut sm">Progresso da semana</span><b>${hfmt(feito)} de ${hfmt(tot)}</b></div><div class="bar" style="margin-top:8px"><i class="g" style="width:${tot?Math.min(100,feito/tot*100):0}%"></i></div></div></div>
  <div class="row" style="justify-content:center;margin-top:18px;gap:12px"><button class="sm" data-a="wkp-" ${wkp?'':'disabled'}>← Semana atual</button><div style="text-align:center"><b class="hd" style="font-size:22px">${br(ini).slice(0,5)} a ${br(add(ini,6)).slice(0,5)}</b><div><span class="pill ${prev?'':'g'}">${prev?'prévia':'semana atual'}</span></div></div><button class="sm" data-a="wkp+" ${wkp?'disabled':''}>Próxima semana →</button></div></div>
- ${prev?'':`<div class="card c12 ${atr?'alert':''}"><div class="row" style="justify-content:space-between;align-items:center;gap:12px"><div style="flex:1;min-width:240px">${atr?'<b class="red">Ficou matéria para trás.</b> ':''}<span class="sm mut">Não deu para estudar algum dia? Toque em Replanejar: o que ficou para trás vem para hoje, na ordem do ciclo, e o resto da semana se ajusta. O que você já fez continua marcado.</span></div><button class="pri" data-a="replan">Replanejar a partir de hoje</button></div></div>`}
+ ${prev?'':`<div class="card c12 ${atr?'alert':''}"><div class="row" style="justify-content:space-between;align-items:center;gap:12px"><div style="flex:1;min-width:240px">${atr?'<b class="red">Ficou matéria para trás.</b> ':''}<span class="sm mut">A FALCO replaneja sozinha quando um dia passa sem o previsto ou quando você muda as horas: o ciclo continua de onde parou, sem empilhar tudo no dia seguinte. O que você já fez continua marcado.</span>${(p.def||[]).length?`<p class="sm" style="margin:8px 0 0"><b>Não coube nesta semana:</b> ${p.def.map(x=>x.t==='rev'?`revisões (~${hfmt(x.min)}), continuam pendentes`:x.t==='sim'?'simulado ('+hfmt(x.min)+')':x.t==='red'?'redação ('+hfmt(x.min)+')':esc(x.t)).join(' · ')}.</p>`:''}</div><button class="pri" data-a="replan">Replanejar a partir de hoje</button></div></div>`}
  <div class="c12 wkg">${[0,1,2,3,4,5,6].map(i=>{const d=add(ini,i),L=itens[d]||[];return`<div class="wd ${d===t?'hoje':''} ${d<t&&!prev?'pass':''}"><div class="wh"><b>${DIAS[i]}</b><span>${br(d).slice(0,5)}</span></div>${L.length?L.map(x=>cardPlano(x,d,t)).join(''):'<div class="pc folga"><div class="ps">Folga</div></div>'}</div>`}).join('')}</div>
- <div class="card c6"><h3>Como usar</h3><ol class="steps"><li>Toque num bloco para registrar a sessão. Ele fica verde.</li><li>Laranja é hoje. Vermelho é o que passou e não foi feito.</li><li>Faltou um dia: Replanejar. O ciclo continua de onde você parou.</li><li>Horas de cada dia: em Ajustes.</li></ol></div>
+ <div class="card c6"><h3>Como usar</h3><ol class="steps"><li>Toque num bloco para registrar a sessão. Ele fica verde.</li><li>Laranja é hoje. Vermelho é o que passou e não foi feito.</li><li>Faltou um dia: a semana se ajusta sozinha. O ciclo continua de onde você parou.</li><li>Blocos futuros mostram uma estimativa do conteúdo, que muda conforme o que você registra.</li><li>Horas de cada dia: em Ajustes.</li></ol></div>
  <div class="card c6"><h3>Redações e simulados</h3><p class="sm">${regraFase()}</p><p class="sm mut">Os temas vêm do banco de temas reais em Desempenho › Redação.</p></div>
  </div>`};
 
@@ -1102,6 +1317,7 @@ function auDet(a){const e=EA(a),T=e.T,R=revsDe(a),ss=e.ss,ant=e.leg?pgAntigas(a)
  ${T?`<h3 style="margin-top:14px">Páginas que não precisam ser lidas</h3><p class="xs mut">Exercícios, gabaritos, índice ou partes complementares. Saem do total, mas não contam como lidas.</p>${(a.px||[]).length?`<ul class="list">${a.px.map((x,i)=>`<li><div>${pgTxt([[x.de,x.ate]])} · ${esc(x.mot||'')}</div><button class="sm ghost" data-a="px-del" data-id="${esc(a.id)}" data-i="${i}" aria-label="Retirar">✕</button></li>`).join('')}</ul>`:''}
  <div class="f"><label>De<input id="px-de" type="number" min="1" max="${T}" inputmode="numeric"></label><label>Até<input id="px-ate" type="number" min="1" max="${T}" inputmode="numeric"></label><label class="w">Motivo<select id="px-m">${opts(['Exercícios / questões comentadas','Gabarito','Índice / sumário','Material complementar','Outro'])}</select></label></div><div class="row" style="margin-top:8px"><button class="sm" data-a="px-add" data-id="${esc(a.id)}">Adicionar intervalo</button></div>`:''}
  ${leiDe(a)?`<h3 style="margin-top:14px">Lei seca</h3><p class="sm">${esc(LEIS[leiSit(a)])}${leiSit(a)==='prov'?' (consulta complementar: abrangência ainda não conferida no PDF)':''}${leiUsavel(a)?` · ${esc(leiResumo(a))}${leiConf(a)?` · lidos: ${e.lei.lidas} de ${e.lei.tot}`:''} · <a href="#" data-a="lei-ler" data-id="${esc(a.id)}">abrir a lei seca</a>`:''}</p><p class="xs mut">${esc(leiDe(a).o)}</p>`:''}
+ <h3 style="margin-top:14px">Desempenho</h3><p class="sm">${esc(domTxt(a))}</p>${(()=>{const pv=prev3(a);return pv?`<p class="xs mut">Diagnóstico: ${pv.p}% em ${pv.q} questões (${pv.dias} dia(s)) · ${pv.st==='valid'?'conhecimento prévio validado em '+br(pv.em)+': a FALCO recomenda leitura objetiva e recuperação ativa; não conta como página lida nem gera revisão':'insuficiente para validar conhecimento prévio'}.</p>`:''})()}
  <h3 style="margin-top:14px">Sessões desta aula <span class="n">${ss.length}</span></h3>${ss.length?`<ul class="list">${sesL}</ul>`:'<p class="sm mut">Nenhuma sessão ainda.</p>'}
  <h3 style="margin-top:14px">Revisões <span class="n">${R.length}</span></h3>${R.length?`<ul class="list">${rvL}</ul>`:'<p class="sm mut">As revisões começam depois da primeira sessão de teoria salva.</p>'}`}
 
