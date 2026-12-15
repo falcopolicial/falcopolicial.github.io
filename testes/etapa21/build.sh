@@ -1,0 +1,16 @@
+set -e
+cd /tmp/e21
+python3 /tmp/e21/leis/build_lei.py >/dev/null
+rm -rf ew/lei && cp -r lei ew/lei
+python3 patch2.py /tmp/e21/e2.html >/dev/null
+python3 patch21.py /tmp/e21/e2.html /tmp/e21/new.html >/dev/null
+node -e "const s=require('fs').readFileSync('/tmp/e21/new.html','utf8');const m=s.match(/<script>\n\{([\s\S]*)\n\}\n<\/script>/);new Function(m[1]);console.log('sintaxe ok')"
+python3 /tmp/e1/mktest.py new.html ew/index.html
+python3 - <<'PY'
+p='/tmp/e21/ew/index.html';s=open(p).read()
+a='go();boot();\n}'
+assert s.count(a)==1
+s=s.replace(a,"if(window.__U)window.__F={EA:id=>{const a=S.assuntos.get(id);const e=EA(a);return e&&{st:e.st,teoSt:e.teoSt,fixSt:e.fixSt,fixPend:e.fixPend,leg:e.leg,lidas:e.lidas,efT:e.efT,pp:e.pp,cont:e.cont,tc:e.tc,fix:e.fix,fxc:e.fxc,sint:e.sint,lac:e.lac,series:e.series.length,teo:e.teo.length,lei:e.lei}},revs:id=>revsDe(S.assuntos.get(id)).map(r=>({n:r.n,due:r.due,done:r.done||null,s:r.s,leg:!!r.leg,susp:!!r.susp,esc:escopoRev(S.assuntos.get(id),r)})),grupos:()=>revGrupos().map(g=>({id:g.a.id,rs:g.rs.map(r=>[r.n,r.due,escopoRev(g.a,r)])})),prox:m=>{const a=proxAula(m);return a&&a.id},fila:()=>fila().map(a=>({id:a.id,q:a.q,ac:a.ac})),hoje:()=>revsHoje().length,cfg:()=>S.cfg,aul:()=>{const L=Object.values(plano().itens).flat();const A=aulasPlano(plano().itens);return L.filter(x=>x.t==='bl').map(x=>({m:x.m,ok:!!x.ok,a:A[x.id]?A[x.id].id:null}))},plano:()=>plano(),parc:()=>parcBloco(),av:()=>avanco(),ms:()=>missao(),lei:gid=>LEI[gid],leiLidas:()=>[...leiLidas().keys()],gerar:()=>gerar(monday(today()),today(),{pos:cfg().pos||0,parcial:0}).itens};\n"+a)
+open(p,'w').write(s)
+PY
+echo build ok
