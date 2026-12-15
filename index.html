@@ -625,6 +625,9 @@ function revModal(a,rs,ms,cb){const t=today(),sid='rv'+uid();
   put('sessoes',ses);EAC.clear();if(cb)cb(ses);
   const p=pct(ac,q);toast(p!=null&&p<70?`Revisão com ${p}%: a aula vai para o reforço.`:`Revisão concluída (${feitas} ${feitas>1?'itens':'item'}).`)},'Concluir revisão')}
 function grpItem(g){const{a,rs}=g,t=today();return`<li><div><div>${rs.map(r=>`<span class="pill ${r.due<t?'r':''}">R${r.n}</span>`).join(' ')} ${esc(a.nome)}</div><div class="xs mut">${esc(a.m)} · ${esc(rs.map(r=>escopoRev(a,r)||(r.leg?'aula inteira':'')).filter(Boolean).join(' · '))}${g.due<t?' · atrasada desde '+br(g.due):''}${rs.some(r=>r.pend)?' · aguardando internet':''}</div></div><button class="sm" data-a="rev" data-id="${esc(a.id)}">Revisar</button></li>`}
+/* palavras por dispositivo (gerado de lei/*.json; dispositivos sem texto ficam de fora) */
+const LEIPAL={"cf:1":82,"cf:100.1":754,"cf:100.2":701,"cf:100.3":644,"cf:100.4":795,"cf:100.5":141,"cf:101":58,"cf:102.1":466,"cf:102.2":210,"cf:103":194,"cf:103-A":205,"cf:103-B.1":310,"cf:103-B.2":429,"cf:104":120,"cf:105.1":505,"cf:105.2":204,"cf:106":18,"cf:107":171,"cf:108":136,"cf:109":500,"cf:110":52,"cf:111":36,"cf:111-A":225,"cf:112":32,"cf:113":22,"cf:114":278,"cf:115":154,"cf:116":17,"cf:117":3,"cf:118":29,"cf:119":97,"cf:120":129,"cf:121":201,"cf:122":23,"cf:123":118,"cf:124":31,"cf:125":297,"cf:126":39,"cf:127":256,"cf:128":403,"cf:129":329,"cf:130":25,"cf:130-A":532,"cf:131":136,"cf:132":87,"cf:133":25,"cf:134":213,"cf:135":24,"cf:136":365,"cf:137":100,"cf:138":144,"cf:139":129,"cf:140":37,"cf:141":76,"cf:142":493,"cf:143":86,"cf:144-A":338,"cf:144-B":113,"cf:144.1":333,"cf:144.2":429,"cf:144.3":439,"cf:175":86,"cf:18":149,"cf:19":64,"cf:2":18,"cf:20":307,"cf:21.1":278,"cf:21.2":340,"cf:22.1":177,"cf:22.2":189,"cf:23":316,"cf:24":301,"cf:25":100,"cf:26":78,"cf:27":163,"cf:28":150,"cf:29-A":278,"cf:29.1":719,"cf:29.2":385,"cf:3":61,"cf:30":179,"cf:31":144,"cf:32":131,"cf:33":107,"cf:34":179,"cf:35":108,"cf:36":233,"cf:37.1":747,"cf:37.2":611,"cf:37.3":506,"cf:38":150,"cf:39":393,"cf:4":104,"cf:40.1":765,"cf:40.2":625,"cf:40.3":66,"cf:41":170,"cf:42":148,"cf:43":230,"cf:44":31,"cf:45":82,"cf:46":68,"cf:47":29,"cf:48":251,"cf:49":423,"cf:5.1":464,"cf:5.2":423,"cf:5.3":310,"cf:5.4":357,"cf:5.5":362,"cf:5.6":386,"cf:5.7":219,"cf:50":152,"cf:51":120,"cf:52":484,"cf:53":285,"cf:54":149,"cf:55":245,"cf:56":139,"cf:57":384,"cf:58":291,"cf:59":51,"cf:60":199,"cf:61":249,"cf:62":530,"cf:63":52,"cf:64":151,"cf:65":49,"cf:66":236,"cf:67":35,"cf:68":139,"cf:69":10,"cf:70":89,"cf:71":478,"cf:72":108,"cf:73":243,"cf:74":170,"cf:75":74,"cf:76":16,"cf:77":173,"cf:78":77,"cf:79":44,"cf:80":39,"cf:81":69,"cf:82":27,"cf:83":31,"cf:84.1":291,"cf:84.2":277,"cf:85":104,"cf:86":149,"cf:87":114,"cf:88":17,"cf:89":113,"cf:90":72,"cf:91":217,"cf:92":116,"cf:93":805,"cf:94":91,"cf:95":181,"cf:96":339,"cf:97":32,"cf:98":165,"cf:99":230,"cp:1":32,"cp:10":37,"cp:11":38,"cp:12":34,"cp:121-A":283,"cp:121-B":127,"cp:121.1":379,"cp:121.2":514,"cp:121.3":114,"cp:122":413,"cp:123":34,"cp:124":29,"cp:125":17,"cp:126":58,"cp:127":45,"cp:128":67,"cp:129.1":147,"cp:129.2":414,"cp:129.3":448,"cp:13":135,"cp:130":71,"cp:131":40,"cp:132":89,"cp:133":177,"cp:134":55,"cp:135":88,"cp:135-A":75,"cp:136":165,"cp:137":50,"cp:138":111,"cp:139":50,"cp:14":79,"cp:140":165,"cp:141":277,"cp:142":86,"cp:143":66,"cp:144":41,"cp:145":85,"cp:146":143,"cp:146-A":147,"cp:147":111,"cp:147-A":146,"cp:147-B":136,"cp:147-C":70,"cp:148":226,"cp:149":201,"cp:149-A":210,"cp:15":36,"cp:150":231,"cp:151":174,"cp:152":52,"cp:153":168,"cp:154":71,"cp:154-A":434,"cp:154-B":65,"cp:155.1":471,"cp:155.2":532,"cp:155.3":30,"cp:156":63,"cp:157.1":519,"cp:157.2":402,"cp:158":201,"cp:159":289,"cp:16":53,"cp:160":41,"cp:161":129,"cp:162":29,"cp:163":131,"cp:164":41,"cp:165":35,"cp:166":29,"cp:167":24,"cp:168":95,"cp:168-A":487,"cp:169":103,"cp:17":34,"cp:170":16,"cp:171":597,"cp:171-A":79,"cp:172":100,"cp:173":54,"cp:174":54,"cp:175":107,"cp:176":64,"cp:177":356,"cp:178":26,"cp:179":32,"cp:18":74,"cp:180":491,"cp:180-A":73,"cp:181":41,"cp:182":43,"cp:183":81,"cp:183-A":60,"cp:19":35,"cp:2":67,"cp:20":147,"cp:21":76,"cp:213":121,"cp:214":24,"cp:215":76,"cp:215-A":55,"cp:216":20,"cp:216-A":111,"cp:216-B":98,"cp:217":21,"cp:217-A":300,"cp:218":76,"cp:218-A":107,"cp:218-B":228,"cp:218-C":233,"cp:219":11,"cp:22":45,"cp:220":12,"cp:221":15,"cp:222":11,"cp:223":12,"cp:224":11,"cp:225":42,"cp:226":163,"cp:227":146,"cp:228":148,"cp:229":51,"cp:23":71,"cp:230":182,"cp:231":49,"cp:231-A":30,"cp:232":34,"cp:232-A":144,"cp:233":29,"cp:234":130,"cp:234-A":125,"cp:234-B":166,"cp:234-C":10,"cp:24":88,"cp:25":103,"cp:250":153,"cp:251":153,"cp:252":62,"cp:253":38,"cp:254":46,"cp:255":45,"cp:256":55,"cp:257":58,"cp:258":65,"cp:259":52,"cp:26":108,"cp:260":155,"cp:261":131,"cp:262":60,"cp:263":33,"cp:264":71,"cp:265":119,"cp:266":157,"cp:267":71,"cp:268":59,"cp:269":36,"cp:27":31,"cp:270":87,"cp:271":67,"cp:272":181,"cp:273":259,"cp:274":56,"cp:275":65,"cp:276":52,"cp:277":49,"cp:278":65,"cp:279":15,"cp:28":134,"cp:280":63,"cp:281":42,"cp:282":235,"cp:283":23,"cp:284":54,"cp:285":23,"cp:29":86,"cp:3":41,"cp:30":31,"cp:31":39,"cp:32":29,"cp:33":284,"cp:34":91,"cp:35":75,"cp:36":87,"cp:37":41,"cp:38":40,"cp:39":28,"cp:4":31,"cp:40":55,"cp:41":37,"cp:42":53,"cp:43":112,"cp:44":354,"cp:45":226,"cp:46":193,"cp:47":140,"cp:48":57,"cp:49":97,"cp:5":134,"cp:50":107,"cp:51":101,"cp:52":30,"cp:53":34,"cp:54":43,"cp:55":47,"cp:56":52,"cp:57":34,"cp:58":63,"cp:59":110,"cp:6":41,"cp:60":92,"cp:61":374,"cp:62":87,"cp:63":40,"cp:64":74,"cp:65":192,"cp:66":40,"cp:67":49,"cp:68":81,"cp:69":118,"cp:7":287,"cp:70":98,"cp:71":155,"cp:72":28,"cp:73":82,"cp:74":62,"cp:75":141,"cp:76":27,"cp:8":38,"cp:9":109,"cp:96":65,"cp:97":180,"cp:98":65,"cp:99":33,"cpm:1":17,"cpm:10":131,"cpm:100":47,"cpm:101":25,"cpm:102":23,"cpm:103":96,"cpm:104":86,"cpm:105":169,"cpm:106":34,"cpm:107":23,"cpm:108":26,"cpm:109":130,"cpm:11":52,"cpm:110":150,"cpm:111":148,"cpm:112":304,"cpm:113":161,"cpm:114":42,"cpm:115":152,"cpm:116":70,"cpm:117":50,"cpm:118":85,"cpm:119":100,"cpm:12":49,"cpm:120":35,"cpm:121":75,"cpm:122":78,"cpm:13":35,"cpm:14":51,"cpm:15":46,"cpm:16":22,"cpm:17":40,"cpm:18":55,"cpm:19":11,"cpm:2":102,"cpm:20":27,"cpm:21":21,"cpm:22":66,"cpm:23":20,"cpm:24":194,"cpm:25":27,"cpm:26":44,"cpm:27":47,"cpm:28":27,"cpm:29":120,"cpm:3":25,"cpm:30":67,"cpm:31":24,"cpm:32":24,"cpm:33":86,"cpm:34":20,"cpm:35":42,"cpm:36":81,"cpm:37":129,"cpm:38":105,"cpm:39":57,"cpm:4":28,"cpm:40":23,"cpm:41":55,"cpm:42":93,"cpm:43":58,"cpm:44":24,"cpm:45":50,"cpm:46":16,"cpm:47":106,"cpm:48":120,"cpm:49":95,"cpm:5":19,"cpm:50":41,"cpm:51":21,"cpm:52":21,"cpm:53":215,"cpm:54":28,"cpm:55":56,"cpm:56":11,"cpm:57":61,"cpm:58":34,"cpm:59":115,"cpm:6":53,"cpm:60":21,"cpm:61":60,"cpm:62":81,"cpm:63":20,"cpm:64":21,"cpm:65":21,"cpm:66":30,"cpm:67":56,"cpm:68":24,"cpm:69":110,"cpm:7":142,"cpm:70":267,"cpm:71":78,"cpm:72":144,"cpm:73":34,"cpm:74":26,"cpm:75":49,"cpm:76":65,"cpm:77":115,"cpm:78":21,"cpm:79":116,"cpm:79-A":111,"cpm:8":24,"cpm:80":191,"cpm:81":108,"cpm:82":21,"cpm:83":22,"cpm:84":274,"cpm:85":18,"cpm:86":191,"cpm:87":20,"cpm:88":82,"cpm:89":137,"cpm:9":709,"cpm:90":14,"cpm:91":49,"cpm:92":42,"cpm:93":150,"cpm:94":37,"cpm:95":53,"cpm:96":17,"cpm:97":60,"cpm:98":147,"cpm:99":76,"cpp:1":128,"cpp:10":129,"cpp:11":19,"cpp:12":19,"cpp:13":52,"cpp:13-A":149,"cpp:13-B":270,"cpp:14":24,"cpp:14-A":464,"cpp:15":13,"cpp:155":97,"cpp:156":131,"cpp:157":304,"cpp:158":72,"cpp:158-A":142,"cpp:158-B":380,"cpp:158-C":126,"cpp:158-D":165,"cpp:158-E":190,"cpp:158-F":88,"cpp:159":463,"cpp:16":24,"cpp:160":54,"cpp:161":18,"cpp:162":82,"cpp:163":83,"cpp:164":40,"cpp:165":25,"cpp:166":68,"cpp:167":23,"cpp:168":117,"cpp:169":78,"cpp:17":12,"cpp:170":32,"cpp:171":44,"cpp:172":42,"cpp:173":50,"cpp:174":155,"cpp:175":25,"cpp:176":15,"cpp:177":45,"cpp:178":25,"cpp:179":55,"cpp:18":33,"cpp:180":53,"cpp:181":59,"cpp:182":18,"cpp:183":16,"cpp:184":31,"cpp:185":667,"cpp:186":77,"cpp:187":273,"cpp:188":38,"cpp:189":29,"cpp:19":40,"cpp:190":36,"cpp:191":20,"cpp:192":91,"cpp:193":28,"cpp:194":9,"cpp:195":30,"cpp:196":32,"cpp:197":42,"cpp:198":20,"cpp:199":21,"cpp:2":22,"cpp:20":65,"cpp:200":48,"cpp:201":363,"cpp:202":7,"cpp:203":80,"cpp:204":27,"cpp:205":27,"cpp:206":62,"cpp:207":31,"cpp:208":34,"cpp:209":51,"cpp:21":95,"cpp:210":101,"cpp:211":80,"cpp:212":93,"cpp:213":20,"cpp:214":59,"cpp:215":23,"cpp:216":43,"cpp:217":125,"cpp:218":39,"cpp:219":42,"cpp:22":61,"cpp:220":18,"cpp:221":215,"cpp:222":126,"cpp:222-A":49,"cpp:223":33,"cpp:224":23,"cpp:225":42,"cpp:226":154,"cpp:227":18,"cpp:228":29,"cpp:229":58,"cpp:23":46,"cpp:230":107,"cpp:231":18,"cpp:232":27,"cpp:233":41,"cpp:234":35,"cpp:235":19,"cpp:236":29,"cpp:237":16,"cpp:238":40,"cpp:239":31,"cpp:24":111,"cpp:240":147,"cpp:241":23,"cpp:242":16,"cpp:243":112,"cpp:244":48,"cpp:245":197,"cpp:246":39,"cpp:247":25,"cpp:248":26,"cpp:249":19,"cpp:25":11,"cpp:250":162,"cpp:26":27,"cpp:27":42,"cpp:28":235,"cpp:28-A":753,"cpp:282":571,"cpp:283":149,"cpp:284":23,"cpp:285":74,"cpp:286":58,"cpp:287":65,"cpp:288":66,"cpp:289":195,"cpp:289-A":252,"cpp:29":60,"cpp:290":149,"cpp:291":27,"cpp:292":98,"cpp:293":119,"cpp:294":18,"cpp:295":378,"cpp:296":24,"cpp:297":32,"cpp:298":21,"cpp:299":56,"cpp:3":47,"cpp:3-A":66,"cpp:30":16,"cpp:300":96,"cpp:300-A":54,"cpp:301":23,"cpp:302":62,"cpp:303":16,"cpp:304":260,"cpp:305":23,"cpp:306":194,"cpp:307":75,"cpp:308":24,"cpp:309":22,"cpp:31":31,"cpp:310":1011,"cpp:310-A":196,"cpp:311":60,"cpp:312":349,"cpp:313":459,"cpp:314":74,"cpp:315":266,"cpp:316":159,"cpp:317":44,"cpp:318":239,"cpp:318-A":61,"cpp:318-B":65,"cpp:319":539,"cpp:32":68,"cpp:320":68,"cpp:321":108,"cpp:322":99,"cpp:323":192,"cpp:324":181,"cpp:325":409,"cpp:326":45,"cpp:327":43,"cpp:328":41,"cpp:329":89,"cpp:33":55,"cpp:330":88,"cpp:331":78,"cpp:332":47,"cpp:333":29,"cpp:334":37,"cpp:335":57,"cpp:336":71,"cpp:337":68,"cpp:338":19,"cpp:339":22,"cpp:34":28,"cpp:340":69,"cpp:341":182,"cpp:342":23,"cpp:343":58,"cpp:344":48,"cpp:345":54,"cpp:346":51,"cpp:347":30,"cpp:348":27,"cpp:349":21,"cpp:35":9,"cpp:350":96,"cpp:36":47,"cpp:37":34,"cpp:38":176,"cpp:39":180,"cpp:4":63,"cpp:40":36,"cpp:41":39,"cpp:42":11,"cpp:43":21,"cpp:44":43,"cpp:45":30,"cpp:46":151,"cpp:47":31,"cpp:48":23,"cpp:49":22,"cpp:5":207,"cpp:50":51,"cpp:51":23,"cpp:52":41,"cpp:53":37,"cpp:54":21,"cpp:55":12,"cpp:56":12,"cpp:57":15,"cpp:58":47,"cpp:59":24,"cpp:6":283,"cpp:60":117,"cpp:61":72,"cpp:62":28,"cpp:69":46,"cpp:7":36,"cpp:70":212,"cpp:71":21,"cpp:72":58,"cpp:73":28,"cpp:74":188,"cpp:75":53,"cpp:76":95,"cpp:77":43,"cpp:78":350,"cpp:79":91,"cpp:8":18,"cpp:80":48,"cpp:81":89,"cpp:82":55,"cpp:83":62,"cpp:84":116,"cpp:85":45,"cpp:86":65,"cpp:87":45,"cpp:88":41,"cpp:89":59,"cpp:9":23,"cpp:90":63,"cpp:91":40,"cppm:1":70,"cppm:10":356,"cppm:100":30,"cppm:101":107,"cppm:102":92,"cppm:103":36,"cppm:104":55,"cppm:105":50,"cppm:106":112,"cppm:107":60,"cppm:108":33,"cppm:109":216,"cppm:11":70,"cppm:110":20,"cppm:12":90,"cppm:13":187,"cppm:14":33,"cppm:15":47,"cppm:16":19,"cppm:16-A":465,"cppm:17":20,"cppm:170":11,"cppm:171":14,"cppm:172":101,"cppm:173":30,"cppm:174":54,"cppm:175":33,"cppm:176":49,"cppm:177":28,"cppm:178":84,"cppm:179":355,"cppm:18":82,"cppm:180":31,"cppm:181":28,"cppm:182":75,"cppm:183":27,"cppm:184":68,"cppm:185":117,"cppm:186":90,"cppm:187":47,"cppm:188":26,"cppm:189":132,"cppm:19":139,"cppm:190":81,"cppm:191":49,"cppm:192":85,"cppm:193":169,"cppm:194":45,"cppm:195":28,"cppm:196":96,"cppm:197":49,"cppm:198":54,"cppm:199":125,"cppm:2":114,"cppm:20":205,"cppm:200":18,"cppm:201":37,"cppm:202":38,"cppm:203":179,"cppm:204":99,"cppm:205":99,"cppm:206":30,"cppm:207":44,"cppm:208":43,"cppm:209":153,"cppm:21":51,"cppm:210":51,"cppm:211":18,"cppm:212":39,"cppm:213":29,"cppm:214":38,"cppm:215":126,"cppm:216":51,"cppm:217":33,"cppm:218":32,"cppm:219":53,"cppm:22":137,"cppm:220":23,"cppm:221":19,"cppm:222":39,"cppm:223":25,"cppm:224":24,"cppm:225":115,"cppm:226":25,"cppm:227":38,"cppm:228":105,"cppm:229":30,"cppm:23":130,"cppm:230":72,"cppm:231":75,"cppm:232":89,"cppm:233":29,"cppm:234":139,"cppm:235":31,"cppm:236":102,"cppm:237":67,"cppm:238":60,"cppm:239":19,"cppm:24":23,"cppm:240":43,"cppm:241":96,"cppm:242":165,"cppm:243":25,"cppm:244":74,"cppm:245":248,"cppm:246":50,"cppm:247":119,"cppm:248":37,"cppm:249":40,"cppm:25":81,"cppm:250":45,"cppm:251":70,"cppm:252":34,"cppm:253":68,"cppm:254":72,"cppm:255":70,"cppm:256":41,"cppm:257":77,"cppm:258":51,"cppm:259":51,"cppm:26":79,"cppm:260":47,"cppm:261":23,"cppm:262":91,"cppm:263":39,"cppm:264":132,"cppm:265":44,"cppm:266":27,"cppm:267":57,"cppm:268":19,"cppm:269":12,"cppm:27":78,"cppm:270":92,"cppm:271":34,"cppm:272":174,"cppm:273":60,"cppm:274":34,"cppm:275":25,"cppm:276":30,"cppm:28":60,"cppm:29":18,"cppm:3":48,"cppm:30":23,"cppm:31":100,"cppm:32":19,"cppm:33":101,"cppm:4":228,"cppm:451":122,"cppm:452":41,"cppm:453":61,"cppm:454":259,"cppm:455":253,"cppm:456":285,"cppm:457":765,"cppm:458":11,"cppm:460":16,"cppm:463":228,"cppm:464":234,"cppm:465":87,"cppm:466":134,"cppm:467":111,"cppm:468":60,"cppm:469":18,"cppm:470":83,"cppm:471":120,"cppm:472":154,"cppm:473":29,"cppm:474":34,"cppm:475":119,"cppm:476":27,"cppm:477":32,"cppm:478":35,"cppm:479":30,"cppm:480":99,"cppm:481":226,"cppm:482":36,"cppm:483":120,"cppm:484":58,"cppm:485":36,"cppm:486":48,"cppm:487":33,"cppm:488":27,"cppm:489":32,"cppm:490":24,"cppm:491":39,"cppm:492":26,"cppm:493":41,"cppm:494":32,"cppm:495":35,"cppm:496":281,"cppm:497":46,"cppm:498":122,"cppm:5":37,"cppm:6":54,"cppm:7":373,"cppm:77":137,"cppm:78":176,"cppm:79":151,"cppm:8":186,"cppm:80":49,"cppm:81":62,"cppm:85":40,"cppm:86":29,"cppm:87":27,"cppm:88":32,"cppm:89":68,"cppm:9":74,"cppm:90":97,"cppm:91":34,"cppm:92":135,"cppm:93":27,"cppm:94":51,"cppm:95":79,"cppm:96":64,"cppm:97":115,"cppm:98":46,"cppm:99":92,"d10443:1":17,"d10443:10":148,"d10443:11":29,"d10443:12":114,"d10443:13":267,"d10443:14":105,"d10443:15":30,"d10443:16":18,"d10443:17":185,"d10443:18":73,"d10443:19":82,"d10443:2.1":352,"d10443:2.2":195,"d10443:20":40,"d10443:21":88,"d10443:22":43,"d10443:23":112,"d10443:24":69,"d10443:25":157,"d10443:26":58,"d10443:27":49,"d10443:28":242,"d10443:29":169,"d10443:3":22,"d10443:30":17,"d10443:31":59,"d10443:32":126,"d10443:33":113,"d10443:34":110,"d10443:35":111,"d10443:36":119,"d10443:37":203,"d10443:38":206,"d10443:39":56,"d10443:4":63,"d10443:40":26,"d10443:41":30,"d10443:42":122,"d10443:43":83,"d10443:44":97,"d10443:45":32,"d10443:46":12,"d10443:47":65,"d10443:48":30,"d10443:49":114,"d10443:5":25,"d10443:50":54,"d10443:51":30,"d10443:52":41,"d10443:53":18,"d10443:54":14,"d10443:55":40,"d10443:6":32,"d10443:7":53,"d10443:8":171,"d10443:9":21,"d678:1":80,"d678:10":30,"d678:11":74,"d678:12":165,"d678:13":244,"d678:14":109,"d678:15":65,"d678:16":110,"d678:17":166,"d678:18":42,"d678:19":31,"d678:2":69,"d678:20":49,"d678:21":83,"d678:22":270,"d678:23":117,"d678:24":26,"d678:25":120,"d678:26":72,"d678:27":214,"d678:28":140,"d678:29":132,"d678:3":19,"d678:30":51,"d678:31":34,"d678:32":48,"d678:33":43,"d678:34":30,"d678:35":14,"d678:36":74,"d678:37":68,"d678:38":35,"d678:39":19,"d678:4":214,"d678:40":39,"d678:41":197,"d678:42":76,"d678:43":34,"d678:44":39,"d678:45":152,"d678:46":210,"d678:47":88,"d678:48":297,"d678:49":78,"d678:5":136,"d678:50":117,"d678:51":126,"d678:52":76,"d678:53":82,"d678:54":113,"d678:55":134,"d678:56":15,"d678:57":13,"d678:58":96,"d678:59":57,"d678:6":233,"d678:60":18,"d678:61":42,"d678:62":145,"d678:63":117,"d678:64":83,"d678:65":48,"d678:66":43,"d678:67":49,"d678:68":49,"d678:69":31,"d678:7":288,"d678:70":82,"d678:71":34,"d678:72":96,"d678:73":82,"d678:74":121,"d678:75":31,"d678:76":87,"d678:77":72,"d678:78":91,"d678:79":64,"d678:8":321,"d678:80":82,"d678:81":60,"d678:82":356,"d678:9":70,"d88777:1":44,"d88777:10":154,"d88777:11":104,"d88777:12":40,"d88777:13":43,"d88777:14":144,"d88777:15":69,"d88777:16":23,"d88777:17":23,"d88777:18":15,"d88777:19":95,"d88777:2":1212,"d88777:20":94,"d88777:21":0,"d88777:22":34,"d88777:23":0,"d88777:24":95,"d88777:25":67,"d88777:26":31,"d88777:27":32,"d88777:28":142,"d88777:29":26,"d88777:3":168,"d88777:30":42,"d88777:31":127,"d88777:32":90,"d88777:33":62,"d88777:34":100,"d88777:35":52,"d88777:36":37,"d88777:37":178,"d88777:38":143,"d88777:39":93,"d88777:4":60,"d88777:40":62,"d88777:41":29,"d88777:42":49,"d88777:43":90,"d88777:44":259,"d88777:45":164,"d88777:46":40,"d88777:47":41,"d88777:48":25,"d88777:5":44,"d88777:6":24,"d88777:7":71,"d88777:8":220,"d88777:9":100,"l12086:1":63,"l12086:10":190,"l12086:11":53,"l12086:12":36,"l12086:13":22,"l12086:14":54,"l12086:15":125,"l12086:16":32,"l12086:17":65,"l12086:18":18,"l12086:19":45,"l12086:2":108,"l12086:20":95,"l12086:21":77,"l12086:22":49,"l12086:23":20,"l12086:24":67,"l12086:25":46,"l12086:26":57,"l12086:27":212,"l12086:28":43,"l12086:29":75,"l12086:3":31,"l12086:30":58,"l12086:31":113,"l12086:32":402,"l12086:33":65,"l12086:34":63,"l12086:35":59,"l12086:36":83,"l12086:37":74,"l12086:37-A":67,"l12086:38":441,"l12086:39":29,"l12086:4":24,"l12086:40":98,"l12086:41":131,"l12086:42":24,"l12086:43":53,"l12086:44":144,"l12086:45":242,"l12086:46":36,"l12086:47":140,"l12086:48":19,"l12086:49":83,"l12086:5":129,"l12086:50":66,"l12086:51":19,"l12086:52":88,"l12086:53":44,"l12086:54":32,"l12086:55":43,"l12086:56":49,"l12086:57":58,"l12086:58":44,"l12086:59":28,"l12086:6":52,"l12086:60":46,"l12086:61":31,"l12086:62":163,"l12086:63.1":365,"l12086:63.2":304,"l12086:64.1":465,"l12086:64.2":24,"l12086:7":32,"l12086:8":72,"l12086:9":209,"l7289:1":21,"l7289:10":44,"l7289:100":106,"l7289:101":147,"l7289:102":73,"l7289:103":23,"l7289:104":270,"l7289:105":46,"l7289:106":77,"l7289:107":36,"l7289:108":110,"l7289:109":118,"l7289:11":278,"l7289:11-A":43,"l7289:110":48,"l7289:111":40,"l7289:112":194,"l7289:113":25,"l7289:114":70,"l7289:115":136,"l7289:116":30,"l7289:117":104,"l7289:118":64,"l7289:119":159,"l7289:12":54,"l7289:120":27,"l7289:121":167,"l7289:122":413,"l7289:123":60,"l7289:124":43,"l7289:125":21,"l7289:126":88,"l7289:127":55,"l7289:128":90,"l7289:129":70,"l7289:13":138,"l7289:130":85,"l7289:131":26,"l7289:132":52,"l7289:133":19,"l7289:134":48,"l7289:135":14,"l7289:136":158,"l7289:137":60,"l7289:138":40,"l7289:139":33,"l7289:14":35,"l7289:140":67,"l7289:141":29,"l7289:142":23,"l7289:143":18,"l7289:144":13,"l7289:145":50,"l7289:15":212,"l7289:16":301,"l7289:17":75,"l7289:18":97,"l7289:19":22,"l7289:2":34,"l7289:20":69,"l7289:21":84,"l7289:22":45,"l7289:23":75,"l7289:24":13,"l7289:25":48,"l7289:26":33,"l7289:27":64,"l7289:28":94,"l7289:29":376,"l7289:3":168,"l7289:30":140,"l7289:31":35,"l7289:32":123,"l7289:33":40,"l7289:34":162,"l7289:35":69,"l7289:36":23,"l7289:37":110,"l7289:38":92,"l7289:39":11,"l7289:4":33,"l7289:40":30,"l7289:41":21,"l7289:42":67,"l7289:43":66,"l7289:44":116,"l7289:45":19,"l7289:46":15,"l7289:47":75,"l7289:48":100,"l7289:49":91,"l7289:5":61,"l7289:50-A":46,"l7289:50.1":509,"l7289:50.2":392,"l7289:50.3":275,"l7289:51":154,"l7289:52":134,"l7289:53":160,"l7289:54":55,"l7289:55":21,"l7289:56":34,"l7289:57":51,"l7289:58":59,"l7289:59":72,"l7289:6":86,"l7289:60":212,"l7289:61.1":499,"l7289:61.2":370,"l7289:62":18,"l7289:63":238,"l7289:64":115,"l7289:65":33,"l7289:66":93,"l7289:67":200,"l7289:68":55,"l7289:69":171,"l7289:7":39,"l7289:70":100,"l7289:71":128,"l7289:72":25,"l7289:73":60,"l7289:74":124,"l7289:75":21,"l7289:76":87,"l7289:77":622,"l7289:78":42,"l7289:79":20,"l7289:8":18,"l7289:80":83,"l7289:81":28,"l7289:82":285,"l7289:83":64,"l7289:84":14,"l7289:85":50,"l7289:86":22,"l7289:87":96,"l7289:88":37,"l7289:89":56,"l7289:9":59,"l7289:90":53,"l7289:91":294,"l7289:92.1":390,"l7289:92.2":440,"l7289:92.3":96,"l7289:93":37,"l7289:94":236,"l7289:95":63,"l7289:96":228,"l7289:97":31,"l7289:98":245,"l7289:99":67,"l7960:1":285,"l7960:2":353,"l7960:3":12,"l7960:4":54,"l7960:5":32,"l7960:6":12,"l7960:7":25,"l8429:1":415,"l8429:10":952,"l8429:10-A":19,"l8429:11":724,"l8429:12":853,"l8429:13":178,"l8429:14":135,"l8429:15":51,"l8429:16":761,"l8429:17-A":81,"l8429:17-B":431,"l8429:17-C":334,"l8429:17-D":156,"l8429:17.1":651,"l8429:17.2":524,"l8429:17.3":190,"l8429:18":257,"l8429:18-A":132,"l8429:19":57,"l8429:2":120,"l8429:20":116,"l8429:21":262,"l8429:22":103,"l8429:23":502,"l8429:23-A":34,"l8429:23-B":73,"l8429:23-C":46,"l8429:24":12,"l8429:25":44,"l8429:3":145,"l8429:4":11,"l8429:7":45,"l8429:8":46,"l8429:8-A":105,"l8429:9":536,"l9784:1":114,"l9784:10":21,"l9784:11":27,"l9784:12":66,"l9784:13":35,"l9784:14":83,"l9784:15":23,"l9784:16":26,"l9784:17":21,"l9784:18":68,"l9784:19":36,"l9784:2":269,"l9784:20":35,"l9784:21":16,"l9784:22":91,"l9784:23":51,"l9784:24":49,"l9784:25":23,"l9784:26":183,"l9784:27":35,"l9784:28":39,"l9784:29":78,"l9784:3":109,"l9784:30":13,"l9784:31":111,"l9784:32":28,"l9784:33":28,"l9784:34":26,"l9784:35":41,"l9784:36":31,"l9784:37":43,"l9784:38":68,"l9784:39":60,"l9784:4":56,"l9784:40":33,"l9784:41":25,"l9784:42":97,"l9784:43":45,"l9784:44":25,"l9784:45":21,"l9784:46":44,"l9784:47":40,"l9784:48":24,"l9784:49":34,"l9784:49-A":221,"l9784:49-B":56,"l9784:49-C":9,"l9784:49-D":25,"l9784:49-E":61,"l9784:49-F":54,"l9784:49-G":195,"l9784:5":14,"l9784:50":183,"l9784:51":64,"l9784:52":28,"l9784:53":28,"l9784:54":71,"l9784:55":30,"l9784:56":124,"l9784:57":16,"l9784:58":60,"l9784:59":75,"l9784:6":105,"l9784:60":28,"l9784:61":46,"l9784:62":26,"l9784:63":77,"l9784:64":56,"l9784:64-A":52,"l9784:64-B":73,"l9784:65":47,"l9784:66":105,"l9784:67":15,"l9784:68":29,"l9784:69":19,"l9784:69-A":168,"l9784:7":19,"l9784:70":32,"l9784:8":27,"l9784:9":83,"lc95:1":61,"lc95:10":235,"lc95:11":398,"lc95:12":296,"lc95:13":302,"lc95:14":297,"lc95:15":47,"lc95:16":90,"lc95:17":49,"lc95:18":20,"lc95:18-A":10,"lc95:19":38,"lc95:2":57,"lc95:3":88,"lc95:4":31,"lc95:5":28,"lc95:6":19,"lc95:7":111,"lc95:8":129,"lc95:9":38,"lodf:1":51,"lodf:10":130,"lodf:100.1":354,"lodf:100.2":264,"lodf:101":63,"lodf:101-A":7,"lodf:102":7,"lodf:103":225,"lodf:104":24,"lodf:105":7,"lodf:106":46,"lodf:107":7,"lodf:108":98,"lodf:109":57,"lodf:11":12,"lodf:110":31,"lodf:111":7,"lodf:112":113,"lodf:113":7,"lodf:114":7,"lodf:115":119,"lodf:116":26,"lodf:117":70,"lodf:117-A":348,"lodf:118":21,"lodf:119":439,"lodf:119-A":14,"lodf:12":37,"lodf:120":42,"lodf:121":56,"lodf:122":43,"lodf:123":76,"lodf:124":91,"lodf:124-A":7,"lodf:124-B":21,"lodf:13":47,"lodf:14":31,"lodf:15.1":353,"lodf:15.2":214,"lodf:16":258,"lodf:17":257,"lodf:18":116,"lodf:19":7,"lodf:19.1":578,"lodf:19.2":501,"lodf:19.3":522,"lodf:19.4":661,"lodf:2":118,"lodf:20":42,"lodf:200":21,"lodf:201":30,"lodf:202":36,"lodf:203":99,"lodf:204":160,"lodf:205":433,"lodf:206":172,"lodf:207.1":428,"lodf:207.2":245,"lodf:208":25,"lodf:209":67,"lodf:21":51,"lodf:210":26,"lodf:211":120,"lodf:212":21,"lodf:213":162,"lodf:214":58,"lodf:215":263,"lodf:216":119,"lodf:217":54,"lodf:218":156,"lodf:219":54,"lodf:22":685,"lodf:220":64,"lodf:221":592,"lodf:221-A":40,"lodf:221-B":171,"lodf:222":91,"lodf:223":110,"lodf:224":41,"lodf:225":89,"lodf:226":32,"lodf:227":87,"lodf:228":72,"lodf:229":32,"lodf:23":86,"lodf:230":82,"lodf:231":36,"lodf:232":7,"lodf:233":219,"lodf:234":30,"lodf:235":210,"lodf:236":28,"lodf:237":123,"lodf:238":61,"lodf:239":42,"lodf:24":7,"lodf:240":97,"lodf:240-A":238,"lodf:241":7,"lodf:242":34,"lodf:243":39,"lodf:244":7,"lodf:245":138,"lodf:246":227,"lodf:247":153,"lodf:248":287,"lodf:249":21,"lodf:25":38,"lodf:250":30,"lodf:251":18,"lodf:252":56,"lodf:253":34,"lodf:254":60,"lodf:255":154,"lodf:255-A":86,"lodf:256":46,"lodf:257":50,"lodf:258":75,"lodf:259":36,"lodf:26":25,"lodf:260":38,"lodf:261":59,"lodf:262":59,"lodf:263":145,"lodf:264":32,"lodf:265":119,"lodf:266":57,"lodf:267":305,"lodf:268":68,"lodf:269":36,"lodf:269-A":71,"lodf:27":36,"lodf:270":74,"lodf:271":38,"lodf:272":164,"lodf:273":33,"lodf:274":75,"lodf:275":43,"lodf:276":239,"lodf:277":62,"lodf:278":73,"lodf:279":575,"lodf:28":25,"lodf:280":21,"lodf:281":20,"lodf:282":70,"lodf:283":21,"lodf:284":215,"lodf:285":53,"lodf:286":35,"lodf:287":32,"lodf:288":22,"lodf:289":557,"lodf:29":7,"lodf:290":23,"lodf:291":32,"lodf:292":72,"lodf:293":118,"lodf:294":35,"lodf:295":148,"lodf:296":42,"lodf:297":30,"lodf:298":29,"lodf:299":62,"lodf:3":383,"lodf:30":17,"lodf:300":22,"lodf:301":90,"lodf:302":44,"lodf:303":87,"lodf:304":63,"lodf:305":24,"lodf:306":29,"lodf:307":139,"lodf:308":97,"lodf:309":38,"lodf:31":242,"lodf:310":36,"lodf:311":41,"lodf:32":41,"lodf:33":448,"lodf:34":46,"lodf:35":469,"lodf:36":56,"lodf:37":38,"lodf:38":30,"lodf:39":27,"lodf:4":24,"lodf:40":260,"lodf:41":327,"lodf:42":23,"lodf:43":37,"lodf:44":114,"lodf:45":77,"lodf:46":60,"lodf:47":73,"lodf:48":33,"lodf:49":43,"lodf:5":58,"lodf:50":44,"lodf:51":115,"lodf:52":27,"lodf:53":52,"lodf:54":41,"lodf:55":60,"lodf:56":100,"lodf:57":7,"lodf:57-A":42,"lodf:58":378,"lodf:59":41,"lodf:6":17,"lodf:60.1":298,"lodf:60.2":300,"lodf:60.3":324,"lodf:60.4":165,"lodf:61":431,"lodf:62":148,"lodf:63":281,"lodf:64":188,"lodf:65":79,"lodf:66":7,"lodf:67":157,"lodf:68":555,"lodf:69":54,"lodf:7":32,"lodf:70":201,"lodf:71":376,"lodf:72":63,"lodf:73":94,"lodf:74":310,"lodf:75":266,"lodf:76":66,"lodf:77":110,"lodf:78.1":496,"lodf:78.2":270,"lodf:79":188,"lodf:8":19,"lodf:80":386,"lodf:81":7,"lodf:82":417,"lodf:83":51,"lodf:84":104,"lodf:84-A":248,"lodf:85":68,"lodf:86":40,"lodf:87":30,"lodf:88":147,"lodf:89":53,"lodf:9":24,"lodf:90":122,"lodf:91":80,"lodf:92":48,"lodf:93":54,"lodf:94":121,"lodf:95":12,"lodf:96":64,"lodf:97":22,"lodf:98":24,"lodf:99":48};
+
 /* ===================== ETAPA 3: MOTOR METODOLÓGICO CENTRAL (núcleo puro) =====================
    Camadas da FALCO a partir desta etapa:
      1. Evidências de aprendizagem: EA(aula) — inalterada, continua sendo a única leitura do histórico.
@@ -632,107 +635,230 @@ function grpItem(g){const{a,rs}=g,t=today();return`<li><div><div>${rs.map(r=>`<s
         nomes de matérias, de aulas ou do concurso. Com as mesmas entradas e a mesma data, a saída é a mesma.
      3. Adaptador FALCO (motor3.js): monta as entradas a partir do catálogo, do histórico e dos ajustes.
      4. Telas: painel, missão, semana e registro só exibem o que o motor decidiu.
-   Parâmetros: PAR3. São hipóteses iniciais documentadas, não dados oficiais do concurso; podem ser trocados em
-   cfg().par sem mexer no código. */
+   Parâmetros: PAR3. São hipóteses iniciais documentadas (aprovadas provisoriamente na homologação), não dados
+   oficiais do concurso; podem ser trocados em cfg().par sem mexer no código.
+   Ajustes da auditoria externa (v2): orçamento real, dias curtos, decisão executável única (seqBloco), pendências
+   por antiguidade, ritmos de questões e de lei nas estimativas, domínio por escopo avaliado e percentuais exatos,
+   proteção contra estagnação, ajuste moderado do ciclo, eventos incompatíveis e TAF. */
 const PAR3={
- /* desempenho e domínio */
- crit:60,bom:80,          // abaixo de 60% crítico; 60 a 79% em desenvolvimento; a partir de 80% bom
+ /* desempenho e domínio (referências operacionais) */
+ crit:60,bom:80,          // abaixo de 60% crítico; de 60 a 79,99% em desenvolvimento; a partir de 80% bom (percentual exato)
  amQ:30,amDias:2,         // amostra mínima para classificar: 30 questões pertinentes em 2 dias distintos
  retQ:10,retDias:7,       // retenção: 10+ questões de revisão/reforço feitas 7+ dias depois da 1ª fixação
- prevQ:30,prevDias:2,prevPct:80, // conhecimento prévio: diagnóstico com 30+ questões, 2+ dias, 80%+
+ consCob:0.9,             // consolidação da aula inteira exige teoria concluída ou 90%+ estudada
+ prevQ:30,prevDias:2,prevPct:80, // conhecimento prévio: diagnóstico ANTERIOR à teoria, 30+ questões, 2+ dias, 80%+
+ refQ:10,refPct:70,       // sinal preliminar de dificuldade (regra 2.1): 10+ questões e menos de 70%
  /* ritmo individual */
- ritSes:3,ritMin:60,ritPag:30,ritCorte:3, // 3 sessões válidas, 60+ min e 30+ páginas novas; descarta sessões com ritmo 3x acima/abaixo da mediana
+ ritSes:3,ritMin:60,ritPag:30,ritCorte:3,ritLento:6, // 3 sessões, 60+ min, 30+ páginas; mais de 3x a mediana é inconsistente;
+                          // lenta só sai abaixo de 1/6 da mediana (entre 1/6 e 1/3 é leitura lenta legítima e fica)
  novaFrac:0.8,            // sessão de leitura só entra no ritmo se 80%+ das páginas forem novas (releitura não conta)
  maxMin:600,              // sessão com mais de 10 h é tratada como registro inconsistente
  qMin:3,                  // estimativa inicial: 3 min por questão (com correção) até haver ritmo próprio
- leiUn:3,                 // estimativa inicial: 3 min por dispositivo (unidade de leitura) até haver ritmo próprio
+ fixQ:20,                 // referência de tamanho de uma fixação enquanto não há histórico de fixações (não garante fixação)
+ leiWpm:100,leiDispMin:0.5, // lei: 100 palavras/min (conservador) e no mínimo 0,5 min por dispositivo até haver ritmo próprio
+ leiUn:3,                 // só quando o tamanho do dispositivo é desconhecido: 3 min por dispositivo
  /* orçamento de tempo */
  revFrac:0.4,             // revisões ocupam no máximo 40% do dia quando dividem o dia com o ciclo
  revPag:0.5,revMinG:10,revMaxG:45, // estimativa de revisão: 0,5 min por página do trecho, de 10 a 45 min por aula
- minBloco:25,             // não abre um bloco com menos de 25 min livres no dia
- minUtil:20,              // tempo mínimo para iniciar uma nova atividade útil dentro do bloco
- fixFrac:0.25,fixMin:20,  // fixação estimada: 25% do tempo de leitura da aula, no mínimo 20 min
- semContato:21            // matéria do ciclo sem contato há 21+ dias é sinalizada
+ avancoFrac:0.3,estagDias:1, // depois de 1 dia só de revisão, o dia seguinte guarda 30% (mín. 10 min) para avançar no edital
+ minBloco:25,             // preferência: bloco com 25+ min; abaixo disso vira continuidade breve, não impedimento
+ minCurto:10,             // menor atividade útil planejada (10 min); menos que isso não é planejado
+ minUtil:20,              // tempo mínimo para iniciar conteúdo NOVO dentro do bloco (aula nova)
+ fixFrac:0.25,fixMin:20,  // fixação sem ritmo de questões: 25% do tempo de leitura da aula, no mínimo 20 min
+ pendDias:7,pendFrac:0.5, // pendência (fixação/lei) com 7+ dias vira atividade principal, usando até 50% do bloco
+ /* ciclo */
+ ajMax:0.15,ajMinDias:14,ajMinSes:10, // ajuste moderado: cada matéria varia no máximo ±15%, só com 14+ dias e 10+ sessões
+ semContato:21,           // matéria do ciclo sem contato (ou nunca estudada) há 21+ dias é sinalizada
+ simParcMin:60            // simulado que não cabe em nenhum dia: treino parcial de questões de até metade do dia (mín. 60 min)
 };
 const med3=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),h=b.length>>1;return b.length%2?b[h]:(b[h-1]+b[h])/2};
 const add3=(s,n)=>{const[y,m,d]=s.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d+n));return t.toISOString().slice(0,10)};
 const dif3=(a,b)=>Math.round((Date.UTC(...a.split('-').map((x,i)=>i===1?x-1:+x))-Date.UTC(...b.split('-').map((x,i)=>i===1?x-1:+x)))/864e5);
+const dataOk3=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+const r5=x=>Math.max(0,Math.round(x/5)*5);
 
-/* RITMO. am = [{u: unidades (páginas novas, questões ou dispositivos), min}].
-   Fórmula: r = Σu / Σmin das sessões válidas, depois de descartar as atípicas (ritmo da sessão fora de
-   [mediana/3, mediana×3]). Sem 3 sessões válidas, 60 min e o mínimo de unidades: null (estimativa indisponível). */
-function ritmoR(am,P,minU){const ok0=am.filter(x=>x.min>=5&&x.min<=P.maxMin&&x.u>0);if(ok0.length<P.ritSes)return null;
- const m0=med3(ok0.map(x=>x.u/x.min));const ok=ok0.filter(x=>x.u/x.min<=m0*P.ritCorte&&x.u/x.min>=m0/P.ritCorte);
+/* RITMO. am = [{u: unidades (páginas novas, questões ou palavras de lei), min}].
+   Fórmula: r = Σu / Σmin das sessões válidas. Saem: fora de 5 min a 10 h; ritmo acima de ritCorte × mediana
+   (inconsistente: unidades demais para o tempo); abaixo de mediana / ritLento (inconsistente: cronômetro esquecido).
+   Entre mediana/ritLento e mediana/ritCorte a sessão fica (leitura lenta legítima) e é contada em "lentas".
+   Sem ritSes sessões válidas, ritMin minutos e o mínimo de unidades: null (estimativa indisponível). */
+function ritmoR(am,P,minU){const ok0=am.filter(x=>+x.min>=5&&+x.min<=P.maxMin&&+x.u>0);if(ok0.length<P.ritSes)return null;
+ const m0=med3(ok0.map(x=>x.u/x.min));const ok=ok0.filter(x=>x.u/x.min<=m0*P.ritCorte&&x.u/x.min>=m0/P.ritLento);
  const U=ok.reduce((s,x)=>s+x.u,0),M=ok.reduce((s,x)=>s+x.min,0);if(ok.length<P.ritSes||M<P.ritMin||U<(minU||1))return null;
- return{v:U/M,n:ok.length,desc:am.length-ok.length,U,M}}
+ return{v:U/M,n:ok.length,desc:am.length-ok.length,lentas:ok.filter(x=>x.u/x.min<m0/P.ritCorte).length,U,M}}
+
+/* entradas de questões validadas: q inteiro > 0, 0 <= ac <= q, data AAAA-MM-DD. O resto é descartado e contado. */
+function qsValidas3(qs){const ok=[];let inv=0;(qs||[]).forEach(x=>{const q=+x.q,ac=+(x.ac||0);
+ if(Number.isInteger(q)&&q>0&&Number.isInteger(ac)&&ac>=0&&ac<=q&&dataOk3(x.data))ok.push({...x,q,ac});else inv++});return{ok,inv}}
 
 /* DESEMPENHO. qs = questões pertinentes à aula [{q,ac,data,fin}] (o adaptador já tirou caderno inteiro,
-   caderno por abrangência, diagnóstico e treino de prova). Cobertura, fixação, desempenho, retenção e
-   confiança ficam separados: um não deduz o outro. Repetição das mesmas questões não é identificável (o TEC
-   não informa questão a questão): por isso a amostra exige dias distintos e a confiança nunca é "alta" sem 3 dias. */
-function domR(qs,P){const rel=qs.filter(x=>+x.q>0);const q=rel.reduce((s,x)=>s+(+x.q),0),ac=rel.reduce((s,x)=>s+(+x.ac||0),0);
- const dias=new Set(rel.map(x=>x.data)).size,p=q?Math.round(ac/q*100):null,am=q>=P.amQ&&dias>=P.amDias;
- const cls=!q?'sem':!am?'insuf':p<P.crit?'crit':p<P.bom?'dev':'bom';
+   abrangência, diagnóstico, treino de prova, questões sem finalidade e questões anteriores à teoria).
+   ctx = {cob: fração da teoria estudada (0..1) ou null, tc: teoria concluída}.
+   Os limites usam o percentual exato (79,5% é "em desenvolvimento"); o arredondamento é só para exibir.
+   Bom desempenho observado não é consolidação: consolidado exige bom desempenho, retenção confirmada em contato
+   posterior e escopo integral (teoria concluída ou 90%+ estudada). Com escopo parcial, o resultado vale só para o
+   trecho estudado. O TEC não identifica questões repetidas: dias distintos não garantem questões diferentes;
+   registros idênticos no mesmo dia contam como possível repetição e impedem confiança alta.
+   Confiança: baixa sem amostra; média com amostra; alta só com amostra em 3+ dias, escopo integral, retenção
+   confirmada e sem repetição suspeita. */
+function domR(qs0,P,ctx){ctx=ctx||{};const V=qsValidas3(qs0),rel=V.ok;const q=rel.reduce((s,x)=>s+x.q,0),ac=rel.reduce((s,x)=>s+x.ac,0);
+ const dias=new Set(rel.map(x=>x.data)).size,pe=q?ac/q*100:null,am=q>=P.amQ&&dias>=P.amDias;
+ const cls=!q?'sem':!am?'insuf':pe<P.crit?'crit':pe<P.bom?'dev':'bom';
  const fx=rel.filter(x=>x.fin==='fix').map(x=>x.data).sort()[0]||null;
- const R=fx?rel.filter(x=>x.fin!=='fix'&&dif3(x.data,fx)>=P.retDias):[];const rq=R.reduce((s,x)=>s+(+x.q),0),rac=R.reduce((s,x)=>s+(+x.ac||0),0),rp=rq?Math.round(rac/rq*100):null;
- const ret=!rq?'nao':rq<P.retQ?'insuf':rp>=P.bom?'ok':'baixa';
- const conf=!q?null:am&&dias>=3?'alta':am?'media':'baixa';
- return{q,ac,p,dias,cls,conf,am,ret:{q:rq,ac:rac,p:rp,st:ret},consol:cls==='bom'&&ret==='ok'}}
+ const R=fx?rel.filter(x=>x.fin!=='fix'&&dif3(x.data,fx)>=P.retDias):[];const rq=R.reduce((s,x)=>s+x.q,0),rac=R.reduce((s,x)=>s+x.ac,0),rpe=rq?rac/rq*100:null;
+ const ret=!rq?'nao':rq<P.retQ?'insuf':rpe>=P.bom?'ok':'baixa';
+ const esc=ctx.tc||(ctx.cob!=null&&ctx.cob>=P.consCob)?'integral':ctx.cob==null?'desconhecido':'parcial';
+ const k=new Set();let dup=0;rel.forEach(x=>{const s=x.data+'|'+x.q+'|'+x.ac+'|'+(x.min||'');if(k.has(s))dup++;k.add(s)});
+ const conf=!q?null:!am?'baixa':(dias>=3&&esc==='integral'&&ret==='ok'&&!dup)?'alta':'media';
+ return{q,ac,p:pe==null?null:Math.round(pe),pe,dias,cls,conf,am,esc,dup,inv:V.inv,ret:{q:rq,ac:rac,p:rpe==null?null:Math.round(rpe),st:ret},
+  bomTrecho:cls==='bom'&&esc!=='integral',consol:cls==='bom'&&ret==='ok'&&esc==='integral'}}
 
-/* CONHECIMENTO PRÉVIO. Só diagnóstico específico da aula. Validado exige a mesma amostra do domínio e 80%+.
-   Nunca conclui teoria, nunca vira página lida, nunca gera revisão: só muda a recomendação (leitura objetiva). */
-function prevR(qs,P){const d=qs.filter(x=>x.fin==='diag'&&+x.q>0);const q=d.reduce((s,x)=>s+(+x.q),0),ac=d.reduce((s,x)=>s+(+x.ac||0),0);
- if(!q)return null;const dias=new Set(d.map(x=>x.data)).size,p=Math.round(ac/q*100);
- return{q,ac,p,dias,st:q>=P.prevQ&&dias>=P.prevDias&&p>=P.prevPct?'valid':'insuf',em:d.map(x=>x.data).sort().pop()}}
+/* CONHECIMENTO PRÉVIO. Só diagnóstico da aula registrado ANTES do primeiro estudo da teoria (teoTs; sem teoria,
+   todos contam). Validado exige 30+ questões, 2+ dias e 80%+ (exato). Nunca conclui teoria, nunca vira página lida,
+   nunca gera revisão: só muda a recomendação (leitura objetiva). Diagnóstico depois da teoria é ignorado e contado. */
+function prevR(qs,P,teoTs){const V=qsValidas3((qs||[]).filter(x=>x.fin==='diag'));const ant=x=>teoTs==null||(x.ts!=null?x.ts<teoTs:true);
+ const d=V.ok.filter(ant),depois=V.ok.length-d.length;const q=d.reduce((s,x)=>s+x.q,0),ac=d.reduce((s,x)=>s+x.ac,0);
+ if(!q)return depois?{q:0,ac:0,p:null,dias:0,st:'depois',depois}:null;const dias=new Set(d.map(x=>x.data)).size,pe=ac/q*100;
+ return{q,ac,p:Math.round(pe),pe,dias,depois,st:q>=P.prevQ&&dias>=P.prevDias&&pe>=P.prevPct?'valid':'insuf',em:d.map(x=>x.data).sort().pop()}}
 
 /* CAPACIDADE: a disponibilidade diária vale como limite de cada dia e a semanal como limite da soma. Se a soma dos
    dias passar do limite semanal, todos os dias são reduzidos na mesma proporção (múltiplos de 5 min). */
-function capR(dias,limSem){const t=dias.reduce((s,x)=>s+x,0);if(!limSem||t<=limSem)return dias.slice();const f=limSem/t;const c=dias.map(x=>Math.floor(x*f/5)*5);return c}
-/* PLANO DA SEMANA. Entradas: ini (segunda), from (primeiro dia a planejar), cap[7] (minutos disponíveis por dia),
-   usado{data:min já feitos}, ev{dia:[eventos da fase]}, semEventos, ciclo[{m,h}], pos, parcial (min já feitos do
-   bloco atual), rev(data)->min de revisão que vencem até a data e ainda não foram planejadas, revAtras(data),
-   pend[eventos que não couberam antes]. Regras, nesta ordem:
-   1. nada passa da capacidade do dia (a soma nunca ultrapassa cap - usado);
-   2. eventos da fase (simulado, redação) entram só se couberem; senão tentam o dia seguinte e, no fim, ficam no déficit;
-   3. revisões vencidas usam até revFrac do dia quando há espaço para o ciclo; num dia curto, só ocupam o dia se
-      já estiverem atrasadas; o que não couber passa para o dia seguinte e aparece no déficit (nunca é apagado);
-   4. o resto do dia segue o ciclo, a partir do bloco atual e do tempo já feito dele (o bloco pode atravessar dias);
-   5. sem revisão vencida não há reserva de revisão. */
+function capR(dias,limSem){const t=dias.reduce((s,x)=>s+x,0);if(!limSem||t<=limSem)return dias.slice();const f=limSem/t;return dias.map(x=>Math.floor(x*f/5)*5)}
+
+/* AJUSTE MODERADO DO CICLO. st = [{m, h (horas do bloco no ciclo original), cob (0..1 da teoria da matéria), naoEst
+   (fração das aulas nunca estudadas), dif (aulas com dificuldade CONFIRMADA por amostra), pend (pendências com 7+ dias),
+   dias (dias sem contato; null = nunca estudada), peso (oficial ou null)}], hist = {dias, ses} de histórico.
+   Pontuação = 1 + 0,4·(teoria por estudar) + 0,2·(aulas nunca estudadas) + 0,1·dificuldades (até 3) + 0,05·pendências
+   (até 3) + 0,2·(dias sem contato / semContato, até 1); multiplicada pelo peso relativo só quando há peso oficial.
+   Fator = pontuação / média, limitado a ±ajMax, renormalizado para o TOTAL do ciclo não mudar. Nenhum percentual
+   isolado decide (dificuldade soma no máximo 0,3). Sem histórico mínimo não há ajuste. O ciclo original continua
+   como referência e cada fator traz as suas razões. */
+function ajusteCicloR(st,P,hist){const out={};const ms=[...new Set(st.map(x=>x.m))];const sem=!hist||hist.dias<P.ajMinDias||hist.ses<P.ajMinSes;
+ if(sem||ms.length<2){ms.forEach(m=>out[m]={f:1,raz:sem?['histórico ainda curto para ajustar']:[]});return out}
+ const ws=st.filter(x=>x.peso>0).map(x=>x.peso),wm=ws.length?ws.reduce((s,x)=>s+x,0)/ws.length:null;
+ const sc={},raz={};ms.forEach(m=>{const x=st.find(y=>y.m===m);const R=[];let s=1;
+  const fc=Math.max(0,1-(x.cob||0));s+=0.4*fc;if(fc>0.5)R.push(`${Math.round(fc*100)}% da teoria ainda por estudar`);
+  s+=0.2*(x.naoEst||0);if((x.naoEst||0)>=0.5)R.push('muitas aulas nunca estudadas');
+  const df=Math.min(3,x.dif||0);s+=0.1*df;if(df)R.push(`${x.dif} aula(s) com dificuldade confirmada`);
+  const pd=Math.min(3,x.pend||0);s+=0.05*pd;if(pd)R.push(`${x.pend} pendência(s) antiga(s)`);
+  const dc=x.dias==null?1:Math.min(1,x.dias/P.semContato);s+=0.2*dc;if(dc>=1)R.push(x.dias==null?'nunca estudada':`${x.dias} dias sem contato`);
+  if(wm&&x.peso>0){s*=x.peso/wm;R.push('peso oficial '+x.peso)}sc[m]=s;raz[m]=R});
+ const mean=ms.reduce((s,m)=>s+sc[m],0)/ms.length;const cl=v=>Math.min(1+P.ajMax,Math.max(1-P.ajMax,v));const f={};ms.forEach(m=>f[m]=cl(sc[m]/mean));
+ const H=m=>st.filter(x=>x.m===m).reduce((s,x)=>s+x.h,0),T=ms.reduce((s,m)=>s+H(m),0);
+ for(let k=0;k<8;k++){const g=T/ms.reduce((s,m)=>s+H(m)*f[m],0);ms.forEach(m=>f[m]=cl(f[m]*g))}
+ ms.forEach(m=>out[m]={f:Math.round(f[m]*1000)/1000,raz:raz[m]});return out}
+
+/* PLANO DA SEMANA. Entradas: ini (segunda), from (primeiro dia a planejar), cap[7] (minutos por dia),
+   usado{data: minutos já comprometidos no dia = realizado + saldo das atividades mantidas}, semRest (minutos que
+   ainda cabem na semana, já descontado o realizado), ev{dia:[eventos]}, semEventos, ciclo[{m,h}], pos, parcial,
+   hAtual (duração congelada do bloco atual), rev(data)->min de revisões novas na data, revAtras(data), pend
+   (eventos que não couberam antes), semAvanco (dias seguidos sem avanço no edital antes de from), taf{min,dias,comp}.
+   Regras, nesta ordem:
+   1. nada passa da capacidade do dia nem do saldo da semana;
+   2. eventos da fase entram só se couberem inteiros; senão tentam o dia seguinte e, no fim, ficam no déficit; se não
+      cabem em NENHUM dia da semana (incompatibilidade estrutural), ficam marcados como incompatíveis e, para o
+      simulado, entra no dia previsto um treino parcial de questões (t:'simp'), que não é simulado integral;
+   3. revisões vencidas usam até revFrac do dia; num dia curto só ocupam o dia inteiro se atrasadas, e depois de
+      estagDias dia(s) só de revisão o dia seguinte guarda avancoFrac (mín. minCurto) para avançar no edital;
+      o que não couber passa adiante e vai para o déficit (nunca é apagado);
+   4. o resto do dia segue o ciclo, a partir do bloco atual e do tempo já feito dele; com menos de minBloco livres,
+      entra uma continuidade breve (curto:1) se houver ao menos minCurto;
+   5. sem revisão vencida não há reserva de revisão; TAF com orçamento próprio não consome o tempo de estudo. */
 function planR(I,P,nid){const c=I.ciclo||[],it={},def=[];if(!c.length)return{itens:it,end:{pos:0,parcial:0},def};
- let pos=(I.pos||0)%c.length,rest=c[pos].h*60-(I.parcial||0);if(rest<=0){pos=(pos+1)%c.length;rest=c[pos].h*60}
- let pend=[...(I.pend||[])],carry=0;
- for(let d=0;d<7;d++){const dt=add3(I.ini,d);if(dt<I.from)continue;let left=Math.max(0,(I.cap[d]||0)-((I.usado||{})[dt]||0));const L=[];
-  const evs=(!I.semEventos||dt>I.from)?((I.ev||{})[d]||[]):[];const nx=[];
-  for(const e of [...pend,...evs]){if(e.min<=left){L.push({id:nid(),...e});left-=e.min}else nx.push(e)}pend=nx;
+ let first=true;const p0=(I.pos||0)%c.length;const Hb=i=>first&&i===p0&&I.hAtual!=null?I.hAtual:c[i].h;
+ let pos=p0,rest=Hb(pos)*60-(I.parcial||0);if(rest<=0){first=false;pos=(pos+1)%c.length;rest=c[pos].h*60}
+ let pend=[...(I.pend||[])],carry=0,semRest=I.semRest==null?Infinity:Math.max(0,I.semRest),semAv=I.semAvanco||0;
+ const livre=d=>Math.max(0,(I.cap[d]||0)-((I.usado||{})[add3(I.ini,d)]||0));
+ const capMax=Math.max(0,...[0,1,2,3,4,5,6].filter(d=>add3(I.ini,d)>=I.from).map(livre));
+ /* eventos (simulado, redação): ficam no dia marcado se couberem; se não, vão para o dia mais próximo da mesma
+    semana com tempo livre suficiente (primeiro os seguintes, depois os anteriores). Nunca acima do disponível. */
+ const evDia={},res={};const okDia=d=>add3(I.ini,d)>=I.from&&!(I.semEventos&&add3(I.ini,d)===I.from);
+ for(let d=0;d<7;d++)for(const e of ((I.ev||{})[d]||[])){if(I.semEventos&&add3(I.ini,d)===I.from)continue;if(add3(I.ini,d)<I.from)continue;
+  const cand=[d,...[1,2,3,4,5,6].map(k=>d+k).filter(x=>x<7),...[1,2,3,4,5,6].map(k=>d-k).filter(x=>x>=0)].filter(okDia);
+  const alvo=cand.find(x=>livre(x)-(res[x]||0)>=e.min);const dd=alvo==null?d:alvo;res[dd]=(res[dd]||0)+(alvo==null?0:e.min);
+  (evDia[dd]=evDia[dd]||[]).push(alvo!=null&&alvo!==d?{...e,orig:d}:e)}
+ for(let d=0;d<7;d++){const dt=add3(I.ini,d);if(dt<I.from)continue;let left=Math.min(livre(d),semRest);const L=[],l0=left;
+  if(I.taf&&I.taf.min>0&&(I.taf.dias||[]).includes(d)){const tm=Math.round(I.taf.min/I.taf.dias.length);if(!I.taf.comp)L.push({id:nid(),t:'taf',min:tm,sep:1});else if(tm<=left){L.push({id:nid(),t:'taf',min:tm});left-=tm}}
+  const evs=evDia[d]||[];const nx=[];
+  for(const e of [...pend,...evs]){if(e.min<=left){L.push({id:nid(),...e});left-=e.min;continue}
+   if(e.min>capMax&&!e.inc){def.push({...e,nao:1,inc:1});if(e.t==='sim'){const pm=Math.min(e.min,Math.max(P.simParcMin,r5(left/2)));if(pm<=left)L.push({id:nid(),t:'simp',min:pm,de:'sim'}),left-=pm}}
+   else nx.push(e)}
+  pend=nx;
   const need=(I.rev?I.rev(dt):0)+carry;let rv=0;
-  if(need>0&&left>0){if(left>=P.minBloco+P.revMinG)rv=Math.min(need,Math.max(P.revMinG,Math.floor(left*P.revFrac/5)*5));
-   else if(I.revAtras&&I.revAtras(dt))rv=Math.min(need,left);
+  if(need>0&&left>=P.minCurto){if(left>=P.minBloco+P.revMinG)rv=Math.min(need,Math.max(P.revMinG,Math.floor(left*P.revFrac/5)*5));
+   else if(I.revAtras&&I.revAtras(dt)){rv=Math.min(need,left);if(semAv>=P.estagDias)rv=Math.min(rv,Math.max(0,left-Math.max(P.minCurto,r5(left*P.avancoFrac))))}
    if(rv>0){rv=Math.round(rv);L.push({id:nid(),t:'rev',min:rv});left-=rv}}
   carry=Math.max(0,need-rv);
-  let g=0;while(left>=Math.min(P.minBloco,rest)&&left>0&&g++<60){const ch=Math.min(rest,left),ult=ch>=rest;
-   L.push({id:nid(),t:'bl',m:c[pos].m,min:Math.round(ch),bi:pos,ult});left-=ch;rest-=ch;
-   if(rest<=0){pos=(pos+1)%c.length;rest=c[pos].h*60}}
+  let g=0,av=false;while(left>=P.minCurto&&g++<60){/* sobra de bloco menor que o mínimo útil vira um item de minCurto: senão ficaria sem atividade possível e travaria o ciclo */const ch=Math.min(Math.max(rest,P.minCurto),left),ult=ch>=rest;
+   L.push({id:nid(),t:'bl',m:c[pos].m,min:Math.round(ch),bi:pos,ult,...(ch<P.minBloco&&!ult?{curto:1}:{})});left-=ch;rest-=ch;av=true;
+   if(rest<=0){first=false;pos=(pos+1)%c.length;rest=c[pos].h*60}}
+  semAv=av?0:(l0>=P.minCurto?semAv+1:semAv);semRest-=(l0-left);
   it[dt]=L}
  if(carry>0)def.push({t:'rev',min:Math.round(carry)});pend.forEach(e=>def.push({...e,nao:1}));
- return{itens:it,end:{pos,parcial:c[pos].h*60-rest},def}}
+ return{itens:it,end:{pos,parcial:Hb(pos)*60-rest},def}}
 
-/* PROJEÇÃO do conteúdo dos blocos futuros (o que provavelmente cabe em cada bloco).
-   blocos: [{id,m,min}] em ordem; est[m] = {r: páginas/min ou null, aulas:[{id,rest,tot,cad,lei}]} (aulas ainda
-   sem teoria concluída, na ordem do edital). Sem ritmo conhecido, a quantidade de páginas fica em aberto e não há
-   transição de aula. A projeção nunca grava nada: é recalculada a cada novo registro. */
-function projR(blocos,est,P){const st={},out={};
- for(const b of blocos){const E=est[b.m];if(!E){out[b.id]=[];continue}const s=st[b.m]||(st[b.m]={i:0,rest:E.aulas.map(a=>a.rest)});
-  let left=b.min;const seq=[];let g=0;
-  while(left>0&&g++<20){const a=E.aulas[s.i];if(!a)break;
-   if(s.rest[s.i]==null||!E.r){seq.push({t:'teo',aid:a.id,pg:null});break}
-   const need=s.rest[s.i]/E.r;
-   if(need>left){const pg=Math.max(0,Math.floor(left*E.r));seq.push({t:'teo',aid:a.id,pg});s.rest[s.i]-=pg;left=0;break}
-   seq.push({t:'teo',aid:a.id,pg:s.rest[s.i],fim:1});left-=need;s.rest[s.i]=0;
-   if(a.cad&&left>=P.minUtil){const fm=Math.min(left,Math.max(P.fixMin,(a.tot||0)/E.r*P.fixFrac));seq.push({t:'fix',aid:a.id,min:Math.round(fm)});left-=fm}
-   if(a.lei>0&&left>=P.minUtil){const lm=Math.min(left,a.lei*P.leiUn);seq.push({t:'lei',aid:a.id,min:Math.round(lm)});left-=lm}
-   s.i++;if(left<P.minUtil)break}
-  out[b.id]=seq}
+/* DECISÃO EXECUTÁVEL DE UM BLOCO: fonte única da missão e da projeção.
+   E = estado da matéria: {rP páginas/min|null, rQ min/questão, fixQ questões de uma fixação típica, rL palavras/min|null,
+   aulas:[{id,rest,tot,cad,leiW,leiN}] (aulas sem teoria concluída, em ordem: a em andamento primeiro),
+   pend:[{t:'rev'|'fixp'|'leip'|'lac'|'ref'|'diag', aid, desde, est, nivel?, fora?, de?, ate?}]}.
+   min = tempo efetivamente disponível. hoje = data de referência. Devolve as atividades em ordem de execução:
+   {t, aid, fin, est, prio, papel: principal|complementar|opcional, cabe, why}. Regras:
+   1 revisões vencidas (as que já estão no item "Revisão" do dia não consomem o tempo do bloco: fora=1);
+   2 pendências antigas (pendDias+), da mais antiga para a mais nova, até pendFrac do bloco: principais;
+   3 teoria: continua a aula em andamento (sempre cabe uma continuidade breve); se a aula termina e há tempo,
+     fixação e lei da aula (complementares); sem tempo, elas continuam pendentes nos blocos seguintes;
+     aula nova só com minUtil+ livres;
+   4 com o que sobra: pendências recentes, lacuna, dificuldade confirmada (complementares);
+   5 o que não cabe, o sinal preliminar de dificuldade e o diagnóstico ficam opcionais ("se sobrar tempo").
+   Sem ritmo de leitura, a teoria ocupa o resto do bloco (páginas em aberto). Muta E para a projeção dos blocos
+   seguintes; nunca grava nada nem marca nada como feito. */
+function fixEst3(a,E,P){if(E.rQ&&E.fixQ)return Math.max(P.minCurto,Math.round(E.fixQ*E.rQ));return Math.round(Math.max(P.fixMin,E.rP&&a.tot?a.tot/E.rP*P.fixFrac:0))}
+function leiEst3(a,E,P){if(!(a.leiN>0))return 0;if(a.leiW>0)return Math.max(P.minCurto,Math.round(Math.max(a.leiW/(E.rL||P.leiWpm),a.leiN*P.leiDispMin)));return Math.max(P.minCurto,a.leiN*P.leiUn)}
+function seqBloco(E,min,P,hoje){const S=[];let left=Math.max(0,min),pr=0;const add=(x,papel,cabe)=>S.push({...x,prio:++pr,papel,cabe});
+ const pend=E.pend||(E.pend=[]);const idade=x=>x.desde?dif3(hoje,x.desde):0;
+ /* 1 revisões */
+ let rvU=0;const rvLim=Math.max(P.revMinG,min*P.revFrac);
+ pend.filter(x=>x.t==='rev').forEach((x,i)=>{if(x.fora){add({...x,why:'rev-dia'},'complementar',true);return}
+  const u=Math.min(x.est,left);if((i===0||rvU+x.est<=rvLim)&&u>=Math.min(x.est,P.minCurto)){add({...x,est:u,parc:u<x.est?1:0,why:'rev'},'principal',true);rvU+=u;left-=u}
+  else add({...x,why:'rev'},'opcional',false)});
+ /* 2 pendências antigas */
+ const velhas=pend.filter(x=>['fixp','leip'].includes(x.t)&&idade(x)>=P.pendDias).sort((a,b)=>(a.desde||'').localeCompare(b.desde||'')||String(a.aid).localeCompare(String(b.aid)));
+ let pdU=0;const pdLim=min*P.pendFrac;
+ velhas.forEach(x=>{const u=Math.min(x.est,left,Math.max(0,pdLim-pdU));if(u>=P.minCurto){add({...x,t:x.t==='fixp'?'fixp':'lei',est:u,parc:u<x.est?1:0,why:'pend-antiga'},'principal',true);pdU+=u;left-=u;if(u>=x.est)x.feito=1;else x.est-=u;x.usado=1}
+  else add({...x,t:x.t==='fixp'?'fixp':'lei',why:'pend-antiga'},'opcional',false)});
+ /* 3 teoria */
+ let g=0;while(left>=P.minCurto&&g++<20){const a=E.aulas[0];if(!a)break;const nova=a.rest!=null&&a.tot!=null&&a.rest>=a.tot;
+  if(nova&&left<P.minUtil&&S.some(x=>x.t==='pdf'))break;
+  if(a.rest==null||!E.rP){add({t:'pdf',aid:a.id,pg:null,est:Math.round(left),why:nova?'nova':'continua'},'principal',true);left=0;break}
+  const need=a.rest/E.rP;
+  if(need>left){const pg=Math.max(0,Math.floor(left*E.rP));add({t:'pdf',aid:a.id,pg,est:Math.round(left),why:nova?'nova':'continua'},'principal',true);a.rest-=pg;left=0;break}
+  add({t:'pdf',aid:a.id,pg:a.rest,fim:1,est:Math.round(need),why:nova?'nova':'continua'},'principal',true);left-=need;a.rest=0;E.aulas.shift();
+  for(let i=pend.length-1;i>=0;i--)if(pend[i].aid===a.id&&['leip','diag','lac'].includes(pend[i].t)&&!pend[i].desde)pend.splice(i,1);
+  const fx=a.cad?{t:'fixp',aid:a.id,fin:'fix',est:fixEst3(a,E,P),desde:hoje}:null,le=a.leiN>0?{t:'leip',aid:a.id,est:leiEst3(a,E,P),desde:hoje}:null;
+  for(const x of [fx,le]){if(!x)continue;if(left>=Math.max(P.minCurto,Math.min(x.est,P.minUtil))){const u=Math.min(x.est,left);add({...x,t:x.t==='fixp'?'q':'lei',est:Math.round(u),parc:u<x.est?1:0,why:'pos-aula'},'complementar',true);left-=u;if(u<x.est)pend.push({...x,est:Math.round(x.est-u)})}
+   else pend.push(x)}
+  if(left<P.minUtil)break}
+ /* 4 complementares e 5 opcionais */
+ const o={fixp:0,leip:1,lac:2,ref:3,diag:4};
+ const resto=pend.filter(x=>!x.feito&&!x.usado&&x.t!=='rev'&&!S.some(y=>y.aid===x.aid&&y.t===x.t)).sort((a,b)=>(o[a.t]-o[b.t])||(a.desde||'').localeCompare(b.desde||'')||String(a.aid).localeCompare(String(b.aid)));
+ resto.forEach(x=>{const prel=x.t==='ref'&&x.nivel==='prelim',dg=x.t==='diag';const est=x.est||P.minUtil;const tt=x.t==='leip'?'lei':x.t;
+  if(!prel&&!dg&&left>=P.minCurto){const u=Math.min(est,left);add({...x,t:tt,est:Math.round(u),parc:u<est?1:0,why:x.t},'complementar',true);left-=u;if(u>=est)x.feito=1;else x.est=Math.round(est-u)}
+  else add({...x,t:tt,est,why:prel?'ref-prelim':x.t},'opcional',false)});
+ E.pend=pend.filter(x=>!x.feito&&x.t!=='rev').map(x=>{const{usado,...y}=x;return y});
+ return{seq:S,sobra:Math.round(left)}}
+
+/* PROJEÇÃO do conteúdo dos blocos futuros: a mesma decisão (seqBloco) aplicada bloco a bloco sobre um estado
+   projetado. Só entram as atividades que cabem; fixação e lei que não couberem continuam pendentes nos blocos
+   seguintes. A projeção nunca grava nada: é recalculada a cada novo registro. */
+function projR(blocos,est,P,hoje){const out={};for(const b of blocos){const E=est[b.m];if(!E){out[b.id]=[];continue}
+ out[b.id]=seqBloco(E,b.min,P,b.d||hoje||'2000-01-01').seq.filter(x=>x.cabe&&!x.fora).map(x=>{const o={t:x.t==='pdf'?'teo':x.t==='q'?'fix':x.t,aid:x.aid,min:Math.round(x.est)};if(x.t==='pdf'){o.pg=x.pg;if(x.fim)o.fim=1}return o})}
  return out}
+
+/* VIABILIDADE (estimativa parcial): só a teoria restante do ciclo, comparada com a parte da disponibilidade que de
+   fato vai para a teoria (fracTeo observada; 0,6 sem dados). Não é viabilidade integral da preparação: não mede
+   questões, revisões, lei, simulados, redação nem TAF. Mostra uma faixa (±25%) e nada sem ritmo. */
+function viabR(pg,rP,capTot,fracTeo){if(!rP)return{sem:1};const need=pg/rP,disp=capTot*(fracTeo||0.6);
+ return{need:Math.round(need),lo:Math.round(need*0.75),hi:Math.round(need*1.25),disp:Math.round(disp),cabe:need*1.25<=disp?'sim':need*0.75>disp?'nao':'incerto'}}
 
 /* ===================== ETAPA 3: adaptador FALCO -> motor =====================
    Fronteira entre o núcleo (motor3-puro) e os dados. Tudo o que é específico do concurso atual está em CONC3
@@ -743,80 +869,137 @@ const CONC3={id:'pmdf-soldado',
  materias:()=>MAT,aulas:m=>ordAulas(m),paginas:a=>totPag(a),
  caderno:a=>!!(TEC[a.gran]&&TEC[a.gran][0]),abrangente:a=>!!(TEC[a.gran]&&TEC[a.gran][1]==='A'),
  lei:a=>leiConf(a)?Math.max(0,(EA(a).lei.tot||0)-(EA(a).lei.lidas||0)):0,
+ leiPend:a=>{if(!leiConf(a))return[];const L=leiLidas();return(leiDe(a).k||[]).filter(k=>!L.has(k))},
+ palavras:k=>LEIPAL[k]||null,
  peso:m=>(S.cfg&&S.cfg.par&&S.cfg.par.peso&&S.cfg.par.peso[m])||null, // sem peso oficial: null (não inventa)
  prova:()=>(S.cfg&&S.cfg.prova)||null};
-/* ---- evidências para o ritmo (cache limpo junto com EA) ---- */
+/* ---- cache das evidências do motor (limpo junto com EA) ---- */
 let R3C=null;{const _c=EAC.clear;EAC.clear=()=>{R3C=null;_c()}}
-function amostras3(){if(R3C)return R3C;const P=P3(),o={pdf:[],q:[],lei:[]};
+const c3=(k,f)=>{R3C=R3C||{};return k in R3C?R3C[k]:(R3C[k]=f())};
+const sesOrd3=L=>[...L].sort((x,y)=>(x.data||'').localeCompare(y.data||'')||((x.ts||0)-(y.ts||0))||String(x.id).localeCompare(String(y.id)));
+/* amostras do ritmo: PDF (páginas novas, em ordem cronológica), questões (com correção) e lei (palavras lidas) */
+function amostras3(){return c3('am',()=>{const P=P3(),o={pdf:[],q:[],lei:[]};
  S.assuntos.forEach(a=>{const e=EA(a);if(!e)return;const T=e.T;let cov=a.lp&&+a.lp.ate>0?[[1,+a.lp.ate]]:[];
-  e.teo.forEach(s=>{if(s.mt!=='pdf'||!s.pg)return;const pg=clip([[+s.pg[0],+s.pg[1]]],T),tot=plen(pg),nov=plen(menos(pg,cov));cov=uni([...cov,...pg]);
+  sesOrd3(e.teo).forEach(s=>{if(s.mt!=='pdf'||!s.pg)return;const pg=clip([[+s.pg[0],+s.pg[1]]],T),tot=plen(pg),nov=plen(menos(pg,cov));cov=uni([...cov,...pg]);
    if(+s.min>0&&tot>0&&nov>=tot*P.novaFrac)o.pdf.push({m:a.m,u:nov,min:+s.min,d:s.data})})});
- S.sessoes.forEach(s=>{if(!okSes(s)||!(+s.min>0))return;
+ sesOrd3([...S.sessoes.values()]).forEach(s=>{if(!okSes(s)||!(+s.min>0))return;
   if(['questoes','reforco'].includes(s.tipo)&&+s.q>0&&s.fin!=='prova')o.q.push({m:s.m,u:+s.q,min:+s.min,d:s.data});
-  if(s.tipo==='lei'&&Array.isArray(s.ld)&&s.ld.length)o.lei.push({m:s.m,u:s.ld.length,min:+s.min,d:s.data})});
- return R3C=o}
+  if(s.tipo==='lei'&&Array.isArray(s.ld)&&s.ld.length){const w=s.ld.reduce((t,k)=>t+(CONC3.palavras(k)||60),0);o.lei.push({m:s.m,u:w,min:+s.min,d:s.data})}});
+ return o})}
 /* ritmo por matéria quando houver dados suficientes; senão o geral; senão null (estimativa indisponível) */
-function ritmo3(mod,m){const P=P3(),A=amostras3()[mod]||[],mu=mod==='pdf'?P.ritPag:1;const r=m&&ritmoR(A.filter(x=>x.m===m),P,mu);if(r)return{...r,por:'materia'};const g=ritmoR(A,P,mu);return g?{...g,por:'geral'}:null}
+function ritmo3(mod,m){return c3('r|'+mod+'|'+(m||''),()=>{const P=P3(),A=amostras3()[mod]||[],mu=mod==='pdf'?P.ritPag:1;const r=m&&ritmoR(A.filter(x=>x.m===m),P,mu);if(r)return{...r,por:'materia'};const g=ritmoR(A,P,mu);return g?{...g,por:'geral'}:null})}
+const minQ3=m=>{const r=ritmo3('q',m);return r?1/r.v:P3().qMin};
+/* questões por fixação típica do aluno (mediana das fixações registradas, com 3+); senão a referência fixQ */
+function fixQ3(){return c3('fq',()=>{const L=[...S.sessoes.values()].filter(s=>okSes(s)&&s.fin==='fix'&&+s.q>0).map(s=>+s.q);return L.length>=3?med3(L):P3().fixQ})}
 /* ---- desempenho e conhecimento prévio da aula ---- */
-const qsAula3=a=>CONC3.abrangente(a)?[]:EA(a).ss.filter(s=>s.x===3&&+s.q>0&&s.esc!=='cad').map(s=>({q:+s.q,ac:+s.ac||0,data:s.data,fin:s.tipo==='revisao'?'rev':(s.fin||'fix')}));
-function dom3(a){const P=P3(),r=domR(qsAula3(a).filter(x=>['fix','rev','ref'].includes(x.fin)),P);r.abr=CONC3.abrangente(a);return r}
-function prev3(a){return prevR(qsAula3(a),P3())}
+const teoTs3=a=>{const L=EA(a).teo;if(!L.length)return null;return Math.min(...L.map(s=>s.ts||Date.parse(s.data+'T00:00')||0))};
+/* questões da aula com finalidade: fix/rev/ref/diag. Sem finalidade (registros antigos) = 'ind', fora do domínio.
+   Caderno inteiro e caderno por abrangência ficam fora (não medem esta aula). */
+const qsAula3=a=>CONC3.abrangente(a)?[]:EA(a).ss.filter(s=>+s.q>0&&s.esc!=='cad'&&s.fin!=='prova').map(s=>({q:+s.q,ac:+s.ac||0,data:s.data,ts:s.ts||null,min:s.min,
+ fin:s.tipo==='revisao'?'rev':s.tipo==='reforco'?'ref':(s.fin||(s.x===3&&s.tipo==='questoes'?'fix':'ind'))}));
+function dom3(a){return c3('d|'+a.id,()=>{const P=P3(),e=EA(a),t0=teoTs3(a),Q=qsAula3(a);
+ const pos=Q.filter(x=>['fix','rev','ref'].includes(x.fin)&&(t0==null?false:(x.ts==null||x.ts>=t0)));
+ const r=domR(pos,P,{cob:e.efT?Math.min(1,e.lidas/e.efT):null,tc:!!e.tc});r.abr=CONC3.abrangente(a);r.ind=Q.filter(x=>x.fin==='ind').length;
+ r.pre=Q.filter(x=>['fix','rev','ref'].includes(x.fin)&&(t0==null||(x.ts!=null&&x.ts<t0))).reduce((s,x)=>s+x.q,0);return r})}
+function prev3(a){return prevR(qsAula3(a),P3(),teoTs3(a))}
+/* dificuldade: confirmada (amostra suficiente e crítico) x sinal preliminar (regra 2.1: 10+ questões e < 70%) */
+function difNivel3(a){const d=dom3(a);if(d.cls==='crit')return'conf';return fila().some(x=>x.id===a.id)?'prelim':null}
 const DOMN={sem:'Sem questões',insuf:'Amostra insuficiente',crit:'Desempenho crítico',dev:'Em desenvolvimento',bom:'Bom desempenho'};
 const RETN={nao:'Retenção ainda não verificada',insuf:'Retenção: poucas questões depois do estudo',ok:'Retenção confirmada em contato posterior',baixa:'Retenção baixa em contato posterior'};
+const pc1=x=>(Math.round(x*10)/10).toString().replace('.',',');
 function domTxt(a){const d=dom3(a),P=P3();if(d.abr)return'Caderno por abrangência: os resultados ficam no caderno e não medem esta aula sozinha.';
- if(d.cls==='sem')return'Sem questões desta aula ainda.';
- return`${DOMN[d.cls]}${d.p!=null?` · ${d.p}% em ${d.q} questões, ${d.dias} dia${d.dias>1?'s':''}`:''}${d.cls==='insuf'?` (precisa de ${P.amQ}+ questões em ${P.amDias}+ dias)`:''} · ${RETN[d.ret.st]}${d.consol?' · conteúdo consolidado':''}${d.conf?` · confiança ${d.conf}`:''}`}
-/* ---- revisões: minutos estimados por aula a partir do escopo de páginas ---- */
+ if(d.cls==='sem')return'Sem questões desta aula depois do estudo'+(d.pre?` (${d.pre} questões feitas antes da teoria não contam aqui)`:'')+'.';
+ const e=EA(a);return`${d.bomTrecho?'Bom desempenho no trecho estudado':DOMN[d.cls]}${d.pe!=null?` · ${Number.isInteger(d.pe)?d.pe:pc1(d.pe)}% em ${d.q} questões, ${d.dias} dia${d.dias>1?'s':''}`:''}${d.cls==='insuf'?` (precisa de ${P.amQ}+ questões em ${P.amDias}+ dias)`:''}${d.esc==='parcial'?` · avalia só ${e.efT?Math.round(e.lidas/e.efT*100)+'% da teoria':'o trecho estudado'}`:''} · ${RETN[d.ret.st]}${d.consol?' · conteúdo consolidado':''}${d.conf?` · confiança ${d.conf}`:''}${d.dup?' · possível repetição de registro':''}${d.ind?` · ${d.ind} registro(s) sem finalidade não contam`:''}`}
+/* ---- revisões: minutos por revisão individual (chave estável aula|série|n; um grupo que ganha trechos novos não
+   recontabiliza as revisões que já foram planejadas) ---- */
 const pgsEsc3=t=>{let n=0;String(t||'').replace(/(\d+)\s*[–-]\s*(\d+)/g,(_,a,b)=>{n+=Math.max(0,b-a+1);return''});return n};
-function revMin3(g){const P=P3();const pg=g.rs.reduce((s,r)=>s+pgsEsc3(escopoRev(g.a,r)),0);return Math.max(P.revMinG,Math.min(P.revMaxG,Math.round(pg*P.revPag)||P.revMinG))}
+const revK3=(a,r)=>a.id+'|'+(r.s||'')+'|'+r.n;
+function revMinRs3(a,rs){const P=P3();const pg=rs.reduce((s,r)=>s+pgsEsc3(escopoRev(a,r)),0);return Math.max(P.revMinG,Math.min(P.revMaxG,Math.round(pg*P.revPag)||P.revMinG))}
+function revMin3(g){return revMinRs3(g.a,g.rs)}
 function revNecessidade3(){const seen=new Set(),t=today();
- return{rev:dt=>{let m=0;revGrupos(dt<t?t:dt).forEach(g=>{const k=g.a.id+'|'+g.rs.map(r=>r.s+r.n).join(',');if(seen.has(k))return;seen.add(k);m+=revMin3(g)});return m},
-  revAtras:dt=>revGrupos(dt).some(g=>g.rs.some(r=>r.due<dt))}}
-/* ---- gerador da semana (substitui o anterior, mesma assinatura) ---- */
+ return{rev:dt=>{let m=0;revGrupos(dt<t?t:dt).forEach(g=>{const nov=g.rs.filter(r=>!seen.has(revK3(g.a,r)));if(!nov.length)return;nov.forEach(r=>seen.add(revK3(g.a,r)));m+=revMinRs3(g.a,nov)});return m},
+  revAtras:dt=>revGrupos(dt).some(g=>g.rs.some(r=>r.due<dt)),seen}}
+/* ---- orçamento ---- */
 const capDias3=()=>{const c=S.cfg||{};const dh=Array.isArray(c.diasH)&&c.diasH.length===7;return capR(diasMin(),dh&&c.horasSemana?Math.round(+c.horasSemana*60):null)};
 const capSig3=()=>capDias3().join(',');
-function minHoje3(){const t=today();let m=0;S.sessoes.forEach(s=>{if(okSes(s)&&s.data===t)m+=+s.min||0});return m}
-/* ---- projeção do conteúdo dos blocos ---- */
+const minDia3=d=>{let m=0;S.sessoes.forEach(s=>{if(okSes(s)&&s.data===d)m+=+s.min||0});return m};
+function minHoje3(){return minDia3(today())}
+/* tempo realizado de um item do plano: sessões ligadas ao item ou à missão daquele item */
+function feitoItem3(x){const M=missao();let m=minItem(x.id);if(M&&M.it===x.id){let k=0;S.sessoes.forEach(s=>{if(okSes(s)&&s.ms===M.id&&s.item!==x.id)k+=+s.min||0});m+=k}return m}
+/* saldo da semana: limite semanal menos o que já foi feito antes de "from" */
+function semRest3(ini,from){const tot=capDias3().reduce((s,x)=>s+x,0);let f=0;for(let d=ini;d<from;d=add(d,1))f+=minDia3(d);return Math.max(0,tot-f)}
+function semAvanco3(){const t=today();let u=null;S.sessoes.forEach(s=>{if(okSes(s)&&s.tipo==='estudo'&&s.data<t&&(!u||s.data>u))u=s.data});return u?Math.max(0,dif3(t,u)-1):0}
+function taf3(){const c=S.cfg||{};const T=c.taf;return T&&+T.min>0?{min:+T.min,dias:[0,2,4],comp:!!T.comp}:null}
+/* ---- ajuste moderado do ciclo (congelado para o bloco atual: usa só evidências até o início do bloco) ---- */
+function statsMat3(m,ts){const P=P3(),dia=ts?new Date(ts).toISOString().slice(0,10):today();const A=CONC3.aulas(m);let tot=0,lid=0,nao=0,dif=0,pend=0,last=null;
+ A.forEach(a=>{const e=EA(a);const L=e.teo.filter(s=>!ts||(s.ts||0)<=ts);if(!e.efT)return;tot+=e.efT;
+  const cov=uni(L.filter(s=>s.pg).map(s=>[+s.pg[0],+s.pg[1]]));lid+=Math.min(e.efT,plen(clip(cov,e.efT)));if(!L.length)nao++;
+  const Q=qsAula3(a).filter(x=>['fix','rev','ref'].includes(x.fin)&&(!ts||(x.ts||0)<=ts));if(domR(Q,P,{}).cls==='crit')dif++;
+  if(e.fixPend&&e.tc&&e.tc.d&&dif3(dia,e.tc.d)>=P.pendDias)pend++});
+ S.sessoes.forEach(s=>{if(okSes(s)&&s.m===m&&(!ts||(s.ts||0)<=ts)&&(!last||s.data>last))last=s.data});
+ return{m,cob:tot?lid/tot:1,naoEst:A.length?nao/A.length:0,dif,pend,dias:last?dif3(dia,last):null,peso:CONC3.peso(m)}}
+function ajCiclo3(ts){const k='aj|'+(ts||'now');return c3(k,()=>{const P=P3();if(S.cfg&&S.cfg.par&&S.cfg.par.ajCiclo===false)return{};
+ const L=[...S.sessoes.values()].filter(s=>okSes(s)&&(!ts||(s.ts||0)<=ts));const d0=L.map(s=>s.data).sort()[0];const dia=ts?new Date(ts).toISOString().slice(0,10):today();
+ const hist={dias:d0?dif3(dia,d0):0,ses:L.length};const c=ciclo();return ajusteCicloR(c.map(x=>({...statsMat3(x.m,ts),h:x.h})),P,hist)})}
+const hAj3=(m,h,ts)=>{const a=ajCiclo3(ts)[m];return a&&a.f!==1?Math.round(h*60*a.f/5)*5/60:h};
+const cicloAj3=()=>ciclo().map(x=>({...x,h0:x.h,h:hAj3(x.m,x.h,null)}));
+const hAtual3=()=>{const b=blocoAtual0();return b?hAj3(b.m,b.h,(cfg()||{}).posTs||null):null};
+/* ---- matérias sem contato, nunca estudadas e fora do ciclo ---- */
+function semContato3(){const P=P3(),t=today(),last={};S.sessoes.forEach(s=>{if(okSes(s)&&(!last[s.m]||s.data>last[s.m]))last[s.m]=s.data});
+ const cm=[...new Set(ciclo().map(x=>x.m))];const ini=(S.cfg&&S.cfg.inicio)||Object.values(last).sort()[0]||t;
+ return{longe:cm.filter(m=>last[m]&&dif3(t,last[m])>=P.semContato).map(m=>({m,d:last[m]})),
+  nunca:cm.filter(m=>!last[m]&&dif3(t,ini)>=P.semContato),
+  fora:MAT.filter(m=>!cm.includes(m)&&CONC3.aulas(m).length)}}
+/* ---- estado da matéria para a decisão do bloco (seqBloco) ---- */
+function estado3(m,o){o=o||{};const P=P3(),t=today(),r=ritmo3('pdf',m),rl=ritmo3('lei',m);
+ const L=CONC3.aulas(m).filter(a=>!EA(a).tc);const ta=L.filter(a=>EA(a).st==='ta');let ord=[...ta,...L.filter(a=>EA(a).st!=='ta')];
+ if(o.aid){const i=ord.findIndex(a=>a.id===o.aid);if(i>0)ord=[ord[i],...ord.filter((_,j)=>j!==i)]}
+ const lw=a=>{const ks=CONC3.leiPend(a);return{leiN:ks.length,leiW:ks.length&&ks.every(k=>CONC3.palavras(k))?ks.reduce((s,k)=>s+CONC3.palavras(k),0):0}};
+ const E={rP:r?r.v:null,rQ:minQ3(m),fixQ:fixQ3(),rL:rl?rl.v:null,aulas:ord.map(a=>{const e=EA(a);return{id:a.id,rest:e.efT?Math.max(0,e.efT-e.lidas):null,tot:e.efT||null,cad:CONC3.caderno(a),...lw(a)}}),pend:[]};
+ if(o.revs){const temRv=(plano().itens[t]||[]).some(x=>x.t==='rev'&&!x.ok&&!x.mov);
+  revGrupos().filter(g=>g.a.m===m).sort((x,y)=>(x.rs[0]?.due||'').localeCompare(y.rs[0]?.due||'')||((x.a.o??1e4)-(y.a.o??1e4))).forEach(g=>E.pend.push({t:'rev',aid:g.a.id,est:revMin3(g),desde:g.due,fora:temRv?1:0}))}
+ CONC3.aulas(m).forEach(a=>{const e=EA(a);if(!e.tc)return;const x={id:a.id,tot:e.efT,cad:CONC3.caderno(a),...lw(a)};
+  if(e.fixPend&&x.cad)E.pend.push({t:'fixp',aid:a.id,fin:'fix',est:fixEst3(x,E,P),desde:e.tc.d||null});
+  if(x.leiN)E.pend.push({t:'leip',aid:a.id,est:leiEst3(x,E,P),desde:e.tc.d||null})});
+ const a0=ord[0];if(a0){const e=EA(a0);const lac=(e.lac||[])[0];if(lac)E.pend.push({t:'lac',aid:a0.id,de:lac[0],ate:lac[1],est:E.rP?Math.max(P.minCurto,Math.round((lac[1]-lac[0]+1)/E.rP)):P.minUtil,desde:null});
+  if(CONC3.caderno(a0))E.pend.push({t:'diag',aid:a0.id,est:Math.round(fixQ3()*E.rQ),desde:null});
+  const l0=lw(a0);if(l0.leiN)E.pend.push({t:'leip',aid:a0.id,est:leiEst3(l0,E,P),desde:null})}
+ fila().filter(x=>x.m===m&&(!a0||x.id!==a0.id)).forEach(x=>{const a=S.assuntos.get(x.id);E.pend.push({t:'ref',aid:x.id,fin:'ref',nivel:difNivel3(a)==='conf'?'conf':'prelim',est:Math.round(metaRef(pct(x.ac,x.q))*E.rQ),desde:null})});
+ return E}
+/* tempo efetivamente disponível para o bloco hoje: o saldo do item de hoje no plano; sem item, o resto do bloco
+   limitado ao que ainda cabe no dia */
+function dispBloco3(m){const it=itemHoje(m);if(it)return Math.max(0,it.min-feitoItem3(it));const b=blocoAtual();const d=(new Date(today()+'T12:00').getDay()+6)%7;
+ return Math.max(0,Math.min(b&&b.m===m?b.h*60-parcBloco():P3().minUtil,capDias3()[d]-minHoje3()))}
+/* ---- projeção do conteúdo dos blocos (mesma decisão da missão) ---- */
 let PROJ={};
-function estMat3(m){const r=ritmo3('pdf',m);return{r:r?r.v:null,aulas:CONC3.aulas(m).filter(a=>!EA(a).tc).map(a=>{const e=EA(a);return{id:a.id,rest:e.efT?Math.max(0,e.efT-e.lidas):null,tot:e.efT||null,cad:CONC3.caderno(a),lei:CONC3.lei(a)}})}}
-function projecao3(itens){const t=today(),bl=[];Object.keys(itens).sort().forEach(d=>{if(d<t)return;(itens[d]||[]).forEach(x=>{if(x.t!=='bl'||x.ok||x.mov)return;bl.push({id:x.id,m:x.m,min:Math.max(0,x.min-(x.and?minItem(x.id):0)),d})})});
- const est={};bl.forEach(b=>{if(!est[b.m])est[b.m]=estMat3(b.m)});const M=missao();
- if(M&&M.d===t&&M.aid&&est[M.m]){const i=est[M.m].aulas.findIndex(a=>a.id===M.aid);if(i>0)est[M.m].aulas=[est[M.m].aulas[i],...est[M.m].aulas.filter((_,j)=>j!==i)]}
- const pj=projR(bl,est,P3());bl.forEach(b=>{pj[b.id]=(pj[b.id]||[]).map(s=>({...s,est:b.d>t?1:0}))});return pj}
+function projecao3(itens){const t=today(),bl=[];Object.keys(itens).sort().forEach(d=>{if(d<t)return;(itens[d]||[]).forEach(x=>{if(x.t!=='bl'||x.ok||x.mov)return;bl.push({id:x.id,m:x.m,min:Math.max(0,x.min-(d===t?feitoItem3(x):0)),d})})});
+ const est={};const M=missao();bl.forEach(b=>{if(!est[b.m])est[b.m]=estado3(b.m,{revs:b.d===t,aid:M&&M.d===t&&M.m===b.m?M.aid:null})});
+ const pj=projR(bl,est,P3(),t);bl.forEach(b=>{pj[b.id]=(pj[b.id]||[]).map(s=>({...s,est:b.d>t?1:0}))});return pj}
 function projTxt3(x,d,t){const q=PROJ[x.id];if(!q||!q.length)return'';const A=id=>S.assuntos.get(id);const teo=q.filter(s=>s.t==='teo');
  const fim=teo.find(s=>s.fim),nx=teo.length>1?A(teo[teo.length-1].aid):null;
- return`${teo[0].pg?` · ~${teo[0].pg} p.`:''}${fim?' · pode concluir a aula':''}${q.some(s=>s.t==='fix')?' + fixação':''}${q.some(s=>s.t==='lei')?' + lei':''}${nx?` → ${nx.nome}`:''}${d>t?' · estimativa':''}`}
-/* ---- recomendação da matéria (alimenta a missão). Ordem de prioridade dentro do bloco:
-   1 revisões vencidas da matéria (até revFrac do bloco, no mínimo a mais antiga);
-   2 continuidade da teoria da aula atual (aula em andamento antes de aula nova; ordem do edital);
-   3 lacuna anterior à página atual (opcional, depois do trecho atual);
-   4 lei seca confirmada da aula, ainda não lida;
-   5 questões da aula (diagnóstico antes da teoria; fixação depois);
-   6 fixação pendente de aula já concluída (a mais recente);
-   7 reforço por dificuldade consistente (fila de reforço).
-   Desempate: data de vencimento, depois ordem do edital, depois id. Nada aqui é obrigatório: são etapas possíveis. */
-function recom3(m){const P=P3(),E=[],b=blocoAtual(),blocoMin=b&&b.m===m?Math.max(0,b.h*60-parcBloco()):null;
- let rvMin=0;const lim=Math.max(P.revMinG,(blocoMin||0)*P.revFrac);
- revGrupos().filter(g=>g.a.m===m).sort((x,y)=>(x.rs[0]?.due||'').localeCompare(y.rs[0]?.due||'')||((x.a.o??1e4)-(y.a.o??1e4))).forEach((g,i)=>{const mm=revMin3(g);if(i===0||rvMin+mm<=lim){rvMin+=mm;E.push({t:'rev',aid:g.a.id,why:'Revise antes de avançar: há revisão vencida desta matéria.'})}});
- const a=proxAula(m);
- if(a){const e=EA(a),pv=prev3(a);
-  if(!e.tc){E.push({t:'pdf',aid:a.id,why:(e.st==='ta'?'Continue esta aula: a teoria ainda está em andamento.':'Comece esta aula: é a próxima do edital nesta matéria.')+(pv&&pv.st==='valid'?` Você já demonstrou conhecimento prévio (${pv.p}% em ${pv.q} questões): faça uma leitura objetiva e a recuperação ativa.`:'')});
-   const lac=(e.lac||[])[0];if(lac)E.push({t:'lac',aid:a.id,de:lac[0],ate:lac[1],why:`Há uma lacuna antes da página atual (p. ${lac[0]}–${lac[1]}): recupere quando terminar o trecho de hoje.`})}
-  if(leiConf(a)&&e.lei.lidas<e.lei.tot)E.push({t:'lei',aid:a.id,why:'Leia os dispositivos de lei confirmados desta aula.'});
-  if(CONC3.caderno(a))E.push({t:'q',aid:a.id,why:e.teo.length||e.tc?'Faça questões para fixar o que estudou.':'Questões antes da teoria servem de diagnóstico (não contam como estudo).'})}
- const fp=CONC3.aulas(m).filter(x=>x!==a&&EA(x).fixPend).sort((x,y)=>(EA(y).tc.d||'').localeCompare(EA(x).tc.d||''))[0];
- if(fp)E.push({t:'fixp',aid:fp.id,fin:'fix',why:'Faça questões: a teoria foi concluída e a fixação está pendente.'});
- const rf=fila().filter(x=>x.m===m&&(!a||x.id!==a.id))[0];
- if(rf)E.push({t:'ref',aid:rf.id,fin:'ref',why:`Reforce este assunto: ${pct(rf.ac,rf.q)}% de acerto em ${rf.q} questões.`});
- return E}
-/* ---- sinais para a seção secundária ---- */
-function semContato3(){const P=P3(),t=today(),last={};S.sessoes.forEach(s=>{if(okSes(s)&&(!last[s.m]||s.data>last[s.m]))last[s.m]=s.data});
- const cm=[...new Set(ciclo().map(x=>x.m))];const algum=Object.keys(last).length>0;
- return{longe:cm.filter(m=>algum&&last[m]&&dif3(t,last[m])>=P.semContato).map(m=>({m,d:last[m]})),fora:MAT.filter(m=>!cm.includes(m)&&CONC3.aulas(m).length)}}
+ return`${teo[0]&&teo[0].pg?` · ~${teo[0].pg} p.`:''}${fim?' · pode concluir a aula':''}${q.some(s=>s.t==='fix')?' + fixação':''}${q.some(s=>s.t==='fixp')?' · fixação pendente':''}${q.some(s=>s.t==='lei')?' + lei':''}${nx?` → ${nx.nome}`:''}${x.curto?' · continuidade breve':''}${d>t?' · estimativa':''}`}
+/* ---- recomendação da matéria (alimenta a missão): a decisão executável do bloco, com tempo, papel e motivo ---- */
+const WHY3={rev:'Revise antes de avançar: há revisão vencida desta matéria.','rev-dia':'Revisão vencida desta matéria: faz parte do tempo de revisão do dia.',
+ 'pend-antiga':'Pendência antiga: resolva agora para não ficar esquecida (sem parar o edital).',continua:'Continue esta aula: a teoria ainda está em andamento.',nova:'Comece esta aula: é a próxima do edital nesta matéria.',
+ fixp:'Faça questões: a teoria foi concluída e a fixação está pendente.',leip:'Leia a lei confirmada desta aula (a teoria já foi concluída).',lac:'Recupere a lacuna antes da página atual depois do trecho de hoje.',
+ ref:'Dificuldade confirmada: reforce este assunto.','ref-prelim':'Sinal preliminar de dificuldade (amostra pequena): reforce se sobrar tempo.',diag:'Questões antes da teoria servem de diagnóstico (não contam como estudo).'};
+function recom3(m,dispMin){const P=P3(),t=today(),M=missao();const E=estado3(m,{revs:true,aid:M&&M.d===t&&M.m===m?M.aid:null});const disp=dispMin!=null?dispMin:dispBloco3(m);
+ const{seq}=seqBloco(E,disp,P,t);const out=[],vis=new Set();
+ seq.forEach(x=>{let tt=x.t,fin=x.fin;if(tt==='diag'){tt='q';fin=null}if(tt==='fixp'&&x.why==='pend-antiga')tt='fixp';
+  const k=tt+'|'+x.aid;if(vis.has(k))return;vis.add(k);const a=S.assuntos.get(x.aid);let why=WHY3[x.why]||'';
+  if(x.why==='pos-aula')why=tt==='q'?'Aula concluída: fixe com questões.':'Aula concluída: leia os dispositivos confirmados.';
+  if(tt==='q'&&x.why==='diag'&&a&&(EA(a).teo.length||EA(a).leg))why='Questões do trecho estudado (fixação), se sobrar tempo.';
+  if(x.t==='pdf'&&a){const pv=prev3(a);if(pv&&pv.st==='valid')why+=` Você já demonstrou conhecimento prévio (${pv.p}% em ${pv.q} questões): faça uma leitura objetiva e a recuperação ativa.`}
+  if(x.why==='pend-antiga'&&x.desde)why=`Pendente desde ${br(x.desde)}: `+(tt==='lei'?'leia a lei confirmada desta aula.':'faça a fixação desta aula.')+' Resolva sem parar o edital.';
+  if(tt==='ref'&&a){const f=fila().find(f=>f.id===a.id);if(f)why=(x.nivel==='conf'?`Dificuldade confirmada: ${pct(f.ac,f.q)}% em ${f.q} questões.`:`Sinal preliminar: ${pct(f.ac,f.q)}% em ${f.q} questões (amostra pequena).`)+' Reforce este assunto.'}
+  out.push({t:tt,aid:x.aid,...(fin?{fin}:{}),...(x.de?{de:x.de,ate:x.ate}:{}),why,est:Math.round(x.est||0),papel:x.papel,cabe:!!x.cabe,prio:x.prio,disp:Math.round(disp),...(x.pg!=null?{pg:x.pg}:{}),...(x.parc?{parc:1}:{})})});
+ return out}
+/* ---- viabilidade parcial (só teoria) ---- */
 function viab3(){const pr=CONC3.prova(),t=today();if(!pr||pr<=t)return null;const r=ritmo3('pdf');const cm=[...new Set(ciclo().map(x=>x.m))];
  let pg=0;cm.forEach(m=>CONC3.aulas(m).forEach(a=>{const e=EA(a);if(!e.tc&&e.efT)pg+=Math.max(0,e.efT-e.lidas)}));
  const dias=dif3(pr,t),cap=capDias3().reduce((s,x)=>s+x,0)/7*dias;
- if(!r)return{pg,dias,cap:Math.round(cap),sem:1};const need=pg/r.v;return{pg,dias,cap:Math.round(cap),need:Math.round(need),ok:need<=cap*0.6}}
+ let tt=0,tq=0;S.sessoes.forEach(s=>{if(!okSes(s))return;tt+=+s.min||0;if(s.tipo==='estudo')tq+=+s.min||0});const frac=tt>=600?tq/tt:null;
+ return{pg,dias,cap:Math.round(cap),frac,...viabR(pg,r?r.v:null,cap,frac)}}
 /* base para revisões próprias da lei seca (etapa 4): dispositivos confirmados efetivamente lidos e quando */
 function leiBase3(){const L=leiLidas(),o=[];S.assuntos.forEach(a=>{if(!leiConf(a))return;leiDe(a).k.forEach(k=>{if(L.has(k)&&!o.some(x=>x.k===k))o.push({k,lido:L.get(k),aid:a.id})})});return o}
 
@@ -868,7 +1051,7 @@ function missaoCard(b){const M=missao();const ativa=M&&M.d===today()?M:(M?M:null
  const pa=proxAula(b.m);
  const cab=`<div class="lab">${esc(FASES[cfg().fase??1])} · bloco ${b.i+1} de ${ciclo().length} · volta ${(cfg().voltas||0)+1}</div><div class="mat">${esc(b.m)}</div>`;
  if(!ativa||ativa.m!==b.m&&ativa.bi!==b.i){const E=msEtapas(b.m),L=pa?leiDe(pa):null;
-  return cab+`<div class="meta"><span>${String(b.h).replace('.',',')} h previstas</span><span>${E.length?E.map(x=>ETN[x.t]).join(' · '):'Sem atividade sugerida'}</span></div>
+  return cab+`<div class="meta"><span>${String(b.h).replace('.',',')} h previstas</span><span>${E.length?E.filter(x=>x.papel!=='opcional').map(x=>ETN[x.t]).join(' · ')||ETN[E[0].t]:'Sem atividade sugerida'}</span></div>
   ${pa?pdfBox(pa):'<p class="mut">Sem PDF cadastrado para esta matéria. Importe as aulas em Estudo › Edital.</p>'}
   ${pa&&L&&!leiUsavel(pa)&&L.c!=='N'?`<p class="xs mut">Lei seca: ${esc(LEIC[L.c].toLowerCase())}. ${esc(L.o)}</p>`:''}
   ${pa&&!(TEC[pa.gran]&&TEC[pa.gran][0])&&pa.gran?'<p class="xs mut">Esta aula não tem caderno no TEC: as questões ficam para o reforço ou o simulado.</p>':''}
@@ -877,7 +1060,7 @@ function missaoCard(b){const M=missao();const ativa=M&&M.d===today()?M:(M?M:null
  const M2=ativa,a=S.assuntos.get(M2.aid),feitas=M2.et.filter(x=>x.st==='ok').length;
  return cab+`<div class="meta"><span>Missão em andamento · <span id="ms-tot">${hfmt(Math.round(msTotal()/60))}</span> agora${parcBloco()?` · ${hfmt(parcBloco())} já registradas neste bloco`:''} · bloco de ${String(M2.h).replace('.',',')} h</span><span>${feitas} de ${M2.et.length} etapas</span></div>
  ${a?pdfBox(a):''}
- <ol class="ms-et">${M2.et.map((x,i)=>{const au=S.assuntos.get(x.aid),on=M2.at===i;return`<li class="${x.st} ${on?'on':''}"><div class="ms-l"><div><b>${ETN[x.t]}</b>${au&&au.id!==M2.aid?' · '+esc(au.nome):''}${x.st==='ok'?' <span class="pill g">feito</span>':x.st==='skip'?' <span class="pill">pulado</span>':''}</div><div class="xs mut">${esc(msObj(x))}</div><div class="xs">${msLinks(x)}</div></div>
+ <ol class="ms-et">${M2.et.map((x,i)=>{const au=S.assuntos.get(x.aid),on=M2.at===i;return`<li class="${x.st} ${on?'on':''}"><div class="ms-l"><div><b>${ETN[x.t]}</b>${au&&au.id!==M2.aid?' · '+esc(au.nome):''}${x.est&&x.st==='pend'?` <span class="xs mut">~${x.est>=60?hfmt(x.est):x.est+' min'}</span>`:''}${x.papel==='opcional'&&x.st==='pend'?' <span class="pill">se sobrar tempo</span>':''}${x.st==='ok'?' <span class="pill g">feito</span>':x.st==='skip'?' <span class="pill">pulado</span>':''}</div><div class="xs mut">${esc(msObj(x))}</div><div class="xs">${msLinks(x)}</div></div>
   <div class="ms-b">${x.st==='pend'?(on?`<span class="clk" id="ms-clk">${mmss(x.seg)}</span><button class="sm" data-a="ms-pause">${M2.on?'Pausar':'Continuar'}</button><button class="sm pri" data-a="ms-fim" data-i="${i}">Concluir etapa</button><button class="sm ghost" data-a="ms-skip" data-i="${i}">Pular</button>`:`<button class="sm" data-a="ms-go" data-i="${i}">Começar</button><button class="sm ghost" data-a="ms-skip" data-i="${i}">Pular</button>`):x.seg?`<span class="xs mut">${hfmt(msMin(x))}</span>`:''}</div></li>`}).join('')}</ol>
  <div class="row" style="gap:12px;margin-top:12px"><button class="pri" data-a="ms-end">Encerrar missão</button><a href="#" class="sm" data-a="reg-open">Registrar outra atividade</a></div>
  <p class="xs mut" style="margin-top:8px">Pode sair para o Gran, o TEC ou o PDF baixado e voltar: o tempo da etapa em andamento continua contando até você pausar ou concluir.</p>`}
@@ -929,24 +1112,28 @@ function msConclui(i){const M=missao();if(!M)return;const x=M.et[i];if(!x)return
   toast(x.t==='pdf'&&e.efT?`Salvo. ${e.lidas}/${e.efT} páginas${e.tc?' · teoria concluída':e.cont?' · próxima vez: p. '+e.cont:''}.`:x.t==='lei'?`Leitura registrada: ${e.lei?e.lei.lidas+' de '+e.lei.tot:''} dispositivos desta aula.`:`Salvo${s.q?': '+pct(s.ac,s.q)+'%':''}.`)},'Salvar etapa')}
 /* aula concluída dentro do bloco: com tempo útil restante, sugere fixação, lei e a próxima aula (opcionais);
    com pouco tempo, não sugere conteúdo novo. Não avança o ciclo e não conclui nada sozinho. */
-function msTransicao3(x,M){if(!['pdf','lac'].includes(x.t))return;const a=S.assuntos.get(x.aid),e=EA(a);if(!e||!e.tc)return;const P=P3(),rest=Math.max(0,M.h*60-parcBloco());
+function msTransicao3(x,M){if(!['pdf','lac'].includes(x.t))return;const a=S.assuntos.get(x.aid),e=EA(a);if(!e||!e.tc)return;const P=P3();
+ const it=M.it&&itemPlano(M.it);const rest=it?Math.max(0,it.x.min-feitoItem3(it.x)):Math.max(0,M.h*60-parcBloco());
  if(rest<P.minUtil){M.pouco=1;msSalva();return}
  const tem=(t,aid)=>M.et.some(y=>y.t===t&&y.aid===aid&&y.st==='pend');const ad=y=>M.et.push({...y,i:M.et.length,st:'pend',seg:0});
- if(CONC3.caderno(a)&&!tem('q',a.id))ad({t:'q',aid:a.id,why:'Aula concluída: fixe com questões.'});
- if(leiConf(a)&&e.lei.lidas<e.lei.tot&&!tem('lei',a.id))ad({t:'lei',aid:a.id,why:'Aula concluída: leia os dispositivos confirmados.'});
- const nx=proxAula(M.m);if(nx&&nx.id!==a.id&&!tem('pdf',nx.id))ad({t:'pdf',aid:nx.id,why:'Sobrou tempo no bloco: pode iniciar a próxima aula.'});
+ recom3(M.m,rest).forEach(y=>{if(y.t==='rev'||tem(y.t,y.aid))return;if(y.t==='pdf'&&y.aid===a.id)return;if(['q','lei','pdf','fixp'].includes(y.t))ad(y)});
  msSalva()}
 /* seção secundária "Como a FALCO decidiu": critérios internos, sem ocupar a tela principal */
 function decide3(b,pa,E){const P=P3(),r=b&&ritmo3('pdf',b.m),e=pa&&EA(pa);
- const est=r&&e&&e.efT&&!e.tc?`Estimativa para este bloco: cerca de ${Math.max(1,Math.round(Math.min(Math.max(0,e.efT-e.lidas),r.v*Math.max(0,b.h*60-parcBloco()))))} páginas (ritmo de ${Math.round(r.v*60)} p/h ${r.por==='materia'?'nesta matéria':'no geral'}, ${r.n} sessões).`:'Ritmo de leitura ainda sem dados suficientes: o bloco vale pelo tempo, não por um número de páginas.';
- return`<details class="xs mut" style="margin:6px 0 10px"><summary>Como a FALCO decidiu</summary><ul class="steps" style="margin:6px 0 0">${E.map(x=>`<li><b>${ETN[x.t]}</b>${S.assuntos.get(x.aid)&&x.aid!==pa?.id?' · '+esc(S.assuntos.get(x.aid).nome):''}: ${esc(x.why||'')}</li>`).join('')}<li>${esc(est)}</li>${pa?`<li>Desempenho da aula: ${esc(domTxt(pa))}</li>`:''}${parcBloco()?`<li>Já feito neste bloco: ${hfmt(parcBloco())} de ${String(b.h).replace('.',',')} h.</li>`:''}</ul></details>`}
-function painel3(){if(!ciclo().length)return'';const sc=semContato3(),v=viab3(),r=ritmo3('pdf'),rq=ritmo3('q'),d=(plano().def||[]);const L=[];
- L.push(r?`Ritmo de leitura: ~${Math.round(r.v*60)} páginas/h (${r.n} sessões válidas${r.desc?`, ${r.desc} atípica(s) desconsiderada(s)`:''}). É estimativa, não meta.`:'Ritmo de leitura: ainda sem dados suficientes (precisa de 3 sessões de páginas novas).');
- if(rq)L.push(`Ritmo de questões: ~${(1/rq.v).toFixed(1).replace('.',',')} min por questão, com correção.`);
- if(d.length)L.push('Não coube nesta semana: '+d.map(x=>x.t==='rev'?'revisões (~'+hfmt(x.min)+')':x.t==='sim'?'simulado':'redação').join(', ')+'.');
- if(sc.longe.length)L.push('Sem contato há mais de '+P3().semContato+' dias: '+sc.longe.map(x=>esc(x.m)).join(', ')+'.');
- if(sc.fora.length)L.push('Fora do ciclo atual: '+sc.fora.map(esc).join(', ')+'.');
- if(v)L.push(v.sem?`Prova em ${v.dias} dias: ainda sem ritmo suficiente para estimar a viabilidade.`:`Prova em ${v.dias} dias: a teoria restante do ciclo (~${v.pg} p.) precisa de ~${hfmt(v.need)} de leitura; a disponibilidade no período é de ~${hfmt(v.cap)}${v.ok?'.':'. Atenção: pode não caber junto com questões e revisões.'}`);
+ const dsp=E[0]&&E[0].disp!=null?E[0].disp:Math.max(0,b.h*60-parcBloco());const est=r&&e&&e.efT&&!e.tc?`Tempo disponível agora: ${hfmt(dsp)}. Estimativa: cerca de ${Math.max(1,Math.round(Math.min(Math.max(0,e.efT-e.lidas),r.v*dsp)))} páginas (ritmo de ${Math.round(r.v*60)} p/h ${r.por==='materia'?'nesta matéria':'no geral'}, ${r.n} sessões).`:'Ritmo de leitura ainda sem dados suficientes: o bloco vale pelo tempo, não por um número de páginas.';
+ return`<details class="xs mut" style="margin:6px 0 10px"><summary>Como a FALCO decidiu</summary><ul class="steps" style="margin:6px 0 0">${E.map(x=>`<li><b>${ETN[x.t]}</b>${S.assuntos.get(x.aid)&&x.aid!==pa?.id?' · '+esc(S.assuntos.get(x.aid).nome):''} (${x.papel||'principal'}${x.est?', ~'+x.est+' min':''}${x.cabe===false?', não cabe no tempo de hoje':''}): ${esc(x.why||'')}</li>`).join('')}<li>${esc(est)}</li>${pa?`<li>Desempenho da aula: ${esc(domTxt(pa))}</li>`:''}${parcBloco()?`<li>Já feito neste bloco: ${hfmt(parcBloco())} de ${String(b.h).replace('.',',')} h.</li>`:''}</ul></details>`}
+function painel3(){if(!ciclo().length)return'';const P=P3(),sc=semContato3(),v=viab3(),r=ritmo3('pdf'),rq=ritmo3('q'),rl=ritmo3('lei'),d=(plano().def||[]);const L=[];
+ L.push(r?`Ritmo de leitura: ~${Math.round(r.v*60)} páginas/h (${r.n} sessões válidas${r.desc?`, ${r.desc} inconsistente(s) desconsiderada(s)`:''}${r.lentas?`, ${r.lentas} lenta(s) mantida(s)`:''}). É estimativa para o plano, não avaliação.`:'Ritmo de leitura: ainda sem dados suficientes (precisa de 3 sessões de páginas novas).');
+ L.push(rq?`Ritmo de questões: ~${(1/rq.v).toFixed(1).replace('.',',')} min por questão, com correção (${rq.por==='materia'?'por matéria quando há dados':'geral'}).`:`Ritmo de questões: estimativa inicial de ${P.qMin} min por questão.`);
+ L.push(rl?`Ritmo de lei seca: ~${Math.round(rl.v)} palavras/min.`:`Lei seca: estimativa conservadora de ${P.leiWpm} palavras/min, pelo tamanho de cada dispositivo.`);
+ const aj=ajCiclo3(null),cm=[...new Set(ciclo().map(x=>x.m))],mud=cm.filter(m=>aj[m]&&aj[m].f!==1);
+ L.push(mud.length?'Ajuste do ciclo (até ±'+Math.round(P.ajMax*100)+'%, mesmo total de horas): '+mud.map(m=>`${esc(m)} ${aj[m].f>1?'+':''}${Math.round((aj[m].f-1)*100)}%${aj[m].raz.length?' ('+esc(aj[m].raz.join(', '))+')':''}`).join('; ')+'. O ciclo original continua como referência.':'Ciclo sem ajuste: '+esc(((aj[cm[0]]||{}).raz||['distribuição equilibrada'])[0]||'distribuição equilibrada')+'.');
+ const F=fila();const conf=F.filter(x=>difNivel3(S.assuntos.get(x.id))==='conf').length;if(F.length)L.push(`Reforço: ${conf} aula(s) com dificuldade confirmada por amostra e ${F.length-conf} com sinal preliminar (menos de ${P.refPct}% em poucas questões).`);
+ if(d.length)L.push('Não coube nesta semana: '+d.map(x=>x.t==='rev'?'revisões (~'+hfmt(x.min)+')':(x.t==='sim'?'simulado':'redação')+(x.inc?' (não cabe em nenhum dia)':'')).join(', ')+'.');
+ if(sc.longe.length)L.push('Sem contato há mais de '+P.semContato+' dias: '+sc.longe.map(x=>esc(x.m)).join(', ')+'.');
+ if(sc.nunca.length)L.push('No ciclo e nunca estudada: '+sc.nunca.map(esc).join(', ')+'.');
+ if(sc.fora.length)L.push('Fora do ciclo desta fase (escolha do ciclo, não esquecimento): '+sc.fora.map(esc).join(', ')+'.');
+ if(v)L.push(v.sem?`Prova em ${v.dias} dias: ainda sem ritmo suficiente para estimar a cobertura da teoria.`:`Prova em ${v.dias} dias · estimativa parcial, só da teoria: faltam ~${v.pg} p., entre ${hfmt(v.lo)} e ${hfmt(v.hi)} de leitura, para ~${hfmt(v.disp)} que costumam ir para a teoria. ${v.cabe==='sim'?'Tende a caber.':v.cabe==='nao'?'Tende a não caber.':'Incerto.'} Não inclui questões, revisões, lei, simulados, redação e TAF.`);
  return`<details class="card c12"><summary class="sm"><b>Como a FALCO está decidindo</b> <span class="mut">(critérios internos)</span></summary><ul class="steps sm" style="margin-top:8px">${L.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
 function msEncerra(){const M=missao();if(!M)return;const b=blocoAtual(),pode=b&&b.m===M.m&&b.i===M.bi&&ciclo().length===M.len,tem=M.sids.length>0;
  const pend=M.et.filter(x=>x.st==='pend'&&x.seg>=60);
@@ -1011,7 +1198,8 @@ function migra(){const c=cfg();if(mode!=='db'||!c||(c.mig&&c.mig.v>=2))return;co
 /* ---------- regras do método ---------- */
 function cfg(){return S.cfg}
 function ciclo(){return cfg()?.ciclo||[]}
-function blocoAtual(){const c=ciclo();if(!c.length)return null;const p=(cfg().pos||0)%c.length;return{...c[p],i:p}}
+function blocoAtual(){const b=blocoAtual0();if(!b)return b;const h=hAtual3();return h!=null&&h!==b.h?{...b,h0:b.h,h}:b}
+function blocoAtual0(){const c=ciclo();if(!c.length)return null;const p=(cfg().pos||0)%c.length;return{...c[p],i:p}}
 function avancar(){if(!ciclo().length)return;return mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L)return null;const np=((cur.pos||0)+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0)}})}
 function findAssunto(m,nome){const k=nome.trim().toLowerCase();return[...S.assuntos.values()].find(a=>a.m===m&&a.nome.trim().toLowerCase()===k)}
 
@@ -1150,9 +1338,13 @@ function regraFase(){const f=cfg().fase??1;return[
 /* gera os blocos a partir de "from" até domingo, seguindo o ciclo a partir de st.pos */
 /* etapa 3: o gerador passa a ser o núcleo planR (orçamento real do dia, revisão só quando vence, eventos só se
    couberem). A assinatura é a mesma de antes, para as telas e o replanejamento. */
-function gerar(ini,from,st,usado={},comRev={}){const R=revNecessidade3();
- return planR({ini,from,cap:capDias3(),usado,ev:eventos(ini),semEventos:st.semEventos,ciclo:ciclo(),pos:st.pos||0,parcial:st.parcial||0,
-  rev:dt=>comRev[dt]?0:R.rev(dt),revAtras:R.revAtras,pend:st.pend||[]},P3(),uid)}
+/* etapa 3: o gerador é o núcleo planR. Orçamento real: capacidade do dia, saldo da semana (descontado o que já foi
+   feito), revisão só quando vence, eventos só se couberem, ciclo ajustado com limites e bloco atual congelado. */
+function gerar(ini,from,st,usado={},comRev={}){const R=revNecessidade3(),prev=st.usadas!==undefined,t=today();
+ const semRest=st.semRest!=null?st.semRest:semRest3(ini,from)-Object.entries(usado).filter(([d])=>d>=from).reduce((s,[,v])=>s+v,0);
+ const hA=st.hAtual!==undefined?st.hAtual:(!prev&&(st.pos||0)===((cfg()||{}).pos||0)?hAtual3():null);
+ return planR({ini,from,cap:capDias3(),usado,semRest,ev:eventos(ini),semEventos:st.semEventos,ciclo:cicloAj3(),pos:st.pos||0,parcial:st.parcial||0,hAtual:hA,
+  rev:dt=>comRev[dt]?0:R.rev(dt),revAtras:R.revAtras,pend:st.pend||[],semAvanco:from===t?semAvanco3():0,taf:taf3()},P3(),uid)}
 /* Plano da semana. O gerador (gerar) não mudou. O que mudou é como o plano é guardado:
    - só é gravado depois da carga completa dos dados e por transação (se outro aparelho já gerou, vale o dele);
    - as marcações de "feito" ficam em planoMarks.{id}, campo a campo, para dois aparelhos não se apagarem;
@@ -1163,7 +1355,7 @@ let PLG=0;
 function precisaRev(){let min=null,rec=false;const lim=add(today(),-30);S.assuntos.forEach(a=>{const e=EA(a);revsDe(a).forEach(r=>{if(!r.done&&!r.susp&&(!min||r.due<min))min=r.due});if(e.teo.some(s=>s.data>=lim))rec=true});return dt=>rec||(min&&min<=dt)}
 function plano(){const c=cfg(),ini=monday(today());let p=c.plano;
  if(!p||p.ini!==ini){let t=S._tmpPlano;
-  if(!t||t.ini!==ini||(!t.srv&&SY.srv)){const g=gerar(ini,today(),{pos:c.pos||0,parcial:parcBloco()});t=S._tmpPlano={ini,itens:g.itens,ger:today(),srv:SY.srv,cap:capSig3(),def:g.def||[]}}
+  if(!t||t.ini!==ini||(!t.srv&&SY.srv)){const g=gerar(ini,today(),{pos:c.pos||0,parcial:parcBloco()},{[today()]:minHoje3()});t=S._tmpPlano={ini,itens:g.itens,ger:today(),srv:SY.srv,cap:capSig3(),def:g.def||[]}}
   p=t;
   if(mode!=='db'){S.cfg={...S.cfg,plano:{ini:t.ini,itens:t.itens,ger:t.ger,cap:t.cap,def:t.def}};delete S.cfg.planoMarks;delete S._tmpPlano;lsSave();p=S.cfg.plano}
   else if(SY.srv&&!PLG){PLG=1;const np={ini:t.ini,itens:t.itens,ger:t.ger,cap:t.cap,def:t.def};
@@ -1187,12 +1379,20 @@ function autoRep3(p){if(AR3||!p||p.tmp||!S.cfg||!S.cfg.plano||S.cfg.plano.ini!==
 function replanejar(auto){const p=plano(),t=today(),it={},usado={},comRev={},pend=[],M=missao();
  const keep=x=>x.ok||x.and||(M&&M.d===t&&M.it===x.id);const ev=x=>({t:x.t,min:x.min,...(x.tema?{tema:x.tema}:{})});
  const c=ciclo(),pos=c.length?(cfg().pos||0)%c.length:0;let par=parcBloco();
+ const capT=capDias3()[(pd(t).getDay()+6)%7],real=minHoje3();
  Object.keys(p.itens).sort().forEach(d=>{const L=p.itens[d];
   if(d<t){it[d]=L.map(x=>{if(keep(x)||x.mov)return x;if(x.t==='sim'||x.t==='red')pend.push(ev(x));return{...x,mov:1}})}
-  else{const k=L.filter(keep);it[d]=k;usado[d]=k.reduce((a,x)=>a+x.min,0);if(k.some(x=>x.t==='rev'))comRev[d]=1;
-   if(d===t){usado[d]=Math.max(usado[d],minHoje3());L.filter(x=>!keep(x)&&(x.t==='sim'||x.t==='red')).forEach(x=>pend.push(ev(x)));
-    k.forEach(x=>{if(x.t==='bl'&&!x.ok&&x.bi===pos)par+=Math.max(0,x.min-minItem(x.id))})}}});
- const g=gerar(p.ini,t,{pos:cfg().pos||0,parcial:par,semEventos:true,pend},usado,comRev);
+  else if(d>t){const k=L.filter(keep);it[d]=k;usado[d]=k.reduce((a,x)=>a+x.min,0);if(k.some(x=>x.t==='rev'))comRev[d]=1}
+  else{/* hoje: o tempo já realizado conta uma vez (sessões do dia, de qualquer atividade); cada atividade mantida
+       entra só com o saldo que ainda cabe no dia. A missão continua a mesma; só o saldo executável diminui. */
+   let livre=Math.max(0,capT-real);const k=[];
+   L.filter(keep).forEach(x=>{if(x.t==='rev')comRev[d]=1;if(x.ok){k.push(x);return}const f=feitoItem3(x),sal=Math.max(0,x.min-f),u=Math.min(sal,livre);livre-=u;
+    k.push(u<sal?{...x,min:Math.round(f+u),min0:x.min0||x.min}:x);if(x.t==='bl'&&x.bi===pos)par+=u});
+   it[d]=k;usado[d]=Math.max(real,capT-livre);
+   L.filter(x=>!keep(x)&&(x.t==='sim'||x.t==='red')).forEach(x=>pend.push(ev(x)))}});
+ if(usado[t]==null)usado[t]=real;
+ const semRest=semRest3(p.ini,t)-Object.values(usado).reduce((a,v)=>a+v,0);
+ const g=gerar(p.ini,t,{pos:cfg().pos||0,parcial:par,semEventos:true,pend,semRest,hAtual:hAtual3()},usado,comRev);
  Object.entries(g.itens).forEach(([d,L])=>{it[d]=[...(it[d]||[]),...L]});
  const limpo={};Object.entries(it).forEach(([d,L])=>limpo[d]=L.map(({st,ref,and,...x})=>x));
  patchCfg({plano:{ini:p.ini,itens:limpo,ger:p.ger||t,rep:t,cap:capSig3(),def:g.def||[]}});
@@ -1203,8 +1403,8 @@ let wkp=0;
 /* aula de cada bloco do plano: blocos feitos mostram a aula registrada; os outros, a próxima aula pelo estado real (continuidade) */
 function aulasPlano(itens){PROJ=projecao3(itens);const out={};Object.values(itens).flat().forEach(x=>{if(x.t==='bl'&&!x.mov&&!x.ok){const q=PROJ[x.id],id=q&&q[0]&&q[0].aid;out[x.id]=(id&&S.assuntos.get(id))||proxAula(x.m)||null}});return out}
 let AUL={};
-function cardPlano(x,d,t){const au=x.ok?(x.aula?{nome:x.aula}:null):(AUL[x.id]||null);const tit=x.t==='rev'?'Revisão':x.t==='sim'?'Simulado':x.t==='red'?'Redação':x.m;
- const sub=x.t==='rev'?(d===t&&!x.ok&&!revGrupos(d).length?'Nenhuma revisão vencida: use o tempo no bloco do ciclo':'Revisões do dia e caderno de erros'):x.t==='sim'?'Prova completa, no tempo real, com redação':x.t==='red'?(x.tema||temaLivre(x.t==='red'&&d>t?1:0)[0]):(au?(x.ult?'':'Parte · ')+au.nome+(!x.ok&&au.id&&EA(au).cont&&EA(au).efT?' · p. '+EA(au).cont:'')+(!x.ok?projTxt3(x,d,t):''):(x.ok?'Feito':'Próxima aula da matéria'));
+function cardPlano(x,d,t){const au=x.ok?(x.aula?{nome:x.aula}:null):(AUL[x.id]||null);const tit=x.t==='rev'?'Revisão':x.t==='sim'?'Simulado':x.t==='red'?'Redação':x.t==='simp'?'Treino parcial de questões':x.t==='taf'?'TAF':x.m;
+ const sub=x.orig!=null&&(x.t==='sim'||x.t==='red')?'Remanejado de '+['segunda','terça','quarta','quinta','sexta','sábado','domingo'][x.orig]+', que não tinha tempo livre suficiente':x.t==='simp'?'O simulado integral não cabe em nenhum dia desta semana: treino parcial (não conta como simulado)':x.t==='taf'?(x.sep?'Treino físico, fora das horas de estudo':'Treino físico, dentro das horas de estudo'):x.t==='rev'?(d===t&&!x.ok&&!revGrupos(d).length?'Nenhuma revisão vencida: use o tempo no bloco do ciclo':'Revisões do dia e caderno de erros'):x.t==='sim'?'Prova completa, no tempo real, com redação':x.t==='red'?(x.tema||temaLivre(x.t==='red'&&d>t?1:0)[0]):(au?(x.ult?'':'Parte · ')+au.nome+(!x.ok&&au.id&&EA(au).cont&&EA(au).efT?' · p. '+EA(au).cont:'')+(!x.ok?projTxt3(x,d,t):''):(x.ok?'Feito':'Próxima aula da matéria'));
  const st=x.ok?'ok':x.and?'and':x.mov?'mov':(d<t?'atr':'');
  return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${!x.ok&&!x.and&&!x.mov&&d===t&&x.t==='bl'?'Para hoje · ':''}${x.ok?'✓ ':x.and?`Em andamento · ${hfmt(minItem(x.id))} de ${hfmt(x.min)} · `:''}${esc(sub)}${x.st==='pend'?' · aguardando internet':x.st==='fail'?' · não foi salvo':''}</div><span class="pm">${x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
 views['estudo-semana']=()=>{if(!ciclo().length)return header('Estudo','Metas da semana',segs())+'<div class="empty">Monte o ciclo em Ajustes primeiro.</div>';
@@ -1218,7 +1418,7 @@ views['estudo-semana']=()=>{if(!ciclo().length)return header('Estudo','Metas da 
  return header('Estudo','Metas da semana',segs())+`<div class="grid">
  <div class="card c12"><div class="row" style="justify-content:space-between;align-items:center"><div style="flex:1;min-width:220px"><div class="row" style="justify-content:space-between"><span class="mut sm">Progresso da semana</span><b>${hfmt(feito)} de ${hfmt(tot)}</b></div><div class="bar" style="margin-top:8px"><i class="g" style="width:${tot?Math.min(100,feito/tot*100):0}%"></i></div></div></div>
  <div class="row" style="justify-content:center;margin-top:18px;gap:12px"><button class="sm" data-a="wkp-" ${wkp?'':'disabled'}>← Semana atual</button><div style="text-align:center"><b class="hd" style="font-size:22px">${br(ini).slice(0,5)} a ${br(add(ini,6)).slice(0,5)}</b><div><span class="pill ${prev?'':'g'}">${prev?'prévia':'semana atual'}</span></div></div><button class="sm" data-a="wkp+" ${wkp?'disabled':''}>Próxima semana →</button></div></div>
- ${prev?'':`<div class="card c12 ${atr?'alert':''}"><div class="row" style="justify-content:space-between;align-items:center;gap:12px"><div style="flex:1;min-width:240px">${atr?'<b class="red">Ficou matéria para trás.</b> ':''}<span class="sm mut">A FALCO replaneja sozinha quando um dia passa sem o previsto ou quando você muda as horas: o ciclo continua de onde parou, sem empilhar tudo no dia seguinte. O que você já fez continua marcado.</span>${(p.def||[]).length?`<p class="sm" style="margin:8px 0 0"><b>Não coube nesta semana:</b> ${p.def.map(x=>x.t==='rev'?`revisões (~${hfmt(x.min)}), continuam pendentes`:x.t==='sim'?'simulado ('+hfmt(x.min)+')':x.t==='red'?'redação ('+hfmt(x.min)+')':esc(x.t)).join(' · ')}.</p>`:''}</div><button class="pri" data-a="replan">Replanejar a partir de hoje</button></div></div>`}
+ ${prev?'':`<div class="card c12 ${atr?'alert':''}"><div class="row" style="justify-content:space-between;align-items:center;gap:12px"><div style="flex:1;min-width:240px">${atr?'<b class="red">Ficou matéria para trás.</b> ':''}<span class="sm mut">A FALCO replaneja sozinha quando um dia passa sem o previsto ou quando você muda as horas: o ciclo continua de onde parou, sem empilhar tudo no dia seguinte. O que você já fez continua marcado.</span>${(p.def||[]).length?`<p class="sm" style="margin:8px 0 0"><b>Não coube nesta semana:</b> ${p.def.map(x=>x.t==='rev'?`revisões (~${hfmt(x.min)}), continuam pendentes`:x.t==='sim'?'simulado ('+hfmt(x.min)+')':x.t==='red'?'redação ('+hfmt(x.min)+')':esc(x.t)).join(' · ')}.</p>${p.def.some(x=>x.inc)?`<p class="xs mut" style="margin:4px 0 0">${p.def.filter(x=>x.inc).map(x=>`${x.t==='sim'?'O simulado':'A redação'} (${hfmt(x.min)}) não cabe em nenhum dia com a disponibilidade atual. Para fazer inteiro, aumente um dia para pelo menos ${hfmt(x.min)} em Ajustes${x.t==='sim'?'; enquanto isso, a FALCO sugere um treino parcial de questões, que não conta como simulado':''}.`).join(' ')}</p>`:''}`:''}</div><button class="pri" data-a="replan">Replanejar a partir de hoje</button></div></div>`}
  <div class="c12 wkg">${[0,1,2,3,4,5,6].map(i=>{const d=add(ini,i),L=itens[d]||[];return`<div class="wd ${d===t?'hoje':''} ${d<t&&!prev?'pass':''}"><div class="wh"><b>${DIAS[i]}</b><span>${br(d).slice(0,5)}</span></div>${L.length?L.map(x=>cardPlano(x,d,t)).join(''):'<div class="pc folga"><div class="ps">Folga</div></div>'}</div>`}).join('')}</div>
  <div class="card c6"><h3>Como usar</h3><ol class="steps"><li>Toque num bloco para registrar a sessão. Ele fica verde.</li><li>Laranja é hoje. Vermelho é o que passou e não foi feito.</li><li>Faltou um dia: a semana se ajusta sozinha. O ciclo continua de onde você parou.</li><li>Blocos futuros mostram uma estimativa do conteúdo, que muda conforme o que você registra.</li><li>Horas de cada dia: em Ajustes.</li></ol></div>
  <div class="card c6"><h3>Redações e simulados</h3><p class="sm">${regraFase()}</p><p class="sm mut">Os temas vêm do banco de temas reais em Desempenho › Redação.</p></div>
@@ -1332,7 +1532,8 @@ views['desempenho-taf']=()=>{const sx=cfg().sexo||'M',T=TAF[sx],all=[...S.taf.va
 views.ajustes=()=>{const c=cfg()||{};const cic=c.ciclo||[];
  return header('Configuração','Ajustes')+`<div class="grid">${avisoOp()}${outCard()}<div class="card c7"><h3>Plano</h3>
  <div class="f"><label>Fase atual<select id="c-f">${FASES.map((f,i)=>`<option value="${i}" ${i==(c.fase??1)?'selected':''}>${f}</option>`).join('')}</select></label><label>Meta de horas por semana<input id="c-h" type="number" min="1" value="${esc(c.horasSemana??20)}"></label><label>Sexo (TAF)<select id="c-s"><option value="M" ${c.sexo!=='F'?'selected':''}>Masculino</option><option value="F" ${c.sexo==='F'?'selected':''}>Feminino</option></select></label><label>Data da prova (quando sair)<input id="c-p" type="date" value="${esc(c.prova||'')}"></label></div>
- <h3 style="margin-top:8px">Horas de estudo por dia</h3><p class="xs mut">Usadas em Metas da semana. Depois de mudar, toque em Replanejar lá.</p><div class="f" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${DIAS.map((n,i)=>`<label>${n}<input id="c-d${i}" type="number" min="0" max="16" step="0.5" value="${diasMin()[i]/60}"></label>`).join('')}</div>
+ <h3 style="margin-top:8px">Horas de estudo por dia</h3><p class="xs mut">Usadas em Metas da semana. Depois de mudar, toque em Replanejar lá.</p><div class="f" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${DIAS.map((n,i)=>`<label>${n}<input id="c-d${i}" type="number" min="0" max="16" step="any" value="${Math.round(diasMin()[i]/60*100)/100}"></label>`).join('')}</div>
+ <details style="margin:8px 0 0"><summary class="sm">TAF (opcional)</summary><div class="f" style="margin-top:8px"><label>Minutos de TAF por semana<input id="c-taf" type="number" min="0" step="5" value="${esc((c.taf&&c.taf.min)||'')}"></label><label class="chk"><input id="c-tafc" type="checkbox" ${c.taf&&c.taf.comp?'checked':''}> Conta dentro das horas de estudo</label></div><p class="xs mut">Sem preencher, nada muda. Preenchido, o TAF entra na semana (segunda, quarta e sexta) com orçamento próprio.</p></details>
  <h3 style="margin-top:8px">Ciclo</h3><div style="display:grid;gap:8px;margin-bottom:12px">${cic.map((x,i)=>`<div class="row" style="flex-wrap:nowrap"><span class="hd mut" style="width:24px">${i+1}</span><select data-ci="${i}" data-k="m" style="flex:3">${opts(MAT,x.m)}</select><input data-ci="${i}" data-k="h" type="number" step="0.5" min="0.5" value="${esc(x.h)}" style="width:80px;flex:none" aria-label="Horas"><button class="sm ghost" data-a="cu" data-i="${i}" aria-label="Subir">↑</button><button class="sm ghost" data-a="cx" data-i="${i}" aria-label="Remover">✕</button></div>`).join('')}</div>
  <div class="row"><button class="sm" data-a="c-add" ${!S.cfg?'disabled':''}>+ Bloco</button><select id="c-pre" style="width:auto;flex:1">${opts(Object.keys(PRESETS))}</select><button class="sm" data-a="c-pre" ${!S.cfg?'disabled':''}>Usar modelo</button></div>
  <div class="row" style="margin-top:18px"><button class="pri" data-a="save-c" ${!S.cfg?'disabled':''}>Salvar ajustes</button></div></div>
@@ -1618,7 +1819,7 @@ const A={
  'del-r'(b){confirmar('Apagar esta redação?',()=>del('redacoes',b.dataset.id))},
  'taf-open'(){const T=TAF[cfg().sexo||'M'];modal(`<h2>Novo teste físico</h2><div class="f"><label class="w">Data<input id="t-d" type="date" value="${today()}"></label>${T.map(([k,n])=>`<label>${n}<input id="t-${k}" type="number" min="0" inputmode="numeric"></label>`).join('')}</div>`,()=>{const o={id:uid(),data:val('t-d')||today()};let any=0;T.forEach(([k])=>{const v=num('t-'+k);if(v!=null){o[k]=v;any=1}});if(!any){toast('Preencha ao menos um teste.');return false}put('taf',o)})},
  'del-t'(b){confirmar('Apagar este teste?',()=>del('taf',b.dataset.id))},
- 'save-c'(){const dh=DIAS.map((_,i)=>Math.max(0,num('c-d'+i)??0));const cic=readCyc();document.activeElement?.blur();const c=S.cfg,f={diasH:dh,fase:+val('c-f'),horasSemana:num('c-h')||20,sexo:val('c-s'),prova:val('c-p')||null,ciclo:cic,pos:Math.min(c.pos||0,Math.max(0,cic.length-1))};const atual={...c,diasH:Array.isArray(c.diasH)&&c.diasH.length===7?c.diasH:diasMin().map(x=>x/60),fase:c.fase??1,horasSemana:c.horasSemana??20,sexo:c.sexo||'M',prova:c.prova||null,pos:c.pos||0};const mud=Object.fromEntries(Object.entries(f).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(atual[k])));if(Object.keys(mud).length)patchCfg(mud);toast('Ajustes salvos.')},
+ 'save-c'(){const dh=DIAS.map((_,i)=>Math.max(0,Math.round((num('c-d'+i)??0)*1000)/1000));const tm=Math.max(0,num('c-taf')||0),tf=tm?{min:tm,comp:!!$('#c-tafc')?.checked}:null;const cic=readCyc();document.activeElement?.blur();const c=S.cfg,f={diasH:dh,fase:+val('c-f'),horasSemana:num('c-h')||20,sexo:val('c-s'),prova:val('c-p')||null,ciclo:cic,pos:Math.min(c.pos||0,Math.max(0,cic.length-1)),...((tf||c.taf)?{taf:tf}:{})};const atual={...c,diasH:Array.isArray(c.diasH)&&c.diasH.length===7?c.diasH:diasMin().map(x=>x/60),fase:c.fase??1,horasSemana:c.horasSemana??20,sexo:c.sexo||'M',prova:c.prova||null,pos:c.pos||0,taf:c.taf||null};const mud=Object.fromEntries(Object.entries(f).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(atual[k])));if(Object.keys(mud).length)patchCfg(mud);toast('Ajustes salvos.')},
  'c-add'(){patchCfg({ciclo:[...readCyc(),{m:MAT[0],h:1}]})},
  cu(b){const c=readCyc(),i=+b.dataset.i;if(i>0){[c[i-1],c[i]]=[c[i],c[i-1]];patchCfg({ciclo:c})}},
  cx(b){const c=readCyc();c.splice(+b.dataset.i,1);patchCfg({ciclo:c,pos:0})},
@@ -1632,7 +1833,7 @@ const A={
   if(x.t==='bl'){if(x.ok)return confirmar('Desmarcar este bloco como feito? A sessão registrada continua salva.',()=>setOk(x.id,0));if(d===today()&&blocoAtual()&&x.m===blocoAtual().m){if(!missao())msNova();location.hash='painel';render();return}PI={...x,d};return A['reg-open']()}
   if(x.ok)return confirmar('Desmarcar como feito?',()=>setOk(x.id,0));
   /* simulado e redação só ficam feitos quando o resultado é salvo; cancelar deixa pendente */
-  if(x.t==='red'){REDT=x.tema||temaLivre()[0];A['red-open'](null,{item:x.id})}else if(x.t==='sim'){A['sim-open'](null,{item:x.id})}else{setOk(x.id,1);toast('Revisão marcada como feita.')}},
+  if(x.t==='red'){REDT=x.tema||temaLivre()[0];A['red-open'](null,{item:x.id})}else if(x.t==='sim'){A['sim-open'](null,{item:x.id})}else{setOk(x.id,1);toast(x.t==='taf'?'TAF marcado como feito.':x.t==='simp'?'Treino parcial marcado como feito (não conta como simulado).':'Revisão marcada como feita.')}},
  replan(){confirmar('Replanejar a semana a partir de hoje? O que ficou para trás vem para hoje, na ordem do ciclo.',replanejar)},
  'wkp-'(){wkp=0;render()},'wkp+'(){wkp=1;render()},
  'red-tema'(b){REDT=TEMAS[+b.dataset.i][0];A['red-open']()},

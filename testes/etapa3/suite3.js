@@ -28,7 +28,10 @@ await run('G1',async()=>{const p=await fresh(b);const a1=await idDe(LP1);
  const capd=await F(p,()=>window.__F.capd());const exc=Object.entries(pl.itens).filter(([d,L])=>{const w=(new Date(d+'T12:00').getDay()+6)%7;return somaDia(L)>capd[w]});
  ok('T01/T03 Nenhum dia da semana passa da disponibilidade informada',!exc.length,JSON.stringify(exc).slice(0,200));
  /* T32: ver plano e projeção não registra progresso */
- await go(p,'estudo-semana');await sleep(600);await F(p,()=>window.__F.proj());await go(p,'painel');await sleep(300);
+ const snap0=await F(p,()=>window.__F.snap());const db0=JSON.stringify([await ss(),await ass()]);
+ await go(p,'estudo-semana');await sleep(600);await F(p,()=>window.__F.proj());await F(p,()=>{window.__F.rc('Língua Portuguesa',120);window.__F.est('Língua Portuguesa')});await go(p,'painel');await sleep(300);
+ const snap1=await F(p,()=>window.__F.snap());const db1=JSON.stringify([await ss(),await ass()]);
+ ok('T32 (v2) Estado completo antes e depois de ver a semana, a projeção e a recomendação: idêntico no app e no banco',snap0===snap1&&db0===db1,snap0.length+'/'+snap1.length+' '+db0.length+'/'+db1.length);
  const e1=await EA(p,a1);const nS=(await ss()).length;
  ok('T32 Ver a semana e a projeção não cria sessão nem página lida',nS===0&&e1.lidas===0&&e1.st!=='tc',JSON.stringify({nS,lidas:e1.lidas,st:e1.st}));
  /* T34 catálogo */
@@ -71,7 +74,9 @@ await run('G2',async()=>{const p=await fresh(b);const dc=await aulasDe(DC);const
  await go(p,'painel');await sleep(500);const pj=await F(p,()=>window.__F.proj());const pl=await F(p,()=>window.__F.plano());
  const bls=Object.keys(pl.itens).sort().filter(d=>d>=today).flatMap(d=>pl.itens[d].filter(x=>x.t==='bl'&&x.m===LP&&!x.ok).map(x=>({...x,d})));
  const q0=pj[bls[0].id]||[];
- ok('T09 Projeção do bloco de hoje: termina a aula (18 p.), fixação e começa a próxima aula no mesmo bloco',q0[0]&&q0[0].aid===a1&&q0[0].pg===18&&q0[0].fim&&q0.some(x=>x.t==='fix')&&q0.some(x=>x.t==='teo'&&x.aid===a2),JSON.stringify(q0));
+ const tq=q0.find(x=>x.t==='teo'&&x.aid===a1),usado=q0.reduce((s,x)=>s+(+x.min||0),0),antesA2=q0.filter(x=>!(x.t==='teo'&&x.aid===a2)).reduce((s,x)=>s+(+x.min||0),0);
+ ok('T09 (v2) Projeção do bloco de hoje: termina a aula (18 p.) e põe a fixação logo depois',tq&&tq.pg===18&&tq.fim&&q0.findIndex(x=>x.t==='fix')>q0.indexOf(tq),JSON.stringify(q0));
+ ok('T09 (v2) A projeção cabe no bloco e só começa a próxima aula se sobrarem 20 min ou mais',usado<=bls[0].min&&(q0.some(x=>x.t==='teo'&&x.aid===a2)===(bls[0].min-antesA2>=20)),`usado ${usado} de ${bls[0].min}; antes da próxima aula ${antesA2}`);
  const ids=bls.map(x=>(pj[x.id]||[])[0]&&pj[x.id][0].aid);
  ok('T09 Blocos de Português na semana mostram aulas diferentes (não a mesma em todos)',bls.length<2||new Set(ids).size>1||ids[1]!==a1,JSON.stringify(bls.map(x=>x.d+':'+x.min)+' '+JSON.stringify(ids)));
  await go(p,'estudo-semana');await sleep(500);const sem=await p.$eval('main',x=>x.textContent);
@@ -93,11 +98,13 @@ await run('G2',async()=>{const p=await fresh(b);const dc=await aulasDe(DC);const
 await run('G3',async()=>{const p=await fresh(b);const a1=await idDe(LP1);const dc=await aulasDe(DC);const lp=await aulasDe(LP);{const A=(await ass()).find(x=>x.id===a1);await setDoc('/users/aluno/assuntos/'+a1,{...A,qBase:0,acBase:0})}
  await qst(LP,a1,LP1,addD(-3),15,6);await qst(LP,a1,LP1,addD(-2),15,7);await sleep(2500);
  let d=await F(p,id=>window.__F.dom(id),a1);let tx=await F(p,id=>window.__F.dtxt(id),a1);
- ok('T15 30 questões em 2 dias com 43%: “Desempenho crítico”, com amostra e confiança',d.cls==='crit'&&d.am&&/Desempenho crítico · 43% em 30 questões, 2 dias/.test(tx),tx);
+ ok('T15 (v2) Questões feitas antes da teoria não viram desempenho da aula (são mostradas como anteriores ao estudo)',d.cls==='sem'&&d.pre===30&&/antes da teoria/.test(tx),tx);
  const fl=await F(p,()=>window.__F.fila());ok('T15 Antes de estudar a teoria, questões erradas não viram reforço (regra 2.1 mantida)',!fl.some(x=>x.id===a1));
  const e1=await EA(p,a1);ok('T15/T32 Questões sem teoria não marcam páginas nem concluem a aula',e1.lidas===0&&e1.st!=='tc',JSON.stringify({lidas:e1.lidas,st:e1.st}));
- await teo(LP,a1,LP1,addD(-4),[1,20],30);await sleep(2500);const fl1=await F(p,()=>window.__F.fila());ok('T15 Com a teoria iniciada e desempenho crítico, a aula entra na fila de reforço',fl1.some(x=>x.id===a1));
- const a3=lp[2];await qst(LP,a3.id,a3.nome,addD(-1),1,1);await sleep(2000);d=await F(p,id=>window.__F.dom(id),a3.id);tx=await F(p,id=>window.__F.dtxt(id),a3.id);
+ await teo(LP,a1,LP1,addD(-4),[1,20],30);await sleep(2500);d=await F(p,id=>window.__F.dom(id),a1);tx=await F(p,id=>window.__F.dtxt(id),a1);
+ ok('T15 Com a teoria estudada antes: 30 questões em 2 dias com 43% = “Desempenho crítico”, com amostra',d.cls==='crit'&&d.am&&/Desempenho crítico · 43(,3)?% em 30 questões, 2 dias/.test(tx),tx);
+ const fl1=await F(p,()=>window.__F.fila());ok('T15 Com a teoria iniciada e desempenho crítico, a aula entra na fila de reforço',fl1.some(x=>x.id===a1));
+ const a3=lp[2];await teo(LP,a3.id,a3.nome,addD(-3),[1,10],15);await qst(LP,a3.id,a3.nome,addD(-1),1,1);await sleep(2000);d=await F(p,id=>window.__F.dom(id),a3.id);tx=await F(p,id=>window.__F.dtxt(id),a3.id);
  ok('T16 1 questão certa: “Amostra insuficiente”, nunca “bom desempenho”',d.cls==='insuf'&&/Amostra insuficiente/.test(tx)&&!/Bom desempenho/.test(tx),tx);
  /* T14 fixação pendente */
  await teo(DC,dc[0].id,dc[0].nome,addD(-5),[1,dc[0].pg||59],60,{tc:true});await sleep(2500);const e0=await EA(p,dc[0].id);const rc=await F(p,m=>window.__F.recom(m),DC);
@@ -115,7 +122,7 @@ await run('G3',async()=>{const p=await fresh(b);const a1=await idDe(LP1);const d
  ok('T19 Diagnóstico de 10 questões (100%): insuficiente; a missão não fala em conhecimento prévio',pv2&&pv2.st==='insuf'&&!/conhecimento prévio/.test((rc3.find(x=>x.t==='pdf')||{}).why||''),JSON.stringify(pv2));
  /* T20 caderno compartilhado */
  const sh=await F(p,()=>window.__F.all().map(id=>({id,...window.__F.info(id)})).filter(x=>x.outras.length));const x0=sh[0],par=sh.find(x=>x.id!==x0.id&&x.tec[0]===x0.tec[0]);
- const nx0=(await ass()).find(a=>a.id===x0.id);await qst(nx0.m,x0.id,nx0.nome,addD(-2),20,10);await qst(nx0.m,x0.id,nx0.nome,addD(-1),20,10);await sleep(2500);
+ const nx0=(await ass()).find(a=>a.id===x0.id);await teo(nx0.m,x0.id,nx0.nome,addD(-4),[1,10],15);await qst(nx0.m,x0.id,nx0.nome,addD(-2),20,10);await qst(nx0.m,x0.id,nx0.nome,addD(-1),20,10);await sleep(2500);
  const dx=await F(p,id=>window.__F.dom(id),x0.id),dp=await F(p,id=>window.__F.dom(id),par.id);
  ok('T20 Caderno compartilhado: o resultado fica na aula onde foi registrado e não é atribuído à aula parceira',dx.q===40&&dp.cls==='sem',JSON.stringify({x:dx.q,par:dp.cls}));
  /* T21 caderno por abrangência */
@@ -159,7 +166,10 @@ await run('G4',async()=>{const p=await fresh(b);const a1=await idDe(LP1);
  const pos0=(await cfg()).pos;const dp=(await aulasDe('Direito Penal'))[0];await ses({tipo:'estudo',m:'Direito Penal',assunto:dp.nome,aid:dp.id,data:today,ts:Date.now(),mt:'pdf',pg:[1,30],min:90});await sleep(2500);
  await F(p,()=>window.__F.rep());await sleep(2500);const c4=await cfg();const L=(c4.plano.itens[today]||[]);const hoje3=await F(p,()=>window.__F.hoje3());
  const novo=L.filter(x=>x.id!==M.it&&!x.ok&&!x.and).reduce((s,x)=>s+x.min,0),kept=L.filter(x=>x.id===M.it||x.ok||x.and).reduce((s,x)=>s+x.min,0);
- ok('T27 Atividade extra (90 min de Penal) entra no tempo do dia: o replanejamento não passa da disponibilidade',novo+Math.max(kept,hoje3)<=180,`novo ${novo} + max(mantido ${kept}, feito ${hoje3}) ≤ 180`);
+ const SS=await ss();const realHoje=SS.filter(s=>s.data===today).reduce((s,x)=>s+(+x.min||0),0);const fz=x=>SS.filter(s=>s.item===x.id||(x.id===M.it&&s.ms===M.id)).reduce((s,y)=>s+(+y.min||0),0);
+ const saldo=L.filter(x=>!x.ok&&!x.mov&&x.t!=='taf').reduce((s,x)=>s+Math.max(0,(+x.min||0)-fz(x)),0);
+ ok('T27 (v2, conferência independente) Estudo já feito hoje (lido do banco) + saldo do que falta no plano de hoje ≤ 3 h',realHoje+saldo<=180,`feito ${realHoje} + saldo ${saldo} ≤ 180`);
+ ok('T27 (v2) O estudo extra de hoje não é contado duas vezes: o app soma o mesmo tempo real que o banco',hoje3===realHoje,hoje3+' / '+realHoje);
  ok('T27 Atividade extra não avança o ciclo',c4.pos===pos0);
  /* T36 sincronização / outro aparelho / versão anterior */
  const p2=await H.device(b);await H.ready(p2);await sleep(1500);const pa=await F(p,()=>JSON.stringify(window.__F.cfg().plano.itens)),pb=await F(p2,()=>JSON.stringify(window.__F.cfg().plano.itens));
@@ -169,5 +179,48 @@ await run('G4',async()=>{const p=await fresh(b);const a1=await idDe(LP1);
  ok('T36 A versão 2.1 abre os dados gravados pela etapa 3 sem erro e sem perder sessões',!po.errs.length&&nS2===nS&&cf.plano&&cf.plano.itens,po.errs.join(';')+' '+nS+'/'+nS2);
  ok('G4 Sem erros de JavaScript',!p.errs.length&&!p2.errs.length,[...p.errs,...p2.errs].join(' ; '));await p.ctx.close();await p2.ctx.close();await po.ctx.close()});
 
+
+/* ---------- G5 (v2): novas verificações da auditoria que dependem do app ---------- */
+await run('G5',async()=>{let p=await fresh(b);const a1=await idDe(LP1);const capd=await F(p,()=>window.__F.capd());
+ /* N08/N09 matéria nunca estudada x fora do ciclo */
+ {const c=await cfg();await setDoc('/users/aluno',{...c,inicio:addD(-30)});await sleep(2500);const sc=await F(p,()=>window.__F.sc());const cm=[...new Set(c.ciclo.map(x=>x.m))];
+  ok('N08 Matéria do ciclo nunca estudada (30 dias desde o início): sinalizada como “nunca estudada”',sc.nunca.length===cm.length&&sc.nunca.includes(LP),JSON.stringify(sc.nunca));
+  const pl=await F(p,()=>window.__F.plano());const noPlano=new Set(Object.values(pl.itens).flat().filter(x=>x.t==='bl').map(x=>x.m));
+  ok('N09 Matéria fora do ciclo por escolha: aparece separada (“fora do ciclo”), não como esquecida, e não ganha bloco',sc.fora.length>0&&sc.fora.every(m=>!sc.nunca.includes(m)&&!noPlano.has(m)),JSON.stringify({fora:sc.fora,nunca:sc.nunca.length}));}
+ /* N12 missão e projeção coerentes */
+ {const pl=await F(p,()=>window.__F.plano());const it=(pl.itens[today]||[]).find(x=>x.t==='bl');if(it){const pj=await F(p,()=>window.__F.proj());
+  const rc=await F(p,([m,d])=>window.__F.rc(m,d).filter(x=>x.cabe).map(x=>x.aid+':'+x.t),[it.m,it.min]);const pr=(pj[it.id]||[]).map(x=>x.aid+':'+({teo:'pdf',fix:'q',fixp:'fixp',lei:'lei',rev:'rev'}[x.t]||x.t));
+  ok('N12 A missão de hoje e a projeção do mesmo bloco mostram a mesma sequência executável',JSON.stringify(rc)===JSON.stringify(pr),JSON.stringify({rc,pr}))}else ok('N12 (sem bloco hoje: dia sem disponibilidade)',capd[wdHoje]===0)}
+ /* N03 atividade extra independente da missão pendente */
+ await go(p,'painel');await sleep(400);await p.click('[data-a=ms-ini]');await sleep(400);let M=await F(p,()=>window.__F.ms());const f0=await F(p,id=>window.__F.feito(id),M.it);
+ const dp=(await aulasDe('Direito Penal'))[0];await ses({tipo:'estudo',m:'Direito Penal',assunto:dp.nome,aid:dp.id,data:today,ts:Date.now(),mt:'pdf',pg:[1,20],min:40});await sleep(2500);
+ const M1=await F(p,()=>window.__F.ms());const f1=await F(p,id=>window.__F.feito(id),M.it);
+ ok('N03 Estudo extra (40 min de Penal) fora da missão: a missão pendente continua a mesma e o seu tempo feito não muda',M1&&M1.id===M.id&&f1===f0&&f0===0,JSON.stringify({id:M1&&M1.id===M.id,f0,f1}));
+ /* N04 redução da disponibilidade durante a missão ativa */
+ await ses({tipo:'estudo',m:M.m,assunto:'',aid:M.aid||a1,data:today,ts:Date.now(),mt:'pdf',pg:[1,25],min:30,ms:M.id,item:M.it});await sleep(2500);
+ const c=await cfg();const d1=[...(c.diasH||[3,3,3,3,3,3,3])];d1[wdHoje]=1.5;await setDoc('/users/aluno',{...c,diasH:d1});
+ const pr=await espera(p,v=>{const P=window.__F.cfg().plano;return P&&P.cap.split(',')[v]==='90'&&P},wdHoje,15000);
+ const M2=await F(p,()=>window.__F.ms());const L=(pr&&pr.itens[today])||[];const itM=L.find(x=>x.id===M.it);const SS=await ss();
+ const real=SS.filter(s=>s.data===today).reduce((s,x)=>s+(+x.min||0),0),fM=await F(p,id=>window.__F.feito(id),M.it);
+ const saldo=L.filter(x=>!x.ok&&!x.mov&&x.t!=='taf').reduce((s,x)=>s+Math.max(0,(+x.min||0)-(x.id===M.it?fM:0)),0);
+ ok('N04 Redução para 1h30 com a missão em andamento: mesma missão e mesmo bloco, histórico preservado (30 min feitos)',M2&&M2.id===M.id&&itM&&fM===30&&SS.some(s=>s.ms===M.id),JSON.stringify({ms:M2&&M2.id===M.id,item:!!itM,fM}));
+ ok('N04 O saldo executável de hoje encolhe: feito (70 min) + o que falta ≤ 90 min',pr&&real+saldo<=90,`feito ${real} + saldo ${saldo}`);
+ await p.ctx.close();
+ /* N05 semana com mudança no meio: saldo semanal */
+ p=await fresh(b);{const c0=await cfg();await setDoc('/users/aluno',{...c0,diasH:[2,2,2,2,2,2,2],horasSemana:10});
+  const pl=await espera(p,()=>{const P=window.__F.cfg().plano;return P&&P.cap&&P.cap.split(',').reduce((s,x)=>s+ +x,0)<=600&&P},null,15000);const capW=await F(p,()=>window.__F.capd());const semr=await F(p,()=>window.__F.semr());
+  const futuro=Object.entries(pl.itens).filter(([d])=>d>=today).reduce((s,[,L])=>s+L.filter(x=>!x.mov&&!x.ok&&x.t!=='taf').reduce((t,x)=>t+(+x.min||0),0),0);
+  ok('N05 Limite semanal de 10 h com 2 h/dia: o que resta planejado da semana não passa do saldo semanal',futuro<=semr&&semr<=600&&capW.reduce((s,x)=>s+x,0)<=600,`planejado ${futuro} ≤ saldo ${semr}`);}
+ /* N17 questões sem finalidade (registros antigos) */
+ {const lp=await aulasDe(LP);const a=lp[3];await teo(LP,a.id,a.nome,addD(-5),[1,10],15);const old=d=>ses({tipo:'questoes',m:LP,assunto:a.nome,aid:a.id,data:d,q:20,ac:8,min:60,x:2});await old(addD(-3));await old(addD(-2));await sleep(2500);
+  const d=await F(p,id=>window.__F.dom(id),a.id);const fl=await F(p,()=>window.__F.fila());
+  ok('N17 Questões antigas sem finalidade não viram fixação nem reforço (contadas à parte)',d.q===0&&d.ind===2&&!fl.some(x=>x.id===a.id),JSON.stringify({q:d.q,ind:d.ind}))}
+ /* N20 mudança de composição do grupo de revisão */
+ {const dc=await aulasDe(DC);const a=dc[2];await teo(DC,a.id,a.nome,addD(-2),[1,40],60);await sleep(2500);const r1=await F(p,()=>window.__F.revn());const sA=r1.reduce((s,x)=>s+x,0);
+  await teo(DC,a.id,a.nome,addD(-1),[41,80],60);await sleep(2500);const r2=await F(p,()=>window.__F.revn());const sB=r2.reduce((s,x)=>s+x,0);
+  const rv=await F(p,id=>window.__F.revs(id),a.id);const due7=rv.filter(r=>!r.done&&!r.susp&&r.due<=addD(6));const ks=(await F(p,()=>window.__F.revk())).filter(k=>k.startsWith(a.id+'|'));
+  ok('N20 Grupo de revisão muda de composição (2º trecho entra): cada revisão individual é contada uma única vez na semana',ks.length===new Set(ks).size&&ks.length===due7.length,`chaves ${ks.length} (únicas ${new Set(ks).size}) · revisões pendentes na semana ${due7.length}`);
+  ok('N20 O 2º trecho acrescenta no máximo o tempo de um trecho (o 1º não é contado de novo)',sA>0&&sB-sA<=sA,`1 trecho: ${sA} min (${r1.join(',')}) · 2 trechos: ${sB} min (${r2.join(',')})`);}
+ ok('G5 Sem erros de JavaScript',!p.errs.length,p.errs.join(' ; '));await p.ctx.close()});
 const f=R.filter(x=>!x.ok).length;console.log(`\nTOTAL ${R.length} verificações · ${R.length-f} OK · ${f} falhas`);fs.writeFileSync('/tmp/e21/suite3.result.json',JSON.stringify(R,null,1));
-await b.close();srv.close();process.exit(0)})();
+await b.close();srv.close();process.exit(f?1:0)})();

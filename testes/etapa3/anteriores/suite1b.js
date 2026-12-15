@@ -212,4 +212,4 @@ await run('S15',async()=>{const p=await fresh(b);
 for(const x of R)if(!x.ok)console.log('FALHA:',x.n,x.det);
 console.log(`\n${R.filter(x=>x.ok).length}/${R.length} verificações OK`);
 require('fs').writeFileSync('/tmp/e21/suite1b.result.json',JSON.stringify(R,null,1));
-await b.close();srv.close();process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});
+await b.close();srv.close();process.exit(R.every(x=>x.ok)?0:1)})().catch(e=>{console.error(e);process.exit(1)});

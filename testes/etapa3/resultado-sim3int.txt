@@ -1,0 +1,116 @@
+
+=== cenário det (327s) ===
+tempo (min): {"disponivel":3150,"usado":2331,"teoria":1563,"revisão":690,"questões":78}
+progresso: {"aulasComEstudo":12,"concluidas":7,"paginas":687,"fixPendentes":4}
+revisões: {"geradas":100,"feitas":61,"feitasAtraso":17,"vencidas":1,"futuras":38,"suspensas":0,"vencPorMotivo":{}}
+parte do ciclo (%: ciclo / blocos realizados / com revisões): Língua Portuguesa 20/22.5/23.8 · Direito Constitucional 15/22.5/20.8 · Direito Penal 15/16.4/15.7 · Direito Administrativo 15/11.3/10.3 · Direito Processual Penal 15/11.4/11.1 · Direito Penal Militar 10/7.5/8.6 · Direito Processual Penal Militar 10/8.4/9.7
+dias:
+  2027-01-04 cap 180 plano 180 usado 180   {"pdf":180} bl:Portuguesa:120 bl:Constitucional:60    Portuguesa item 120 min (fim do bloco) · feito 120 · bloco encerrado | Constitucional item 60 min · feito 60 · bloco continua
+  2027-01-05 cap 180 plano 180 usado 180   {"rev":10,"pdf":170} bl:Constitucional:120 bl:Penal:60    Constitucional item 120 min (fim do bloco) · feito 120 · bloco encerrado | Penal item 60 min · feito 60 · bloco continua
+  2027-01-06 cap 180 plano 180 usado 180   {"rev":36,"pdf":144} bl:Penal:120 bl:Portuguesa:60    Penal item 120 min (fim do bloco) · feito 120 · bloco encerrado | Portuguesa item 60 min · feito 60 · bloco continua
+  2027-01-07 cap 180 plano 180 usado 0 FALTA  {} rev:50 bl:Portuguesa:84 bl:Administrativo:46 déficit rev:30   
+  2027-01-08 cap 180 plano 180 usado 0 FALTA  {} rev:50 bl:Portuguesa:84 bl:Administrativo:46 déficit rev:30   
+  2027-01-09 cap 240 plano 240 usado 180   {"rev":70,"pdf":110} red:60 rev:70 bl:Portuguesa:84 bl:Administrativo:26 déficit rev:40,red:60   Portuguesa item 84 min (fim do bloco) · feito 84 · bloco encerrado | Administrativo item 26 min · feito 26 · bloco continua | Administrativo item 26 min · feito 26 · bloco continua | Administrativo item 26 min · feito 26 · bloco continua
+  2027-01-10 cap 0 plano 0 usado 0   {}  déficit red:60:inc,rev:28   
+  2027-01-11 cap 180 plano 180 usado 180   {"rev":35,"pdf":145} rev:35 bl:Administrativo:145    Administrativo item 145 min · feito 145 · bloco continua
+  2027-01-12 cap 180 plano 180 usado 90  parcial {"rev":70,"pdf":20} rev:70 bl:Administrativo:10 bl:Penal:100    Administrativo item 10 min (fim do bloco) · feito 10 · bloco encerrado | Penal item 100 min · feito 10 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-13 cap 100 plano 100 usado 100   {"rev":20,"pdf":80} rev:20 bl:Penal:80 déficit rev:21   Penal item 80 min · feito 80 · bloco continua
+  2027-01-14 cap 100 plano 100 usado 140   {"rev":18,"pdf":82,"extra":40} rev:18 bl:Penal:82 déficit rev:26   Penal item 82 min · feito 82 · bloco continua
+  2027-01-15 cap 100 plano 100 usado 100   {"rev":29,"pdf":71} rev:29 bl:Penal:10 bl:Militar:61 déficit rev:41   Penal item 10 min (fim do bloco) · feito 10 · bloco encerrado | Militar item 61 min · feito 61 · bloco continua
+  2027-01-16 cap 150 plano 90 usado 99   {"rev":50,"pdf":49} rev:35 bl:Militar:55 déficit rev:56 2027-01-15 Direito Penal Militar: minutos 61 → 71  Militar item 55 min · feito 55 · bloco continua | Militar item 55 min · feito 49 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-17 cap 50 plano 0 usado 0   {}  déficit rev:22   
+  2027-01-18 cap 10 plano 10 usado 10   {"rev":10} bl:Militar:10 déficit rev:78   Militar item 10 min (fim do bloco) · feito 10 · bloco encerrado
+  2027-01-19 cap 15 plano 15 usado 15   {"rev":15} rev:15 déficit rev:78   
+  2027-01-20 cap 20 plano 20 usado 20   {"rev":10,"pdf":10} rev:10 bl:Militar:10c déficit rev:58   Militar item 10 min · feito 10 · bloco continua
+  2027-01-21 cap 10 plano 10 usado 10   {"rev":10} bl:Militar:10c déficit rev:39   Militar item 10 min · feito 10 · bloco continua
+  2027-01-22 cap 15 plano 15 usado 15   {"rev":5,"pdf":10} rev:5 bl:Militar:10c déficit rev:39   Militar item 10 min · feito 10 · bloco continua
+  2027-01-23 cap 60 plano 60 usado 0   {} red:60 déficit rev:20,red:60   
+  2027-01-24 cap 0 plano 0 usado 0   {}  déficit rev:20,red:60   
+  2027-01-25 cap 120 plano 120 usado 120   {"rev":20,"pdf":100} rev:20 bl:Militar:100    Militar item 100 min · feito 100 · bloco continua
+  2027-01-26 cap 120 plano 120 usado 120   {"rev":31,"pdf":39,"q":50} rev:31 bl:Militar:15 bl:Portuguesa:74    Militar item 15 min (fim do bloco) · feito 15 · bloco encerrado | Portuguesa item 74 min · feito 74 · bloco continua
+  2027-01-27 cap 120 plano 120 usado 0 FALTA  {} rev:45 bl:Portuguesa:46 bl:Constitucional:29 déficit rev:30   
+  2027-01-28 cap 120 plano 120 usado 120   {"rev":45,"pdf":58,"q":17} rev:45 bl:Portuguesa:46 bl:Constitucional:29 déficit rev:30   Portuguesa item 46 min (fim do bloco) · feito 46 · bloco encerrado | Constitucional item 29 min · feito 29 · bloco continua
+  2027-01-29 cap 120 plano 120 usado 60  parcial {"rev":43,"pdf":17} rev:45 bl:Constitucional:75 déficit rev:10   Constitucional item 75 min · feito 17 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-30 cap 180 plano 177 usado 163   {"rev":33,"pdf":130} rev:33 bl:Constitucional:144    Constitucional item 144 min (fim do bloco) · feito 130 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-31 cap 0 plano 0 usado 0   {}  déficit rev:30   
+  2027-02-01 cap 120 plano 120 usado 120   {"rev":41,"pdf":79} rev:41 bl:Constitucional:14 bl:Penal:65    Constitucional item 14 min (fim do bloco) · feito 14 · bloco encerrado | Penal item 65 min · feito 65 · bloco continua
+  2027-02-02 cap 120 plano 120 usado 119   {"rev":89,"pdf":19,"q":11} rev:45 bl:Penal:75    Penal item 75 min · feito 75 · bloco continua
+FALHAS: nenhuma
+
+=== cenário s1 (347s) ===
+tempo (min): {"disponivel":3150,"usado":2612,"teoria":1824,"revisão":680,"questões":108}
+progresso: {"aulasComEstudo":12,"concluidas":5,"paginas":791,"fixPendentes":2}
+revisões: {"geradas":105,"feitas":60,"feitasAtraso":15,"vencidas":0,"futuras":45,"suspensas":0,"vencPorMotivo":{}}
+parte do ciclo (%: ciclo / blocos realizados / com revisões): Língua Portuguesa 20/25.1/26 · Direito Constitucional 15/19/18.3 · Direito Penal 15/19.6/18.6 · Direito Administrativo 15/14.6/13.8 · Direito Processual Penal 15/9.5/9 · Direito Penal Militar 10/5.4/6.7 · Direito Processual Penal Militar 10/6.8/7.7
+dias:
+  2027-01-04 cap 180 plano 180 usado 180   {"pdf":180} bl:Portuguesa:120 bl:Constitucional:60    Portuguesa item 120 min (fim do bloco) · feito 120 · bloco encerrado | Constitucional item 60 min · feito 60 · bloco continua
+  2027-01-05 cap 180 plano 180 usado 180   {"rev":10,"pdf":170} bl:Constitucional:120 bl:Penal:60    Constitucional item 120 min (fim do bloco) · feito 120 · bloco encerrado | Penal item 60 min · feito 60 · bloco continua
+  2027-01-06 cap 180 plano 180 usado 90  parcial {"rev":13,"pdf":77} bl:Penal:120 bl:Portuguesa:60    Penal item 120 min (fim do bloco) · feito 90 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-07 cap 180 plano 180 usado 180   {"rev":59,"pdf":121} rev:59 bl:Penal:43 bl:Portuguesa:78 déficit rev:28   Penal item 43 min (fim do bloco) · feito 43 · bloco encerrado | Portuguesa item 78 min · feito 78 · bloco continua
+  2027-01-08 cap 180 plano 180 usado 180   {"rev":24,"pdf":156} rev:24 bl:Portuguesa:42 bl:Administrativo:114 déficit rev:13   Portuguesa item 42 min (fim do bloco) · feito 42 · bloco encerrado | Administrativo item 114 min · feito 114 · bloco continua
+  2027-01-09 cap 240 plano 240 usado 180   {"rev":62,"pdf":118} red:60 rev:62 bl:Administrativo:66 bl:Penal:52 déficit red:60   Administrativo item 66 min (fim do bloco) · feito 66 · bloco encerrado | Penal item 52 min · feito 52 · bloco continua | Penal item 52 min · feito 52 · bloco continua | Penal item 52 min · feito 52 · bloco continua
+  2027-01-10 cap 0 plano 0 usado 0  parcial {}  déficit red:60:inc,rev:24   
+  2027-01-11 cap 180 plano 176 usado 0 FALTA  {} rev:48 bl:Penal:128    
+  2027-01-12 cap 180 plano 180 usado 180   {"rev":70,"pdf":110} rev:70 bl:Penal:110    Penal item 110 min · feito 110 · bloco continua
+  2027-01-13 cap 100 plano 100 usado 100   {"rev":21,"pdf":79} rev:21 bl:Penal:18 bl:Militar:61 déficit rev:1   Penal item 18 min (fim do bloco) · feito 18 · bloco encerrado | Militar item 61 min · feito 61 · bloco continua
+  2027-01-14 cap 100 plano 99 usado 136   {"rev":54,"pdf":42,"extra":40} rev:40 bl:Militar:59 déficit rev:1   Militar item 59 min (fim do bloco) · feito 59 · bloco encerrado
+  2027-01-15 cap 100 plano 100 usado 98   {"rev":38,"pdf":60} rev:40 bl:Militar:60    Militar item 60 min · feito 60 · bloco continua
+  2027-01-16 cap 150 plano 150 usado 70   {"rev":22,"pdf":48} rev:22 bl:Militar:60 bl:Portuguesa:68  2027-01-15 Direito Processual Penal Militar: minutos 60 → 70  Militar item 60 min (fim do bloco) · feito 48 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-17 cap 50 plano 50 usado 24  parcial {"rev":14,"pdf":10} rev:14 bl:Militar:10 bl:Portuguesa:26    Militar item 10 min (fim do bloco) · feito 10 · bloco encerrado
+  2027-01-18 cap 10 plano 10 usado 10   {"pdf":10} bl:Portuguesa:10c déficit rev:59   Portuguesa item 10 min · feito 10 · bloco continua
+  2027-01-19 cap 15 plano 15 usado 15   {"rev":15} rev:15 déficit rev:59   
+  2027-01-20 cap 20 plano 20 usado 15   {"rev":10,"pdf":5} rev:10 bl:Portuguesa:10c déficit rev:64   Portuguesa item 10 min · feito 5 · bloco continua | Portuguesa item 10 min · feito 5 · bloco continua | Portuguesa item 10 min · feito 5 · bloco continua | Portuguesa item 10 min · feito 5 · bloco continua
+  2027-01-21 cap 10 plano 10 usado 5  parcial {"rev":5} rev:10 déficit rev:68   
+  2027-01-22 cap 15 plano 15 usado 5  parcial {"rev":5} rev:5 bl:Portuguesa:10c déficit rev:51   
+  2027-01-23 cap 60 plano 60 usado 0   {} red:60 déficit rev:36,red:60   
+  2027-01-24 cap 0 plano 0 usado 0   {}  déficit rev:36,red:60   
+  2027-01-25 cap 120 plano 120 usado 120   {"rev":45,"pdf":75} rev:45 bl:Portuguesa:75 déficit rev:10   Portuguesa item 75 min · feito 75 · bloco continua
+  2027-01-26 cap 120 plano 120 usado 119   {"rev":21,"pdf":58,"q":40} rev:21 bl:Portuguesa:30 bl:Constitucional:69    Portuguesa item 30 min (fim do bloco) · feito 30 · bloco encerrado | Constitucional item 69 min · feito 68 · bloco continua
+  2027-01-27 cap 120 plano 120 usado 120   {"rev":25,"pdf":95} rev:25 bl:Constitucional:95 déficit rev:20   Constitucional item 95 min · feito 95 · bloco continua
+  2027-01-28 cap 120 plano 120 usado 115   {"rev":22,"pdf":93} rev:22 bl:Constitucional:27 bl:Penal:71    Constitucional item 27 min (fim do bloco) · feito 27 · bloco encerrado | Penal item 71 min · feito 66 · bloco continua | Penal item 71 min · feito 66 · bloco continua | Penal item 71 min · feito 66 · bloco continua
+  2027-01-29 cap 120 plano 120 usado 60  parcial {"rev":45,"pdf":15} rev:45 bl:Penal:75    Penal item 75 min · feito 15 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-30 cap 180 plano 180 usado 180   {"rev":10,"pdf":139,"q":31} rev:10 bl:Penal:109 bl:Portuguesa:61    Penal item 109 min (fim do bloco) · feito 109 · bloco encerrado | Portuguesa item 61 min · feito 61 · bloco continua
+  2027-01-31 cap 0 plano 0 usado 0  parcial {}  déficit rev:61   
+  2027-02-01 cap 120 plano 120 usado 120   {"rev":45,"pdf":75} rev:45 bl:Portuguesa:54 bl:Administrativo:21c déficit rev:38   Portuguesa item 54 min (fim do bloco) · feito 54 · bloco encerrado | Administrativo item 21 min · feito 21 · bloco continua
+  2027-02-02 cap 120 plano 120 usado 120   {"rev":45,"pdf":38,"q":37} rev:45 bl:Administrativo:75 déficit rev:26   Administrativo item 75 min · feito 75 · bloco continua
+FALHAS: nenhuma
+
+=== cenário s2 (313s) ===
+tempo (min): {"disponivel":3150,"usado":2513,"teoria":1796,"revisão":604,"questões":113}
+progresso: {"aulasComEstudo":11,"concluidas":4,"paginas":760,"fixPendentes":2}
+revisões: {"geradas":95,"feitas":51,"feitasAtraso":14,"vencidas":2,"futuras":42,"suspensas":0,"vencPorMotivo":{}}
+parte do ciclo (%: ciclo / blocos realizados / com revisões): Língua Portuguesa 20/28.6/28.4 · Direito Constitucional 15/19.8/19.1 · Direito Penal 15/19.8/20.3 · Direito Administrativo 15/9.6/8.8 · Direito Processual Penal 15/9.6/9.3 · Direito Penal Militar 10/6.2/7.6 · Direito Processual Penal Militar 10/6.4/6.6
+dias:
+  2027-01-04 cap 180 plano 180 usado 90  parcial {"pdf":90} bl:Portuguesa:120 bl:Constitucional:60    Portuguesa item 120 min (fim do bloco) · feito 90 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-05 cap 180 plano 180 usado 180   {"rev":19,"pdf":161} rev:19 bl:Portuguesa:120 bl:Constitucional:41    Portuguesa item 120 min (fim do bloco) · feito 120 · bloco encerrado | Constitucional item 41 min · feito 41 · bloco continua
+  2027-01-06 cap 180 plano 172 usado 172   {"rev":33,"pdf":128,"q":11} rev:33 bl:Constitucional:139 déficit rev:33   Constitucional item 139 min (fim do bloco) · feito 139 · bloco encerrado
+  2027-01-07 cap 180 plano 180 usado 180   {"rev":20,"pdf":160} rev:20 bl:Penal:160 déficit rev:10   Penal item 160 min · feito 160 · bloco continua
+  2027-01-08 cap 180 plano 176 usado 174   {"rev":36,"pdf":83,"q":55} rev:36 bl:Penal:20 bl:Portuguesa:120    Penal item 20 min (fim do bloco) · feito 20 · bloco encerrado | Portuguesa item 120 min (fim do bloco) · feito 118 · bloco encerrado
+  2027-01-09 cap 240 plano 240 usado 120  parcial {"rev":42,"pdf":78} red:60 rev:42 bl:Administrativo:138 déficit rev:23,red:60   Administrativo item 138 min · feito 78 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-10 cap 0 plano 0 usado 0   {}  déficit red:60:inc,rev:16   
+  2027-01-11 cap 180 plano 180 usado 180   {"rev":16,"pdf":164} rev:16 bl:Administrativo:102 bl:Penal:62    Administrativo item 102 min (fim do bloco) · feito 102 · bloco encerrado | Penal item 62 min · feito 62 · bloco continua
+  2027-01-12 cap 180 plano 180 usado 178   {"rev":83,"pdf":95} rev:70 bl:Penal:110    Penal item 110 min · feito 110 · bloco continua
+  2027-01-13 cap 100 plano 100 usado 100   {"rev":19,"pdf":81} rev:19 bl:Penal:23 bl:Militar:58 déficit rev:54   Penal item 23 min (fim do bloco) · feito 23 · bloco encerrado | Militar item 58 min · feito 58 · bloco continua
+  2027-01-14 cap 100 plano 100 usado 140   {"rev":53,"pdf":47,"extra":40} rev:40 bl:Militar:60 déficit rev:54   Militar item 60 min · feito 60 · bloco continua
+  2027-01-15 cap 100 plano 100 usado 100   {"rev":35,"pdf":65} rev:35 bl:Militar:10 bl:Militar:55 déficit rev:69   Militar item 10 min (fim do bloco) · feito 10 · bloco encerrado | Militar item 55 min · feito 55 · bloco continua
+  2027-01-16 cap 150 plano 0 usado 0   {}  déficit rev:56 2027-01-15 Direito Processual Penal Militar: minutos 55 → 65  
+  2027-01-17 cap 50 plano 0 usado 0  parcial {}  déficit rev:56   
+  2027-01-18 cap 10 plano 10 usado 0 FALTA  {} bl:Militar:10c déficit rev:92   
+  2027-01-19 cap 15 plano 15 usado 15   {"rev":15} rev:5 bl:Militar:10c déficit rev:92   Militar item 10 min · feito 10 · bloco continua
+  2027-01-20 cap 20 plano 20 usado 20   {"rev":10,"pdf":10} rev:10 bl:Militar:10c déficit rev:53   Militar item 10 min · feito 10 · bloco continua
+  2027-01-21 cap 10 plano 10 usado 10   {"rev":10} rev:10 déficit rev:36   
+  2027-01-22 cap 15 plano 15 usado 15   {"rev":5,"pdf":10} rev:5 bl:Militar:10c déficit rev:8   Militar item 10 min · feito 10 · bloco continua
+  2027-01-23 cap 60 plano 60 usado 0   {} red:60 déficit rev:10,red:60   
+  2027-01-24 cap 0 plano 0 usado 0   {}  déficit rev:10,red:60   
+  2027-01-25 cap 120 plano 120 usado 120   {"rev":10,"pdf":110} rev:10 bl:Militar:35 bl:Portuguesa:75    Militar item 35 min (fim do bloco) · feito 35 · bloco encerrado | Portuguesa item 75 min · feito 75 · bloco continua
+  2027-01-26 cap 120 plano 120 usado 120   {"rev":32,"pdf":64,"q":24} rev:32 bl:Portuguesa:45 bl:Constitucional:43    Portuguesa item 45 min (fim do bloco) · feito 45 · bloco encerrado | Constitucional item 43 min · feito 43 · bloco continua
+  2027-01-27 cap 120 plano 120 usado 120   {"rev":21,"pdf":76,"q":23} rev:21 bl:Constitucional:99 déficit rev:21   Constitucional item 99 min · feito 99 · bloco continua
+  2027-01-28 cap 120 plano 120 usado 60  parcial {"rev":25,"pdf":35} rev:25 bl:Constitucional:48 bl:Penal:47 déficit rev:10   Constitucional item 48 min (fim do bloco) · feito 35 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-29 cap 120 plano 120 usado 109   {"rev":20,"pdf":89} rev:20 bl:Constitucional:13 bl:Penal:87    Constitucional item 13 min (fim do bloco) · feito 13 · bloco encerrado | Penal item 87 min · feito 76 · bloco continua | parou: tempo do item não foi usado (sem etapa executável)
+  2027-01-30 cap 180 plano 180 usado 180   {"rev":55,"pdf":125} rev:55 bl:Penal:114 bl:Portuguesa:11c déficit rev:10   Penal item 114 min (fim do bloco) · feito 114 · bloco encerrado | Portuguesa item 11 min · feito 11 · bloco continua
+  2027-01-31 cap 0 plano 0 usado 0   {}  déficit rev:64   
+  2027-02-01 cap 120 plano 120 usado 0 FALTA  {} rev:45 bl:Portuguesa:75 déficit rev:11   
+  2027-02-02 cap 120 plano 120 usado 120   {"rev":45,"pdf":75} rev:45 bl:Portuguesa:75 déficit rev:15   Portuguesa item 75 min · feito 75 · bloco continua
+FALHAS: nenhuma
+
+TOTAL 3 cenários · 0 falhas

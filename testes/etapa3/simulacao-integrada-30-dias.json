@@ -1,0 +1,2302 @@
+[
+ {
+  "cenario": "det",
+  "perfil": {
+   "faltas": [
+    3,
+    4,
+    23
+   ],
+   "parciais": [
+    8,
+    25
+   ]
+  },
+  "tempo": {
+   "disponivel": 3150,
+   "usado": 2331,
+   "teoria": 1563,
+   "revisão": 690,
+   "questões": 78
+  },
+  "porMateria": {
+   "Direito Penal Militar": 200,
+   "Direito Constitucional": 485,
+   "Direito Penal": 366,
+   "Língua Portuguesa": 554,
+   "Direito Administrativo": 241,
+   "Direito Processual Penal": 259,
+   "Direito Processual Penal Militar": 226
+  },
+  "partCiclo": [
+   {
+    "m": "Língua Portuguesa",
+    "ciclo": 20,
+    "blocos": 22.5,
+    "comRevisao": 23.8
+   },
+   {
+    "m": "Direito Constitucional",
+    "ciclo": 15,
+    "blocos": 22.5,
+    "comRevisao": 20.8
+   },
+   {
+    "m": "Direito Penal",
+    "ciclo": 15,
+    "blocos": 16.4,
+    "comRevisao": 15.7
+   },
+   {
+    "m": "Direito Administrativo",
+    "ciclo": 15,
+    "blocos": 11.3,
+    "comRevisao": 10.3
+   },
+   {
+    "m": "Direito Processual Penal",
+    "ciclo": 15,
+    "blocos": 11.4,
+    "comRevisao": 11.1
+   },
+   {
+    "m": "Direito Penal Militar",
+    "ciclo": 10,
+    "blocos": 7.5,
+    "comRevisao": 8.6
+   },
+   {
+    "m": "Direito Processual Penal Militar",
+    "ciclo": 10,
+    "blocos": 8.4,
+    "comRevisao": 9.7
+   }
+  ],
+  "progresso": {
+   "aulasComEstudo": 12,
+   "concluidas": 7,
+   "paginas": 687,
+   "fixPendentes": 4
+  },
+  "revisoes": {
+   "geradas": 100,
+   "feitas": 61,
+   "feitasAtraso": 17,
+   "vencidas": 1,
+   "futuras": 38,
+   "suspensas": 0,
+   "vencPorMotivo": {}
+  },
+  "sessoes": 76,
+  "dias": [
+   {
+    "i": 0,
+    "dt": "2027-01-04",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "bl:Portuguesa:120",
+     "bl:Constitucional:60"
+    ],
+    "usado": 180,
+    "por": {
+     "pdf": 180
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 0,
+    "def": [],
+    "ms": [
+     "Portuguesa item 120 min (fim do bloco) · feito 120 · bloco encerrado",
+     "Constitucional item 60 min · feito 60 · bloco continua"
+    ]
+   },
+   {
+    "i": 1,
+    "dt": "2027-01-05",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "bl:Constitucional:120",
+     "bl:Penal:60"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 10,
+     "pdf": 170
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Constitucional item 120 min (fim do bloco) · feito 120 · bloco encerrado",
+     "Penal item 60 min · feito 60 · bloco continua"
+    ]
+   },
+   {
+    "i": 2,
+    "dt": "2027-01-06",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "bl:Penal:120",
+     "bl:Portuguesa:60"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 36,
+     "pdf": 144
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [],
+    "ms": [
+     "Penal item 120 min (fim do bloco) · feito 120 · bloco encerrado",
+     "Portuguesa item 60 min · feito 60 · bloco continua"
+    ]
+   },
+   {
+    "i": 3,
+    "dt": "2027-01-07",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:50",
+     "bl:Portuguesa:84",
+     "bl:Administrativo:46"
+    ],
+    "usado": 0,
+    "por": {},
+    "falta": true,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:30"
+    ]
+   },
+   {
+    "i": 4,
+    "dt": "2027-01-08",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:50",
+     "bl:Portuguesa:84",
+     "bl:Administrativo:46"
+    ],
+    "usado": 0,
+    "por": {},
+    "falta": true,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:30"
+    ]
+   },
+   {
+    "i": 5,
+    "dt": "2027-01-09",
+    "cap": 240,
+    "plan": 240,
+    "itens": [
+     "red:60",
+     "rev:70",
+     "bl:Portuguesa:84",
+     "bl:Administrativo:26"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 70,
+     "pdf": 110
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:40",
+     "red:60"
+    ],
+    "ms": [
+     "Portuguesa item 84 min (fim do bloco) · feito 84 · bloco encerrado",
+     "Administrativo item 26 min · feito 26 · bloco continua",
+     "Administrativo item 26 min · feito 26 · bloco continua",
+     "Administrativo item 26 min · feito 26 · bloco continua"
+    ]
+   },
+   {
+    "i": 6,
+    "dt": "2027-01-10",
+    "cap": 0,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "red:60:inc",
+     "rev:28"
+    ]
+   },
+   {
+    "i": 7,
+    "dt": "2027-01-11",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:35",
+     "bl:Administrativo:145"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 35,
+     "pdf": 145
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Administrativo item 145 min · feito 145 · bloco continua"
+    ]
+   },
+   {
+    "i": 8,
+    "dt": "2027-01-12",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:70",
+     "bl:Administrativo:10",
+     "bl:Penal:100"
+    ],
+    "usado": 90,
+    "por": {
+     "rev": 70,
+     "pdf": 20
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 3,
+    "def": [],
+    "ms": [
+     "Administrativo item 10 min (fim do bloco) · feito 10 · bloco encerrado",
+     "Penal item 100 min · feito 10 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ]
+   },
+   {
+    "i": 9,
+    "dt": "2027-01-13",
+    "cap": 100,
+    "plan": 100,
+    "itens": [
+     "rev:20",
+     "bl:Penal:80"
+    ],
+    "usado": 100,
+    "por": {
+     "rev": 20,
+     "pdf": 80
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:21"
+    ],
+    "ms": [
+     "Penal item 80 min · feito 80 · bloco continua"
+    ]
+   },
+   {
+    "i": 10,
+    "dt": "2027-01-14",
+    "cap": 100,
+    "plan": 100,
+    "itens": [
+     "rev:18",
+     "bl:Penal:82"
+    ],
+    "usado": 140,
+    "por": {
+     "rev": 18,
+     "pdf": 82,
+     "extra": 40
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:26"
+    ],
+    "ms": [
+     "Penal item 82 min · feito 82 · bloco continua"
+    ],
+    "extra": 40
+   },
+   {
+    "i": 11,
+    "dt": "2027-01-15",
+    "cap": 100,
+    "plan": 100,
+    "itens": [
+     "rev:29",
+     "bl:Penal:10",
+     "bl:Militar:61"
+    ],
+    "usado": 100,
+    "por": {
+     "rev": 29,
+     "pdf": 71
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:41"
+    ],
+    "ms": [
+     "Penal item 10 min (fim do bloco) · feito 10 · bloco encerrado",
+     "Militar item 61 min · feito 61 · bloco continua"
+    ]
+   },
+   {
+    "i": 12,
+    "dt": "2027-01-16",
+    "cap": 150,
+    "plan": 90,
+    "itens": [
+     "rev:35",
+     "bl:Militar:55"
+    ],
+    "usado": 99,
+    "por": {
+     "rev": 50,
+     "pdf": 49
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 4,
+    "def": [
+     "rev:56"
+    ],
+    "ms": [
+     "Militar item 55 min · feito 55 · bloco continua",
+     "Militar item 55 min · feito 49 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ],
+    "correcao": "2027-01-15 Direito Penal Militar: minutos 61 → 71"
+   },
+   {
+    "i": 13,
+    "dt": "2027-01-17",
+    "cap": 50,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:22"
+    ]
+   },
+   {
+    "i": 14,
+    "dt": "2027-01-18",
+    "cap": 10,
+    "plan": 10,
+    "itens": [
+     "bl:Militar:10"
+    ],
+    "usado": 10,
+    "por": {
+     "rev": 10
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:78"
+    ],
+    "ms": [
+     "Militar item 10 min (fim do bloco) · feito 10 · bloco encerrado"
+    ]
+   },
+   {
+    "i": 15,
+    "dt": "2027-01-19",
+    "cap": 15,
+    "plan": 15,
+    "itens": [
+     "rev:15"
+    ],
+    "usado": 15,
+    "por": {
+     "rev": 15
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:78"
+    ]
+   },
+   {
+    "i": 16,
+    "dt": "2027-01-20",
+    "cap": 20,
+    "plan": 20,
+    "itens": [
+     "rev:10",
+     "bl:Militar:10c"
+    ],
+    "usado": 20,
+    "por": {
+     "rev": 10,
+     "pdf": 10
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:58"
+    ],
+    "ms": [
+     "Militar item 10 min · feito 10 · bloco continua"
+    ]
+   },
+   {
+    "i": 17,
+    "dt": "2027-01-21",
+    "cap": 10,
+    "plan": 10,
+    "itens": [
+     "bl:Militar:10c"
+    ],
+    "usado": 10,
+    "por": {
+     "rev": 10
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:39"
+    ],
+    "ms": [
+     "Militar item 10 min · feito 10 · bloco continua"
+    ]
+   },
+   {
+    "i": 18,
+    "dt": "2027-01-22",
+    "cap": 15,
+    "plan": 15,
+    "itens": [
+     "rev:5",
+     "bl:Militar:10c"
+    ],
+    "usado": 15,
+    "por": {
+     "rev": 5,
+     "pdf": 10
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:39"
+    ],
+    "ms": [
+     "Militar item 10 min · feito 10 · bloco continua"
+    ]
+   },
+   {
+    "i": 19,
+    "dt": "2027-01-23",
+    "cap": 60,
+    "plan": 60,
+    "itens": [
+     "red:60"
+    ],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:20",
+     "red:60"
+    ]
+   },
+   {
+    "i": 20,
+    "dt": "2027-01-24",
+    "cap": 0,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:20",
+     "red:60"
+    ]
+   },
+   {
+    "i": 21,
+    "dt": "2027-01-25",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:20",
+     "bl:Militar:100"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 20,
+     "pdf": 100
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Militar item 100 min · feito 100 · bloco continua"
+    ]
+   },
+   {
+    "i": 22,
+    "dt": "2027-01-26",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:31",
+     "bl:Militar:15",
+     "bl:Portuguesa:74"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 31,
+     "pdf": 39,
+     "q": 50
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Militar item 15 min (fim do bloco) · feito 15 · bloco encerrado",
+     "Portuguesa item 74 min · feito 74 · bloco continua"
+    ]
+   },
+   {
+    "i": 23,
+    "dt": "2027-01-27",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Portuguesa:46",
+     "bl:Constitucional:29"
+    ],
+    "usado": 0,
+    "por": {},
+    "falta": true,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:30"
+    ]
+   },
+   {
+    "i": 24,
+    "dt": "2027-01-28",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Portuguesa:46",
+     "bl:Constitucional:29"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 45,
+     "pdf": 58,
+     "q": 17
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:30"
+    ],
+    "ms": [
+     "Portuguesa item 46 min (fim do bloco) · feito 46 · bloco encerrado",
+     "Constitucional item 29 min · feito 29 · bloco continua"
+    ]
+   },
+   {
+    "i": 25,
+    "dt": "2027-01-29",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Constitucional:75"
+    ],
+    "usado": 60,
+    "por": {
+     "rev": 43,
+     "pdf": 17
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 3,
+    "def": [
+     "rev:10"
+    ],
+    "ms": [
+     "Constitucional item 75 min · feito 17 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ]
+   },
+   {
+    "i": 26,
+    "dt": "2027-01-30",
+    "cap": 180,
+    "plan": 177,
+    "itens": [
+     "rev:33",
+     "bl:Constitucional:144"
+    ],
+    "usado": 163,
+    "por": {
+     "rev": 33,
+     "pdf": 130
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Constitucional item 144 min (fim do bloco) · feito 130 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ]
+   },
+   {
+    "i": 27,
+    "dt": "2027-01-31",
+    "cap": 0,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:30"
+    ]
+   },
+   {
+    "i": 28,
+    "dt": "2027-02-01",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:41",
+     "bl:Constitucional:14",
+     "bl:Penal:65"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 41,
+     "pdf": 79
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Constitucional item 14 min (fim do bloco) · feito 14 · bloco encerrado",
+     "Penal item 65 min · feito 65 · bloco continua"
+    ]
+   },
+   {
+    "i": 29,
+    "dt": "2027-02-02",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Penal:75"
+    ],
+    "usado": 119,
+    "por": {
+     "rev": 89,
+     "pdf": 19,
+     "q": 11
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 4,
+    "def": [],
+    "ms": [
+     "Penal item 75 min · feito 75 · bloco continua"
+    ]
+   }
+  ],
+  "erros": [],
+  "log": 76,
+  "seg": 327
+ },
+ {
+  "cenario": "s1",
+  "perfil": {
+   "faltas": [
+    7
+   ],
+   "parciais": [
+    2,
+    6,
+    13,
+    17,
+    18,
+    25,
+    27
+   ]
+  },
+  "tempo": {
+   "disponivel": 3150,
+   "usado": 2612,
+   "teoria": 1824,
+   "revisão": 680,
+   "questões": 108
+  },
+  "porMateria": {
+   "Direito Penal Militar": 175,
+   "Direito Constitucional": 477,
+   "Direito Penal": 485,
+   "Língua Portuguesa": 679,
+   "Direito Administrativo": 361,
+   "Direito Processual Penal": 235,
+   "Direito Processual Penal Militar": 200
+  },
+  "partCiclo": [
+   {
+    "m": "Língua Portuguesa",
+    "ciclo": 20,
+    "blocos": 25.1,
+    "comRevisao": 26
+   },
+   {
+    "m": "Direito Constitucional",
+    "ciclo": 15,
+    "blocos": 19,
+    "comRevisao": 18.3
+   },
+   {
+    "m": "Direito Penal",
+    "ciclo": 15,
+    "blocos": 19.6,
+    "comRevisao": 18.6
+   },
+   {
+    "m": "Direito Administrativo",
+    "ciclo": 15,
+    "blocos": 14.6,
+    "comRevisao": 13.8
+   },
+   {
+    "m": "Direito Processual Penal",
+    "ciclo": 15,
+    "blocos": 9.5,
+    "comRevisao": 9
+   },
+   {
+    "m": "Direito Penal Militar",
+    "ciclo": 10,
+    "blocos": 5.4,
+    "comRevisao": 6.7
+   },
+   {
+    "m": "Direito Processual Penal Militar",
+    "ciclo": 10,
+    "blocos": 6.8,
+    "comRevisao": 7.7
+   }
+  ],
+  "progresso": {
+   "aulasComEstudo": 12,
+   "concluidas": 5,
+   "paginas": 791,
+   "fixPendentes": 2
+  },
+  "revisoes": {
+   "geradas": 105,
+   "feitas": 60,
+   "feitasAtraso": 15,
+   "vencidas": 0,
+   "futuras": 45,
+   "suspensas": 0,
+   "vencPorMotivo": {}
+  },
+  "sessoes": 78,
+  "dias": [
+   {
+    "i": 0,
+    "dt": "2027-01-04",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "bl:Portuguesa:120",
+     "bl:Constitucional:60"
+    ],
+    "usado": 180,
+    "por": {
+     "pdf": 180
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 0,
+    "def": [],
+    "ms": [
+     "Portuguesa item 120 min (fim do bloco) · feito 120 · bloco encerrado",
+     "Constitucional item 60 min · feito 60 · bloco continua"
+    ]
+   },
+   {
+    "i": 1,
+    "dt": "2027-01-05",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "bl:Constitucional:120",
+     "bl:Penal:60"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 10,
+     "pdf": 170
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Constitucional item 120 min (fim do bloco) · feito 120 · bloco encerrado",
+     "Penal item 60 min · feito 60 · bloco continua"
+    ]
+   },
+   {
+    "i": 2,
+    "dt": "2027-01-06",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "bl:Penal:120",
+     "bl:Portuguesa:60"
+    ],
+    "usado": 90,
+    "por": {
+     "rev": 13,
+     "pdf": 77
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 3,
+    "def": [],
+    "ms": [
+     "Penal item 120 min (fim do bloco) · feito 90 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ]
+   },
+   {
+    "i": 3,
+    "dt": "2027-01-07",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:59",
+     "bl:Penal:43",
+     "bl:Portuguesa:78"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 59,
+     "pdf": 121
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:28"
+    ],
+    "ms": [
+     "Penal item 43 min (fim do bloco) · feito 43 · bloco encerrado",
+     "Portuguesa item 78 min · feito 78 · bloco continua"
+    ]
+   },
+   {
+    "i": 4,
+    "dt": "2027-01-08",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:24",
+     "bl:Portuguesa:42",
+     "bl:Administrativo:114"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 24,
+     "pdf": 156
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:13"
+    ],
+    "ms": [
+     "Portuguesa item 42 min (fim do bloco) · feito 42 · bloco encerrado",
+     "Administrativo item 114 min · feito 114 · bloco continua"
+    ]
+   },
+   {
+    "i": 5,
+    "dt": "2027-01-09",
+    "cap": 240,
+    "plan": 240,
+    "itens": [
+     "red:60",
+     "rev:62",
+     "bl:Administrativo:66",
+     "bl:Penal:52"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 62,
+     "pdf": 118
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "red:60"
+    ],
+    "ms": [
+     "Administrativo item 66 min (fim do bloco) · feito 66 · bloco encerrado",
+     "Penal item 52 min · feito 52 · bloco continua",
+     "Penal item 52 min · feito 52 · bloco continua",
+     "Penal item 52 min · feito 52 · bloco continua"
+    ]
+   },
+   {
+    "i": 6,
+    "dt": "2027-01-10",
+    "cap": 0,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 2,
+    "def": [
+     "red:60:inc",
+     "rev:24"
+    ]
+   },
+   {
+    "i": 7,
+    "dt": "2027-01-11",
+    "cap": 180,
+    "plan": 176,
+    "itens": [
+     "rev:48",
+     "bl:Penal:128"
+    ],
+    "usado": 0,
+    "por": {},
+    "falta": true,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": []
+   },
+   {
+    "i": 8,
+    "dt": "2027-01-12",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:70",
+     "bl:Penal:110"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 70,
+     "pdf": 110
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 4,
+    "def": [],
+    "ms": [
+     "Penal item 110 min · feito 110 · bloco continua"
+    ]
+   },
+   {
+    "i": 9,
+    "dt": "2027-01-13",
+    "cap": 100,
+    "plan": 100,
+    "itens": [
+     "rev:21",
+     "bl:Penal:18",
+     "bl:Militar:61"
+    ],
+    "usado": 100,
+    "por": {
+     "rev": 21,
+     "pdf": 79
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:1"
+    ],
+    "ms": [
+     "Penal item 18 min (fim do bloco) · feito 18 · bloco encerrado",
+     "Militar item 61 min · feito 61 · bloco continua"
+    ]
+   },
+   {
+    "i": 10,
+    "dt": "2027-01-14",
+    "cap": 100,
+    "plan": 99,
+    "itens": [
+     "rev:40",
+     "bl:Militar:59"
+    ],
+    "usado": 136,
+    "por": {
+     "rev": 54,
+     "pdf": 42,
+     "extra": 40
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:1"
+    ],
+    "ms": [
+     "Militar item 59 min (fim do bloco) · feito 59 · bloco encerrado"
+    ],
+    "extra": 40
+   },
+   {
+    "i": 11,
+    "dt": "2027-01-15",
+    "cap": 100,
+    "plan": 100,
+    "itens": [
+     "rev:40",
+     "bl:Militar:60"
+    ],
+    "usado": 98,
+    "por": {
+     "rev": 38,
+     "pdf": 60
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Militar item 60 min · feito 60 · bloco continua"
+    ]
+   },
+   {
+    "i": 12,
+    "dt": "2027-01-16",
+    "cap": 150,
+    "plan": 150,
+    "itens": [
+     "rev:22",
+     "bl:Militar:60",
+     "bl:Portuguesa:68"
+    ],
+    "usado": 70,
+    "por": {
+     "rev": 22,
+     "pdf": 48
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Militar item 60 min (fim do bloco) · feito 48 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ],
+    "correcao": "2027-01-15 Direito Processual Penal Militar: minutos 60 → 70"
+   },
+   {
+    "i": 13,
+    "dt": "2027-01-17",
+    "cap": 50,
+    "plan": 50,
+    "itens": [
+     "rev:14",
+     "bl:Militar:10",
+     "bl:Portuguesa:26"
+    ],
+    "usado": 24,
+    "por": {
+     "rev": 14,
+     "pdf": 10
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 1,
+    "def": [],
+    "ms": [
+     "Militar item 10 min (fim do bloco) · feito 10 · bloco encerrado"
+    ]
+   },
+   {
+    "i": 14,
+    "dt": "2027-01-18",
+    "cap": 10,
+    "plan": 10,
+    "itens": [
+     "bl:Portuguesa:10c"
+    ],
+    "usado": 10,
+    "por": {
+     "pdf": 10
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:59"
+    ],
+    "ms": [
+     "Portuguesa item 10 min · feito 10 · bloco continua"
+    ]
+   },
+   {
+    "i": 15,
+    "dt": "2027-01-19",
+    "cap": 15,
+    "plan": 15,
+    "itens": [
+     "rev:15"
+    ],
+    "usado": 15,
+    "por": {
+     "rev": 15
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:59"
+    ]
+   },
+   {
+    "i": 16,
+    "dt": "2027-01-20",
+    "cap": 20,
+    "plan": 20,
+    "itens": [
+     "rev:10",
+     "bl:Portuguesa:10c"
+    ],
+    "usado": 15,
+    "por": {
+     "rev": 10,
+     "pdf": 5
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:64"
+    ],
+    "ms": [
+     "Portuguesa item 10 min · feito 5 · bloco continua",
+     "Portuguesa item 10 min · feito 5 · bloco continua",
+     "Portuguesa item 10 min · feito 5 · bloco continua",
+     "Portuguesa item 10 min · feito 5 · bloco continua"
+    ]
+   },
+   {
+    "i": 17,
+    "dt": "2027-01-21",
+    "cap": 10,
+    "plan": 10,
+    "itens": [
+     "rev:10"
+    ],
+    "usado": 5,
+    "por": {
+     "rev": 5
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 2,
+    "def": [
+     "rev:68"
+    ]
+   },
+   {
+    "i": 18,
+    "dt": "2027-01-22",
+    "cap": 15,
+    "plan": 15,
+    "itens": [
+     "rev:5",
+     "bl:Portuguesa:10c"
+    ],
+    "usado": 5,
+    "por": {
+     "rev": 5
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 2,
+    "def": [
+     "rev:51"
+    ]
+   },
+   {
+    "i": 19,
+    "dt": "2027-01-23",
+    "cap": 60,
+    "plan": 60,
+    "itens": [
+     "red:60"
+    ],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:36",
+     "red:60"
+    ]
+   },
+   {
+    "i": 20,
+    "dt": "2027-01-24",
+    "cap": 0,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:36",
+     "red:60"
+    ]
+   },
+   {
+    "i": 21,
+    "dt": "2027-01-25",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Portuguesa:75"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 45,
+     "pdf": 75
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:10"
+    ],
+    "ms": [
+     "Portuguesa item 75 min · feito 75 · bloco continua"
+    ]
+   },
+   {
+    "i": 22,
+    "dt": "2027-01-26",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:21",
+     "bl:Portuguesa:30",
+     "bl:Constitucional:69"
+    ],
+    "usado": 119,
+    "por": {
+     "rev": 21,
+     "pdf": 58,
+     "q": 40
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [],
+    "ms": [
+     "Portuguesa item 30 min (fim do bloco) · feito 30 · bloco encerrado",
+     "Constitucional item 69 min · feito 68 · bloco continua"
+    ]
+   },
+   {
+    "i": 23,
+    "dt": "2027-01-27",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:25",
+     "bl:Constitucional:95"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 25,
+     "pdf": 95
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:20"
+    ],
+    "ms": [
+     "Constitucional item 95 min · feito 95 · bloco continua"
+    ]
+   },
+   {
+    "i": 24,
+    "dt": "2027-01-28",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:22",
+     "bl:Constitucional:27",
+     "bl:Penal:71"
+    ],
+    "usado": 115,
+    "por": {
+     "rev": 22,
+     "pdf": 93
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [],
+    "ms": [
+     "Constitucional item 27 min (fim do bloco) · feito 27 · bloco encerrado",
+     "Penal item 71 min · feito 66 · bloco continua",
+     "Penal item 71 min · feito 66 · bloco continua",
+     "Penal item 71 min · feito 66 · bloco continua"
+    ]
+   },
+   {
+    "i": 25,
+    "dt": "2027-01-29",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Penal:75"
+    ],
+    "usado": 60,
+    "por": {
+     "rev": 45,
+     "pdf": 15
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Penal item 75 min · feito 15 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ]
+   },
+   {
+    "i": 26,
+    "dt": "2027-01-30",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:10",
+     "bl:Penal:109",
+     "bl:Portuguesa:61"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 10,
+     "pdf": 139,
+     "q": 31
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [],
+    "ms": [
+     "Penal item 109 min (fim do bloco) · feito 109 · bloco encerrado",
+     "Portuguesa item 61 min · feito 61 · bloco continua"
+    ]
+   },
+   {
+    "i": 27,
+    "dt": "2027-01-31",
+    "cap": 0,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 2,
+    "def": [
+     "rev:61"
+    ]
+   },
+   {
+    "i": 28,
+    "dt": "2027-02-01",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Portuguesa:54",
+     "bl:Administrativo:21c"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 45,
+     "pdf": 75
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:38"
+    ],
+    "ms": [
+     "Portuguesa item 54 min (fim do bloco) · feito 54 · bloco encerrado",
+     "Administrativo item 21 min · feito 21 · bloco continua"
+    ]
+   },
+   {
+    "i": 29,
+    "dt": "2027-02-02",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Administrativo:75"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 45,
+     "pdf": 38,
+     "q": 37
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:26"
+    ],
+    "ms": [
+     "Administrativo item 75 min · feito 75 · bloco continua"
+    ]
+   }
+  ],
+  "erros": [],
+  "log": 78,
+  "seg": 347
+ },
+ {
+  "cenario": "s2",
+  "perfil": {
+   "faltas": [
+    14,
+    28
+   ],
+   "parciais": [
+    0,
+    5,
+    13,
+    24
+   ]
+  },
+  "tempo": {
+   "disponivel": 3150,
+   "usado": 2513,
+   "teoria": 1796,
+   "revisão": 604,
+   "questões": 113
+  },
+  "porMateria": {
+   "Direito Penal Militar": 190,
+   "Língua Portuguesa": 713,
+   "Direito Constitucional": 481,
+   "Direito Penal": 510,
+   "Direito Administrativo": 220,
+   "Direito Processual Penal": 234,
+   "Direito Processual Penal Militar": 165
+  },
+  "partCiclo": [
+   {
+    "m": "Língua Portuguesa",
+    "ciclo": 20,
+    "blocos": 28.6,
+    "comRevisao": 28.4
+   },
+   {
+    "m": "Direito Constitucional",
+    "ciclo": 15,
+    "blocos": 19.8,
+    "comRevisao": 19.1
+   },
+   {
+    "m": "Direito Penal",
+    "ciclo": 15,
+    "blocos": 19.8,
+    "comRevisao": 20.3
+   },
+   {
+    "m": "Direito Administrativo",
+    "ciclo": 15,
+    "blocos": 9.6,
+    "comRevisao": 8.8
+   },
+   {
+    "m": "Direito Processual Penal",
+    "ciclo": 15,
+    "blocos": 9.6,
+    "comRevisao": 9.3
+   },
+   {
+    "m": "Direito Penal Militar",
+    "ciclo": 10,
+    "blocos": 6.2,
+    "comRevisao": 7.6
+   },
+   {
+    "m": "Direito Processual Penal Militar",
+    "ciclo": 10,
+    "blocos": 6.4,
+    "comRevisao": 6.6
+   }
+  ],
+  "progresso": {
+   "aulasComEstudo": 11,
+   "concluidas": 4,
+   "paginas": 760,
+   "fixPendentes": 2
+  },
+  "revisoes": {
+   "geradas": 95,
+   "feitas": 51,
+   "feitasAtraso": 14,
+   "vencidas": 2,
+   "futuras": 42,
+   "suspensas": 0,
+   "vencPorMotivo": {}
+  },
+  "sessoes": 72,
+  "dias": [
+   {
+    "i": 0,
+    "dt": "2027-01-04",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "bl:Portuguesa:120",
+     "bl:Constitucional:60"
+    ],
+    "usado": 90,
+    "por": {
+     "pdf": 90
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 0,
+    "def": [],
+    "ms": [
+     "Portuguesa item 120 min (fim do bloco) · feito 90 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ]
+   },
+   {
+    "i": 1,
+    "dt": "2027-01-05",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:19",
+     "bl:Portuguesa:120",
+     "bl:Constitucional:41"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 19,
+     "pdf": 161
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [],
+    "ms": [
+     "Portuguesa item 120 min (fim do bloco) · feito 120 · bloco encerrado",
+     "Constitucional item 41 min · feito 41 · bloco continua"
+    ]
+   },
+   {
+    "i": 2,
+    "dt": "2027-01-06",
+    "cap": 180,
+    "plan": 172,
+    "itens": [
+     "rev:33",
+     "bl:Constitucional:139"
+    ],
+    "usado": 172,
+    "por": {
+     "rev": 33,
+     "pdf": 128,
+     "q": 11
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:33"
+    ],
+    "ms": [
+     "Constitucional item 139 min (fim do bloco) · feito 139 · bloco encerrado"
+    ]
+   },
+   {
+    "i": 3,
+    "dt": "2027-01-07",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:20",
+     "bl:Penal:160"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 20,
+     "pdf": 160
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:10"
+    ],
+    "ms": [
+     "Penal item 160 min · feito 160 · bloco continua"
+    ]
+   },
+   {
+    "i": 4,
+    "dt": "2027-01-08",
+    "cap": 180,
+    "plan": 176,
+    "itens": [
+     "rev:36",
+     "bl:Penal:20",
+     "bl:Portuguesa:120"
+    ],
+    "usado": 174,
+    "por": {
+     "rev": 36,
+     "pdf": 83,
+     "q": 55
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [],
+    "ms": [
+     "Penal item 20 min (fim do bloco) · feito 20 · bloco encerrado",
+     "Portuguesa item 120 min (fim do bloco) · feito 118 · bloco encerrado"
+    ]
+   },
+   {
+    "i": 5,
+    "dt": "2027-01-09",
+    "cap": 240,
+    "plan": 240,
+    "itens": [
+     "red:60",
+     "rev:42",
+     "bl:Administrativo:138"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 42,
+     "pdf": 78
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 2,
+    "def": [
+     "rev:23",
+     "red:60"
+    ],
+    "ms": [
+     "Administrativo item 138 min · feito 78 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ]
+   },
+   {
+    "i": 6,
+    "dt": "2027-01-10",
+    "cap": 0,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "red:60:inc",
+     "rev:16"
+    ]
+   },
+   {
+    "i": 7,
+    "dt": "2027-01-11",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:16",
+     "bl:Administrativo:102",
+     "bl:Penal:62"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 16,
+     "pdf": 164
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [],
+    "ms": [
+     "Administrativo item 102 min (fim do bloco) · feito 102 · bloco encerrado",
+     "Penal item 62 min · feito 62 · bloco continua"
+    ]
+   },
+   {
+    "i": 8,
+    "dt": "2027-01-12",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:70",
+     "bl:Penal:110"
+    ],
+    "usado": 178,
+    "por": {
+     "rev": 83,
+     "pdf": 95
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 4,
+    "def": [],
+    "ms": [
+     "Penal item 110 min · feito 110 · bloco continua"
+    ]
+   },
+   {
+    "i": 9,
+    "dt": "2027-01-13",
+    "cap": 100,
+    "plan": 100,
+    "itens": [
+     "rev:19",
+     "bl:Penal:23",
+     "bl:Militar:58"
+    ],
+    "usado": 100,
+    "por": {
+     "rev": 19,
+     "pdf": 81
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:54"
+    ],
+    "ms": [
+     "Penal item 23 min (fim do bloco) · feito 23 · bloco encerrado",
+     "Militar item 58 min · feito 58 · bloco continua"
+    ]
+   },
+   {
+    "i": 10,
+    "dt": "2027-01-14",
+    "cap": 100,
+    "plan": 100,
+    "itens": [
+     "rev:40",
+     "bl:Militar:60"
+    ],
+    "usado": 140,
+    "por": {
+     "rev": 53,
+     "pdf": 47,
+     "extra": 40
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:54"
+    ],
+    "ms": [
+     "Militar item 60 min · feito 60 · bloco continua"
+    ],
+    "extra": 40
+   },
+   {
+    "i": 11,
+    "dt": "2027-01-15",
+    "cap": 100,
+    "plan": 100,
+    "itens": [
+     "rev:35",
+     "bl:Militar:10",
+     "bl:Militar:55"
+    ],
+    "usado": 100,
+    "por": {
+     "rev": 35,
+     "pdf": 65
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:69"
+    ],
+    "ms": [
+     "Militar item 10 min (fim do bloco) · feito 10 · bloco encerrado",
+     "Militar item 55 min · feito 55 · bloco continua"
+    ]
+   },
+   {
+    "i": 12,
+    "dt": "2027-01-16",
+    "cap": 150,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:56"
+    ],
+    "correcao": "2027-01-15 Direito Processual Penal Militar: minutos 55 → 65"
+   },
+   {
+    "i": 13,
+    "dt": "2027-01-17",
+    "cap": 50,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 3,
+    "def": [
+     "rev:56"
+    ]
+   },
+   {
+    "i": 14,
+    "dt": "2027-01-18",
+    "cap": 10,
+    "plan": 10,
+    "itens": [
+     "bl:Militar:10c"
+    ],
+    "usado": 0,
+    "por": {},
+    "falta": true,
+    "parcial": false,
+    "gruposRev": 4,
+    "def": [
+     "rev:92"
+    ]
+   },
+   {
+    "i": 15,
+    "dt": "2027-01-19",
+    "cap": 15,
+    "plan": 15,
+    "itens": [
+     "rev:5",
+     "bl:Militar:10c"
+    ],
+    "usado": 15,
+    "por": {
+     "rev": 15
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 4,
+    "def": [
+     "rev:92"
+    ],
+    "ms": [
+     "Militar item 10 min · feito 10 · bloco continua"
+    ]
+   },
+   {
+    "i": 16,
+    "dt": "2027-01-20",
+    "cap": 20,
+    "plan": 20,
+    "itens": [
+     "rev:10",
+     "bl:Militar:10c"
+    ],
+    "usado": 20,
+    "por": {
+     "rev": 10,
+     "pdf": 10
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:53"
+    ],
+    "ms": [
+     "Militar item 10 min · feito 10 · bloco continua"
+    ]
+   },
+   {
+    "i": 17,
+    "dt": "2027-01-21",
+    "cap": 10,
+    "plan": 10,
+    "itens": [
+     "rev:10"
+    ],
+    "usado": 10,
+    "por": {
+     "rev": 10
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:36"
+    ]
+   },
+   {
+    "i": 18,
+    "dt": "2027-01-22",
+    "cap": 15,
+    "plan": 15,
+    "itens": [
+     "rev:5",
+     "bl:Militar:10c"
+    ],
+    "usado": 15,
+    "por": {
+     "rev": 5,
+     "pdf": 10
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:8"
+    ],
+    "ms": [
+     "Militar item 10 min · feito 10 · bloco continua"
+    ]
+   },
+   {
+    "i": 19,
+    "dt": "2027-01-23",
+    "cap": 60,
+    "plan": 60,
+    "itens": [
+     "red:60"
+    ],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:10",
+     "red:60"
+    ]
+   },
+   {
+    "i": 20,
+    "dt": "2027-01-24",
+    "cap": 0,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [
+     "rev:10",
+     "red:60"
+    ]
+   },
+   {
+    "i": 21,
+    "dt": "2027-01-25",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:10",
+     "bl:Militar:35",
+     "bl:Portuguesa:75"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 10,
+     "pdf": 110
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 1,
+    "def": [],
+    "ms": [
+     "Militar item 35 min (fim do bloco) · feito 35 · bloco encerrado",
+     "Portuguesa item 75 min · feito 75 · bloco continua"
+    ]
+   },
+   {
+    "i": 22,
+    "dt": "2027-01-26",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:32",
+     "bl:Portuguesa:45",
+     "bl:Constitucional:43"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 32,
+     "pdf": 64,
+     "q": 24
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Portuguesa item 45 min (fim do bloco) · feito 45 · bloco encerrado",
+     "Constitucional item 43 min · feito 43 · bloco continua"
+    ]
+   },
+   {
+    "i": 23,
+    "dt": "2027-01-27",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:21",
+     "bl:Constitucional:99"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 21,
+     "pdf": 76,
+     "q": 23
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:21"
+    ],
+    "ms": [
+     "Constitucional item 99 min · feito 99 · bloco continua"
+    ]
+   },
+   {
+    "i": 24,
+    "dt": "2027-01-28",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:25",
+     "bl:Constitucional:48",
+     "bl:Penal:47"
+    ],
+    "usado": 60,
+    "por": {
+     "rev": 25,
+     "pdf": 35
+    },
+    "falta": false,
+    "parcial": true,
+    "gruposRev": 2,
+    "def": [
+     "rev:10"
+    ],
+    "ms": [
+     "Constitucional item 48 min (fim do bloco) · feito 35 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ]
+   },
+   {
+    "i": 25,
+    "dt": "2027-01-29",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:20",
+     "bl:Constitucional:13",
+     "bl:Penal:87"
+    ],
+    "usado": 109,
+    "por": {
+     "rev": 20,
+     "pdf": 89
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [],
+    "ms": [
+     "Constitucional item 13 min (fim do bloco) · feito 13 · bloco encerrado",
+     "Penal item 87 min · feito 76 · bloco continua",
+     "parou: tempo do item não foi usado (sem etapa executável)"
+    ]
+   },
+   {
+    "i": 26,
+    "dt": "2027-01-30",
+    "cap": 180,
+    "plan": 180,
+    "itens": [
+     "rev:55",
+     "bl:Penal:114",
+     "bl:Portuguesa:11c"
+    ],
+    "usado": 180,
+    "por": {
+     "rev": 55,
+     "pdf": 125
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:10"
+    ],
+    "ms": [
+     "Penal item 114 min (fim do bloco) · feito 114 · bloco encerrado",
+     "Portuguesa item 11 min · feito 11 · bloco continua"
+    ]
+   },
+   {
+    "i": 27,
+    "dt": "2027-01-31",
+    "cap": 0,
+    "plan": 0,
+    "itens": [],
+    "usado": 0,
+    "por": {},
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 2,
+    "def": [
+     "rev:64"
+    ]
+   },
+   {
+    "i": 28,
+    "dt": "2027-02-01",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Portuguesa:75"
+    ],
+    "usado": 0,
+    "por": {},
+    "falta": true,
+    "parcial": false,
+    "gruposRev": 3,
+    "def": [
+     "rev:11"
+    ]
+   },
+   {
+    "i": 29,
+    "dt": "2027-02-02",
+    "cap": 120,
+    "plan": 120,
+    "itens": [
+     "rev:45",
+     "bl:Portuguesa:75"
+    ],
+    "usado": 120,
+    "por": {
+     "rev": 45,
+     "pdf": 75
+    },
+    "falta": false,
+    "parcial": false,
+    "gruposRev": 4,
+    "def": [
+     "rev:15"
+    ],
+    "ms": [
+     "Portuguesa item 75 min · feito 75 · bloco continua"
+    ]
+   }
+  ],
+  "erros": [],
+  "log": 72,
+  "seg": 313
+ }
+]
