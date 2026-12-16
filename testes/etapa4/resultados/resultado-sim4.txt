@@ -1,14 +1,15 @@
 OK    | S1 Nenhum dia planeja mais do que o disponível (A, B, C)
 OK    | S2 Revisão não passa de 40% nos dias com tempo para teoria (exceto dias curtos com revisão atrasada)
-OK    | S3 O edital avança nos três perfis (aquisição não para) | 3218 / 3181 / 1615
+OK    | S3 O edital avança nos três perfis (aquisição não para) | 3218 / 3181 / 1822
 OK    | S4 Perfil A consistente: intervalos crescem (há unidades em 30+ dias no fim) | {"1":15,"3":9,"7":15,"14":21,"30":80,"45":39,"60":2}
 OK    | S5 Perfil B: dificuldades mantêm intervalos curtos (≤7) em parte relevante das unidades e há quedas detectadas e recuperadas | {"1":62,"3":32,"7":34,"14":32,"30":48,"45":9}
 OK    | S6 Perfil B: erros recorrentes recuperados em dias distintos; arquivamento só com 3 recuperações válidas | 29 erros, 67 recuperações válidas, 10 arquivados, 0 reativados
-OK    | S7 Perfil C: na ausência de 6 dias nada é feito nem apagado; na volta, as atrasadas vêm primeiro | 1º dia da volta: 9 feitas; atraso do 1º grupo 7 dias; maior atraso no período 21
-OK    | S10 Sobrecarga estrutural é sinalizada (perfil C depois da redução de horas) e não é sinalizada no começo do perfil A | C: 48 dias sinalizados; A: 27
+OK    | S7 Perfil C: na ausência de 6 dias nada é feito nem apagado; na volta, as atrasadas vêm primeiro | 1º dia da volta: 9 feitas; atraso do 1º grupo 6 dias; maior atraso no período 26
+OK    | S10 Sobrecarga estrutural é sinalizada (perfil C depois da redução de horas) e não é sinalizada no começo do perfil A | C: 56 dias sinalizados; A: 27
+OK    | S11 Perfil C: estudo extra registrado em sábados alternados entra no histórico e o plano segue dentro do disponível | extra 420 min
 OK    | S8 Pendências nunca somem: toda unidade gerada continua rastreável (partes ≥ unidades)
 OK    | S9 Anti-abandono: nenhum trecho fica mais de 60 dias sem contato depois de vencer (perfis A e B) | 37 / 46
-A {"disp":10140,"plan":10134,"exe":{"rev":3299,"teo":6626,"lei":130,"err":0,"extra":0},"pg":3218,"ger":174,"feitas":530,"parc":7,"atras":33,"fut":148,"maiorAtraso":8,"gap":37,"lei":[65,10],"erros":[0,0,0,0]}
-B {"disp":10470,"plan":10470,"exe":{"rev":3562,"teo":6605,"lei":180,"err":194,"extra":0},"pg":3181,"ger":210,"feitas":603,"parc":7,"atras":124,"fut":93,"maiorAtraso":28,"gap":46,"lei":[90,49],"erros":[29,67,10,0]}
-C {"disp":5095,"plan":5095,"exe":{"rev":1579,"teo":3305,"lei":60,"err":0,"extra":0},"pg":1615,"ger":115,"feitas":284,"parc":4,"atras":63,"fut":56,"maiorAtraso":21,"gap":50,"lei":[30,18],"erros":[0,0,0,0]}
-10/10 verificações
+A {"disp":10140,"plan":10134,"exe":{"rev":3299,"teo":6626,"lei":130,"err":0,"extra":0},"pg":3218,"ger":174,"feitas":530,"parc":7,"atras":33,"fut":148,"maiorAtraso":8,"gap":37,"lei":[65,10],"erros":[0,0,0,0,0]}
+B {"disp":10470,"plan":10470,"exe":{"rev":3562,"teo":6605,"lei":180,"err":194,"extra":0},"pg":3181,"ger":210,"feitas":603,"parc":7,"atras":124,"fut":93,"maiorAtraso":28,"gap":46,"lei":[90,49],"erros":[29,67,30,10,0]}
+C {"disp":5095,"plan":5095,"exe":{"rev":1591,"teo":3300,"lei":60,"err":0,"extra":420},"pg":1822,"ger":118,"feitas":267,"parc":6,"atras":80,"fut":44,"maiorAtraso":26,"gap":57,"lei":[30,20],"erros":[0,0,0,0,0]}
+11/11 verificações
