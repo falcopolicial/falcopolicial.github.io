@@ -1,0 +1,65 @@
+OK    | V1a registro rápido gera revisão em 17/12 e ela entra no plano sem replanejar | [{"t":"rev","m":"","min":20,"ok":false,"and":false},{"t":"bl","m":"Direito Constitucional","min":150,"ok":false,"and":false,"bi":1}]
+OK    | V1b revisão marcada como confirmada (gerada pelo que foi estudado), não estimativa
+OK    | V1c posição do ciclo não avança com sessão de 3 min
+OK    | V1d minutos gravados = 3 + 3 | 3,3
+OK    | V2a replanejar com bloco começado: o bloco de Constitucional (qua a sex) soma 3 h, sem duplicar nem sumir | 180
+OK    | V2b Língua Portuguesa segue em andamento, não verde | [{"t":"bl","m":"Língua Portuguesa","min":150,"ok":false,"and":true,"bi":0},{"t":"bl","m":"Direito Constitucional","min":17,"ok":false,"and":true,"bi":1}]
+OK    | V2c cartão mostra realizado, previsto e o que falta | folga | Folga || folga | Folga || t-bl and | Língua Portuguesa / Em andamento · realizado 0h03 de 2h30 · faltam 2h27 · Compreensão e Interpretação de Textos · p. 14 / 2h30 || t-bl and | Direito Constitucional / Em andamento · realizado 0h03 de 0h17 · faltam 0h14 · Parte · Conceito e Sentidos de Constituição · p. 2 · continuidade breve / 17 min
+OK    | V3 três replanejamentos seguidos: plano idêntico, posição 0 e saldo do bloco preservado
+OK    | V4a apagar a sessão de Constitucional: revisão de 17/12 diminui sozinha (20 → 10 min) | [{"t":"rev","m":"","min":10,"ok":false,"and":false}]
+OK    | V4b editar minutos (3 → 40): cartão mostra 0h40 realizados de 2h30 | folga | Folga || folga | Folga || t-bl and | Língua Portuguesa / Em andamento · realizado 0h40 de 2h30 · faltam 1h50 · Compreensão e Interpretação de Textos · p. 14 / 2h30
+OK    | V4c sem erros na página | []
+OK    | V5a "concluí o bloco" com 3 min de 2h30 pede confirmação do encerramento antecipado | {"vis":true,"v2":true}
+OK    | V5b sem confirmar: ciclo não avança e o bloco não fica verde | [{"t":"bl","m":"Língua Portuguesa","min":150,"ok":false,"and":true,"bi":0},{"t":"bl","m":"Direito Constitucional","min":20,"ok":false,"and":false,"bi":1}]
+OK    | V5c confirmado: ciclo avança uma posição | 1
+OK    | V5d cartão verde diz "encerrado antes" com o tempo realizado, sem horas não registradas | folga | Folga || folga | Folga || t-bl ok | Língua Portuguesa / ✓ Encerrado antes · realizado 0h06 de 2h30 previstas · Compreensão e Interpretação de Textos / 0h06 feitas
+OK    | V5g progresso da semana conta o realizado (0h06), não as 2h30 previstas | 0h06 de 16h34
+OK    | V5e marcação grava o realizado (fm = 6 min) | {"mxpubd79qdo6c":{"aula":"Compreensão e Interpretação de Textos","gid":"vkugTTdYiig","ref":"sessoes/mxpubia818jsh","fm":6,"ok":1,"ts":1797408008457}}
+OK    | V5f replanejar depois não avança de novo | 1
+OK    | V6a 3 h estudadas: minutos do dia = 180 (saldo do dia 0) | 180
+OK    | V6b bloco de 2h30 concluído sem pedir confirmação; ciclo em Constitucional | [{"t":"bl","m":"Língua Portuguesa","min":160,"ok":true,"and":false,"bi":0},{"t":"bl","m":"Direito Constitucional","min":20,"ok":false,"and":true,"bi":1}]
+OK    | V6c replanejar com o dia cheio não cria atividade nova hoje | [{"t":"bl","m":"Língua Portuguesa","min":160,"ok":true,"and":false,"bi":0},{"t":"bl","m":"Direito Constitucional","min":20,"ok":false,"and":true,"bi":1}]
+OK    | V6d Constitucional mantém 3 h no total (30 min feitos + restante) | 180
+OK    | V7a nova semana: começa do bloco atual (Língua Portuguesa) com o restante (2 h) | [{"t":"rev","m":"","min":10,"ok":false,"and":false},{"t":"bl","m":"Língua Portuguesa","min":120,"ok":false,"and":false,"bi":0},{"t":"bl","m":"Direito Constitucional","min":40,"ok":false,"and":false,"bi":1}]
+OK    | V7b histórico preservado (sessão de 16/12 continua)
+OK    | V8 sincronização entre dois aparelhos: mesmo plano e mesmo saldo do bloco | [{"t":"bl","m":"Língua Portuguesa","min":120,"ok":false,"and":true,"bi":0},{"t":"rev","m":"","min":10,"ok":false,"and":false},{"t":"bl","m":"Direito Constitucional","min":40,"ok":false,"and":false,"bi":1}] | [{"t":"bl","m":"Língua Portuguesa","min":120,"ok":false,"and":true,"bi":0},{"t":"rev","m":"","min":10,"ok":false,"and":false},{"t":"bl","m":"Direito Constitucional","min":40,"ok":false,"and":false,"bi":1}]
+OK    | V9a cartão Estratégia decide: Legislação da PMDF entra (eliminatória), sem "inclua quando fizer sentido"
+OK    | V9b prévia mostra motivo, entrada, distribuição e impacto | AJUSTE DO CICLO
+
+Entram no ciclo: Legislação da PMDF (essencial (eliminatória na referência): faz parte da base).
+
+Distribuição por semana: Língua Portuguesa 4 h → 3 h; Direito Constitucional 3 h → 2,5 h; Direito Penal 3 h → 2,5 h; Direito Administrativo 3 h → 2,5 h; Direito Processual Penal 3 h → 2
+OK    | V9c Legislação da PMDF no ciclo e volta com 20 h (disponibilidade preservada) | [{"m":"Língua Portuguesa","h":1.5},{"m":"Direito Constitucional","h":2.5},{"m":"Direito Penal","h":2.5},{"m":"Língua Portuguesa","h":1.5},{"m":"Legislação da PMDF","h":3},{"m":"Direito Administrativo","h":2.5},{"m":"Direito Processual Penal","h":2.5},{"m":"Direito Penal Militar","h":2.5},{"m":"Direito Processual Penal Militar","h":1.5}]
+OK    | V9d diasH, horasSemana e histórico intactos
+OK    | V9e posição continua em Constitucional e o tempo feito do bloco continua contado | 1 Direito Constitucional parc antes 20 depois 20
+OK    | V9f plano da semana já inclui a matéria nova sem replanejar à mão | ["Direito Constitucional","Direito Penal","Língua Portuguesa","Língua Portuguesa","Legislação da PMDF","Legislação da PMDF","Direito Administrativo","Direito Administrativo","Direito Processual Penal"]
+OK    | V9g sem fundamentos, a próxima (Matemática) espera com motivo objetivo | [{"m":"Matemática e Raciocínio Lógico","why":"fundamentos das essenciais ainda em construção (0% com a 1ª aula concluída)"},{"m":"Atualidades","why":"fundamentos das essenciais ainda em construção (0% com a 1ª aula concluída)"},{"m":"Criminologia","why":"fundamentos das essenciais ainda em construção (0% com a 1ª aula concluída)"},{"m":"Inglês","why":"fundamentos das essenciais ainda em construção (0% com a 1ª aula c
+OK    | V10 fora há 30 dias (limite da Fase 1: 21): Matemática entra | [{"m":"Matemática e Raciocínio Lógico","why":"fora do ciclo há 30 dias (limite da fase: 21)"},{"m":"Direito Penal","why":"essencial (núcleo da área principal): faz parte da base"},{"m":"Direito Penal Militar","why":"essencial (núcleo da área principal): faz parte da base"},{"m":"Direito Processual Penal","why":"essencial (núcleo da área principal): faz parte da base"}]
+OK    | V11a edital registrado na Fase 1: recomenda Fase 4 na hora | ESTRATÉGIA
+Fase 1 – Base
+Recomendação: passar para a Fase 4 – Pós-edital. edital oficial do concurso-alvo registrado. É uma referência de método, não garantia. Ao abrir, você vê o que muda no ciclo an
+OK    | V11b prévia da Fase 4 mostra atividades (simulado e redação) e impacto | MUDAR PARA A FASE 4 – PÓS-EDITAL
+
+Por quê: edital oficial do concurso-alvo registrado
+
+Entram no ciclo: Matemática e Raciocínio Lógico (pós-edital: todas as matérias pertinentes com material entram, por prioridade); Direito Penal (pós-edital: todas as matérias pertinentes com material entram, por prioridade); Direito Penal Militar (pós-edital: todas as matérias pertinentes com material entram, por prioridade); Direit
+OK    | V11c fase 4 aplicada com todas as pertinentes com material no ciclo | ["Matemática e Raciocínio Lógico","Direito Penal","Direito Penal Militar","Direito Processual Penal","Atualidades","Língua Portuguesa","Direito Processual Penal Militar","Direito Constitucional","Criminologia","Legislação da PMDF","Inglês","Direito Administrativo"]
+OK    | V11d horas da semana iguais (meta de 20 h) e bloco em andamento preservado | 20 Direito Constitucional
+OK    | V11e plano reorganizado com as atividades da Fase 4 (simulado/treino parcial/redação no plano ou no déficit declarado) | {"it":["red","simp","simp","red"],"def":["sim","sim"]}
+OK    | V11f parâmetros de atividade da Fase 4 em uso (reforço até 35%)
+OK    | V12a fundamentos completos (cobertura baixa): recomenda a Fase 2 com o motivo | ESTRATÉGIA
+Fase 1 – Base
+Recomendação: passar para a Fase 2 – Consolidação. fundamentos: 100% das essenciais do ciclo com a 1ª aula concluída (cobertura 35% OU fundamentos completos); cobertura 8% das páginas previstas (referência 35%); 8 de 8 matérias previstas com contato; 40 dias na fase. É uma referência de método, não garantia. Ao abrir, você vê o que muda no ciclo antes de confirmar.
+Mudar para a Fase 2 – Conso
+OK    | V12b prévia: entra Matemática (maior peso) e mais uma; frequência muda (simulado a cada 15 dias) | MUDAR PARA A FASE 2 – CONSOLIDAÇÃO
+
+Por quê: fundamentos: 100% das essenciais do ciclo com a 1ª aula concluída (cobertura 35% OU fundamentos completos); cobertura 8% das páginas previstas (referência 35%); 8 de 8 matérias previstas com contato; 40 dias na fase
+
+Entram no ciclo: Matemática e Raciocínio Lógico (fora do ciclo há 40 dias (limite da fase: 14)); Atualidades (fora do ciclo há 40 dias (limite da fase: 14)).
+
+OK    | V12c Fase 2 aplicada: ciclo ganhou 2 matérias (cota da fase) e a volta continua com as 20 h da semana | [{"m":"Língua Portuguesa","h":2.5},{"m":"Direito Constitucional","h":2},{"m":"Direito Penal","h":2},{"m":"Matemática e Raciocínio Lógico","h":2},{"m":"Legislação da PMDF","h":2.5},{"m":"Direito Administrativo","h":2},{"m":"Atualidades","h":2},{"m":"Direito Processual Penal","h":1.5},{"m":"Direito Penal Militar","h":2},{"m":"Direito Processual Penal Militar","h":1.5}]
+OK    | V12d histórico intacto
+OK    | V13a fixação pendente da aula concluída abre o bloco de Constitucional | [{"d":"2026-12-17","m":"Direito Constitucional","min":170,"q":["fixp","teo"]},{"d":"2026-12-18","m":"Direito Constitucional","min":10,"q":["teo"]},{"d":"2026-12-20","m":"Direito Constitucional","min":20,"q":["teo"]}]
+OK    | V13b sobras curtas só com atividade elegível (continuação, fixação ou lei); nenhuma inventada | [{"d":"2026-12-18","m":"Direito Constitucional","min":10,"q":["teo"]},{"d":"2026-12-20","m":"Direito Constitucional","min":20,"q":["teo"]}]
+
+45/45 ok

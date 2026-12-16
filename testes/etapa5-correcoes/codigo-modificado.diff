@@ -1,0 +1,376 @@
+--- /tmp/e21/new5.html	2026-12-16 20:36:00.876245080 +0000
++++ /tmp/e21/new.html	2026-12-16 20:36:00.918311496 +0000
+@@ -1103,7 +1103,7 @@
+    Fronteira entre o núcleo (motor3-puro) e os dados. Tudo o que é específico do concurso atual está em CONC3
+    (catálogo de matérias e aulas, cadernos, lei, prazo e pesos). Para outro concurso (etapa 6) basta outro CONC3:
+    o núcleo não muda. Nada aqui grava dados: só lê EA(aula), sessões, revisões e ajustes. */
+-const P3=()=>({...PAR3,revFrac:REV4.PAR4.orc[orcN4()],...((S.cfg&&S.cfg.par)||{})});
++const P3=()=>({...PAR3,revFrac:REV4.PAR4.orc[orcN4()],...(EST6.PAR6.ativ[(S.cfg&&S.cfg.fase)??1]||{}),...((S.cfg&&S.cfg.par)||{})});
+ /* ===== etapa 4 · orçamento adaptativo de revisão =====
+    Normal 40% do dia; acúmulo moderado 50%; elevado e persistente 60%. Gatilhos (REV4.alvoOrcR): moderado com atraso
+    acumulado > 2 dias de capacidade normal de revisão ou pendência com mais de 7 dias de atraso; elevado com > 3 dias
+@@ -1191,8 +1191,8 @@
+ function critFaseR(f,s,P){P=P||PAR5;const R=[];let ok=false;
+  if(s.oficial&&f<4)return{ok:true,para:4,R:['edital oficial do concurso-alvo registrado']};
+  if(f===0){ok=s.diasEstudo>=P.f01Dias||(s.matsPrev>0&&s.matsAval/s.matsPrev>=P.f01Frac);R.push(`${s.diasEstudo} dias com estudo`,`${s.matsAval} de ${s.matsPrev} matérias previstas com evidência`)}
+- else if(f===1){ok=s.cob>=P.f12Cob&&s.matsCont>=s.matsPrev&&s.diasFase>=P.f12Dias;R.push(`cobertura ${Math.round(s.cob*100)}% das páginas previstas (referência ${P.f12Cob*100}%)`,`${s.matsCont} de ${s.matsPrev} matérias previstas com contato`,`${s.diasFase} dias na fase`)}
+- else if(f===2){const fd=s.avaliadas?s.dif/s.avaliadas:null;ok=s.cob>=P.f23Cob&&fd!=null&&fd<=P.f23Dif&&s.sims>=P.f23Sim&&s.diasFase>=P.f23Dias;R.push(`cobertura ${Math.round(s.cob*100)}% (referência ${P.f23Cob*100}%)`,fd==null?'nenhuma aula avaliada ainda':`${s.dif} de ${s.avaliadas} aulas avaliadas com dificuldade`,`${s.sims} simulado(s)`,`${s.diasFase} dias na fase`)}
++ else if(f===1){const fu=s.fund!=null&&s.fund>=1,pp=s.diasProva!=null&&s.diasProva<=(P.provaF||120);ok=((s.cob>=P.f12Cob||fu)&&s.matsCont>=s.matsPrev&&s.diasFase>=P.f12Dias)||pp;if(s.fund!=null)R.push(`fundamentos: ${Math.round(s.fund*100)}% das essenciais do ciclo com a 1ª aula concluída (cobertura ${P.f12Cob*100}% OU fundamentos completos)`);if(pp)R.push(`prova em ${s.diasProva} dias`);R.push(`cobertura ${Math.round(s.cob*100)}% das páginas previstas (referência ${P.f12Cob*100}%)`,`${s.matsCont} de ${s.matsPrev} matérias previstas com contato`,`${s.diasFase} dias na fase`)}
++ else if(f===2){const fd=s.avaliadas?s.dif/s.avaliadas:null;const amp=!!s.todas&&s.fund!=null&&s.fund>=1&&s.diasFase>=2*P.f23Dias,pp=s.diasProva!=null&&s.diasProva<=(P.provaF||120);ok=((s.cob>=P.f23Cob||amp)&&fd!=null&&fd<=P.f23Dif&&s.sims>=P.f23Sim&&s.diasFase>=P.f23Dias)||pp;if(s.todas!=null)R.push(s.todas?'todas as matérias pertinentes com material já estão no ciclo':'ainda há matéria pertinente fora do ciclo');if(pp)R.push(`prova em ${s.diasProva} dias`);R.push(`cobertura ${Math.round(s.cob*100)}% (referência ${P.f23Cob*100}%)`,fd==null?'nenhuma aula avaliada ainda':`${s.dif} de ${s.avaliadas} aulas avaliadas com dificuldade`,`${s.sims} simulado(s)`,`${s.diasFase} dias na fase`)}
+  return{ok,para:ok?f+1:null,R}}
+ function faseR(f,serie,hoje,adiado,P){P=P||PAR5;if(f>=4)return{rec:null,R:[]};const H=serie.slice(-P.faseEstavel);
+  const C=H.map(s=>critFaseR(f,s,P));const last=C[C.length-1]||{ok:false,R:[]};
+@@ -1230,8 +1230,116 @@
+  return{sem,need,disp,dias,status,semanas,falta,semMaterial:x.semExt||0}}
+ 
+ return{PAR5,usaIncidR,docsVigentesR,questoesUnicasR,qualR,incidR,pesoR,clsR,diagMatR,ordemR,TIER,cicloRefR,critFaseR,faseR,simR,viabR5,add,dif}})();
++/* ===================== ETAPA 5 · CORREÇÕES: COMPOSIÇÃO DO CICLO POR FASE (puro, determinístico) =====================
++   Recebe dados por matéria (pesos da referência, evidências do aluno) e devolve o ciclo proposto, o que entra,
++   o que espera e por quê. Não lê a tela nem o banco; não usa nomes de matérias (eles chegam nos dados).
++   Princípios: a disponibilidade semanal nunca muda aqui (a volta do ciclo tem as horas da semana do aluno);
++   nenhuma matéria sai do ciclo; o bloco em andamento continua com o tempo que falta; o que não tem fonte (peso,
++   material) não é inventado: fica de fora da conta e é explicado. */
++const EST6=(()=>{
++const PAR6={
++ passo:0.5,            // granularidade das horas de um bloco
++ hMin:1,hMinEss:2,     // menor tempo semanal de uma matéria no ciclo (essencial: 2 h); presets homologados usam 1 h+
++ essArea:0.4,essAulas:10,
++ hSplit:3.5,           // matéria com mais de 3,5 h na volta vira dois blocos (como Língua Portuguesa nos modelos)
++ regDias:14,regMin:0.5,// regularidade: estudo em pelo menos metade dos dias com disponibilidade nos últimos 14
++ revMax:1.5,           // sobrecarga: revisões vencidas de hoje acima de 1,5 vez o orçamento de revisão do dia
++ fundFrac:0.5,         // fundamentos: metade das essenciais do ciclo com a 1ª aula prevista concluída
++ novas:[1,1,2,99,99],  // quantas matérias novas por avaliação em cada fase (0 a 4)
++ espera:[28,21,14,7,0],// dias que uma matéria pertinente pode ficar fora do ciclo na fase antes de entrar mesmo sem os portões
++ provaDias:120,        // com a prova a 120 dias ou menos, todas as pertinentes com material entram (cabendo)
++ ess:{x:1.5},dif:{x:1.5},cons:{cob:0.9,x:0.6},lac:{cob:0.3,x:1.2},
++ /* frequência de atividades por fase (sobrepõe a referência do planejador; o aluno ainda pode ajustar) */
++ ativ:[{},{},{fixFrac:0.3,refFrac:0.3,pendDias:5},{fixFrac:0.3,refFrac:0.35,pendDias:4},{fixFrac:0.3,refFrac:0.35,pendDias:3}]};
++const r2=(h,p)=>Math.round(h/p)*p;
++
++/* essencial: eliminatória na referência OU matéria com material amplo (10+ aulas no catálogo) numa área que vale
++   40%+ da prova (quando a área não é dividida por matéria, o peso individual não decide sozinho) */
++function essR(mats,P){P=P||PAR6;const o={};Object.entries(mats).forEach(([m,x])=>{o[m]=!!(x.peso>0&&(x.elim||((x.areaFrac||0)>=P.essArea&&(x.aulas||0)>=P.essAulas)))});return o}
++
++/* ctx: {f, hSem, ciclo:[{m,h}], pos, parc (min feitos no bloco atual), mats:{m:{peso,elim,aulas,semMat,cont,fund,cob,dif,fora,fixo}},
++        reg (0..1|null), rev (razão revisões vencidas/orçamento|null), diasProva (número|null)} */
++function compR(ctx,P){P=P||PAR6;const f=ctx.f,hSem=Math.max(1,ctx.hSem||0),M=ctx.mats||{},E=essR(M,P);
++ const C=ctx.ciclo||[],noCiclo=new Set(C.map(b=>b.m)),R=[],espera=[],entra=[];
++ /* portões da introdução */
++ const essC=[...noCiclo].filter(m=>E[m]),fundOk=essC.length?essC.filter(m=>M[m]&&M[m].fund).length/essC.length:1;
++ const sobre=ctx.rev!=null&&ctx.rev>P.revMax,irreg=ctx.reg!=null&&ctx.reg<P.regMin,perto=ctx.diasProva!=null&&ctx.diasProva<=P.provaDias;
++ const tudo=f>=4||perto,gFund=f>=2||fundOk>=P.fundFrac||tudo;
++ /* fixos: matérias do ciclo sem peso na referência (ex.: Redação, outro concurso) mantêm as horas que têm */
++ const fixos=C.filter(b=>!(M[b.m]&&M[b.m].peso>0)).reduce((a,b)=>a+(+b.h||0),0);
++ const livre=Math.max(0,hSem-fixos);
++ /* mínimo por matéria: 2 h para essencial na base; se a semana não comporta, 1 h para todas; no limite, meia hora */
++ const pc0=[...noCiclo].filter(m=>M[m]&&M[m].peso>0),nv=(lv,m)=>lv===0?(E[m]&&f<=1?P.hMinEss:P.hMin):lv===1?P.hMin:P.passo;
++ let lvl=0;while(lvl<2&&pc0.reduce((a,m)=>a+nv(lvl,m),0)>livre+1e-9)lvl++;
++ const minH=m=>nv(lvl,m);
++ const pertC=[...noCiclo].filter(m=>M[m]&&M[m].peso>0);let ocup=pertC.reduce((a,m)=>a+minH(m),0);
++ const cand=Object.entries(M).filter(([m,x])=>x.peso>0&&!noCiclo.has(m)).map(([m,x])=>({m,x,forc:(x.fora||0)>=P.espera[f],sc:x.peso*(x.elim?1.5:1)*(E[m]?1.2:1)}))
++  .sort((a,b)=>(b.forc-a.forc)||(b.sc-a.sc)||a.m.localeCompare(b.m));
++ let n=0;const lim=tudo?99:P.novas[f];
++ cand.forEach(c=>{const why=[];
++  if(c.x.semMat){espera.push({m:c.m,why:'sem material no catálogo: entra quando houver material cadastrado (nada é inventado)'});return}
++  if(ocup+minH(c.m)>livre+1e-9&&!(E[c.m]&&!n)){espera.push({m:c.m,why:`não cabe nas ${hSem} h da semana sem reduzir matérias abaixo do mínimo`});return}
++  /* essenciais (base) e pós-edital/prova próxima não esperam portões nem cota; as demais entram no máximo
++     P.novas[f] por avaliação; quem passou do limite de espera dispensa os portões, mas respeita a cota */
++  if(!E[c.m]&&!tudo){
++   if(!c.forc){
++    if(sobre){espera.push({m:c.m,why:'revisões acumuladas: primeiro pôr as revisões em dia'});return}
++    if(irreg){espera.push({m:c.m,why:'estudo irregular nos últimos 14 dias: ampliar agora espalharia ainda mais o tempo'});return}
++    if(!gFund){espera.push({m:c.m,why:`fundamentos das essenciais ainda em construção (${Math.round(fundOk*100)}% com a 1ª aula concluída)`});return}}
++   if(n>=lim){espera.push({m:c.m,why:`${lim===1?'uma inclusão':lim+' inclusões'} por vez nesta fase: entra na próxima avaliação`});return}
++   n++}
++  why.push(f>=4?'pós-edital: todas as matérias pertinentes com material entram, por prioridade':perto?`prova em ${ctx.diasProva} dias: todas as pertinentes entram`:E[c.m]?`essencial (${c.x.elim?'eliminatória na referência':'núcleo da área principal'}): faz parte da base`:c.forc?`fora do ciclo há ${c.x.fora} dias (limite da fase: ${P.espera[f]})`:`peso ${Math.round(c.x.peso*10)/10} na referência${c.x.elim?', eliminatória':''}`);
++  entra.push({m:c.m,why:why.join('; ')});ocup+=minH(c.m)});
++ /* distribuição das horas livres entre as pertinentes (ciclo + novas) */
++ const S=[...pertC,...entra.map(e=>e.m)],raw={};
++ S.forEach(m=>{const x=M[m];let k=x.peso;if(f<=1&&E[m])k*=P.ess.x;if(x.dif>0)k*=P.dif.x;if(f>=3&&x.cob>=P.cons.cob&&!x.dif)k*=P.cons.x;if(f>=3&&x.cob<P.lac.cob)k*=P.lac.x;raw[m]=k});
++ const H=distR(S,raw,minH,livre,P);
++ /* bloco em andamento: nunca fica menor que o já feito + 30 min */
++ const atual=C.length?C[((ctx.pos||0)%C.length+C.length)%C.length]:null;
++ /* montagem: mantém a ordem e os blocos existentes; novas entram espaçadas */
++ const blocos=C.map((b,i)=>({m:b.m,h:+b.h||0,i}));const porM={};blocos.forEach(b=>{(porM[b.m]=porM[b.m]||[]).push(b)});
++ Object.entries(porM).forEach(([m,L])=>{if(H[m]==null)return;const tot=L.reduce((a,b)=>a+b.h,0)||L.length;let rest=H[m];
++  L.forEach((b,k)=>{const h=k===L.length-1?rest:Math.max(P.passo,r2(H[m]*(b.h||1)/tot,P.passo));b.h=Math.max(P.passo,r2(h,P.passo));rest-=b.h})});
++ let out=blocos.map(b=>({m:b.m,h:b.h,i:b.i}));
++ entra.forEach((e,k)=>{const h=H[e.m];const parts=h>P.hSplit?[r2(h/2,P.passo),h-r2(h/2,P.passo)]:[h];
++  parts.forEach((ph,j)=>{const at=Math.min(out.length,Math.round((k+1+j*0.5)*out.length/(entra.length+1))+j);out.splice(at,0,{m:e.m,h:ph,i:null})})});
++ let novaPos=out.findIndex(b=>b.i===(atual?((ctx.pos||0)%C.length+C.length)%C.length:-1));if(novaPos<0)novaPos=0;
++ if(atual&&ctx.parc!=null){const b=out[novaPos];const need=Math.ceil(((ctx.parc||0)+30)/60/P.passo)*P.passo;if(b.h<need){const d=need-b.h;b.h=need;
++  /* tira a diferença da maior outra matéria pertinente, sem passar do mínimo */
++  const o=out.filter((x,j)=>j!==novaPos&&H[x.m]!=null).sort((a,b)=>b.h-a.h)[0];if(o)o.h=Math.max(P.passo,o.h-d)}}
++ const muda=[];const antes={},depois={};C.forEach(b=>antes[b.m]=(antes[b.m]||0)+(+b.h||0));out.forEach(b=>depois[b.m]=(depois[b.m]||0)+b.h);
++ Object.keys({...antes,...depois}).forEach(m=>{const a=Math.round((antes[m]||0)*10)/10,d=Math.round((depois[m]||0)*10)/10;if(a!==d)muda.push({m,de:a,para:d})});
++ if(sobre)R.push('revisões acumuladas acima do orçamento: novas matérias esperam (exceto as que passaram do limite de espera)');
++ if(irreg)R.push('estudo irregular nos últimos 14 dias');
++ if(!gFund)R.push(`fundamentos: ${Math.round(fundOk*100)}% das essenciais do ciclo com a 1ª aula concluída (portão: ${P.fundFrac*100}%)`);
++ const tot=out.reduce((a,b)=>a+b.h,0);
++ return{ciclo:out.map(({m,h})=>({m,h})),pos:novaPos,entra,espera,muda,R,ess:E,fundOk,volta:Math.round(tot*10)/10,ativ:P.ativ[f]||{}}}
++
++/* horas livres → matérias, proporcional ao peso ajustado, com mínimo por matéria e soma exata (passo de 0,5 h) */
++function distR(S,raw,minH,livre,P){const H={};if(!S.length)return H;const st=P.passo;let base=0;S.forEach(m=>{H[m]=minH(m);base+=H[m]});
++ const sobra=Math.max(0,livre-base),tot=S.reduce((a,m)=>a+raw[m],0)||1,fr={};
++ S.forEach(m=>{const alvo=sobra*raw[m]/tot,k=Math.floor(alvo/st+1e-9);H[m]+=k*st;fr[m]=alvo/st-k});
++ let passos=Math.round((livre-S.reduce((a,m)=>a+H[m],0))/st);
++ /* maior resto primeiro (método de Hamilton); empate: maior peso ajustado, depois nome */
++ const ord=S.slice().sort((a,b)=>fr[b]-fr[a]||raw[b]-raw[a]||a.localeCompare(b));
++ for(let i=0;passos>0&&i<ord.length*4;i++){H[ord[i%ord.length]]+=st;passos--}
++ for(let i=0;passos<0&&i<ord.length*4;i++){const m=ord[ord.length-1-i%ord.length];if(H[m]-st>=minH(m)-1e-9){H[m]-=st;passos++}}
++ return H}
++
++/* impacto estimado de uma mudança de ciclo, em linguagem do aluno */
++function impactoR(antes,depois,hSem){const va=antes.reduce((a,b)=>a+(+b.h||0),0),vd=depois.reduce((a,b)=>a+(+b.h||0),0),d=x=>Math.round(x/(hSem/7)*10)/10;
++ const ma=new Set(antes.map(b=>b.m)).size,md=new Set(depois.map(b=>b.m)).size;
++ return{voltaAntes:va,voltaDepois:vd,diasAntes:hSem?d(va):null,diasDepois:hSem?d(vd):null,matsAntes:ma,matsDepois:md}}
++
++return{PAR6,essR,compR,distR,impactoR}})();
++
+ 
+ const REF5={"versao": "2026-12-16", "alvo": {"concurso": "PMDF", "cargo": "Soldado QPPMC", "situacao": "sem edital", "banca": {"nome": "Cebraspe", "sit": "OFC-ALVO", "doc": "Nota Informativa nº 1/2026 DRS/PMDF (30/01/2026)", "fonte": "estrategiaconcursos.com.br (secundária)", "consulta": "2026-12-16"}, "formato": null, "data": null, "oficial": false}, "docs": [{"id": "pmdf-sd-2018-edital", "concurso": "PMDF", "cargo": "Soldado QPPMC", "ano": 2018, "banca": "IADES", "doc": "Edital nº 21/DGP-PMDF, de 24/01/2018 (DODF nº 19, 26/01/2018)", "fonte": "cópia do DODF (dhg1h5j42swfq.cloudfront.net) e Anexo I (cdn.direcaoconcursos.com.br)", "consulta": "2026-12-16", "sit": "OFC-ANT"}, {"id": "pmdf-sd-2018-gab", "concurso": "PMDF", "cargo": "Soldado QPPMC", "ano": 2018, "banca": "IADES", "doc": "Gabarito definitivo da prova objetiva (25/06/2018), tipo A", "fonte": "arquivos.qconcursos.com", "consulta": "2026-12-16", "sit": "OFC-ANT"}, {"id": "pmdf-sd-2012-edital", "concurso": "PMDF", "cargo": "Soldado", "ano": 2012, "banca": "Fundação Universa", "doc": "Edital nº 41-DGP/PMDF, de 11/12/2012", "fonte": "estrategiaconcursos (secundária)", "consulta": "2026-12-16", "sit": "OFC-ANT"}], "historico": {"doc": "pmdf-sd-2018-edital", "total": 60, "valor": 1, "pen": null, "areas": [{"id": "basicos", "q": 30, "min": 15, "mats": {"Língua Portuguesa": 8, "Inglês": 4, "Matemática e Raciocínio Lógico": 5, "Atualidades": 4, "Legislação da PMDF": 6, "Criminologia": 3}}, {"id": "especificos", "q": 30, "min": 15, "mats": {"Direito Constitucional": null, "Direito Administrativo": null, "Direito Penal": null, "Direito Processual Penal": null, "Direito Penal Militar": null, "Direito Processual Penal Militar": null}}], "elim": ["zero em Língua Portuguesa", "menos de 15 acertos em cada área"], "discursiva": {"max": 10, "min": 6}}, "provas": [{"id": "pmdf-sd-2018", "ano": 2018, "banca": "IADES", "cargo": "Soldado QPPMC", "doc": "Caderno tipo A, aplicado em 20/05/2018", "fonte": "arquivos.qconcursos.com", "mapeada": true}, {"id": "pmdf-sd-2013", "ano": 2013, "banca": "Fundação Universa", "cargo": "Soldado Combatente", "mapeada": false, "motivo": "arquivo acessível só com verificação de segurança do site; não mapeada"}, {"id": "pmdf-sd-2009", "ano": 2009, "banca": "CESPE", "cargo": "Soldado (nível médio, 120 itens)", "mapeada": false, "motivo": "edital e escolaridade diferentes; arquivo não acessível daqui; não mapeada"}], "questoes": [{"p": "pmdf-sd-2018", "n": 1, "area": "basicos", "m": "Língua Portuguesa", "assunto": "interpretação de texto", "gid": "vkugTTdYiig", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 2, "area": "basicos", "m": "Língua Portuguesa", "assunto": "substituição de vocábulos (semântica)", "gid": "IuLnBB1xyGs", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 3, "area": "basicos", "m": "Língua Portuguesa", "assunto": "pontuação e ortografia", "gid": "19dl4R09kgU", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 4, "area": "basicos", "m": "Língua Portuguesa", "assunto": "interpretação de texto", "gid": "vkugTTdYiig", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 5, "area": "basicos", "m": "Língua Portuguesa", "assunto": "estrutura do período", "gid": "RWOCNwF1r0c", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 6, "area": "basicos", "m": "Língua Portuguesa", "assunto": "finalidade/gênero textual", "gid": "imtZcoCDYN0", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 7, "area": "basicos", "m": "Língua Portuguesa", "assunto": "concordância", "gid": "%2BlkcTB9NMwY", "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 8, "area": "basicos", "m": "Língua Portuguesa", "assunto": "relações sintáticas", "gid": "%2BlkcTB9NMwY", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 9, "area": "basicos", "m": "Inglês", "assunto": "compreensão de texto", "gid": "XGkgwtISDd0", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 10, "area": "basicos", "m": "Inglês", "assunto": "vocabulário em contexto", "gid": "xs3LsBy%2FyF0", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 11, "area": "basicos", "m": "Inglês", "assunto": "classe gramatical", "gid": "xs3LsBy%2FyF0", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 12, "area": "basicos", "m": "Inglês", "assunto": "referência pronominal", "gid": "xs3LsBy%2FyF0", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 13, "area": "basicos", "m": "Matemática e Raciocínio Lógico", "assunto": "lógica proposicional", "gid": "LeFrHnEMxbg", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 14, "area": "basicos", "m": "Matemática e Raciocínio Lógico", "assunto": "probabilidade", "gid": "CI5btbnrgZY", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 15, "area": "basicos", "m": "Matemática e Raciocínio Lógico", "assunto": "contagem", "gid": "CI5btbnrgZY", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 16, "area": "basicos", "m": "Matemática e Raciocínio Lógico", "assunto": "proporção", "gid": "pgnBrbqXKqA", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 17, "area": "basicos", "m": "Matemática e Raciocínio Lógico", "assunto": "densidade e área", "gid": "J1ZlwUpfcWs", "sit": "anulada", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 18, "area": "basicos", "m": "Atualidades", "assunto": "agricultura no DF", "gid": "NQvOpbPrieE", "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 19, "area": "basicos", "m": "Atualidades", "assunto": "crescimento urbano do DF", "gid": "NQvOpbPrieE", "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 20, "area": "basicos", "m": "Atualidades", "assunto": "Lago Paranoá", "gid": "NQvOpbPrieE", "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 21, "area": "basicos", "m": "Atualidades", "assunto": "órgãos de Brasília (Novacap)", "gid": "NQvOpbPrieE", "sit": "anulada", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 22, "area": "basicos", "m": "Legislação da PMDF", "assunto": "LODF: poderes", "gid": "9VwjirgWWUQ", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 23, "area": "basicos", "m": "Legislação da PMDF", "assunto": "LODF: servidores", "gid": "xRGA352EldA", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 24, "area": "basicos", "m": "Legislação da PMDF", "assunto": "improbidade administrativa", "gid": "MvNDDl07ViE", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 25, "area": "basicos", "m": "Legislação da PMDF", "assunto": "licenças do policial militar (Estatuto)", "gid": "ReXcYfzlVck", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 26, "area": "basicos", "m": "Legislação da PMDF", "assunto": "transgressões disciplinares", "gid": null, "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 27, "area": "basicos", "m": "Legislação da PMDF", "assunto": "promoção por ato de bravura", "gid": "u%2FspdhMKem4", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 28, "area": "basicos", "m": "Criminologia", "assunto": "funções da criminologia", "gid": "6GU1%2B%2FaaAJE", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 29, "area": "basicos", "m": "Criminologia", "assunto": "objetos da criminologia", "gid": "6GU1%2B%2FaaAJE", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 30, "area": "basicos", "m": "Criminologia", "assunto": "modelos de reação/política criminal", "gid": "xzKMaEmGuwY", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 31, "area": "especificos", "m": "Direito Constitucional", "assunto": "Poder Judiciário", "gid": "JB1Tnn9VGHY", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 32, "area": "especificos", "m": "Direito Constitucional", "assunto": "estado de defesa e de sítio", "gid": "m61RLqJAnE0", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 33, "area": "especificos", "m": "Direito Constitucional", "assunto": "DH: uso da força (código de conduta)", "gid": null, "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 34, "area": "especificos", "m": "Direito Constitucional", "assunto": "DH: Direito Internacional Humanitário", "gid": null, "sit": "anulada", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 35, "area": "especificos", "m": "Direito Constitucional", "assunto": "DH: pena de morte (Pacto Civis e Políticos)", "gid": null, "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 36, "area": "especificos", "m": "Direito Administrativo", "assunto": "princípio da eficiência", "gid": "OCsDGix%2FBhc", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 37, "area": "especificos", "m": "Direito Administrativo", "assunto": "investidura em cargo público", "gid": null, "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 38, "area": "especificos", "m": "Direito Administrativo", "assunto": "princípio da proporcionalidade", "gid": "OCsDGix%2FBhc", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 39, "area": "especificos", "m": "Direito Administrativo", "assunto": "proibições ao servidor", "gid": null, "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 40, "area": "especificos", "m": "Direito Administrativo", "assunto": "concessão de serviço público", "gid": "t6BkQ0uvucQ", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 41, "area": "especificos", "m": "Direito Penal", "assunto": "Lei Maria da Penha (legislação especial)", "gid": null, "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 42, "area": "especificos", "m": "Direito Penal", "assunto": "lei penal no espaço", "gid": "ycCtTRr99hs", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 43, "area": "especificos", "m": "Direito Penal", "assunto": "excludentes de ilicitude", "gid": "zkhArJn%2BPIE", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 44, "area": "especificos", "m": "Direito Processual Penal", "assunto": "notitia/delatio criminis", "gid": "ioycv4ePPm4", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 45, "area": "especificos", "m": "Direito Penal", "assunto": "Lei de Drogas (legislação especial)", "gid": null, "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 46, "area": "especificos", "m": "Direito Processual Penal", "assunto": "habeas corpus", "gid": null, "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 47, "area": "especificos", "m": null, "assunto": "não identificado", "gid": null, "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 48, "area": "especificos", "m": null, "assunto": "não identificado", "gid": null, "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 49, "area": "especificos", "m": "Direito Processual Penal", "assunto": "flagrante preparado/esperado", "gid": "nz9O3E0g4Os", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 50, "area": "especificos", "m": "Direito Processual Penal", "assunto": "sistema de apreciação de provas", "gid": "GgqZ3ectZGc", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 51, "area": "especificos", "m": "Direito Processual Penal", "assunto": "Juizados Especiais (Lei 9.099)", "gid": null, "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 52, "area": "especificos", "m": "Direito Penal Militar", "assunto": "crime militar (art. 9º CPM)", "gid": "cH3hgY59fhY", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 53, "area": "especificos", "m": "Direito Penal Militar", "assunto": "erro no CPM", "gid": "Th7GM7kTZvI", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 54, "area": "especificos", "m": "Direito Penal Militar", "assunto": "corrupção (crime militar em espécie)", "gid": null, "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 55, "area": "especificos", "m": "Direito Processual Penal Militar", "assunto": "ação penal militar", "gid": "E5vvNjR5GUI", "sit": "valida", "conf": "alta", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 56, "area": "especificos", "m": "Direito Processual Penal Militar", "assunto": "denúncia militar", "gid": "rAh%2FAJDhnfo", "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 57, "area": "especificos", "m": null, "assunto": "não identificado (motim ou insubmissão, CPM)", "gid": null, "sit": "valida", "conf": "baixa", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 58, "area": "especificos", "m": "Direito Processual Penal Militar", "assunto": "deserção e insubmissão", "gid": "rAh%2FAJDhnfo", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 59, "area": "especificos", "m": "Direito Processual Penal Militar", "assunto": "flagrante em crime militar", "gid": "6zUo7kd3Fms", "sit": "valida", "conf": "media", "ano": 2018}, {"p": "pmdf-sd-2018", "n": 60, "area": "especificos", "m": "Direito Processual Penal Militar", "assunto": "liberdade provisória/preventiva militar", "gid": "6zUo7kd3Fms", "sit": "valida", "conf": "media", "ano": 2018}], "outros": ["Realidade de Goiás"], "semMaterial": ["Lei 6.450/1977 (organização básica da PMDF)", "Decreto 7.165/2010", "Lei 12.986/2014 (CNDH)", "DIH, uso da força e armas de fogo, grupos vulneráveis", "Agentes públicos, regime disciplinar e controle da Administração", "Crimes contra a Administração Pública e contra o sentimento religioso", "Legislação penal especial (11.343, 8.072, 7.716, 9.455, 9.605, 4.898, 10.826, 5.553, 8.078, 8.069, 10.054, 9.099)", "Habeas corpus; controle externo da atividade policial", "Crimes militares em tempo de paz (parte especial do CPM)", "Deserção, insubmissão, menagem, prisão administrativa disciplinar"], "corresp": {"vkugTTdYiig": "parc", "imtZcoCDYN0": "parc", "IuLnBB1xyGs": "parc", "19dl4R09kgU": "parc", "8GfHz9X3dKQ": "parc", "neIu%2Bqq1mbU": "parc", "gav5pO%2FguWo": "parc", "%2BlkcTB9NMwY": "parc", "RWOCNwF1r0c": "parc", "9WEpZGVNqq4": "parc", "whk0QNeVFLg": "parc", "XcTJ%2FA%2Fiw3k": "comp", "xs3LsBy%2FyF0": "parc", "XGkgwtISDd0": "parc", "%2Fz3eAD6IFxs": "comp", "CI5btbnrgZY": "parc", "pgnBrbqXKqA": "parc", "LeFrHnEMxbg": "parc", "J1ZlwUpfcWs": "parc", "OPCJFJZzfWc": "parc", "NQvOpbPrieE": "parc", "Ojn9Zlf%2BakA": "conf", "ReXcYfzlVck": "conf", "u%2FspdhMKem4": "conf", "g9MrYzFczWc": "conf", "Ro24oPlRkEA": "semc", "p9rDTG%2Fyw3M": "conf", "0UluF%2BrObBI": "conf", "s3%2B9B4fNu2c": "conf", "xRGA352EldA": "conf", "9VwjirgWWUQ": "conf", "8YZuAa%2B9vXE": "conf", "IqtpAK7BtUE": "parc", "Pk8ADo3znVg": "parc", "zZLTiwMjHhg": "parc", "LiYL%2BCWoWSI": "parc", "1MjLSpw7eNM": "parc", "0re4IGTNrYE": "parc", "u8%2BBlXGEoRg": "parc", "sqDFKK2ksfU": "parc", "6n5ct5oOV5s": "parc", "I3RY%2FqrAJBU": "parc", "Zcg5Dnuj8b0": "parc", "JB1Tnn9VGHY": "parc", "xvzjSKud8SQ": "parc", "m61RLqJAnE0": "parc", "%2BC7Ru0c4XL0": "parc", "09UIgNWMCYE": "parc", "eZnPq1y6Ac4": "parc", "7yrWjBIzJRM": "parc", "ggNy52PnIZM": "parc", "ycCtTRr99hs": "parc", "N27PK6nvsgk": "parc", "vQH4lrNZ3l8": "parc", "Y%2F8Gsh8ZoaA": "parc", "KytleEY6M6I": "parc", "zkhArJn%2BPIE": "parc", "7HNsdbISZzg": "parc", "5Rfn%2FgaUNp0": "parc", "G1UjgOvRmrg": "parc", "JvxDPULVKIQ": "parc", "Wkp5iL%2Fj6Ug": "parc", "2mV%2Fdq1WHks": "parc", "%2BAUm4%2BXu9%2Bk": "parc", "Z86gpr9nJ2A": "parc", "tizHdT1MMWw": "parc", "CWPGdQecMH4": "parc", "N3h4uT8Lr9I": "parc", "NZYn2d1tq2M": "parc", "OCsDGix%2FBhc": "parc", "m3cJMMDsv%2B0": "parc", "SA7zQiQQOXc": "parc", "8FTha2XH%2BUg": "parc", "I49schDjiMU": "parc", "MvNDDl07ViE": "parc", "YViwL9M6Hrw": "semc", "jvHprQjlXag": "semc", "IQh3odvYKdY": "semc", "t6BkQ0uvucQ": "parc", "Gufdx%2FAY1XU": "parc", "n4hTsRp0YEY": "parc", "dGNSPAUuhXo": "parc", "I7rZv64IZLI": "parc", "ioycv4ePPm4": "parc", "k5M%2FDU3j%2F%2Fw": "parc", "QgUefU72uUo": "parc", "feGCFML6qGY": "parc", "GgqZ3ectZGc": "parc", "%2Bab0x2emWo0": "semc", "bEBXKyVOifw": "parc", "nz9O3E0g4Os": "parc", "Eo77UDKCMnE": "parc", "51WjPGKu8GQ": "parc", "cH3hgY59fhY": "parc", "M7e9Sypm%2FuM": "parc", "Th7GM7kTZvI": "parc", "vN%2BeTJfDdQI": "parc", "oeHINTusGDc": "parc", "R6WFmdlHp7g": "parc", "nZ6Tj6DUJ0Q": "parc", "Ms%2BUNsdaqTo": "parc", "SlcM2%2Bcqk4Q": "parc", "usS3ncPmlwU": "parc", "oGV8VldYyAs": "parc", "6ER3XzS4nOA": "parc", "E5vvNjR5GUI": "parc", "rAh%2FAJDhnfo": "parc", "6zUo7kd3Fms": "parc", "6GU1%2B%2FaaAJE": "parc", "HNCzWVTf60c": "parc", "xzKMaEmGuwY": "parc"}};
++/* 2023: edital nº 04/2023 confirma no conteúdo previsto aulas que em 2018 não tinham correspondência */
++['Ro24oPlRkEA','YViwL9M6Hrw','jvHprQjlXag','IQh3odvYKdY'].forEach(k=>{REF5.corresp[k]='conf'});
++REF5.docs.push({id:'pmdf-sd-2023-edital',concurso:'PMDF',cargo:'Soldado QPPMC',ano:2023,banca:'Instituto AOCP',doc:'Edital nº 04/2023-DGP/PMDF, de 23/01/2023 (DODF nº 10-A, 24/01/2023)',fonte:'SINJ-DF (www.sinj.df.gov.br) e arquivo do Instituto AOCP',consulta:'2026-12-16',sit:'OFC-ANT'},
++ {id:'pmdf-sd-2023-prova',concurso:'PMDF',cargo:'Soldado QPPMC',ano:2023,banca:'Instituto AOCP',doc:'Caderno da prova objetiva, tipo 03 (80 questões e redação)',fonte:'cópia em irmaospolicia.com.br, conferida com o edital (estrutura, número de questões e duração)',consulta:'2026-12-16',sit:'COPIA'},
++ {id:'pmdf-sd-2023-gab',concurso:'PMDF',cargo:'Soldado QPPMC',ano:2023,banca:'Instituto AOCP',doc:'Gabarito EXTRAOFICIAL (feito por cursinho em 24/05/2023); o definitivo não foi obtido',fonte:'irmaospolicia.com.br',consulta:'2026-12-16',sit:'NAO-OFICIAL'});
+ const PREV5=(()=>{const s=new Set();(REF5.historico.areas||[]).forEach(a=>Object.keys(a.mats||{}).forEach(m=>s.add(m)));return s})();
+ const ed5=()=>(S.cfg&&S.cfg.edital5)||null,oficial5=()=>!!(ed5()&&ed5().oficial);
+ /* correspondência da aula com o edital de referência (classes da base; aula manual conta como prevista) */
+@@ -1256,7 +1364,10 @@
+   if(k!=='comp'&&k!=='outro'&&e.efT){tot+=e.efT;if(e.tc&&e.tc.d&&e.tc.d<=dia)lid+=e.efT;else{const cov=uni(e.teo.filter(s=>s.pg&&s.data<=dia).map(s=>[+s.pg[0],+s.pg[1]]));lid+=Math.min(e.efT,plen(clip(cov,e.efT)))}}
+   if(f===2&&pos.length){const d=domR(pos,P3(),{});if(['crit','dev','bom'].includes(d.cls)){aval++;if(d.cls==='crit'||d.queda)dif++}}}));
+  const d0=c.faseDesde||c.inicio||null;
+- return{oficial:oficial5(),diasEstudo:dE,matsAval:M.filter(m=>comEv.has(m)).length,matsPrev:M.length,cob:tot?lid/tot:0,matsCont:M.filter(m=>cont.has(m)).length,
++ const X6=c3('x6',()=>ctx6(f)),E6=EST6.essR(X6.mats),cm6=new Set(ciclo().map(b=>b.m)),es6=[...cm6].filter(m=>E6[m]);
++ const fund=es6.length?es6.filter(m=>{const a0=aulasPrev6(m).slice().sort((x,y)=>(x.o??1e4)-(y.o??1e4))[0],e0=a0&&EA(a0);return!!(e0&&e0.tc&&(!e0.tc.d||e0.tc.d<=dia))}).length/es6.length:null;
++ const todas=Object.entries(X6.mats).filter(([m,x])=>x.peso>0&&!x.semMat).every(([m])=>cm6.has(m));
++ return{fund,todas,diasProva:c.prova?dif3(c.prova,dia):null,oficial:oficial5(),diasEstudo:dE,matsAval:M.filter(m=>comEv.has(m)).length,matsPrev:M.length,cob:tot?lid/tot:0,matsCont:M.filter(m=>cont.has(m)).length,
+   diasFase:d0?Math.max(0,dif3(dia,d0)):0,dif,avaliadas:aval,sims:[...S.simulados.values()].filter(s=>s&&s.data&&s.data<=dia).length}})}
+ function fase5(){return c3('f5',()=>{const c=S.cfg||{},f=c.fase??1,t=today();if(f>=4)return{f,rec:null,R:[]};
+  const serie=[];for(let i=EST5.PAR5.faseEstavel-1;i>=0;i--)serie.push(snap5(add(t,-i)));return{f,...EST5.faseR(f,serie,t,c.faseAdia||null)}})}
+@@ -1279,28 +1390,75 @@
+  const st=v.status==='cabe'?'Tende a caber.':v.status==='nao'?'Tende a não caber.':'Incerto.';
+  const fl=v.falta.length?` Pela ordem de prioridade, ${v.falta.length} aula(s) tendem a ficar de fora (complementares e de outro concurso são as últimas da fila). As primeiras que já não cabem: ${v.falta.slice(0,3).map(id=>{const a=S.assuntos.get(id);return a?esc(a.m+' · '+a.nome):''}).join('; ')}${v.falta.length>3?' e outras':''}. Elas continuam no edital, sem conclusão automática.`:'';
+  return`Prova em ${v.dias} dias: ${base}, entre ${fm(v.need.lo)} e ${fm(v.need.hi)}. Tempo para estudo novo até a prova, depois das revisões (nível ${v.revPct}%) e das atividades da fase: ~${fm(v.disp)}. ${st}${fl}${ext}`}
+-const WHY5={prevista:'Próxima aula desta matéria no conteúdo previsto pelo edital de referência (2018).',comp:'Conteúdo complementar (fora do edital de referência): vem depois do conteúdo previsto desta matéria.',outro:'Conteúdo de outro concurso: fica depois do conteúdo do edital de referência.'};
++const WHY5={prevista:'Próxima aula desta matéria no conteúdo previsto pelo edital de referência (2023 e 2018).',comp:'Conteúdo complementar (fora do edital de referência): vem depois do conteúdo previsto desta matéria.',outro:'Conteúdo de outro concurso: fica depois do conteúdo do edital de referência.'};
+ function why5(a){const k=CONC3.corr(a);return k==='comp'?WHY5.comp:k==='outro'?WHY5.outro:WHY5.prevista}
+ function badge5(a){const k=CONC3.corr(a);return k==='comp'?' <span class="pill">complementar</span>':k==='outro'?' <span class="pill">outro concurso</span>':k==='semc'?' <span class="pill">sem correspondência comprovada</span>':''}
+ const FN5=['Fase 0 – Diagnóstico','Fase 1 – Base','Fase 2 – Consolidação','Fase 3 – Pré-edital','Fase 4 – Pós-edital'];
+ function estr5(){if(!ciclo().length)return'';const c=S.cfg||{},f=c.fase??1,F=fase5(),v=viab5(),M=[...new Set(ciclo().map(x=>x.m))],L=[];
+  const ofi=oficial5();
+  L.push(ofi?`Edital oficial registrado por você em ${br(ed5().desde)}. A estratégia passa a seguir o edital: revise o ciclo, a data da prova e os pesos. <button class="sm ghost" data-a="ed5-desf">Desfazer registro</button>`
+-  :`Concurso-alvo: PMDF Soldado, sem edital publicado. Banca anunciada: Cebraspe (nota informativa); formato, pesos e data: desconhecidos. Referência: edital de 2018 (IADES), apenas histórica. <button class="sm ghost" data-a="ed5-reg">Registrar edital publicado</button>`);
++  :`Concurso-alvo: PMDF Soldado, sem edital publicado. Banca anunciada: Cebraspe (nota informativa); formato, pesos e data: desconhecidos. Referências históricas: 2023 (Instituto AOCP, edital nº 04/2023 e prova) e 2018 (IADES). Não são regras do próximo concurso. <button class="sm ghost" data-a="ed5-reg">Registrar edital publicado</button>`);
+  const sn=snap5(today());L.push(`Cobertura das matérias previstas no ciclo: ${Math.round(sn.cob*100)}% das páginas do conteúdo previsto.`);
+  const D=M.map(m=>({m,d:diag5(m)})),g=k=>D.filter(x=>x.d.est===k).map(x=>esc(x.m));
+  const gr=[['dificuldade','Com dificuldade confirmada'],['desenvolvimento','Em desenvolvimento'],['bom','Bom'],['nao_avaliado','Ainda não avaliado']].filter(([k])=>g(k).length).map(([k,t])=>`${t}: ${g(k).join(', ')}`);
+  if(gr.length)L.push('Desempenho por matéria (60% e 80%, com 30 questões em 2 dias): '+gr.join('. ')+'.');
+  const rb=D.reduce((s,x)=>s+CONC3.aulas(x.m).filter(a=>{const d=dom3(a);return d&&d.ret&&d.ret.st==='baixa'}).length,0),rv=revsHoje().length;
+  if(rb||rv)L.push(`Retenção: ${rb?rb+' aula(s) com retenção baixa no último contato':'nenhuma aula com retenção baixa'}${rv?`; ${rv} revisão(ões) vencida(s) hoje`:''}.`);
+- const cr=EST5.cicloRefR(M,MAT.filter(m=>PREV5.has(m)),REF5.outros);
+- if(cr.ausentes.length)L.push(`Previstas no edital de referência e fora do ciclo: ${cr.ausentes.map(esc).join(', ')}.${f<=1?' Na Fase 1 as matérias entram aos poucos; inclua quando fizer sentido.':' Considere incluir no ciclo (Configurações).'}`);
++ const cr=EST5.cicloRefR(M,MAT.filter(m=>PREV5.has(m)),REF5.outros),r6=comp6(f);
++ if(r6.espera.length)L.push(`Fora do ciclo por enquanto (decisão da FALCO, reavaliada todo dia): ${r6.espera.map(e=>`${esc(e.m)}: ${esc(e.why)}`).join('; ')}.`);
++ Object.entries(REF6.dentro).forEach(([m,t])=>{if(M.includes(m))L.push(`${esc(m)}: ${esc(t)}.`)});
+  if(cr.outros.length)L.push(`No ciclo, conteúdo de outro concurso: ${cr.outros.map(esc).join(', ')}. Continua no ciclo, com menos tempo; você pode retirar em Configurações.`);
+- L.push(`Incidência histórica: 1 prova mapeada (PMDF 2018, ${REF5.questoes.filter(q=>q.sit==='valida').length} questões válidas e ${REF5.questoes.filter(q=>q.sit==='anulada').length} anuladas). Amostra exploratória: aparece como informação e não muda a prioridade.`);
++ L.push(`Pesos usados para decidir o ciclo: edital e prova de 2023 (80 questões; Gerais por matéria pelo edital, Específicos pela distribuição da prova). Incidência por assunto: 1 prova mapeada (PMDF 2018, ${REF5.questoes.filter(q=>q.sit==='valida').length} questões válidas e ${REF5.questoes.filter(q=>q.sit==='anulada').length} anuladas). Amostra exploratória: aparece como informação e não muda a prioridade.`);
+  L.push(`${REF5.semMaterial.length} conteúdo(s) do edital de referência sem material na plataforma (lista no Edital verticalizado).`);
+  const vt=viab5Txt(v);
+- const rec=F.rec!=null?`<div class="alert" style="margin:10px 0;padding:10px;border-radius:8px"><b>Recomendação: passar para a ${esc(FN5[F.rec])}.</b> <span class="sm">${F.R.map(esc).join('; ')}. É uma referência de método, não garantia; o ciclo e os registros não mudam.</span><div class="row" style="margin-top:8px"><button class="sm pri" data-a="fase-ok" data-f="${F.rec}">Mudar para a ${esc(FN5[F.rec])}</button><button class="sm ghost" data-a="fase-adia">Agora não</button></div></div>`:'';
+- return`<div class="card c12" id="estr5"><h3>Estratégia <span class="n">${esc(FN5[f]||'Fase '+f)}</span></h3>${rec}<p class="sm" style="margin:6px 0">${vt||'Viabilidade: sem ciclo.'}</p><details><summary class="sm">Diagnóstico e prioridades</summary><ul class="steps sm" style="margin-top:8px">${L.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`}
++ const rec=F.rec!=null?`<div class="alert" style="margin:10px 0;padding:10px;border-radius:8px"><b>Recomendação: passar para a ${esc(FN5[F.rec])}.</b> <span class="sm">${F.R.map(esc).join('; ')}. É uma referência de método, não garantia. Ao abrir, você vê o que muda no ciclo antes de confirmar.</span><div class="row" style="margin-top:8px"><button class="sm pri" data-a="fase-ok" data-f="${F.rec}">Mudar para a ${esc(FN5[F.rec])}</button><button class="sm ghost" data-a="fase-adia">Agora não</button></div></div>`:'';
++ const aj=F.rec==null&&r6.entra.length?`<div class="alert" style="margin:10px 0;padding:10px;border-radius:8px"><b>Ajuste do ciclo: ${r6.entra.map(e=>esc(e.m)).join(', ')} ${r6.entra.length>1?'entram':'entra'} agora.</b> <span class="sm">${r6.entra.map(e=>esc(e.why)).join('; ')}. As horas da semana não mudam.</span><div class="row" style="margin-top:8px"><button class="sm pri" data-a="c6-ok">Ver e aplicar</button></div></div>`:'';
++ return`<div class="card c12" id="estr5"><h3>Estratégia <span class="n">${esc(FN5[f]||'Fase '+f)}</span></h3>${rec}${aj}<p class="sm" style="margin:6px 0">${vt||'Viabilidade: sem ciclo.'}</p><details><summary class="sm">Diagnóstico e prioridades</summary><ul class="steps sm" style="margin-top:8px">${L.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`}
++
++/* ---- Etapa 5 · correções: fases que mudam o ciclo e introdução progressiva de matérias ----
++   Referência de pesos: Edital nº 04/2023-DGP/PMDF (Soldado QPPMC, Instituto AOCP; DODF nº 10-A, 24/01/2023).
++   Conhecimentos Gerais por matéria vêm do edital; Conhecimentos Específicos (40), que o edital não divide, vêm da
++   distribuição do caderno de prova de 2023 (uma prova: amostra pequena). É referência histórica, não regra do
++   próximo concurso (o próximo edital, quando registrado, prevalece). */
++const REF6={doc:'Edital nº 04/2023-DGP/PMDF (DODF nº 10-A, 24/01/2023)',total:80,
++ areas:[{nome:'Conhecimentos Gerais',q:40,mats:{'Língua Portuguesa':10,'Inglês':4,'Matemática e Raciocínio Lógico':9,'Atualidades':7,'Legislação da PMDF':10}},
++  {nome:'Conhecimentos Específicos',q:40,mats:{'Direito Constitucional':6,'Direito Administrativo':6,'Direito Penal':6,'Direito Processual Penal':6,'Direito Penal Militar':6,'Direito Processual Penal Militar':6,'Criminologia':4}}],
++ prova:'Caderno da prova objetiva de 2023 (tipo 03, Instituto AOCP): questões 41–46 Constitucional e Direitos Humanos, 47–52 Administrativo, 53–58 Penal, 59–64 Processual Penal, 65–70 Penal Militar, 71–76 Processual Penal Militar, 77–80 Criminologia',
++ elim:['Língua Portuguesa','Legislação da PMDF'],
++ dentro:{'Legislação Extravagante':'no edital de 2023 as leis penais e processuais especiais estão dentro de Direito Penal e Processual Penal (na prova de 2023, 3 das 6 questões de Processual Penal foram de leis especiais: 11.340, 9.099 e 9.296)','Realidade de Goiás':'não faz parte do edital da PMDF'}};
++function peso6(){return c3('p6',()=>{const o={};REF6.areas.forEach(A=>{const L=Object.keys(A.mats),def=L.filter(m=>A.mats[m]==null);const resto=A.q-L.reduce((s,m)=>s+(A.mats[m]||0),0);
++ L.forEach(m=>{o[m]={peso:A.mats[m]!=null?A.mats[m]:resto/def.length,areaFrac:A.q/REF6.total,area:A.nome,est:A.mats[m]==null}})});
++ REF6.elim.forEach(m=>{if(o[m])o[m].elim=true});return o})}
++function aulasPrev6(m){return CONC3.aulas(m).filter(a=>{const k=CONC3.corr(a);return k!=='comp'&&k!=='outro'})}
++function ctx6(f){const c=S.cfg||{},t=today(),W=peso6(),C=ciclo(),noC=new Set(C.map(b=>b.m)),P=P3();
++ const ses=[...S.sessoes.values()].filter(okSes),cont=new Set(ses.map(s=>s.m));
++ const d0=c.faseDesde||c.inicio||null,mats={};
++ MAT.forEach(m=>{const w=W[m];if(!w)return;const A=aulasPrev6(m);let tot=0,lid=0,dif=0;
++  A.forEach(a=>{const e=EA(a);if(e&&e.efT){tot+=e.efT;if(e.tc)lid+=e.efT;else{const cov=uni(e.teo.filter(s=>s.pg).map(s=>[+s.pg[0],+s.pg[1]]));lid+=Math.min(e.efT,plen(clip(cov,e.efT)))}}
++   const d=dom3(a);if(d&&(d.cls==='crit'||d.queda))dif++});
++  const a0=A.slice().sort((x,y)=>(x.o??1e4)-(y.o??1e4))[0],e0=a0&&EA(a0);
++  mats[m]={peso:w.peso,elim:!!w.elim,areaFrac:w.areaFrac,aulas:A.length,semMat:!A.length,cont:cont.has(m),fund:!!(e0&&e0.tc),cob:tot?lid/tot:0,dif,
++   fora:noC.has(m)?0:(d0?Math.max(0,dif3(t,d0)):0)}});
++ const cap=capDias3();let dd=0,de=0;/* regularidade só conta dias desde o início do uso: aluno novo não é "irregular" */
++ for(let i=1;i<=14;i++){const d=add(t,-i);if(c.inicio&&d<c.inicio)break;if(cap[(pd(d).getDay()+6)%7]>0){dd++;if(minDia3(d)>0)de++}}
++ const capT=cap[(pd(t).getDay()+6)%7],orc=capT*(P.revFrac||0.4),rv=revNecessidade3().rev(t);
++ const hSem=Math.round(cap.reduce((a,x)=>a+x,0)/30)/2;
++ return{f,hSem,ciclo:C.map(b=>({m:b.m,h:+b.h||0})),pos:c.pos||0,parc:parcBloco(),mats,reg:dd>=7?de/dd:null,rev:orc>0?rv/orc:null,diasProva:c.prova?dif3(c.prova,t):null}}
++function comp6(f){return c3('c6|'+f,()=>EST6.compR(ctx6(f)))}
++const hBr6=h=>String(Math.round(h*10)/10).replace('.',',')+' h';
++const FREQ6=f=>`simulado ${['—','não há','a cada 15 dias','1 por semana','2 por semana'][f]}; redação ${['—','a cada 15 dias','1 por semana','2 por semana','2 por semana'][f]}`;
++const ATIV6=f=>{const a=EST6.PAR6.ativ[f]||{},b=[];if(a.fixFrac)b.push(`fixação até ${Math.round(a.fixFrac*100)}% do tempo de leitura`);if(a.refFrac)b.push(`reforço de dificuldade até ${Math.round(a.refFrac*100)}% do bloco`);if(a.pendDias)b.push(`pendências com ${a.pendDias}+ dias viram prioridade`);return b.length?b.join('; '):'fixação e reforço na referência inicial'};
++/* prévia da mudança: motivo, matérias que entram, distribuição, frequência das atividades e impacto */
++function previa6(r,f0,f1,mot){const C=ciclo(),I=EST6.impactoR(C,r.ciclo,ctx6(f1).hSem);
++ return`${mot?`<p class="sm"><b>Por quê:</b> ${mot}</p>`:''}
++ ${r.entra.length?`<p class="sm"><b>Entram no ciclo:</b> ${r.entra.map(e=>`${esc(e.m)} (${esc(e.why)})`).join('; ')}.</p>`:'<p class="sm">Nenhuma matéria nova agora.</p>'}
++ ${r.muda.length?`<p class="sm"><b>Distribuição por semana:</b> ${r.muda.map(x=>`${esc(x.m)} ${x.de?hBr6(x.de):'—'} → ${hBr6(x.para)}`).join('; ')}.</p>`:''}
++ ${f0!==f1?`<p class="sm"><b>Atividades:</b> ${FREQ6(f0)} → ${FREQ6(f1)}. ${esc(ATIV6(f1))}.</p>`:''}
++ <p class="sm"><b>Impacto:</b> horas da semana continuam ${hBr6(ctx6(f1).hSem)}; ${I.matsAntes} → ${I.matsDepois} matérias; cada matéria volta a cada ~${String(I.diasDepois).replace('.',',')} dia(s). O bloco em andamento, o progresso, o histórico, as revisões pendentes e as aulas em andamento continuam como estão.</p>
++ ${r.espera.length?`<p class="xs mut">Ainda fora: ${r.espera.map(e=>`${esc(e.m)} (${esc(e.why)})`).join('; ')}.</p>`:''}`}
++/* mudança de fase: o próximo replanejamento traz as atividades da nova fase (simulados, redações) para os dias que faltam */
++let REV6=0;
++function aplica6(r,extra){const C=ciclo();if(!r.ciclo.length)return;if(extra&&extra.fase!=null&&extra.fase!==(cfg().fase??1)){REV6=1;setTimeout(()=>{if(REV6)replanejar(1)},600)}patchCfg({...(extra||{}),ciclo:r.ciclo,pos:r.pos,posTs:cfg().posTs||Date.now(),ciclo6:{de:today(),antes:C.map(b=>({m:b.m,h:b.h}))}});toast('Ciclo atualizado. As horas da semana não mudaram.')}
+ 
+ /* ---- cache das evidências do motor (limpo junto com EA) ---- */
+ let R3C=null;{const _c=EAC.clear;EAC.clear=()=>{R3C=null;_c()}}
+@@ -1624,10 +1782,11 @@
+ function msEncerra(){const M=missao();if(!M)return;const b=blocoAtual(),pode=b&&b.m===M.m&&b.i===M.bi&&ciclo().length===M.len,tem=M.sids.length>0;
+  const pend=M.et.filter(x=>x.st==='pend'&&x.seg>=60);
+  modal(`<h2>Encerrar a missão</h2><p class="sm">${tem?`${M.sids.length} registro(s) salvo(s) nesta missão.`:'Nenhuma etapa foi registrada.'}${pend.length?` Há tempo em etapa não concluída (${pend.map(x=>ETN[x.t]).join(', ')}): conclua a etapa para não perder esse registro.`:''}</p>
+- ${pode&&tem?`${M.pouco?'<p class="xs mut">A aula foi concluída e sobrou pouco tempo: não vale começar conteúdo novo agora.</p>':''}<p class="xs mut">Tempo registrado neste bloco: ${hfmt(parcBloco())} de ${String(M.h).replace('.',',')} h. Avanço real no conteúdo nesta missão: ${msAvanco3(M)}.</p><label class="chk"><input id="ms-av" type="checkbox"> Concluí o bloco de ${esc(M.m)}: avançar o ciclo (a aula continua de onde parei)</label><p class="xs mut">Sem marcar, o bloco fica em andamento e a próxima missão continua dele.</p>`:pode?'<p class="xs mut">Sem registro, o bloco não é dado como concluído.</p>':'<p class="xs mut">O ciclo já mudou desde o início da missão: ele não será avançado.</p>'}
++ ${pode&&tem?`${M.pouco?'<p class="xs mut">A aula foi concluída e sobrou pouco tempo: não vale começar conteúdo novo agora.</p>':''}<p class="xs mut">Tempo registrado neste bloco: ${hfmt(parcBloco())} de ${String(M.h).replace('.',',')} h. Avanço real no conteúdo nesta missão: ${msAvanco3(M)}.</p><label class="chk"><input id="ms-av" type="checkbox"> Concluí o bloco de ${esc(M.m)}: avançar o ciclo (a aula continua de onde parei)</label>${Math.round(M.h*60)-parcBloco()>=30?`<label class="chk"><input id="ms-av2" type="checkbox"> Confirmo o encerramento antecipado: as ${hfmt(Math.round(M.h*60-parcBloco()))} restantes deste bloco não voltam ao plano.</label>`:''}<p class="xs mut">Sem marcar, o bloco fica em andamento e a próxima missão continua dele.</p>`:pode?'<p class="xs mut">Sem registro, o bloco não é dado como concluído.</p>':'<p class="xs mut">O ciclo já mudou desde o início da missão: ele não será avançado.</p>'}
+  <p class="xs mut">Se só precisa parar agora, feche esta janela: a missão fica guardada e você continua depois.</p>`,async()=>{
+-  if(pode&&tem&&$('#ms-av')?.checked){const de=M.bi,len=M.len;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0),posTs:Date.now()}});
+-   if(p){const last=S.sessoes.get(M.sids[M.sids.length-1]);if(last){put('sessoes',{...last,fx:{...(last.fx||{}),av:{de,len}}});const it=M.it&&itemPlano(M.it)?M.it:null;if(it)setOk(it,1,{aula:last.assunto||'',gid:S.assuntos.get(last.aid)?.gran||null,ref:'sessoes/'+last.id})}}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
++  if(pode&&tem&&$('#ms-av')?.checked&&$('#ms-av2')&&!$('#ms-av2').checked)toast('O bloco continua em andamento: para encerrá-lo antes do previsto, confirme o encerramento antecipado.');
++  else if(pode&&tem&&$('#ms-av')?.checked){const fm0=Math.round(parcBloco()),de=M.bi,len=M.len;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0),posTs:Date.now()}});
++   if(p){const last=S.sessoes.get(M.sids[M.sids.length-1]);if(last){put('sessoes',{...last,fx:{...(last.fx||{}),av:{de,len}}});const it=M.it&&itemPlano(M.it)?M.it:null;if(it)setOk(it,1,{aula:last.assunto||'',gid:S.assuntos.get(last.aid)?.gran||null,ref:'sessoes/'+last.id,fm:fm0})}}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
+   MS=null;msSalva();toast('Missão encerrada.')},'Encerrar')}
+ 
+ 
+@@ -1851,23 +2010,29 @@
+ function merged(p){if(!p)return p;const M=cfg()?.planoMarks||{},it={};
+  for(const[d,L]of Object.entries(p.itens||{}))it[d]=L.map(x=>{const m=M[x.id];if(!m)return x;let ok=!!m.ok,st='ok';
+   if(m.ref){const[c,i]=m.ref.split('/');st=stOf(c,i);ok=ok&&st!=='fail'&&(S[c]?.has(i)||st==='pend')}
+-  const y={...x,ok:ok?1:0};if(!ok&&m.and){const[c2,i2]=(m.ref||'/').split('/');if(!m.ref||S[c2]?.has(i2)||stOf(c2,i2)==='pend')y.and=1}if(m.ref){y.ref=m.ref;y.st=st}if(m.aula!=null){y.aula=m.aula;y.gid=m.gid||null}return y});
++  const y={...x,ok:ok?1:0};if(!ok&&m.and){const[c2,i2]=(m.ref||'/').split('/');if(!m.ref||S[c2]?.has(i2)||stOf(c2,i2)==='pend')y.and=1}if(m.ref){y.ref=m.ref;y.st=st}if(m.aula!=null){y.aula=m.aula;y.gid=m.gid||null}if(m.fm!=null)y.fm=m.fm;return y});
+  return{...p,itens:it,tmp:!cfg()?.plano||cfg().plano.ini!==p.ini,def:p.def||[]}}
+ function parcial(p){const c=ciclo();if(!c.length)return 0;const pos=(cfg().pos||0)%c.length;let acc=0;Object.keys(p.itens).sort().forEach(d=>p.itens[d].forEach(it=>{if(it.t!=='bl'||!it.ok)return;if(it.ult)acc=0;else if(it.bi===pos)acc+=it.min}));return acc}
+ /* replanejamento (etapa 3): automático quando um dia passa sem o que estava previsto ou quando a disponibilidade
+    muda; também pelo botão. Não acumula o que ficou para trás no dia seguinte: o ciclo continua da posição real e do
+    tempo já feito do bloco, dentro da capacidade de cada dia. Mantém o que foi feito, o que está em andamento e o
+    bloco da missão iniciada. Simulado e redação que não couberem ficam no déficit da semana (nada some em silêncio). */
+-let AR3=0,AR3S='';
++let AR3=0,AR3S='',AR3R='',AR3P=null;
+ function autoRep3(p){if(AR3||!p||p.tmp||!S.cfg||!S.cfg.plano||S.cfg.plano.ini!==p.ini)return;const t=today();
+  const perdeu=Object.entries(p.itens).some(([d,L])=>d<t&&L.some(x=>(x.t==='bl'||x.t==='rev')&&!x.ok&&!x.and&&!x.mov));
+  const capMud=!!S.cfg.plano.cap&&S.cfg.plano.cap!==capSig3();
+  const capT=capDias3()[(pd(t).getDay()+6)%7],real=minHoje3(),Lh=(p.itens[t]||[]).filter(x=>!x.ok&&!x.mov&&!x.sep);
+  const sal=Lh.reduce((s,x)=>s+Math.max(0,x.min-feitoItem3(x)),0),sig=t+'|'+real+'|'+sal+'|'+capT;
+  const exc=sal>Math.max(0,capT-real)+4&&AR3S!==sig;if(exc)AR3S=sig;
+- if(!perdeu&&!capMud&&!exc)return;
++ /* revisões confirmadas: o plano acompanha a necessidade real a partir de hoje (uma tentativa por situação) */
++ const RN=revNecessidade3(),rm=[];Object.keys(p.itens).sort().forEach(d=>{if(d<t)return;const need=RN.rev(d),L=p.itens[d].filter(x=>x.t==='rev'&&!x.mov);
++  if(L.some(x=>x.ok||x.and))return;const pm=L.reduce((a,x)=>a+x.min,0);if((need>0&&!pm)||(!need&&pm&&d>t)||need>pm||(d>t&&need<pm-5))rm.push(d+':'+need+':'+pm)});
++ const rsig=t+'|'+rm.join(','),revMud=rm.length>0&&AR3R!==rsig;if(revMud)AR3R=rsig;
++ /* o ciclo avançou (aqui ou em outro aparelho): o que vem depois é refeito a partir da nova posição */
++ const ps=(S.cfg.pos||0)+'|'+(S.cfg.voltas||0)+'|'+JSON.stringify(S.cfg.ciclo||[]),posMud=AR3P!=null&&AR3P!==ps;AR3P=ps;
++ if(!perdeu&&!capMud&&!exc&&!revMud&&!posMud)return;
+  AR3=1;setTimeout(()=>{try{replanejar(1)}finally{setTimeout(()=>{AR3=0},50)}},0)}
+-function replanejar(auto){const p=plano(),t=today(),it={},usado={},comRev={},pend=[],M=missao();
++function replanejar(auto){const p=plano(),t=today(),it={},usado={},comRev={},pend=[],M=missao(),sub={};
+  const keep=x=>x.ok||x.and||(M&&M.d===t&&M.it===x.id);const ev=x=>({t:x.t,min:x.min,...(x.tema?{tema:x.tema}:{})});
+  const c=ciclo(),pos=c.length?(cfg().pos||0)%c.length:0;let par=parcBloco();
+  const capT=capDias3()[(pd(t).getDay()+6)%7],real=minHoje3();
+@@ -1877,15 +2042,19 @@
+   else{/* hoje: o tempo já realizado conta uma vez (sessões do dia, de qualquer atividade); cada atividade mantida
+        entra só com o saldo que ainda cabe no dia. A missão continua a mesma; só o saldo executável diminui. */
+    let livre=Math.max(0,capT-real);const k=[];
+-   L.filter(keep).forEach(x=>{if(x.t==='rev')comRev[d]=1;if(x.ok){if(x.t==='taf'&&!x.sep)livre=Math.max(0,livre-x.min);k.push(x);return}const f=feitoItem3(x),sal=Math.max(0,x.min-f),u=Math.min(sal,livre);livre-=u;
++   L.filter(keep).forEach(x=>{if(x.t==='rev')comRev[d]=1;if(x.ok){if(x.t==='taf'&&!x.sep)livre=Math.max(0,livre-x.min);k.push(x);return}if(x.t==='bl'&&x.bi!==pos&&x.and&&!(M&&M.it===x.id)){const f=feitoItem3(x);if(f>0){k.push({...x,min:Math.round(f),min0:x.min0||x.min,tr6:1});if(x.bi>pos)sub[x.bi]=(sub[x.bi]||0)+f}return}
++    const f=feitoItem3(x),sal=Math.max(0,x.min-f),u=Math.min(sal,livre);livre-=u;
+     k.push(u<sal?{...x,min:Math.round(f+u),min0:x.min0||x.min}:x);if(x.t==='bl'&&x.bi===pos)par+=u});
+    it[d]=k;usado[d]=Math.max(real,capT-livre);
+    L.filter(x=>!keep(x)&&(x.t==='sim'||x.t==='red')).forEach(x=>pend.push(ev(x)))}});
+  if(usado[t]==null)usado[t]=real;
+  const semRest=semRest3(p.ini,t)-Object.values(usado).reduce((a,v)=>a+v,0);
+- const g=gerar(p.ini,t,{pos:cfg().pos||0,parcial:par,semEventos:true,pend,semRest,hAtual:hAtual3()},usado,comRev);
++ const ev6=REV6;REV6=0;const g=gerar(p.ini,t,{pos:cfg().pos||0,parcial:par,semEventos:!ev6,pend,semRest,hAtual:hAtual3()},usado,comRev);
++ Object.keys(g.itens).sort().forEach(d=>{g.itens[d]=g.itens[d].filter(x=>{if(x.t!=='bl'||!sub[x.bi])return true;const r=Math.min(sub[x.bi],x.min);sub[x.bi]-=r;x.min=Math.round(x.min-r);return x.min>=5})});
++ /* no mesmo dia, o restante gerado do bloco começado se junta ao cartão em andamento (um cartão por bloco) */
++ (g.itens[t]||[]).slice().forEach(x=>{const k=x.t==='bl'&&(it[t]||[]).find(y=>(y.tr6||(y.and&&!y.ok))&&y.bi===x.bi&&y.m===x.m);if(k){k.min+=x.min;g.itens[t]=g.itens[t].filter(y=>y!==x)}});
+  Object.entries(g.itens).forEach(([d,L])=>{it[d]=[...(it[d]||[]),...L]});
+- const limpo={};Object.entries(it).forEach(([d,L])=>limpo[d]=L.map(({st,ref,and,...x})=>x));
++ const limpo={};Object.entries(it).forEach(([d,L])=>limpo[d]=L.map(({st,ref,and,tr6,...x})=>x));
+  patchCfg({plano:{ini:p.ini,itens:limpo,ger:p.ger||t,rep:t,cap:capSig3(),def:g.def||[]}});
+  if(!auto)toast('Semana replanejada a partir de hoje.')}
+ function marcarPlano(m,d,ex){const p=plano();const L=p?.itens[d];if(!L)return null;const x=L.find(i=>i.t==='bl'&&!i.ok&&i.m===m);if(!x)return null;setOk(x.id,1,ex);return x.id}
+@@ -1894,17 +2063,19 @@
+ /* aula de cada bloco do plano: blocos feitos mostram a aula registrada; os outros, a próxima aula pelo estado real (continuidade) */
+ function aulasPlano(itens){PROJ=projecao3(itens);const out={};Object.values(itens).flat().forEach(x=>{if(x.t==='bl'&&!x.mov&&!x.ok){const q=PROJ[x.id],q0=q&&(q.find(s=>s.t==='teo')||q[0]),id=q0&&q0.aid;out[x.id]=(id&&S.assuntos.get(id))||proxAula(x.m)||null}});return out}
+ let AUL={};
++/* tempo realizado de um bloco dado como concluído: o gravado no encerramento ou o das sessões ligadas ao item */
++function realBl6(x){if(x.fm!=null)return x.fm;return x.ref?minItem(x.id):null}
+ function cardPlano(x,d,t){const au=x.ok?(x.aula?{nome:x.aula}:null):(AUL[x.id]||null);const tit=x.t==='rev'?'Revisão':x.t==='sim'?'Simulado':x.t==='red'?'Redação':x.t==='simp'?'Treino parcial de questões':x.t==='taf'?'TAF':x.m;
+- const sub=x.orig!=null&&(x.t==='sim'||x.t==='red')?'Remanejado de '+['segunda','terça','quarta','quinta','sexta','sábado','domingo'][x.orig]+', que não tinha tempo livre suficiente':x.t==='simp'?'O simulado integral não cabe em nenhum dia desta semana: treino parcial (não conta como simulado)':x.t==='taf'?(x.sep?'Treino físico, fora das horas de estudo':'Treino físico, dentro das horas de estudo'):x.t==='rev'?(d===t&&!x.ok&&!revGrupos(d).length?'Nenhuma revisão vencida: use o tempo no bloco do ciclo':'Revisões do dia e caderno de erros'):x.t==='sim'?'Prova completa, no tempo real, com redação':x.t==='red'?(x.tema||temaLivre(x.t==='red'&&d>t?1:0)[0]):(au?(x.ult?'':'Parte · ')+au.nome+(!x.ok&&au.id&&EA(au).cont&&EA(au).efT?' · p. '+EA(au).cont:'')+(!x.ok?projTxt3(x,d,t):''):(x.ok?'Feito':'Próxima aula da matéria'));
++ const sub=x.orig!=null&&(x.t==='sim'||x.t==='red')?'Remanejado de '+['segunda','terça','quarta','quinta','sexta','sábado','domingo'][x.orig]+', que não tinha tempo livre suficiente':x.t==='simp'?'O simulado integral não cabe em nenhum dia desta semana: treino parcial (não conta como simulado)':x.t==='taf'?(x.sep?'Treino físico, fora das horas de estudo':'Treino físico, dentro das horas de estudo'):x.t==='rev'?(d===t&&!x.ok&&!revGrupos(d).length?'Nenhuma revisão vencida: use o tempo no bloco do ciclo':(d>t?'Revisões já geradas pelo que você estudou':'Revisões do dia e caderno de erros')):x.t==='sim'?'Prova completa, no tempo real, com redação':x.t==='red'?(x.tema||temaLivre(x.t==='red'&&d>t?1:0)[0]):(au?(x.ult?'':'Parte · ')+au.nome+(!x.ok&&au.id&&EA(au).cont&&EA(au).efT?' · p. '+EA(au).cont:'')+(!x.ok?projTxt3(x,d,t):''):(x.ok?'Feito':'Próxima aula da matéria'));
+  const st=x.ok?'ok':x.and?'and':x.mov?'mov':(d<t?'atr':'');
+- return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${!x.ok&&!x.and&&!x.mov&&d===t&&x.t==='bl'?'Para hoje · ':''}${x.ok?'✓ ':x.and?`Em andamento · ${hfmt(minItem(x.id))} de ${hfmt(x.min)} · `:''}${esc(sub)}${x.st==='pend'?' · aguardando internet':x.st==='fail'?' · não foi salvo':''}</div><span class="pm">${x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
++ return`<div class="pc t-${x.t} ${st}" ${x.id&&!x.prev?`data-a="pi" data-id="${esc(x.id)}" role="button" tabindex="0"`:''}><div class="pt">${esc(tit)}</div><div class="ps">${!x.ok&&!x.and&&!x.mov&&d===t&&x.t==='bl'?'Para hoje · ':''}${x.ok?(x.t==='bl'&&realBl6(x)!=null&&realBl6(x)<x.min-4?`✓ Encerrado antes · realizado ${hfmt(realBl6(x))} de ${hfmt(x.min)} previstas · `:'✓ '):x.and?(minItem(x.id)<x.min?`Em andamento · realizado ${hfmt(minItem(x.id))} de ${hfmt(x.min)} · faltam ${hfmt(x.min-minItem(x.id))} · `:`Em andamento · realizado ${hfmt(minItem(x.id))} (previsto ${hfmt(x.min)}) · `):''}${esc(sub)}${x.st==='pend'?' · aguardando internet':x.st==='fail'?' · não foi salvo':''}</div><span class="pm">${x.ok&&x.t==='bl'&&realBl6(x)!=null&&realBl6(x)<x.min-4?hfmt(realBl6(x))+' feitas':x.min>=60?hfmt(x.min):x.min+' min'}</span>${x.mov?'<span class="pm mv">replanejado</span>':''}</div>`}
+ views['estudo-semana']=()=>{if(!ciclo().length)return header('Estudo','Metas da semana',segs())+'<div class="empty">Monte o ciclo em Ajustes primeiro.</div>';
+  const p=plano(),t=today();let ini=p.ini,itens=p.itens,prev=false;
+  if(wkp>0){ini=add(p.ini,7);const us=new Set();let pos=cfg().pos||0,par=parcial(p);
+   const sim=gerar(p.ini,t,{pos,parcial:par});Object.values(sim.itens).flat().forEach(x=>x.gid&&us.add(x.gid));
+   itens=gerar(ini,ini,{...sim.end,usadas:us}).itens;Object.values(itens).flat().forEach(x=>x.prev=1);prev=true}
+  AUL=aulasPlano(itens);
+- const all=Object.values(itens).flat(),tot=all.reduce((a,x)=>a+(x.mov?0:x.min),0),feito=all.filter(x=>x.ok).reduce((a,x)=>a+x.min,0);
++ const all=Object.values(itens).flat(),tot=all.reduce((a,x)=>a+(x.mov?0:x.min),0),feito=all.reduce((a,x)=>{if(x.mov)return a;if(x.ok){const r=x.t==='bl'?realBl6(x):null;return a+(r!=null&&r<x.min-4?r:x.min)}if(x.and)return a+Math.min(x.min,minItem(x.id));return a},0);
+  const atr=!prev&&Object.entries(itens).some(([d,L])=>d<t&&L.some(x=>!x.ok&&!x.mov));
+  return header('Estudo','Metas da semana',segs())+`<div class="grid">
+  <div class="card c12"><div class="row" style="justify-content:space-between;align-items:center"><div style="flex:1;min-width:220px"><div class="row" style="justify-content:space-between"><span class="mut sm">Progresso da semana</span><b>${hfmt(feito)} de ${hfmt(tot)}</b></div><div class="bar" style="margin-top:8px"><i class="g" style="width:${tot?Math.min(100,feito/tot*100):0}%"></i></div></div></div>
+@@ -2079,6 +2250,7 @@
+  <label class="w" id="r-escl" hidden>Os números deste caderno valem para${sel('r-esc',[['aula','esta aula (sei que as questões são dela)'],['cad','o caderno inteiro (não sei separar por aula)']],s&&s.esc==='cad'?'cad':'aula')}</label>
+  <label class="chk w" id="r-fxl" hidden><input id="r-fxc" type="checkbox" ${s&&s.fxc?'checked':''}> Concluí a fixação desta aula</label>
+  ${s?'':`<label class="chk w" id="r-fiml"><input id="r-fim" type="checkbox"> Esta atividade é a missão do bloco atual e concluí o bloco: avançar o ciclo (a aula continua de onde parei)</label>
++ <label class="chk w" id="r-fim2l" hidden><input id="r-fim2" type="checkbox"> <span></span></label>
+  <label class="chk w" id="r-rvl" hidden><input id="r-rv" type="checkbox" checked> <span></span></label>`}
+  <p class="xs w" id="r-hint" style="margin:0"></p></div>`}
+ /* aula escolhida no formulário (ou null); cria=true devolve {novo:nome} para assunto digitado */
+@@ -2107,7 +2279,7 @@
+  let info='';if(e){const ou=outras.length?`<div class="xs tnota">Caderno do TEC compartilhado com: ${esc(outras.join('; '))}. Não lance os mesmos números duas vezes.</div>`:'';
+   info=`<div class="xs mut">${stPill(e)} ${oficial(a)?'':'<span class="pill">assunto manual</span> '}${T?`${e.lidas} de ${e.efT} páginas lidas${e.cont?` · continuar na <b>p. ${e.cont}</b>`:' · todas as páginas registradas'}${e.lac.length?` · lacunas: ${pgTxt(e.lac)}`:''}`:'sem total de páginas'}${e.sint?` · ${e.sint} sessão(ões) no sintético`:''}</div>${a.gran?`<div class="xs" style="margin-top:4px">${glink(a.gran,'Abrir PDF')}${(a.res||[]).map(r=>' · '+glink(r,'sintético')).join('')}${TEC[a.gran]&&TEC[a.gran][0]?' · '+tlink(a.gran,'Caderno no TEC'):''}</div>${tnota(a.gran)}`:''}${ou}${e.leg?'<div class="xs tnota">Progresso antigo sem páginas: confirme em Estudo › Edital › Detalhes.</div>':''}`}
+  $('#r-info').innerHTML=info;
+- {const rl=$('#r-lei');const show=t==='lei'&&a&&!a.novo&&leiUsavel(a);const k=show?a.id:'';if(rl.dataset.k!==k){rl.innerHTML=show?leiCampos(a,[]):'';rl.dataset.k=k}rl.hidden=!show;if($('#r-fiml')){const v=t==='estudo'&&b&&b.m===m&&a&&!a.novo&&a.id===aulaPlanejada(m);$('#r-fiml').hidden=!v;if(!v)$('#r-fim').checked=false}}$('#r-tot')&&($('#r-tot').textContent=T?'de '+T:'');
++ {const rl=$('#r-lei');const show=t==='lei'&&a&&!a.novo&&leiUsavel(a);const k=show?a.id:'';if(rl.dataset.k!==k){rl.innerHTML=show?leiCampos(a,[]):'';rl.dataset.k=k}rl.hidden=!show;if($('#r-fiml')){const v=t==='estudo'&&b&&b.m===m&&a&&!a.novo&&a.id===aulaPlanejada(m);$('#r-fiml').hidden=!v;if(!v)$('#r-fim').checked=false;const pl=v?Math.round((b.h||0)*60):0,re=v?Math.round(parcBloco()+(num('r-min')||0)):0,rest=pl-re,e2=$('#r-fim2l');if(e2){const w=v&&$('#r-fim').checked&&rest>=30;e2.hidden=!w;if(!w)$('#r-fim2').checked=false;else e2.querySelector('span').textContent=`Confirmo o encerramento antecipado: registrei ${hfmt(re)} de ${hfmt(pl)} deste bloco. As ${hfmt(rest)} restantes não voltam ao plano e o ciclo segue para ${(ciclo()[(b.i+1)%ciclo().length]||{}).m||'o próximo bloco'}.`}}}$('#r-tot')&&($('#r-tot').textContent=T?'de '+T:'');
+  const h=[];if(['estudo','questoes','lei'].includes(t)&&b&&!(b.m===m&&a&&!a.novo&&a.id===aulaPlanejada(m)))h.push(`Atividade extra: entra no histórico, mas não conta para o bloco planejado e o ciclo não vai avançar (o bloco atual é ${b.m}${b.m===m&&S.assuntos.get(aulaPlanejada(m))?', aula '+S.assuntos.get(aulaPlanejada(m)).nome:''}).`);
+  if(mt&&!a)h.push('Escolha a aula: teoria sem aula não entra no progresso.');
+  if(mt==='pdf'&&T&&(pi>T||pf>T))h.push(`Esta aula tem ${T} páginas.`);
+@@ -2165,7 +2337,7 @@
+  modal(`<h2>Novo erro</h2><p class="sm mut">No máximo 3 linhas. A regra certa, não a cópia da aula.${a?' Aula: <b>'+esc(a.nome)+'</b>.':''}</p><div class="f"><label>Matéria<select id="e-m">${opts(MAT,a?a.m:blocoAtual()?.m)}</select></label><label>Causa<select id="e-c">${Object.entries(COD).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('')}</select></label><label class="w">Assunto<input id="e-a" list="dl-a2" value="${a?esc(a.nome):''}"></label><label class="w">A regra certa, em uma frase<textarea id="e-r"></textarea></label><label class="w">A pegadinha que te pegou<input id="e-p"></label><label class="w">Fonte (artigo, súmula, questão)<input id="e-f" value="${esc(fonte)}"></label></div><datalist id="dl-a2">${[...S.assuntos.values()].map(a=>`<option value="${esc(a.nome)}">`).join('')}</datalist>`,()=>{const r=val('e-r');if(!r){toast('Escreva a regra certa.');return false}
+   const nome=val('e-a'),liga=a&&nome.trim().toLowerCase()===a.nome.trim().toLowerCase()&&val('e-m')===a.m;
+   put('erros',{id:uid(),v:4,data:today(),m:val('e-m'),cod:val('e-c'),assunto:nome,regra:r,peg:val('e-p'),fonte:val('e-f'),acertos:0,...(liga?{aid:a.id}:{}),...(liga&&sid?{sid}:{}),...(ctx.ms&&M?{ms:M.id}:{})});toast('Salvo no caderno. Primeira recuperação: amanhã.')})}
+-async function salvaSessao(sid,it){const PA=aulaPlanejada(val('r-m'));const m=val('r-m'),min=num('r-min')||0,q=num('r-q')||0,ac=num('r-ac')||0,tipo=val('r-t'),mat=val('r-p'),fim=$('#r-fim').checked,d=val('r-d')||today();
++async function salvaSessao(sid,it){const PA=aulaPlanejada(val('r-m'));const m=val('r-m'),min=num('r-min')||0,q=num('r-q')||0,ac=num('r-ac')||0,tipo=val('r-t'),mat=val('r-p'),fim=$('#r-fim').checked&&($('#r-fim2l')?.hidden!==false||$('#r-fim2').checked),fimNeg=$('#r-fim').checked&&!fim,d=val('r-d')||today();
+  if(!min&&!q){toast('Informe os minutos ou as questões.');return false}if(ac>q){toast('Acertos não podem passar das questões.');return false}
+  if(d>today()||d<add(today(),-30)){toast('A data precisa estar entre os últimos 30 dias e hoje.');return false}
+  let a=regAula();const c=regCampos(a,null);if(c.erro){toast(c.erro);return false}
+@@ -2185,8 +2357,9 @@
+  let XTRA=false;if(!prev){const ci=corresp(it,m,d,a?.id,tipo,PA);if(ci){s.item=ci;setAnd(ci,ex)}else XTRA=true}
+  /* ciclo: só avança se a sessão for da matéria do bloco atual, e uma vez por sessão */
+  const b=blocoAtual();
+- if(!prev&&tipo==='estudo'&&fim&&b&&!$('#r-fiml').hidden&&a&&a.id===PA){if(b.m===m){const de=b.i,len=ciclo().length;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0),posTs:Date.now()}});if(p){fx.av={de,len};if(s.item)setOk(s.item,1,ex)}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
++ if(!prev&&tipo==='estudo'&&fim&&b&&!$('#r-fiml').hidden&&a&&a.id===PA){if(b.m===m){const fm0=Math.round(parcBloco()+(S.sessoes.has(sid)?0:min)),de=b.i,len=ciclo().length;const p=await mutCfg(cur=>{const L=(cur?.ciclo||[]).length;if(!L||L!==len||((cur.pos||0)%L)!==de)return null;const np=(de+1)%L;return{pos:np,voltas:(cur.voltas||0)+(np===0?1:0),posTs:Date.now()}});if(p){fx.av={de,len};if(s.item)setOk(s.item,1,{...ex,fm:fm0})}else toast('O ciclo já tinha mudado (outro aparelho ou ajuste). Ele não foi avançado de novo.')}
+   else toast(`Sessão salva. O ciclo não avançou: o bloco atual é ${b.m}.`)}
++ if(fimNeg)toast('Sessão salva. O bloco continua em andamento: para encerrá-lo antes do previsto, confirme o encerramento antecipado.');
+  s.fx=fx;put('sessoes',s);
+  tm.on=false;tm.acc=0;tm.left=tm.foco*60;tm.fase='foco';render();
+  const p=pct(ac,q),e=a?EA(a):null;
+@@ -2340,7 +2513,8 @@
+   const ab=num('s-ab'),ae=num('s-ae');if((ab!=null||ae!=null)&&((ab||0)+(ae||0)>a)){toast('Os acertos por área passam do total de acertos.');return false}
+   const o={id,data:val('s-d')||today(),nome:val('s-n')||'Simulado',total:t,ac:a};const tp=val('s-tp');if(tp)o.tipo=tp;if(er!=null)o.erros=er;if(bl!=null)o.brancos=bl;if(mat.length)o.mat=mat;if(ab!=null&&ae!=null)o.areas={basicos:ab,especificos:ae};
+   put('simulados',o);if(ctx&&ctx.item)setOk(ctx.item,1,{ref:'simulados/'+id})})},
+- 'fase-ok'(b){const n=+b.dataset.f;confirmar(`Mudar para a ${FN5[n]}? O ciclo, as revisões e os registros continuam como estão.`,()=>patchCfg({fase:n,faseDesde:today(),faseAdia:null}))},
++ 'fase-ok'(b){const n=+b.dataset.f,f0=cfg().fase??1,F=fase5(),r=comp6(n);modal(`<h2>Mudar para a ${esc(FN5[n])}</h2>${previa6(r,f0,n,(F.R||[]).map(esc).join('; '))}`,()=>{aplica6(r,{fase:n,faseDesde:today(),faseAdia:null})},'Confirmar e aplicar')},
++ 'c6-ok'(){const f=cfg().fase??1,r=comp6(f);if(!r.entra.length)return;modal(`<h2>Ajuste do ciclo</h2>${previa6(r,f,f,'')}`,()=>{aplica6(r)},'Confirmar e aplicar')},
+  'fase-adia'(){patchCfg({faseAdia:today()});toast('Tudo bem. A recomendação volta em 14 dias, se os critérios continuarem atendidos.')},
+  'ed5-reg'(){confirmar('Registrar que o edital oficial do concurso-alvo foi publicado? A FALCO vai recomendar a Fase 4 e você deve revisar ciclo, data e pesos. Dá para desfazer.',()=>patchCfg({edital5:{oficial:true,desde:today()},faseAdia:null}))},
+  'ed5-desf'(){confirmar('Desfazer o registro do edital oficial?',()=>patchCfg({edital5:{oficial:false,desde:null}}))},

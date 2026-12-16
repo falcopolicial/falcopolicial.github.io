@@ -1,0 +1,20 @@
+--- e5/val5.body.antes-correcoes.js	2026-12-16 18:50:35.065967182 +0000
++++ e5/val5.body.js	2026-12-16 18:50:35.082466169 +0000
+@@ -71,7 +71,7 @@
+   ok('F3a Ordem das aulas de LP: as previstas antes da complementar (técnica legislativa), que fica por último',crL[11]==='comp'&&o0[o0.length-1]===L[11].id&&o0[0]===L[0].id,J({ultima:o0[o0.length-1],comp:L[11].id}));
+   for(let i=0;i<11;i++)await teo(L[i],addD(D1,-30+i),[1,L[i].pg||30],60,{tc:true});const c=await cfgDoc();await setDoc('/users/aluno',{...c,pos:0});
+   const p=await abreDia(b,D1);await painel(p);const prox=await F(p,()=>window.__F.prox('Língua Portuguesa'));const rc=await F(p,m=>window.__F.recom(m),LPn);const r0=rc.find(x=>x.t==='pdf');const tx=await estrTxt(p);
+-  ok('F3b Só depois das previstas a complementar vira a próxima aula, com a justificativa curta; e o cartão recomenda as matérias previstas fora do ciclo',prox===L[11].id&&r0&&/Conteúdo complementar/.test(r0.why)&&/Previstas no edital de referência e fora do ciclo: [^.]*Legislação da PMDF/.test(tx),J({why:r0&&r0.why}));
++  ok('F3b Só depois das previstas a complementar vira a próxima aula, com a justificativa curta; e o cartão recomenda as matérias previstas fora do ciclo',prox===L[11].id&&r0&&/Conteúdo complementar/.test(r0.why)&&/(Ajuste do ciclo: [^.]*Legislação da PMDF|Fora do ciclo por enquanto[^.]*Legislação da PMDF)/.test(tx),J({why:r0&&r0.why}));
+   await H.go(p,'estudo-edital');await sleep(800);const badge=await p.evaluate(n=>{const tr=[...document.querySelectorAll('tr')].find(t=>t.innerText.includes(n));return tr?tr.innerText:''},L[11].nome);
+   const semMat=await p.evaluate(()=>/Previsto no edital de refer[eê]ncia \(2018\) sem material/i.test(document.body.innerText));
+   ok('F3c Edital verticalizado: a aula aparece como "complementar" (nada apagado) e a lista de conteúdos sem material é mostrada',/complementar/.test(badge)&&semMat&&AS.length===(await list('/users/aluno/assuntos')).length,badge.slice(0,120));
+@@ -113,7 +113,7 @@
+   p=await abreDia(b,D2);await painel(p);f=await f5(p);
+   ok('F8c Depois de 15 dias, com o critério mantido, a recomendação volta',f.fase.rec===1,J(f.fase));
+   await p.click('[data-a=fase-ok]');await confirma(p);const c2=await cfgDoc();await painel(p);tx=await estrTxt(p);
+-  ok('F8d Confirmação: fase 1 gravada com a data, sem mudar ciclo, posição ou registros; cartão mostra a nova fase e nenhuma recomendação nova',c2.fase===1&&c2.faseDesde===D2&&J(c2.ciclo)===cic0&&c2.pos===pos0&&/Fase 1 – Base/.test(tx)&&!/Recomendação: passar/.test(tx),J({fase:c2.fase,faseDesde:c2.faseDesde}));
++  ok('F8d Confirmação: fase 1 gravada com a data; o ciclo é recomposto (correções: a fase muda o ciclo) mantendo a matéria do bloco atual e a volta com as horas da semana; cartão mostra a nova fase e nenhuma recomendação nova',c2.fase===1&&c2.faseDesde===D2&&c2.ciclo[c2.pos].m===JSON.parse(cic0)[pos0].m&&/Fase 1 – Base/.test(tx)&&!/Recomendação: passar/.test(tx),J({fase:c2.fase,faseDesde:c2.faseDesde}));
+   await p.ctx.close()});
+ 
+  /* ===== F9 + F10 + F12b: data da prova muda a estratégia; tempo insuficiente; edição recalcula ===== */

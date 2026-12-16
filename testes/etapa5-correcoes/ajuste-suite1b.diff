@@ -1,0 +1,29 @@
+--- suite1b.antes6.js	2026-12-16 19:22:08.914917816 +0000
++++ suite1b.js	2026-12-16 19:22:08.917004054 +0000
+@@ -9,7 +9,7 @@
+ const run=async(id,fn)=>{if(only&&!only.split(',').includes(id))return;try{await fn()}catch(e){ok(id+' (erro no teste)',false,e.message)}};
+ 
+ await run('S1',async()=>{const p=await fresh(b);
+- await abreReg(p);await p.fill('#r-min','30');await p.fill('#r-q','10');await p.fill('#r-ac','7');await p.check('#r-fim');/* ajuste 2.1: conclusão do bloco não vem marcada */
++ await abreReg(p);await p.fill('#r-min','30');await p.fill('#r-q','10');await p.fill('#r-ac','7');await p.check('#r-fim');await sleep(150);if(await p.isVisible('#r-fim2'))await p.check('#r-fim2');/* ajuste 2.1: conclusão do bloco não vem marcada */
+  await p.evaluate(()=>{const b=document.querySelector('#dlg button[type=submit]');b.click();b.click();b.click()});await sleep(3000);
+  const s=await ss();ok('S1 Dois/três cliques em Salvar geram 1 sessão',s.length===1,s.length+' sessão(ões)');
+  const a=(await ass()).find(x=>x.q>0);ok('S1 Questões do assunto contadas uma vez',a&&a.q===10&&a.ac===7,a&&`q=${a.q} ac=${a.ac}`);
+@@ -73,7 +73,7 @@
+  c=await cfg();const S2=(await ss()).filter(x=>x.item);const it0=S2[0]&&S2[0].item;const mk=(c.planoMarks||{})[it0]||{};
+  ok('S6 (ajuste) Dois aparelhos registrando a aula da missão: bloco em andamento, as duas sessões ligadas a ele',S2.length===2&&S2.every(x=>x.item===it0)&&mk.and===1&&!mk.ok,JSON.stringify(mk));
+  // mesma sessão de bloco nos dois aparelhos com "concluí": o ciclo avança uma vez
+- const pos0=(c.pos||0);for(const P of [A,B]){await abreReg(P);await P.fill('#r-min','10');await P.check('#r-fim')}
++ const pos0=(c.pos||0);for(const P of [A,B]){await abreReg(P);await P.fill('#r-min','10');await P.check('#r-fim');await sleep(150);if(await P.isVisible('#r-fim2'))await P.check('#r-fim2')}
+  await Promise.all([A.click('#dlg button[type=submit]'),B.click('#dlg button[type=submit]')]);await sleep(5000);
+  c=await cfg();ok('S6 Concluir o mesmo bloco em 2 aparelhos avança o ciclo 1 vez',c.pos===pos0+1,`antes ${pos0}, depois ${c.pos}`);
+  const plA=JSON.stringify((await A.evaluate(()=>1)));await A.ctx.close();await B.ctx.close()});
+@@ -86,7 +86,7 @@
+  ok('S6b Plano da semana gerado uma vez só para os dois aparelhos',c.plano&&pa===pb,`A=${pa.slice(0,60)} B=${pb.slice(0,60)}`);await A.ctx.close();await B.ctx.close()});
+ 
+ await run('S7',async()=>{const p=await fresh(b);
+- await abreReg(p);await p.fill('#r-min','50');await p.fill('#r-q','10');await p.fill('#r-ac','7');await p.check('#r-fim');/* ajuste 2.1 */await submit(p);await sleep(2500);
++ await abreReg(p);await p.fill('#r-min','50');await p.fill('#r-q','10');await p.fill('#r-ac','7');await p.check('#r-fim');await sleep(150);if(await p.isVisible('#r-fim2'))await p.check('#r-fim2');/* ajuste 2.1 */await submit(p);await sleep(2500);
+  let s=(await ss())[0];let a=(await ass()).find(x=>x.id===s.aid);let c=await cfg();
+  const eA=await p.evaluate(id=>window.__F.EA(id),a.id),rA=await p.evaluate(id=>window.__F.revs(id),a.id);/* etapa 4: só a próxima revisão do trecho fica pendente (antes R1, R2 e R3 de uma vez) */ok('S7 Registro: aula em andamento, revisão do trecho criada (etapa 4: 1 pendente, R1 no dia seguinte), plano marcado, ciclo avançou',eA.st==='ta'&&rA.length===1&&rA[0].n===1&&c.pos===1&&(c.planoMarks||{})[s.item]?.ok===1,`q=${a.q} pos=${c.pos}`);
+  await go(p,'desempenho-semana');await p.click(`[data-a=ss-ed][data-id="${s.id}"]`);await sleep(300);await p.fill('#r-q','20');await p.fill('#r-ac','15');await p.fill('#r-min','70');await submit(p);await sleep(2500);

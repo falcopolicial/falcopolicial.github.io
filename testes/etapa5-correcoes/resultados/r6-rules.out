@@ -1,0 +1,60 @@
+[2026-12-16T21:11:57.337Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40d5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L48, false for 'update' @ L48
+[2026-12-16T21:11:57.388Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40d9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L48:29 for 'create' @ L48, evaluation error at L48:29 for 'update' @ L48, false for 'create' @ L48
+[2026-12-16T21:11:57.406Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40da error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L48:29 for 'create' @ L48, evaluation error at L48:29 for 'update' @ L48, false for 'create' @ L48
+[2026-12-16T21:11:57.443Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40dd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L24, false for 'update' @ L24
+[2026-12-16T21:11:57.447Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40de error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L24, false for 'update' @ L24
+[2026-12-16T21:11:57.456Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40df error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L29:32 for 'create' @ L29, evaluation error at L29:32 for 'update' @ L29, false for 'create' @ L29
+[2026-12-16T21:11:57.462Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40e0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L29:32 for 'create' @ L29, evaluation error at L29:32 for 'update' @ L29, false for 'create' @ L29
+[2026-12-16T21:11:57.471Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40e1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L29, false for 'update' @ L29
+[2026-12-16T21:11:57.475Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40e2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L29, false for 'update' @ L29
+[2026-12-16T21:11:57.515Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40e4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L38, false for 'update' @ L38
+[2026-12-16T21:11:57.519Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40e5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L38, false for 'update' @ L38
+[2026-12-16T21:11:57.523Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40e6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L38, false for 'update' @ L38
+[2026-12-16T21:11:57.541Z]  @firebase/firestore: Firestore (10.14.1): GrpcConnection RPC 'Write' stream 0x488b40e3 error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+OK | aluno aprovado lê os próprios dados
+OK | aluno aprovado grava os próprios dados
+OK | e-mail com maiúsculas no token continua aprovado
+OK | aluno NÃO lê dados de outro usuário
+OK | aluno NÃO grava em outro usuário
+OK | dono NÃO lê dados de aluno
+OK | dono lê os próprios dados
+OK | não aprovado NÃO lê nem os próprios dados
+OK | não aprovado NÃO grava os próprios dados
+OK | acesso com ok:false é bloqueado
+OK | e-mail não verificado é bloqueado
+OK | sem login: nada
+OK | sem login: não lê users
+OK | ninguém se declara dono pelo app
+OK | nem o dono altera admin/dono pelo app
+OK | logado lê admin/dono (para saber se é dono)
+OK | não aprovado NÃO se aprova sozinho
+OK | aluno NÃO aprova outra pessoa
+OK | dono aprova (acesso)
+OK | dono não grava campos extras no acesso
+OK | dono não grava e-mail com maiúsculas
+OK | dono remove acesso
+OK | aluno lê só o próprio acesso
+OK | aluno NÃO lê acesso de outro
+OK | aluno NÃO lista todos os acessos
+OK | dono lista acessos
+OK | não aprovado cria o próprio pedido
+OK | pedido com e-mail de outra pessoa é recusado
+OK | pedido em nome de outro uid é recusado
+OK | pedido com campo extra é recusado
+OK | não aprovado NÃO lista pedidos
+OK | dono lista pedidos
+OK | dono recusa pedido
+OK | coleção desconhecida é negada
+34/34 regras OK

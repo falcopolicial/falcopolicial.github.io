@@ -1,0 +1,20 @@
+--- suite2.antes6.js	2026-12-16 19:22:08.889499910 +0000
++++ suite2.js	2026-12-16 19:22:08.892457768 +0000
+@@ -27,7 +27,7 @@
+  if(o.tc){await p.check('#r-tc');await sleep(120)}
+  if(o.tc2)await p.check('#r-tc2');
+  if(o.fxc){await sleep(100);await p.check('#r-fxc')}
+- if(o.fim===false&&await p.isVisible('#r-fim'))await p.uncheck('#r-fim');if(o.fim===true&&await p.isVisible('#r-fim'))await p.check('#r-fim');/* ajuste 2.1: a opção só aparece quando o registro é a aula da missão */
++ if(o.fim===false&&await p.isVisible('#r-fim'))await p.uncheck('#r-fim');if(o.fim===true&&await p.isVisible('#r-fim'))await p.check('#r-fim');await sleep(150);if(await p.isVisible('#r-fim2'))await p.check('#r-fim2');/* ajuste 2.1: a opção só aparece quando o registro é a aula da missão */
+  const hint=await p.$eval('#r-hint',e=>e.textContent),info=await p.$eval('#r-info',e=>e.textContent),pi=await p.$eval('#r-pi',e=>e.value),aid=await p.$eval('#r-aid',e=>e.value),fin=await p.$eval('#r-fin',e=>e.value);
+  const n0=(await ss()).length;await submit(p);await sleep(o.wait||1800);const aberto=await p.evaluate(()=>document.querySelector('#dlg').open);
+  if(aberto)await p.keyboard.press('Escape');await sleep(150);return{hint,info,pi,aid,fin,aberto,salvou:(await ss()).length>n0}}
+@@ -149,7 +149,7 @@
+  ok('T14 Três cliques: 1 sessão e 1 série de revisões (etapa 4: 1 revisão pendente do trecho)',(await ss()).length===1&&(await RV(p,a)).length===1);await p.ctx.close()});
+ 
+ await run('T15-16',async()=>{const p=await fresh(b);const a=await idDe(LP1);
+- await go(p,'painel');await p.click('.mission [data-a=reg-open]');await sleep(350);await p.fill('#r-pf','20');await p.fill('#r-min','120');/* ajuste 2.1: a conclusão do bloco não vem mais marcada por padrão */await p.check('#r-fim');await submit(p);await sleep(2500);
++ await go(p,'painel');await p.click('.mission [data-a=reg-open]');await sleep(350);await p.fill('#r-pf','20');await p.fill('#r-min','120');/* ajuste 2.1: a conclusão do bloco não vem mais marcada por padrão */await p.check('#r-fim');await sleep(150);if(await p.isVisible('#r-fim2'))await p.check('#r-fim2');await submit(p);await sleep(2500);
+  const c=await cfg(),e=await EA(p,a);ok('T15 Concluir o bloco avança o ciclo sem concluir a aula',c.pos===1&&e.st==='ta'&&e.lidas===20,`pos=${c.pos} ${JSON.stringify(e)}`);
+  ok('T15 O ciclo guarda quando mudou de bloco (posTs)',!!c.posTs);
+  await setDoc('/users/aluno',{...(await cfg()),pos:3});await sleep(1500);await go(p,'painel');

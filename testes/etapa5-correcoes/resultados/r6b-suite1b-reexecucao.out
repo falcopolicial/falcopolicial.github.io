@@ -1,0 +1,66 @@
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+OK    | S1 Dois/três cliques em Salvar geram 1 sessão | 1 sessão(ões)
+OK    | S1 Questões do assunto contadas uma vez | q=10 ac=7
+OK    | S1 Ciclo avançou uma vez só | pos=1
+OK    | S2 Sem internet: sessão fica "aguardando internet" | 4 registros aguardando internet. Ficam guardados neste aparelho.
+OK    | S2 Reenvio da mesma operação não duplica | 1 sessão(ões)
+OK    | S2 Assunto com 5 questões (não 10) | q=5
+OK    | S2 Fila limpa depois de confirmar | Tudo salvo e sincronizado (aluno@teste.com).
+OK    | S3 Modal fecha mesmo sem internet
+OK    | S3 Sessão feita sem internet chega ao servidor ao reabrir | 4 registros aguardando internet. Ficam guardados neste aparelho.
+OK    | S3 Indicador volta a "Tudo salvo" | Tudo salvo e sincronizado (aluno@teste.com).
+OK    | S4 Sessão recusada pelo Firebase: formulário continua aberto com aviso, nada some | Não foi salvo: o Firebase recusou (acesso).
+OK    | S4 Nada gravado no servidor
+OK    | S4 Registro recusado fica guardado no aparelho com "não salvo"
+OK    | S4 "Tentar de novo" salva depois de liberado
+OK    | S4 Aviso some | Tudo salvo e sincronizado (aluno@teste.com).
+OK    | S5 Aparelho novo sem conexão não mostra onboarding | tela de login: Sem conexão. Não deu para confirmar o seu acesso. Conecte-se à internet e abra o site de novo.Conta: aluno@teste.comSair e usar outra conta
+OK    | S5 Configuração na nuvem intacta
+OK    | S6 Dois aparelhos salvando ajustes: nenhum se perde | fase=2 horas=27
+OK    | S6 (ajuste) Dois aparelhos registrando a aula da missão: bloco em andamento, as duas sessões ligadas a ele | {"mk":{"aula":"Compreensão e Interpretação de Textos","gid":"vkugTTdYiig","ref":"sessoes/mxqmwqrq2pi94","ok":0,"and":1,"ts":1797456027444},"S2":[["mxqmwq3pbgbkc",30],["mxqmwq3pbgbkc",35]],"all":[["mxq
+OK    | S6 Concluir o mesmo bloco em 2 aparelhos avança o ciclo 1 vez | antes 0, depois 1
+OK    | S6b Plano da semana gerado uma vez só para os dois aparelhos | A=["mxqmx8g1yl8zb","mxqmx8g16siqj"] B=["mxqmx8g1yl8zb","mxqmx8g16siqj"]
+OK    | S7 Registro: aula em andamento, revisão do trecho criada (etapa 4: 1 pendente, R1 no dia seguinte), plano marcado, ciclo avançou | q=10 pos=1
+OK    | S7 Edição recalcula assunto (20 questões, 15 acertos) sem duplicar | q=20 ac=15 min=70
+OK    | S7 Desempenho da semana mostra 1h10 e 20 questões | Horas1h10meta 20h · Questões20Acerto75%Dias estudados1/7meta: 5 ou mais
+OK    | S7 Apagar mostra as consequências antes | Apagar sessão16/12/2026 · Língua Portuguesa · Compreensão e Interpretação de TextosO que muda:Saem 1h10 e 20 questões (15 acertos) das horas, do acerto e da seq
+OK    | S7 Apagar: sessão some
+OK    | S7 Apagar: assunto volta a 0 questões e "não iniciado", sem revisões | {"q":0,"e":"ni","r":[]}
+OK    | S7 Apagar: ciclo volta ao bloco 1 | pos=0
+OK    | S7 Apagar: bloco do plano volta a pendente
+OK    | S7 Avanço no edital volta a 0/12 em Português | Avanço no editalCada número mede uma coisa: páginas lidas não são domínio, e ace
+OK    | S8 Sessão retroativa fica na data escolhida | 2026-12-13
+OK    | S8 Estudo e revisões contam da data real (R1 = data + 1) | {"n":1,"due":"2026-12-14","done":null,"s":"mxqmy36q2r5ur","leg":false,"susp":false,"esc":"PDF (sem páginas registradas)","I":1,"why":"ini","cls":null,"k":null,"lei":null,"orf":false,"queda":false,"ret
+OK    | S8 Data futura é recusada
+OK    | S8 Mais de 30 dias atrás é recusado
+OK    | S9 Aviso no formulário: o ciclo não vai avançar | Atividade extra: entra no histórico, mas não conta para o bloco planejado e o ciclo não vai avançar (o bloco atual é Língua Portuguesa).
+OK    | S9 Matéria diferente do bloco não avança o ciclo | pos=0
+OK    | S9 Sessão foi salva
+OK    | S10 Cancelar simulado: continua pendente
+OK    | S10 Cancelar redação: continua pendente
+OK    | S10 Salvar simulado: marca feito ligado ao resultado
+OK    | S10 Apagar o resultado devolve o simulado a pendente | pc t-sim 
+OK    | S11 Cópia de segurança baixa um arquivo válido | falco-copia-2026-12-16-2122.json
+OK    | S11 Zerar: tudo zerado e catálogo mantido (111 aulas com vínculo)
+OK    | S11 Zerar baixou cópia automática antes
+OK    | S11 Restauração devolve exatamente o estado da cópia | {"antes":{"s":1,"a":2999,"e":1,"pos":0},"dep":{"s":1,"a":2999,"e":1,"pos":0}}
+OK    | S11 Cópia inválida é recusada antes de gravar
+OK    | S11 Cópia com registro sem código é recusada
+OK    | S12 Operação interrompida: aviso aparece ao abrir | Lembre-seHoje é dia de Língua Portuguesa. Estude como se essa matéria fosse decidir a sua 
+OK    | S12 Estado pela metade confirmado antes de recuperar
+OK    | S12 "Desfazer" volta exatamente à cópia (as 3 sessões) | 3 sessões
+OK    | S12 "Concluir" termina o zerar por completo
+OK    | S12 Catálogo intacto depois de zerar
+OK    | S13 Não aprovado fica em "Acesso pendente" | Acesso pendente. Seu pedido foi enviado para o administrador
+OK    | S13 Pedido de acesso criado
+OK    | S13 Não aprovado não tem dados gravados
+OK    | S13 Sem dono configurado: ninguém se torna dono pelo app | A FALCO ainda não foi configurada. O administrador precisa concluir a configuraç
+OK    | S13 Dono aprova: acesso criado e pedido removido juntos
+OK    | S13 Aprovação antiga guardada no aparelho não vale quando o servidor responde "não" | Acesso pendente. Seu pedido foi enviado para o administrador
+OK    | S14 Importação: 111 assuntos com o mesmo vínculo Gran, ordem, sintéticos e páginas
+OK    | S14 Edital mostra 109 links TEC (111 menos 2 sem caderno) | 109
+OK    | S15 Sessão de revisão pelo formulário conclui a R1 ligada a ela |  Esta sessão conclui a R1 desta aula · PDF (sem páginas registradas)
+OK    | S15 Apagar essa sessão reabre a R1 e tira as 10 questões | q=0
+OK    | S15 Concluir R1 pela lista com 2 cliques: 1 sessão, 5 questões | sessões=1 q=5
+64/64 verificações OK
+✔  Script exited successfully (code 0)

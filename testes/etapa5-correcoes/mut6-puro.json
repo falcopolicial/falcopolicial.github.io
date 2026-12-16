@@ -1,0 +1,143 @@
+[
+ {
+  "mutacao": "disponibilidade inflada (soma sem ajuste às horas da semana)",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P1 F0 10 h: soma da volta = 10 h",
+   "P1 F0 15 h: soma da volta = 15 h",
+   "P1 F0 20 h: soma da volta = 20 h",
+   "P1 F0 30 h: soma da volta = 30 h",
+   "P1 F0 35 h: soma da volta = 35 h",
+   "P1 F1 10 h: soma da volta = 10 h",
+   "P1 F1 15 h: soma da volta = 15 h",
+   "P1 F1 20 h: soma da volta = 20 h",
+   "P1 F1 30 h: soma da volta = 30 h",
+   "P1 F1 35 h: soma da volta = 35 h",
+   "P1 F2 10 h: soma da volta = 10 h",
+   "P1 F2 15 h: soma da volta = 15 h",
+   "P1 F2 20 h: soma da volta = 20 h",
+   "P1 F3 10 h: soma da volta = 10 h",
+   "P1 F3 15 h: soma da volta = 15 h",
+   "P1 F3 30 h: soma da volta = 30 h",
+   "P1 F3 35 h: soma da volta = 35 h",
+   "P1 F4 10 h: soma da volta = 10 h",
+   "P1 F4 15 h: soma da volta = 15 h",
+   "P1 F4 30 h: soma da volta = 30 h",
+   "P1 F4 35 h: soma da volta = 35 h",
+   "P4d volta continua com 20 h depois de duas inclusões",
+   "P6c F4 mantém 20 h",
+   "P8 10 h: o que não cabe espera com motivo e a volta tem 10 h"
+  ]
+ },
+ {
+  "mutacao": "matéria do ciclo descartada",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P1 F0 10 h: soma da volta = 10 h",
+   "P1 F0 15 h: soma da volta = 15 h",
+   "P1 F0 20 h: soma da volta = 20 h",
+   "P1 F0 30 h: soma da volta = 30 h",
+   "P1 F0 35 h: soma da volta = 35 h",
+   "P1 F1 10 h: soma da volta = 10 h",
+   "P1 F1 15 h: soma da volta = 15 h",
+   "P1 F1 20 h: soma da volta = 20 h",
+   "P1 F1 30 h: soma da volta = 30 h",
+   "P1 F1 35 h: soma da volta = 35 h",
+   "P1 F2 10 h: soma da volta = 10 h",
+   "P1 F2 15 h: soma da volta = 15 h",
+   "P1 F2 20 h: soma da volta = 20 h",
+   "P1 F2 30 h: soma da volta = 30 h",
+   "P1 F2 35 h: soma da volta = 35 h",
+   "P1 F3 10 h: soma da volta = 10 h",
+   "P1 F3 15 h: soma da volta = 15 h",
+   "P1 F3 20 h: soma da volta = 20 h",
+   "P1 F3 30 h: soma da volta = 30 h",
+   "P1 F3 35 h: soma da volta = 35 h",
+   "P1 F4 10 h: soma da volta = 10 h",
+   "P1 F4 15 h: soma da volta = 15 h",
+   "P1 F4 20 h: soma da volta = 20 h",
+   "P1 F4 30 h: soma da volta = 30 h",
+   "P1 F4 35 h: soma da volta = 35 h",
+   "P4d volta continua com 20 h depois de duas inclusões",
+   "P6c F4 mantém 20 h",
+   "P7c soma preservada",
+   "P8 10 h: o que não cabe espera com motivo e a volta tem 10 h"
+  ]
+ },
+ {
+  "mutacao": "todas as matérias de uma vez",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P4a F1 com fundamentos: a essencial ausente entra e só 1 não essencial",
+   "P4b reavaliação seguinte: entra a próxima por peso (Atualidades, 7 que",
+   "P4c F2: até 2 não essenciais por avaliação",
+   "P4e várias fora do limite: a cota da fase vale (2), sem pôr todas de u"
+  ]
+ },
+ {
+  "mutacao": "sobrecarga de revisões ignorada",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P5a revisões acumuladas seguram matéria nova"
+  ]
+ },
+ {
+  "mutacao": "matéria relevante esquecida para sempre",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P5c matéria relevante fora há 25 dias (limite F1: 21) entra mesmo com ",
+   "P5d sem fundamentos, a espera máxima também vale"
+  ]
+ },
+ {
+  "mutacao": "tempo do bloco em andamento perdido",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P7b bloco em andamento com 2h30 feitas fica com 3h+"
+  ]
+ },
+ {
+  "mutacao": "posição do ciclo reiniciada",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P7a posição continua na mesma matéria (Constitucional)",
+   "P7c soma preservada"
+  ]
+ },
+ {
+  "mutacao": "matéria sem material inventada",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P6b sem material não entra e explica"
+  ]
+ },
+ {
+  "mutacao": "dificuldade persistente ignorada",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P9a cobertura baixa com dificuldade persistente: Constitucional ganha "
+  ]
+ },
+ {
+  "mutacao": "eliminatória fora da base",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P11b eliminatória com pouco material também é essencial"
+  ]
+ },
+ {
+  "mutacao": "consolidada concentrando tempo na Fase 3",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P9b F3: matéria consolidada (95%, sem dificuldade) recebe menos que a "
+  ]
+ },
+ {
+  "mutacao": "fundamentos ignorados na Fase 1",
+  "detectada": true,
+  "testes_que_falharam": [
+   "P3a F1 sem fundamentos: Legislação da PMDF (eliminatória) entra",
+   "P3b Matemática espera pelos fundamentos"
+  ]
+ }
+]

@@ -1,0 +1,19 @@
+val6=0
+shots=0
+val5=0
+suite3=0
+suite21=0
+val4=0
+val4b=0
+encerramento3=0
+suite2=0
+suite1b=0
+suite5p=0
+sim5=0
+suite3p=0
+suite4p=0
+sim4=0
+suite6p=0
+rules=0
+fim
+suite1b (reexecução)=0 · 64/64

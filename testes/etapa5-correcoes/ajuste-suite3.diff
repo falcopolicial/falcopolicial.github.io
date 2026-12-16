@@ -1,0 +1,20 @@
+--- suite3.antes-correcoes.js	2026-12-16 18:59:35.034902842 +0000
++++ suite3.js	2026-12-16 20:19:59.246003337 +0000
+@@ -71,7 +71,7 @@
+  const rLP=await F(p,()=>window.__F.ritmo('pdf','Língua Portuguesa')),rDC=await F(p,()=>window.__F.ritmo('pdf','Direito Constitucional'));
+  ok('T11 Ritmos diferentes por disciplina: Português 60 p/h e Constitucional ~30 p/h, cada um com os próprios dados',rLP&&rLP.por==='materia'&&Math.abs(rLP.v-1)<1e-6&&rDC&&rDC.por==='materia'&&Math.abs(rDC.v-59/120)<1e-6,JSON.stringify({rLP,rDC}));
+  const e=await EA(p,a1);ok('T05 Aula parcial: 90 de 108 páginas, em andamento, continua na p. 91',e.st==='ta'&&e.lidas===90&&e.cont===91,JSON.stringify({st:e.st,lidas:e.lidas,cont:e.cont}));
+- await go(p,'painel');await sleep(500);const pj=await F(p,()=>window.__F.proj());const pl=await F(p,()=>window.__F.plano());
++ await go(p,'painel');await sleep(2000);/* correções da etapa 5: as revisões novas podem refazer o plano; plano e projeção lidos juntos */const _pp=await F(p,()=>{const pl=window.__F.plano();return{pl,pj:window.__F.proj()}});const pj=_pp.pj,pl=_pp.pl;
+  const bls=Object.keys(pl.itens).sort().filter(d=>d>=today).flatMap(d=>pl.itens[d].filter(x=>x.t==='bl'&&x.m===LP&&!x.ok).map(x=>({...x,d})));
+  const q0=pj[bls[0].id]||[];
+  const tq=q0.find(x=>x.t==='teo'&&x.aid===a1),usado=q0.reduce((s,x)=>s+(+x.min||0),0),antesA2=q0.filter(x=>!(x.t==='teo'&&x.aid===a2)).reduce((s,x)=>s+(+x.min||0),0);
+@@ -89,7 +89,7 @@
+  ok('T08 Conclusão antecipada da aula: a teoria fica concluída e a fixação pendente',e2.st==='tc'||!!e2.tc,JSON.stringify({st:e2.st,tc:e2.tc,fixPend:e2.fixPend}));
+  ok('T09 Sobrando tempo no bloco, a missão acrescenta questões e a próxima aula (opcionais)',M&&M.et.some(x=>x.t==='q'&&x.aid===a1&&x.st==='pend')&&M.et.some(x=>x.t==='pdf'&&x.aid===a2&&x.st==='pend'),JSON.stringify(M&&M.et.map(x=>x.t+':'+(x.aid===a1?'A1':x.aid===a2?'A2':'?')+':'+x.st)));
+  ok('T33 Concluir a aula não avança o ciclo',c1.pos===pos0,c1.pos+' / '+pos0);
+- await p.click('[data-a=ms-end]');await sleep(300);await p.check('#ms-av');await submit(p);await sleep(2500);const c2=await cfg();
++ await p.click('[data-a=ms-end]');await sleep(300);await p.check('#ms-av');const av2=!!(await p.$('#ms-av2'));if(av2)await p.check('#ms-av2');ok('T33 Encerrar com 30+ min restantes pede a confirmação do encerramento antecipado (correções da etapa 5)',av2);await submit(p);await sleep(2500);const c2=await cfg();
+  await p.reload();await H.ready(p);await sleep(1500);const c3=await cfg();
+  ok('T33 Encerrar o bloco avança o ciclo uma única vez (inclusive depois de recarregar)',c2.pos===(pos0+1)%c2.ciclo.length&&c3.pos===c2.pos,`${pos0} → ${c2.pos} → ${c3.pos}`);
+  ok('G2 Sem erros de JavaScript',!p.errs.length,p.errs.join(' ; '));await p.ctx.close()});

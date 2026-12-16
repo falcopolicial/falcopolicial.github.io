@@ -1,0 +1,38 @@
+--- suite21.antes6.js	2026-12-16 19:22:08.770919546 +0000
++++ suite21.js	2026-12-16 19:22:08.773550922 +0000
+@@ -48,7 +48,7 @@
+  ok('N05 Atividade extraordinária entra no histórico (Direito Penal, p. 1–10)',s&&s.pg&&s.pg[1]===10);
+  ok('N05 Ela não avança o ciclo nem marca outro bloco do plano',c2.pos===pos0&&!fimVis&&!s.item,JSON.stringify({pos:c2.pos,fimVis,item:s&&s.item}));
+  // N06 concluir o bloco sem concluir a aula
+- await go(p,'painel');await p.click('[data-a=ms-end]');await sleep(300);const fe=await p.$eval('#dlgf',x=>x.textContent);await p.check('#ms-av');await submit(p);await sleep(2500);
++ await go(p,'painel');await p.click('[data-a=ms-end]');await sleep(300);const fe=await p.$eval('#dlgf',x=>x.textContent);await p.check('#ms-av');if(await p.$('#ms-av2'))await p.check('#ms-av2');await submit(p);await sleep(2500);
+  const c3=await cfg();ok('N06 (ajuste) Com a conclusão confirmada, o bloco do plano fica concluído',c3.planoMarks[M.it]&&c3.planoMarks[M.it].ok===1,JSON.stringify(c3.planoMarks[M.it]));e=await EA(p,a);
+  ok('N06 Encerrar a missão com “concluí o bloco” avança o ciclo uma vez',c3.pos===(pos0+1)%c3.ciclo.length&&/avançar o ciclo/.test(fe),c3.pos);
+  ok('N06 A aula continua em andamento (o bloco acabou, a aula não)',e.st==='ta'&&!e.tc&&(await p.evaluate(()=>window.__F.ms()))===null,JSON.stringify(e));
+@@ -132,7 +132,7 @@
+  e=await EA(p,dc);ok('N19 Apagar a leitura da lei tira os dispositivos lidos (de '+tot+' para 0)',tot>0&&e.lei.lidas===0,JSON.stringify(e.lei));
+  // missão: teoria + fim do bloco; apagar a sessão desfaz o avanço do ciclo e o progresso
+  const lp=await idDe(LP1);const pos0=(await cfg()).pos;await go(p,'painel');await p.click('[data-a=ms-ini]');await sleep(300);const i=await etapa(p,'pdf');await p.click(`[data-a=ms-go][data-i="${i}"]`);await sleep(300);await p.click(`[data-a=ms-fim][data-i="${i}"]`);await sleep(300);await p.fill('#g-pf','30');await submit(p);await sleep(2500);
+- await p.click('[data-a=ms-end]');await sleep(300);await p.check('#ms-av');await submit(p);await sleep(2500);const pos1=(await cfg()).pos;
++ await p.click('[data-a=ms-end]');await sleep(300);await p.check('#ms-av');if(await p.$('#ms-av2'))await p.check('#ms-av2');await submit(p);await sleep(2500);const pos1=(await cfg()).pos;
+  const sm=(await ss()).find(x=>x.ms&&x.aid===lp);await go(p,'desempenho-semana');await p.click(`[data-a=ss-del][data-id="${sm.id}"]`);await sleep(300);const txt=await p.$eval('#dlgf',x=>x.textContent);await submit(p);await sleep(2500);
+  e=await EA(p,lp);const pos2=(await cfg()).pos;
+  ok('N19 Apagar a sessão da missão: páginas e estado recalculados, ciclo volta ao bloco',pos1!==pos0&&pos2===pos0&&e.lidas===0&&e.st==='ni'&&/ciclo volta/.test(txt),JSON.stringify({pos0,pos1,pos2,lidas:e.lidas}));
+@@ -173,7 +173,7 @@
+ 
+ const LP2='Tipologias e Gêneros Textuais';
+ async function regLivre(p,m,aid,pf,min,fim){await go(p,'painel');await p.click('.mission [data-a=reg-open]');await sleep(300);await p.selectOption('#r-m',m);await sleep(150);await p.selectOption('#r-aid',aid);await sleep(200);
+- const vis=await p.isVisible('#r-fim'),chk=vis&&await p.isChecked('#r-fim');if(pf){await p.fill('#r-pi',String(pf[0]));await p.fill('#r-pf',String(pf[1]))}await p.fill('#r-min',String(min));if(fim&&vis)await p.check('#r-fim');const n0=(await ss()).length;await submit(p);await sleep(2500);
++ const vis=await p.isVisible('#r-fim'),chk=vis&&await p.isChecked('#r-fim');if(pf){await p.fill('#r-pi',String(pf[0]));await p.fill('#r-pf',String(pf[1]))}await p.fill('#r-min',String(min));if(fim&&vis)await p.check('#r-fim');await sleep(150);if(await p.isVisible('#r-fim2'))await p.check('#r-fim2');const n0=(await ss()).length;await submit(p);await sleep(2500);
+  const S=await ss();return{vis,chk,s:S.find(x=>!x.ms&&x.aid===aid&&x.min===min&&x.tipo==='estudo')}}
+ async function msPdf(p,pf,min){await go(p,'painel');if(!(await p.evaluate(()=>window.__F.ms())))await p.click('[data-a=ms-ini]');await sleep(300);const i=await etapa(p,'pdf');await p.click(`[data-a=ms-go][data-i="${i}"]`);await sleep(300);await p.click(`[data-a=ms-fim][data-i="${i}"]`);await sleep(300);await p.fill('#g-pf',String(pf));await p.fill('#g-min',String(min));await submit(p);await sleep(2500)}
+ 
+@@ -235,7 +235,7 @@
+  ok('Sem erros no console',!q.errs.length,q.errs.join(' | '));await q.ctx.close()});
+ 
+ await run('V10',async()=>{const A=await fresh(b);const a=await idDe(LP1);const pos0=(await cfg()).pos;const B=await H.device(b);await H.ready(B);await sleep(1500);
+- await msPdf(A,10,20);await msPdf(B,15,20);await A.click('[data-a=ms-end]');await B.click('[data-a=ms-end]');await sleep(300);await A.check('#ms-av');await B.check('#ms-av');
++ await msPdf(A,10,20);await msPdf(B,15,20);await A.click('[data-a=ms-end]');await B.click('[data-a=ms-end]');await sleep(300);await A.check('#ms-av');if(await A.$('#ms-av2'))await A.check('#ms-av2');await B.check('#ms-av');if(await B.$('#ms-av2'))await B.check('#ms-av2');
+  await Promise.all([A.click('#dlg button[type=submit]'),B.click('#dlg button[type=submit]')]);await sleep(5000);let c=await cfg();
+  ok('V10 Dois aparelhos concluindo o mesmo bloco ao mesmo tempo: o ciclo avança uma vez só',c.pos===(pos0+1)%c.ciclo.length,`antes ${pos0}, depois ${c.pos}`);
+  await regLivre(A,'Língua Portuguesa',a,[16,18],10,true);

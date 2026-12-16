@@ -1,0 +1,62 @@
+OK    | P1 F0 10 h: soma da volta = 10 h
+OK    | P1 F0 15 h: soma da volta = 15 h
+OK    | P1 F0 20 h: soma da volta = 20 h
+OK    | P1 F0 30 h: soma da volta = 30 h
+OK    | P1 F0 35 h: soma da volta = 35 h
+OK    | P1 F1 10 h: soma da volta = 10 h
+OK    | P1 F1 15 h: soma da volta = 15 h
+OK    | P1 F1 20 h: soma da volta = 20 h
+OK    | P1 F1 30 h: soma da volta = 30 h
+OK    | P1 F1 35 h: soma da volta = 35 h
+OK    | P1 F2 10 h: soma da volta = 10 h
+OK    | P1 F2 15 h: soma da volta = 15 h
+OK    | P1 F2 20 h: soma da volta = 20 h
+OK    | P1 F2 30 h: soma da volta = 30 h
+OK    | P1 F2 35 h: soma da volta = 35 h
+OK    | P1 F3 10 h: soma da volta = 10 h
+OK    | P1 F3 15 h: soma da volta = 15 h
+OK    | P1 F3 20 h: soma da volta = 20 h
+OK    | P1 F3 30 h: soma da volta = 30 h
+OK    | P1 F3 35 h: soma da volta = 35 h
+OK    | P1 F4 10 h: soma da volta = 10 h
+OK    | P1 F4 15 h: soma da volta = 15 h
+OK    | P1 F4 20 h: soma da volta = 20 h
+OK    | P1 F4 30 h: soma da volta = 30 h
+OK    | P1 F4 35 h: soma da volta = 35 h
+OK    | P2 F1: todas as matérias do ciclo continuam
+OK    | P2 F2: todas as matérias do ciclo continuam
+OK    | P2 F3: todas as matérias do ciclo continuam
+OK    | P2 F4: todas as matérias do ciclo continuam
+OK    | P3a F1 sem fundamentos: Legislação da PMDF (eliminatória) entra
+OK    | P3b Matemática espera pelos fundamentos
+OK    | P4a F1 com fundamentos: a essencial ausente entra e só 1 não essencial (a de maior peso, Matemática); as demais esperam "uma por vez"
+OK    | P4b reavaliação seguinte: entra a próxima por peso (Atualidades, 7 questões)
+OK    | P4c F2: até 2 não essenciais por avaliação
+OK    | P4e várias fora do limite: a cota da fase vale (2), sem pôr todas de uma vez
+OK    | P4d volta continua com 20 h depois de duas inclusões
+OK    | P5a revisões acumuladas seguram matéria nova
+OK    | P5b estudo irregular segura matéria nova
+OK    | P5c matéria relevante fora há 25 dias (limite F1: 21) entra mesmo com os portões fechados
+OK    | P5d sem fundamentos, a espera máxima também vale
+OK    | P6a F4 inclui todas as pertinentes com material, mesmo com portões fechados
+OK    | P6b sem material não entra e explica
+OK    | P6c F4 mantém 20 h
+OK    | P7a posição continua na mesma matéria (Constitucional)
+OK    | P7b bloco em andamento com 2h30 feitas fica com 3h+
+OK    | P7c soma preservada
+OK    | P8 10 h: o que não cabe espera com motivo e a volta tem 10 h
+OK    | P9a cobertura baixa com dificuldade persistente: Constitucional ganha tempo
+OK    | P9b F3: matéria consolidada (95%, sem dificuldade) recebe menos que a mesma matéria a 50%
+OK    | P10a determinístico
+OK    | P10b prova em 90 dias: entram todas as que cabem
+OK    | P11 essenciais: eliminatórias + núcleo da área (10+ aulas)
+OK    | P11b eliminatória com pouco material também é essencial
+OK    | P12a F1→F2: cobertura 10% sem fundamentos não avança
+OK    | P12b F1→F2: cobertura 10% com fundamentos completos avança (35% deixa de ser absoluto)
+OK    | P12c F1→F2: cobertura 35% sem fundamentos continua avançando (caminho antigo)
+OK    | P12d F2→F3: cobertura 40% com todas as matérias no ciclo, fundamentos e 56+ dias avança
+OK    | P12e F2→F3: cobertura 40% sem todas as matérias não avança
+OK    | P12f prova em 100 dias antecipa a fase
+OK    | P12g edital oficial leva à Fase 4 de qualquer fase
+
+60/60 ok
