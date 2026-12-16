@@ -1,0 +1,117 @@
+[
+ {
+  "n": "A0 Condição inicial: aula longa (108 p.) com caderno no TEC, 50 p. estudadas ontem, teoria não concluída",
+  "ok": true,
+  "det": "{\"aula\":\"Compreensão e Interpretação de Textos\",\"efT\":108,\"lidas\":50,\"cont\":51,\"tec\":[111541371,\"E\",\"\",2026]}"
+ },
+ {
+  "n": "A1 Missão aberta: continuidade da leitura (a partir da p. 51) e recomendação de fixação do trecho já estudado",
+  "ok": true,
+  "det": "rev:Revisão vencida desta matéri:25:complementar | pdf:Continue esta aula: a teoria:67:principal | q:Fixação do trecho já estudad:28:principal"
+ },
+ {
+  "n": "A2 A etapa de fixação mostra o caderno correspondente da aula no TEC",
+  "ok": true,
+  "det": "{\"t\":\"Questões ~28 min ~9 questões (referência inicial)Fixação do que você estudou · o caderno pode ter questões de páginas que você ainda não estudouQuestões no TEC ComeçarPular\",\"hrefs\":[\"https://www.tecconcursos.com.br/questoes/cadernos/111541371\"]}"
+ },
+ {
+  "n": "A3 Leitura registrada (p. 51 a 80, 60 min): 80 p. lidas, teoria em andamento, saldo do dia baixa 60 min",
+  "ok": true,
+  "det": "{\"lidas\":80,\"tc\":null,\"saldo\":\"120 → 60\"}"
+ },
+ {
+  "n": "A4 O link do caderno abre a página do caderno no TEC em nova aba (no teste, a resposta do site externo é simulada)",
+  "ok": true,
+  "det": "https://www.tecconcursos.com.br/questoes/cadernos/111541371"
+ },
+ {
+  "n": "A5 Registro no banco: sessão de questões da aula, 15 questões, 12 acertos, 40 min, finalidade fixação",
+  "ok": true,
+  "det": "{\"id\":\"smzmfgbqc21gz0e2\",\"tipo\":\"questoes\",\"fin\":\"fix\",\"q\":15,\"ac\":12,\"min\":40,\"data\":\"2027-02-02\",\"item\":\"mzmfg98qw3lk4\"}"
+ },
+ {
+  "n": "A6 A fixação NÃO conclui a teoria (80 de 108 p., teoria em andamento)",
+  "ok": true,
+  "det": "{\"lidas\":80,\"tc\":null,\"st\":\"ta\"}"
+ },
+ {
+  "n": "A7 A fixação NÃO consolida a aula inteira: escopo parcial, “estimativa de domínio”, não consolidado",
+  "ok": true,
+  "det": "{\"esc\":\"parcial\",\"cobAval\":0.7407407407407407,\"cls\":\"insuf\",\"consol\":false,\"conf\":\"baixa\"} | Estimativa de domínio: Amostra insuficiente · 80% em 15 questões, 1 dia (acumulado) (precisa de 30+ questões em 2+ dias) · avalia só o trecho estudado (até 74% da teoria quando as questões foram feitas) · Retenção ainda não verificada · confiança baixa"
+ },
+ {
+  "n": "A8 Desempenho atualizado com as 15 questões (80%) e saldo do dia baixa mais 40 min",
+  "ok": true,
+  "det": "{\"q\":15,\"ac\":12,\"saldo\":\"60 → 20\"}"
+ },
+ {
+  "n": "A9 Continuidade posterior: a próxima recomendação da matéria segue a leitura desta aula a partir da p. 81",
+  "ok": true,
+  "det": "{\"cont\":81,\"rc\":[{\"t\":\"rev\",\"aid\":\"mzl00fgwpbkkg\",\"why\":\"Revisão vencida: fica pendente, porque o\"},{\"t\":\"pdf\",\"aid\":\"mzl00fgwpbkkg\",\"why\":\"Continue esta aula: a teoria ainda está \"},{\"t\":\"q\",\"aid\":\"mzl00fgwpbkkg\",\"why\":\"Questões do trecho estudado (fixação), s\"}]}"
+ },
+ {
+  "n": "A10 Depois da fixação, as páginas sem fixação voltam a zero (a próxima fixação do trecho só depois de novo trecho estudado)",
+  "ok": true,
+  "det": "páginas sem fixação: 0"
+ },
+ {
+  "n": "A Sem erros de JavaScript",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "B0 Condição inicial: aula com lei confirmada (28 dispositivos), 45 de 68 p. estudadas ontem",
+  "ok": true,
+  "det": "{\"aula\":\"Aplicação da Lei Penal Militar\",\"lei\":\"conf\",\"dispositivos\":28,\"lidas\":45}"
+ },
+ {
+  "n": "B1 A missão recomenda a etapa de lei seca da aula (dispositivos ligados ao que já foi estudado)",
+  "ok": true,
+  "det": "rev:Revisão vencida desta matéria::23:complementar | pdf:Continue esta aula: a teoria a:54:principal | q:Fixação do trecho já estudado::29:principal | lei:Lei confirmada desta aula: lei:14:complementar"
+ },
+ {
+  "n": "B2 O link “Lei seca” da etapa abre os dispositivos da aula (texto oficial do CPM, a partir do Art. 1º)",
+  "ok": true,
+  "det": "Lei seca · Aplicação da Lei Penal MilitarTítulo I da Parte Geral do CPM.Código Penal Militar · Decreto-Lei nº 1.001, de  … Art. 1º Não há crime sem lei anterior que o defina, nem pena sem prévia cominação lega"
+ },
+ {
+  "n": "B3 O formulário da etapa lista os dispositivos da aula para marcar; 5 marcados como lidos",
+  "ok": true,
+  "det": "28 dispositivos listados; marcados: cpm:1, cpm:2, cpm:3, cpm:4, cpm:5"
+ },
+ {
+  "n": "B4 Registro no banco: sessão de lei seca da aula com exatamente os 5 dispositivos marcados e 15 min",
+  "ok": true,
+  "det": "{\"id\":\"smzmfgbxfvs6eqe3\",\"tipo\":\"lei\",\"ld\":[\"cpm:1\",\"cpm:2\",\"cpm:3\",\"cpm:4\",\"cpm:5\"],\"min\":15,\"data\":\"2027-02-02\"}"
+ },
+ {
+  "n": "B5 Progresso: os 5 dispositivos entram como lidos e os demais continuam pendentes",
+  "ok": true,
+  "det": "lidos 5/5 · pendentes 28 → 23"
+ },
+ {
+  "n": "B6 Saldo do dia baixa os 15 min da lei",
+  "ok": true,
+  "det": "120 → 105"
+ },
+ {
+  "n": "B7 A etapa de lei fica concluída na missão e a teoria não é marcada como concluída",
+  "ok": true,
+  "det": "rev:pend pdf:pend q:pend lei:ok"
+ },
+ {
+  "n": "B Sem erros de JavaScript",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "C1 Aula com legislação PROVISÓRIA (não confirmada): a missão não impõe leitura de lei (nenhuma etapa de lei obrigatória ou complementar)",
+  "ok": true,
+  "det": "{\"lei\":\"prov\",\"etapas\":[\"rev:complementar\",\"pdf:principal\",\"q:principal\"],\"leiN\":0}"
+ },
+ {
+  "n": "C Sem erros de JavaScript",
+  "ok": true,
+  "det": ""
+ }
+]

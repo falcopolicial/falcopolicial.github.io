@@ -75,7 +75,8 @@ function domTxt(a){const d=dom3(a),P=P3();if(d.abr)return'Caderno por abrangênc
  if(d.cls==='sem')return'Sem questões desta aula depois do estudo'+(d.pre?` (${d.pre} questões feitas antes da teoria não contam aqui)`:'')+(d.semAc?` · ${d.semAc} questões sem acertos informados (informação insuficiente)`:'')+'.';
  const e=EA(a),pp=x=>Number.isInteger(x)?x:pc1(x);
  const esc=d.esc==='integral'?'':d.cobAval!=null?` · avalia só o trecho estudado (até ${Math.round(d.cobAval*100)}% da teoria quando as questões foram feitas)`:' · escopo das questões desconhecido';
- return`${d.bomTrecho?'Bom desempenho no trecho estudado':DOMN[d.cls]}${d.pe!=null?` · ${pp(d.pe)}% em ${d.q} questões, ${d.dias} dia${d.dias>1?'s':''} (acumulado)`:''}${d.cls==='insuf'?` (precisa de ${P.amQ}+ questões em ${P.amDias}+ dias)`:''}${esc}`+
+ /* abrangência não comprovada (questões sem a teoria concluída ou escopo desconhecido): estimativa, sem certeza */
+ return`${d.esc!=='integral'?'Estimativa de domínio: ':''}${d.bomTrecho?'Bom desempenho no trecho estudado':DOMN[d.cls]}${d.pe!=null?` · ${pp(d.pe)}% em ${d.q} questões, ${d.dias} dia${d.dias>1?'s':''} (acumulado)`:''}${d.cls==='insuf'?` (precisa de ${P.amQ}+ questões em ${P.amDias}+ dias)`:''}${esc}`+
   `${d.queda?` · QUEDA RECENTE: ${pp(d.rec.pe)}% nas últimas ${d.rec.q} questões, reavaliar`:''} · ${RETN[d.ret.st]}${d.consol?' · conteúdo consolidado':''}${d.conf?` · confiança ${d.conf}`:''}${d.dup?' · possível repetição de registro (contado uma vez)':''}${d.semAc?` · ${d.semAc} questões sem acertos informados`:''}${d.ind?` · ${d.ind} registro(s) sem finalidade não contam`:''}`}
 /* ---- revisões: minutos por revisão individual (chave estável aula|série|n; um grupo que ganha trechos novos não
    recontabiliza as revisões que já foram planejadas) ---- */
