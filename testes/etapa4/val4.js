@@ -114,8 +114,9 @@ const sessao=(id,o)=>setDoc('/users/aluno/sessoes/'+id,{id,v:2,x:3,ts:Date.parse
   ok('F12 Extra (fixação com 20 questões, um dia depois do vencimento do resto p. 26–40): conta como contato desse trecho (relação pela sessão), sem criar revisão nova; tempo do dia +30',!!s&&!!fx&&fx.sid===s.id&&fx.esc==='p. 26–40'&&pr.every(r=>r.due>D3)&&m1-m0===30,J({ses:s&&{id:s.id,fin:s.fin},fix:fx,pend:pr.map(r=>[r.s,r.due,r.I])}))}
  /* 13. correção e exclusão pelo histórico */
  {const sG=(await sesL()).find(x=>x.tipo==='revisao'&&x.aid===G.id);if(!await abrePagina(p,`[data-a=ss-ed][data-id="${sG.id}"]`)){}
-  const bt=await p.$(`[data-a=ss-ed][data-id="${sG.id}"]`);if(bt){await bt.click();await sleep(500);await p.fill('#r-ac','9');await submit(p);await sleep(2500);await fechaDlg(p)}
-  const pr=await pend(p,G.id);ok('F13a Corrigir a revisão agrupada (7 → 9 acertos de 10) recalcula a evidência e a próxima data dos dois trechos (3 → 7 dias, contado do contato real)',!!bt&&pr.length===2&&pr.every(r=>r.I===7&&r.due===addD(D2,7)),J(pr.map(r=>[r.s,r.due,r.I])));
+  const pr0=await pend(p,G.id);const bt=await p.$(`[data-a=ss-ed][data-id="${sG.id}"]`);if(bt){await bt.click();await sleep(500);await p.fill('#r-ac','9');await submit(p);await sleep(2500);await fechaDlg(p)}
+  const pr=await pend(p,G.id);/* correções finais: revisão agrupada (2 trechos) mede o conjunto, não cada trecho: 9/10 vira sinal favorável (b), sem o salto objetivo 3 → 7 */
+  ok('F13a Corrigir a revisão agrupada (7 → 9 acertos de 10) recalcula a evidência dos dois trechos (intermediário → favorável do conjunto); como é evidência de grupo, o intervalo fica em 3 dias, contado do contato real (alterado nas correções finais: antes ia a 7)',!!bt&&pr.length===2&&pr0.every(r=>r.cls==='m')&&pr.every(r=>r.cls==='b'&&r.I===3&&r.due===addD(D2,3)),J({antes:pr0.map(r=>[r.s,r.due,r.I,r.cls]),depois:pr.map(r=>[r.s,r.due,r.I,r.cls])}));
   const sB=(await sesL()).find(x=>x.tipo==='revisao'&&x.aid===B.id);await abrePagina(p,`[data-a=ss-del][data-id="${sB.id}"]`);const bd=await p.$(`[data-a=ss-del][data-id="${sB.id}"]`);let efe='';
   if(bd){await bd.click();await sleep(500);efe=await p.$eval('#dlg',e=>e.textContent.replace(/\s+/g,' '));await submit(p);await sleep(2500);await fechaDlg(p)}
   const dB=await asD(B.id);const prB=await pend(p,B.id);

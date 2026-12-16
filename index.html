@@ -535,9 +535,10 @@ const PAR4={escada:[1,3,7,14,30,45,60],qObj:10,qPrel:3,crit:60,bom:80,capPerc:30
  errGaps:[1,7,30],errTol:[0,2,10],errArq:3,errMin:2,errDiaMax:10,
  revPag:0.5,revSint:10,revLeiDisp:1,revLeiFrac:0.5,revMinG:10,revMaxG:45,paceMin:5,
  atrasoMax:14,starve:14,
+ orc:[0.4,0.5,0.6],orcMod:{dias:2,atraso:7},orcAlto:{dias:3,atraso:14},orcDesce:2,
  porque:{ini:'primeira revisão, 1 dia após o estudo',leg:'calendário anterior mantido até o próximo contato',cresce:'intervalo ampliado: bom desempenho',
   manut:'manutenção do conteúdo consolidado',mantem:'intervalo mantido: evidência insuficiente para ampliar',medio:'intervalo curto: desempenho intermediário',
-  reduz:'antecipada: dificuldade no último contato',queda:'antecipada: queda recente de desempenho',contra:'intervalo mantido: evidências contraditórias'}};
+  reduz:'antecipada: dificuldade no último contato',queda:'antecipada: queda recente de desempenho',contra:'intervalo mantido: evidências contraditórias',cedo:'intervalo mantido: contato antes da data prevista'}};
 const D0=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
 const addR=(s,n)=>new Date(D0(s)+n*864e5).toISOString().slice(0,10);
 const difR=(a,b)=>Math.round((D0(a)-D0(b))/864e5);
@@ -549,13 +550,19 @@ const menosR=(A,B)=>{let o=uniR(A);for(const b of uniR(B)){const n=[];for(const 
 const tolR=(I,P)=>{for(const[x,t]of(P||PAR4).tol)if(I<=x)return t;return(P||PAR4).tolMax};
 const nivel=(p,P)=>p<P.crit?0:p<P.bom?1:2;
 /* 1. evidência de um contato → classe e retenção observada (sem nota inventada) */
-function avalia(ev,P){P=P||PAR4;ev=ev||{};const q=+ev.q||0,temAc=ev.ac!=null&&ev.ac!==''&&!ev.sa,qv=temAc&&q>0?q:0;const p=qv?Math.round(100*(+ev.ac)/qv):null;
- const per=ev.av==='dif'?0:ev.av==='parc'?1:ev.av==='bem'?2:null;
- if(qv>=P.qObj){const n=nivel(p,P);if(n===2&&per===0)return{cls:'X',ret:{tipo:'obj',niv:n,p,q:qv,av:ev.av||null}};return{cls:['D','M','B'][n],ret:{tipo:'obj',niv:n,p,q:qv,av:ev.av||null}}}
- if(qv>0){const n=nivel(p,P);/* amostra mínima (1–2 questões) acertada não sustenta crescimento sozinha */if(per==null)return{cls:qv<P.qPrel&&n>0?'N':['d','m','b'][n],ret:{tipo:'prelim',niv:n,p,q:qv}};
-  if(Math.abs(n-per)===2)return{cls:'X',ret:{tipo:'prelim',niv:Math.min(n,per),p,q:qv,av:ev.av}};const m=Math.min(n,per);return{cls:['P','m','b'][m],ret:{tipo:'prelim',niv:m,p,q:qv,av:ev.av}}}
- if(per!=null)return{cls:['P','m','b'][per],ret:{tipo:'perc',niv:per,p:null,av:ev.av}};
- return{cls:'N',ret:{tipo:'nv',niv:null,p:null}}}
+/* quantidades válidas: inteiros, sem negativos, acertos ≤ questões. Registro inconsistente não vira desempenho. */
+function qv4(ev){const q=Number(ev.q),a=ev.ac;if(!(q>0)||!Number.isInteger(q))return{q:0,ac:null,inv:ev.q!=null&&ev.q!==0&&ev.q!==''&&!(q>=0&&Number.isInteger(q))};
+ if(a==null||a===''||ev.sa)return{q,ac:null};const n=Number(a);if(!Number.isInteger(n)||n<0||n>q)return{q,ac:null,inv:true};return{q,ac:n}}
+/* 1. evidência de um contato → classe e retenção observada (sem nota inventada). Percentual EXATO nas decisões;
+   arredondado só para exibir. esc: 'unid' (questões do próprio escopo), 'grupo' (revisão agrupada) ou 'geral' (escopo
+   das questões desconhecido): nos dois últimos, 10+ questões não valem como evidência objetiva de cada unidade. */
+function avalia(ev,P){P=P||PAR4;ev=ev||{};const V=qv4(ev),qv=ev.lei?0:(V.ac!=null?V.q:0);const pe=qv?100*V.ac/qv:null,p=pe==null?null:Math.round(pe);
+ const per=ev.av==='dif'?0:ev.av==='parc'?1:ev.av==='bem'?2:null,conj=ev.esc==='grupo'||ev.esc==='geral';const x={...(V.inv?{inv:1}:{}),...(conj&&qv?{esc:ev.esc}:{})};
+ if(qv>=P.qObj&&!conj){const n=nivel(pe,P);if(n===2&&per===0)return{cls:'X',ret:{tipo:'obj',niv:n,p,pe,q:qv,av:ev.av||null}};return{cls:['D','M','B'][n],ret:{tipo:'obj',niv:n,p,pe,q:qv,av:ev.av||null}}}
+ if(qv>0){const n=nivel(pe,P),t=conj?'conj':'prelim';/* amostra mínima (1–2 questões) acertada não sustenta crescimento sozinha */if(per==null)return{cls:qv<P.qPrel&&n>0?'N':['d','m','b'][n],ret:{tipo:t,niv:n,p,pe,q:qv,...x}};
+  if(Math.abs(n-per)===2)return{cls:'X',ret:{tipo:t,niv:Math.min(n,per),p,pe,q:qv,av:ev.av,...x}};const m=Math.min(n,per);return{cls:['P','m','b'][m],ret:{tipo:t,niv:m,p,pe,q:qv,av:ev.av,...x}}}
+ if(per!=null)return{cls:['P','m','b'][per],ret:{tipo:'perc',niv:per,p:null,av:ev.av,...x}};
+ return{cls:'N',ret:{tipo:'nv',niv:null,p:null,...x}}}
 const FAV=c=>c==='B'||c==='b';
 /* 2. classe → próximo intervalo (um degrau no máximo para cima) */
 function proxI(I,cls,prev,P){P=P||PAR4;const E=P.escada,up=x=>E.find(y=>y>x)||E[E.length-1],down=x=>[...E].reverse().find(y=>y<x)||E[0];const pf=prev&&prev.length&&FAV(prev[prev.length-1]);
@@ -578,20 +585,23 @@ function unidade(u,contatos,P){P=P||PAR4;const nova=(id,pg)=>({id,pg:uniR(pg||[]
   if(!c.v4){p.legC++;p.ult=c.d;p.hist.push({d:c.d,sid:c.sid,leg:1,n:c.n,k:c.k||'rev',cls:'N'});
    if(!p.v4){p.I=[1,7,30,45][Math.min(p.legC,3)];p.due=p.legC<3?addR(u.ini,P.legDT[p.legC]):addR(c.d,P.legMan);p.why='leg';return}
    const r=proxI(p.I,'N',[],P);p.I=r.I;p.due=addR(c.d,r.I);p.why=r.why;return}
-  const a=avalia(ev,P),prev=p.hist.filter(h=>!h.leg).map(h=>h.cls);const Icur=p.v4?p.I:[1,7,30,45][Math.min(p.legC,3)];const r=proxI(Icur,a.cls,prev,P);
+  const a=avalia(ev,P),prev=p.hist.filter(h=>!h.leg).map(h=>h.cls);const Icur=p.v4?p.I:[1,7,30,45][Math.min(p.legC,3)];let r=proxI(Icur,a.cls,prev,P);
+  /* contato antes da tolerância do vencimento (ex.: no próprio dia do estudo): conta como contato, mas não amplia o intervalo */
+  if(c.d<addR(p.due,-tolR(p.I,P))&&r.I>Icur)r={I:Icur,why:'cedo'};
   p.v4=true;p.I=r.I;p.ult=c.d;p.due=addR(c.d,r.I);p.why=r.why;p.cls=a.cls;p.ret=a.ret;p.queda=!!r.queda;
   p.hist.push({d:c.d,sid:c.sid,k:c.k||'rev',cls:a.cls,I:r.I,why:r.why,ret:a.ret,...(c.pg?{pg:uniR(c.pg)}:{})})};
  for(const c of L){if(c.d<=u.ini&&c.k==='fix')continue;if(c.d<u.ini)continue;
-  if(c.k==='fix'){/* fixação/reforço vale como contato só em dia posterior, com amostra objetiva e já perto do vencimento */
-   const a=avalia(c.ev,P);if(a.ret.tipo!=='obj')continue;parts.forEach(p=>{if((!p.legC||p.v4)&&c.d>p.ult&&c.d>=addR(p.due,-tolR(p.I,P)))aplica(p,c,c.ev)});continue}
+  if(c.k==='fix'){/* fixação/reforço: só quando o adaptador indica esta unidade como o único conteúdo possível (c.s = id),
+     em dia posterior, com 10+ questões e já perto do vencimento. O escopo das questões do TEC é desconhecido: evidência geral */
+   if(c.s!==u.id)continue;const ev={...c.ev,esc:'geral'};if(qv4(c.ev).q<P.qObj||qv4(c.ev).ac==null)continue;parts.forEach(p=>{if((!p.legC||p.v4)&&c.d>p.ult&&c.d>=addR(p.due,-tolR(p.I,P)))aplica(p,c,ev)});continue}
   const p=parts.find(x=>x.id===c.s);if(!p)continue;
   if(c.pg&&c.pg.length&&p.pg.length){const rv=interR(c.pg,p.pg);if(!plenR(rv))continue;const rest=menosR(p.pg,rv);
-   if(plenR(rest)&&!p.hist.some(h=>h.d===c.d)){const r={...p,id:p.id+'~'+c.d,pg:rest,hist:p.hist.slice()};parts.push(r);p.pg=rv}}
+   if(plenR(rest)&&!p.hist.some(h=>h.d===c.d)){const r={...p,id:p.id+'~'+c.sid,pg:rest,hist:p.hist.slice()};parts.push(r);p.pg=rv}}
   aplica(p,c,c.ev)}
  parts.forEach(p=>{p.n=p.hist.length+1;p.cons=p.I>=45&&p.cls==='B'});return parts}
 /* 4. prioridade de um grupo (aula) — determinística, com motivo curto */
 function prioR(g,hoje,P){P=P||PAR4;const at=Math.max(0,difR(hoje,g.due));const dif=['D','P','d','X'].includes(g.cls),med=['M','m'].includes(g.cls);
- const s=Math.min(at,P.atrasoMax)+(at>P.starve?10:0)+(dif?6:0)+(g.queda?4:0)+(med?3:0)+(g.err?2:0);
+ const s=Math.min(at,P.atrasoMax)+(at>P.starve?10+(at-P.starve):0)+(dif?6:0)+(g.queda?4:0)+(med?3:0)+(g.err?2:0);
  const why=g.queda?'queda recente de desempenho':dif?'dificuldade no último contato':at>P.starve?`atrasada há ${at} dias`:g.err?'erros do caderno para recuperar':med?'desempenho intermediário no último contato':
   g.prim?'primeira revisão do trecho':at>0?`atrasada há ${at} dia${at>1?'s':''}`:g.I>=45?'manutenção do conteúdo consolidado':'vence hoje';
  return{s,why}}
@@ -605,17 +615,29 @@ function ritmoRevR(L,P){P=P||PAR4;const v=(L||[]).filter(x=>x.pg>0&&x.min>0).map
    revisão. Não muda o limite (40% do dia): só torna visível que a disponibilidade não cobre o ritmo atual. */
 function sobrecargaR(L,capRev,P){P=P||PAR4;L=L||[];const at=L.reduce((m,x)=>Math.max(m,x.atraso||0),0),min=L.reduce((s,x)=>s+(x.min||0),0);
  return{flag:at>P.starve||(capRev>0&&min>3*capRev),atrasoMax:at,min,dias:capRev>0?Math.ceil(min/capRev):null}}
+/* 5c. ORÇAMENTO ADAPTATIVO (temporário): 40% normal, 50% sobrecarga moderada, 60% elevada e persistente.
+   capN = capacidade normal de revisão por dia de estudo (40% da média dos próximos dias com tempo; dias sem tempo não contam).
+   alvo: moderada se acúmulo atrasado > 2 dias de capN ou atraso > 7 dias; elevada se > 3 dias ou > 14 dias.
+   Sobe um nível por dia (elevada só depois de um dia em moderada: persistência); desce um nível depois de 2 avaliações
+   seguidas, em dias distintos, abaixo do nível atual (retorno gradual, sem oscilar). Estrutural: no nível 60% e ainda acima
+   do limiar elevado calculado com a capacidade de 60%. */
+function capNR(caps,P){P=P||PAR4;const v=(caps||[]).filter(x=>x>0);if(!v.length)return 0;return v.reduce((a,b)=>a+b,0)/v.length*P.orc[0]}
+function alvoOrcR(L,capN,P){P=P||PAR4;const at=(L||[]).reduce((m,x)=>Math.max(m,x.atraso||0),0),min=(L||[]).reduce((s,x)=>s+(x.min||0),0);
+ const alto=(capN>0&&min>P.orcAlto.dias*capN)||at>P.orcAlto.atraso,mod=(capN>0&&min>P.orcMod.dias*capN)||at>P.orcMod.atraso;return{n:alto?2:mod?1:0,min,at}}
+function orcR(prev,alvo,hoje,P){P=P||PAR4;const pv=prev&&prev.d?prev:{n:0,d:null,baixo:0};if(pv.d===hoje)return pv;let n=pv.n||0,baixo=pv.baixo||0;
+ if(alvo>n){n=n+1;baixo=0}else if(alvo<n){baixo++;if(baixo>=P.orcDesce){n=n-1;baixo=0}}else baixo=0;return{n,d:hoje,baixo}}
+function estruturalR(n,L,capN,P){P=P||PAR4;if(n<2||!(capN>0))return false;const min=(L||[]).reduce((s,x)=>s+(x.min||0),0);return min>P.orcAlto.dias*capN*P.orc[2]/P.orc[0]}
 /* 6. caderno de erros: recuperação espaçada em dias distintos (1, 7, 30) */
 function erroSt(e,P){P=P||PAR4;const leg=!e.v;const rec=(e.rec||[]).slice().sort((a,b)=>a.d.localeCompare(b.d));
  let cont=e.rec?(+e.a0||0):Math.min(+e.acertos||0,P.errArq),arq=e.rec?!!e.arq0:!!e.arq,ult=e.data,due=addR(e.data,P.errGaps[Math.min(cont,2)]),reat=false;const hist=[];
  for(const r of rec){if(r.ok){const conta=!arq&&r.d>ult&&r.d>=addR(due,-P.errTol[Math.min(cont,2)]);hist.push({d:r.d,ok:1,conta});
    if(conta){cont++;ult=r.d;if(cont>=P.errArq){arq=true;due=null}else due=addR(r.d,P.errGaps[cont])}}
   else{hist.push({d:r.d,ok:0});if(arq)reat=true;arq=false;cont=0;ult=r.d;due=addR(r.d,1)}}
- return{cont,arq,due:arq?null:due,hist,leg,reat}}
+ return{cont,arq,due:arq?null:due,hist,leg,reat,contLeg:e.rec?(+e.a0||0):(leg?Math.min(+e.acertos||0,P.errArq):0)}}
 function erroMarca(e,ok,d,P,sid){P=P||PAR4;const base=e.rec?{}:{a0:e.v?0:Math.min(+e.acertos||0,P.errArq),arq0:e.v?0:(e.arq?1:0)};const rec=(e.rec||[]).slice();
  const ult=rec[rec.length-1];if(ult&&ult.d===d&&!!ult.ok===!!ok){const s0=erroSt({...e,...base,rec},P);return{...base,rec,acertos:s0.cont,arq:s0.arq}}
  rec.push({d,ok:ok?1:0,...(sid?{sid}:{})});const s=erroSt({...e,...base,rec},P);return{...base,rec,acertos:s.cont,arq:s.arq}}
-return{PAR4,sobrecargaR,avalia,proxI,unidade,tolR,prioR,estR,ritmoRevR,erroSt,erroMarca,addR,difR,uniR,plenR,interR,menosR}})();
+return{PAR4,qv4,capNR,alvoOrcR,orcR,estruturalR,sobrecargaR,avalia,proxI,unidade,tolR,prioR,estR,ritmoRevR,erroSt,erroMarca,addR,difR,uniR,plenR,interR,menosR}})();
 
 /* ===== etapa 4: adaptador do núcleo de revisões =====
    Evidência: sessões (questões, acertos, autoavaliação). Registro do contato: assunto.rvd {s, ses, n, done, sid, pg, v:4}.
@@ -630,11 +652,13 @@ function leiUn4(){return c3('lei4',()=>{const o=new Map();const conf=[...S.assun
   /* leitura feita numa aula de correspondência provisória/pendente não cria obrigação (nem com o mesmo artigo confirmado em outra aula) */
   const a=s.aid&&S.assuntos.get(s.aid);const casa=a?(leiConf(a)&&(leiDe(a).k||[]).includes(k)?a:null):conf.find(x=>(leiDe(x).k||[]).includes(k));if(casa)o.set(k,{k,ini:s.data,aid:casa.id,sid:s.id})}));return o})}
 function rvdTodos4(){return c3('rvd4',()=>{const L=[];S.assuntos.forEach(a=>(a.rvd||[]).forEach(r=>L.push(r)));return L})}
-function ctt4(r){const s=r.sid?S.sessoes.get(r.sid):null;const v=r.v===4,ok=s&&okSes(s);
- return{s:r.s,n:r.n,d:r.done,v4:v,k:'rev',sid:r.sid||('rvd:'+r.s+':'+r.n+':'+r.done),pg:v&&r.pg?pgR(r.pg):null,ev:v&&ok?{q:+s.q||0,ac:s.sa||!(+s.q)?null:(+s.ac||0),av:s.av||null}:{}}}
+function ctt4(r){const s=r.sid?S.sessoes.get(r.sid):null;const v=r.v===4,ok=s&&okSes(s);const lei=String(r.s||'').startsWith('L:');
+ const nU=ok&&Array.isArray(s.rl)?s.rl.length:1;
+ return{s:r.s,n:r.n,d:r.done,v4:v,k:'rev',sid:r.sid||('rvd:'+r.s+':'+r.n+':'+r.done),pg:v&&r.pg?pgR(r.pg):null,
+  ev:v&&ok?{q:s.q,ac:s.sa?null:s.ac,av:s.av||null,...(nU>1?{esc:'grupo'}:{}),...(lei?{lei:1}:{})}:{}}}
 function series(a,e){const P=P4(),out=trechos(a,e),rv=(a.rvd||[]).filter(r=>!String(r.s||'').startsWith('L:')),res=[];
  /* fixação ou reforço com amostra objetiva, em dia posterior e perto do vencimento, vale como contato (relação pela sessão) */
- const fix=CONC3.abrangente(a)?[]:e.ss.filter(s=>s.tipo!=='revisao'&&+s.q>0&&!s.sa&&s.esc!=='cad'&&(s.tipo==='reforco'||s.fin==='fix'||s.fin==='ref'||(!s.fin&&s.x===3&&s.tipo==='questoes'))).map(s=>({s:'*',d:s.data,v4:true,k:'fix',sid:s.id,ev:{q:+s.q,ac:+s.ac||0}}));
+ const fix=CONC3.abrangente(a)?[]:e.ss.filter(s=>s.tipo!=='revisao'&&+s.q>0&&!s.sa&&s.esc!=='cad'&&(s.tipo==='reforco'||s.fin==='fix'||s.fin==='ref'||(!s.fin&&s.x===3&&s.tipo==='questoes'))).map(s=>{const c=out.filter(se=>se.ini<s.data);return c.length===1?{s:c[0].id,d:s.data,v4:true,k:'fix',sid:s.id,ev:{q:s.q,ac:s.ac,esc:'geral'}}:null}).filter(Boolean);
  out.forEach(se=>{const mine=rv.filter(r=>base4(r.s)===se.id||(r.ses||[]).some(x=>se.sids.includes(x))).map(r=>{const c=ctt4(r),i=String(r.s||'').indexOf('~');c.s=se.id+(i>=0?String(r.s).slice(i):'');return c});
   REV4.unidade({id:se.id,ini:se.ini,pg:se.pg},[...mine,...fix],P).forEach(p=>res.push({...p,sids:se.sids,mat:se.mat,pend:se.pend,tr:se.id}))});
  const T=rvdTodos4();leiUn4().forEach(u=>{if(u.aid!==a.id)return;const id='L:'+u.k;
@@ -999,9 +1023,10 @@ function seqBloco(E,min,P,hoje){const S=[];let left=Math.max(0,min),pr=0;const a
  /* número estimado de questões: ritmo próprio; sem ele, a referência inicial (marcada como referência) */
  const nq=est=>Math.max(1,Math.round(est/(E.rQ||P.qMin)));
  /* 1 revisões. Bloco protegido (prot): o tempo é de aquisição; revisões fora do item "Revisão" ficam pendentes */
- let rvU=0;const rvLim=Math.max(P.revMinG,min*P.revFrac);
- pend.filter(x=>x.t==='rev').forEach((x,i)=>{if(x.fora){add({...x,why:'rev-dia'},'complementar',true);return}
-  const u=Math.min(x.est,left);if(!E.prot&&(i===0||rvU+x.est<=rvLim)&&u>=Math.min(x.est,P.minCurto)){add({...x,est:u,parc:u<x.est?1:0,why:'rev'},'principal',true);rvU+=u;left-=u}
+ let rvU=0;const rG=E.revResto==null?Infinity:Math.max(0,E.revResto);const rvLim=Math.min(rG,Math.max(P.revMinG,min*P.revFrac));
+ pend.filter(x=>x.t==='rev').forEach((x,i)=>{if(x.fora){if(rG>=P.minCurto)add({...x,why:'rev-dia'},'complementar',true);else add({...x,why:'rev-lim'},'opcional',false);return}
+  const u=Math.min(x.est,left,(i===0?rG:rvLim)-rvU);if(!E.prot&&(i===0||rvU+x.est<=rvLim)&&u>=Math.min(x.est,P.minCurto)){add({...x,est:u,parc:u<x.est?1:0,why:'rev'},'principal',true);rvU+=u;left-=u}
+  else if(!E.prot&&rG<Infinity&&rvU+Math.min(x.est,P.minCurto)>rG)add({...x,why:'rev-lim'},'opcional',false)
   else add({...x,why:E.prot?'rev-prot':'rev'},'opcional',false)});
  /* 2 pendências antigas: até pendFrac do bloco para proteger a teoria; sem teoria restante, sem esse limite */
  const velhas=pend.filter(x=>['fixp','leip'].includes(x.t)&&idade(x)>=P.pendDias).sort((a,b)=>(a.desde||'').localeCompare(b.desde||'')||String(a.aid).localeCompare(String(b.aid)));
@@ -1078,7 +1103,25 @@ function viabR(pg,rP,capTot,fracTeo){if(!rP)return{sem:1};const need=pg/rP,disp=
    Fronteira entre o núcleo (motor3-puro) e os dados. Tudo o que é específico do concurso atual está em CONC3
    (catálogo de matérias e aulas, cadernos, lei, prazo e pesos). Para outro concurso (etapa 6) basta outro CONC3:
    o núcleo não muda. Nada aqui grava dados: só lê EA(aula), sessões, revisões e ajustes. */
-const P3=()=>({...PAR3,...((S.cfg&&S.cfg.par)||{})});
+const P3=()=>({...PAR3,revFrac:REV4.PAR4.orc[orcN4()],...((S.cfg&&S.cfg.par)||{})});
+/* ===== etapa 4 · orçamento adaptativo de revisão =====
+   Normal 40% do dia; acúmulo moderado 50%; elevado e persistente 60%. Gatilhos (REV4.alvoOrcR): moderado com atraso
+   acumulado > 2 dias de capacidade normal de revisão ou pendência com mais de 7 dias de atraso; elevado com > 3 dias
+   ou mais de 14 dias de atraso. Capacidade normal = média dos próximos dias com tempo (dias sem tempo não contam) x 40%.
+   Sobe um nível por dia avaliado e desce um nível a cada 2 avaliações seguidas abaixo (sem oscilar). Sem revisão
+   vencida não há reserva (o planejador só reserva o que é necessário). Nada é configurado pelo aluno. */
+let ORC4=0,ORS4='';
+function orcAtras4(t){return revGrupos(t).filter(g=>g.due<t).map(g=>({atraso:REV4.difR(t,g.due),min:revMin3(g)}))}
+function orc4(){if(ORC4)return(S.cfg&&S.cfg.revOrc)||{n:0,d:null,baixo:0};
+ return c3('orc4',()=>{ORC4=1;try{const t=today(),prev=(S.cfg&&S.cfg.revOrc)||{n:0,d:null,baixo:0},salvo=prev.d===t;
+  /* autoauditoria: mesmo com o nível do dia já gravado, a capacidade e a sobrecarga estrutural são recalculadas (o aviso usa as duas) */
+  const capN=REV4.capNR(capDias3(),P4()),L=orcAtras4(t),al=REV4.alvoOrcR(L,capN,P4()),st=salvo?prev:REV4.orcR(prev,al.n,t,P4());
+  return{...st,...(salvo?{salvo:1}:{}),alvo:al.n,capN,min:al.min,at:al.at,estr:REV4.estruturalR(st.n,L,capN,P4())}}finally{ORC4=0}})}
+const orcN4=()=>{const o=orc4();return Math.max(0,Math.min(2,o.n|0))};
+/* grava a avaliação do dia (transação: se o outro aparelho já gravou hoje, vale a dele) */
+function orcSalva4(){const t=today();if(ORS4===t||!S.ready||!cfg())return;const o=orc4();if(o.salvo){ORS4=t;return}ORS4=t;
+ const st={n:o.n,d:o.d,baixo:o.baixo||0};setTimeout(()=>mutCfg(cur=>{const c=cur&&cur.revOrc;if(c&&c.d===t)return null;return{revOrc:st}}),0)}
+
 const CONC3={id:'pmdf-soldado',
  materias:()=>MAT,aulas:m=>ordAulas(m),paginas:a=>totPag(a),
  caderno:a=>!!(TEC[a.gran]&&TEC[a.gran][0]),abrangente:a=>!!(TEC[a.gran]&&TEC[a.gran][1]==='A'),
@@ -1172,7 +1215,7 @@ function revNecessidade3(){const seen=new Set(),t=today(),P=P4();
   revAtras:dt=>revGrupos(dt).some(g=>g.rs.some(r=>r.due<dt)),seen}}
 /* ---- orçamento ---- */
 const capDias3=()=>{const c=S.cfg||{};const dh=Array.isArray(c.diasH)&&c.diasH.length===7;return capR(diasMin(),dh&&c.horasSemana?Math.round(+c.horasSemana*60):null)};
-const capSig3=()=>capDias3().join(',');
+const capSig3=()=>capDias3().join(',')+(orcN4()?'|o'+orcN4():'');
 const minDia3=d=>{let m=0;S.sessoes.forEach(s=>{if(okSes(s)&&s.data===d)m+=+s.min||0});return m};
 function minHoje3(){return minDia3(today())}
 /* tempo realizado de um item do plano: sessões ligadas ao item ou à missão daquele item */
@@ -1207,7 +1250,7 @@ function estado3(m,o){o=o||{};const P=P3(),t=today(),r=ritmo3('pdf',m),rl=ritmo3
  if(o.aid){const i=ord.findIndex(a=>a.id===o.aid);if(i>0)ord=[ord[i],...ord.filter((_,j)=>j!==i)]}
  const lw=a=>{const ks=CONC3.leiPend(a);return{leiN:ks.length,leiW:ks.length&&ks.every(k=>CONC3.palavras(k))?ks.reduce((s,k)=>s+CONC3.palavras(k),0):0}};
  const E={rP:r?r.v:null,rQ:minQ3(m),fixQ:fixQ3(),rL:rl?rl.v:null,aulas:ord.map(a=>{const e=EA(a);return{id:a.id,rest:e.efT?Math.max(0,e.efT-e.lidas):null,tot:e.efT||null,cad:CONC3.caderno(a),semFix:semFix3(a),...lw(a)}}),pend:[],prot:!!o.prot};
- if(o.revs){const temRv=(plano().itens[t]||[]).some(x=>x.t==='rev'&&!x.ok&&!x.mov);
+ if(o.revs){const rvIt=(plano().itens[t]||[]).find(x=>x.t==='rev'&&!x.mov);const temRv=!!rvIt&&!rvIt.ok;E.revResto=revResto4(rvIt);
   revGrupos().filter(g=>g.a.m===m).sort((x,y)=>(x.rs[0]?.due||'').localeCompare(y.rs[0]?.due||'')||((x.a.o??1e4)-(y.a.o??1e4))).forEach(g=>E.pend.push({t:'rev',aid:g.a.id,est:revMin3(g),desde:g.due,fora:temRv?1:0}))}
  CONC3.aulas(m).forEach(a=>{const e=EA(a);if(!e.tc)return;const x={id:a.id,tot:e.efT,cad:CONC3.caderno(a),...lw(a)};
   if(e.fixPend&&x.cad)E.pend.push({t:'fixp',aid:a.id,fin:'fix',est:fixEst3(x,E,P),desde:e.tc.d||null});
@@ -1236,7 +1279,12 @@ function projTxt3(x,d,t){const q=PROJ[x.id];if(!q||!q.length)return'';const A=id
  const fim=teo.find(s=>s.fim),nx=teo.length>1?A(teo[teo.length-1].aid):null;
  return`${teo[0]&&teo[0].pg?` · ~${teo[0].pg} p.`:''}${fim?' · pode concluir a aula':''}${q.some(s=>s.t==='fix')?' + fixação':''}${q.some(s=>s.t==='fixp')?' · fixação pendente':''}${q.some(s=>s.t==='lei')?' + lei':''}${nx?` → ${nx.nome}`:''}${x.curto?' · continuidade breve':''}${d>t?' · estimativa':''}`}
 /* ---- recomendação da matéria (alimenta a missão): a decisão executável do bloco, com tempo, papel e motivo ---- */
-const WHY3={rev:'Revise antes de avançar: há revisão vencida desta matéria.','rev-dia':'Revisão vencida desta matéria: faz parte do tempo de revisão do dia.',
+/* orçamento de revisão que ainda resta hoje: o item Revisão do plano (ou, sem ele, a fração do dia) menos os minutos
+   de revisão já feitos hoje (sessões de revisão, inclusive as do caderno de erros) */
+function revResto4(rvIt){const t=today(),P=P3(),d=(pd(t).getDay()+6)%7,cap=capDias3()[d]||0;
+ const orc=rvIt?(rvIt.min0||rvIt.min):(cap>=P.minBloco+P.revMinG?Math.max(P.revMinG,Math.floor(cap*P.revFrac/5)*5):cap);
+ const feito=[...S.sessoes.values()].filter(s=>okSes(s)&&s.data===t&&s.tipo==='revisao').reduce((a,s)=>a+(+s.min||0),0);return Math.max(0,orc-feito)}
+const WHY3={'rev-lim':'O tempo de revisão de hoje já foi usado: esta revisão fica para o próximo dia, com a data original e a prioridade preservadas.',rev:'Revise antes de avançar: há revisão vencida desta matéria.','rev-dia':'Revisão vencida desta matéria: faz parte do tempo de revisão do dia.',
  'pend-antiga':'Pendência antiga: resolva agora para não ficar esquecida (sem parar o edital).',continua:'Continue esta aula: a teoria ainda está em andamento.',nova:'Comece esta aula: é a próxima do edital nesta matéria.',
  fixp:'Faça questões: a teoria foi concluída e a fixação está pendente.',leip:'Leia a lei confirmada desta aula (a teoria já foi concluída).',lac:'Recupere a lacuna antes da página atual depois do trecho de hoje.',
  ref:'Dificuldade confirmada: reforce este assunto.','ref-prelim':'Sinal preliminar de dificuldade (amostra pequena): reforce se sobrar tempo.',diag:'Questões antes da teoria servem de diagnóstico (não contam como estudo).',
@@ -1495,7 +1543,7 @@ function render(){EAC.clear();
  if(!S.ready){el.innerHTML='<div class="boot"><svg aria-hidden="true"><use href="#emb"/></svg>Carregando seus dados</div>';return}
  if(!cfg()&&area!=='ajustes'){el.innerHTML=(mode!=='db'||SY.cfgSrv)?onboarding():semConexao();return}
  const key=area+(sub?'-'+sub:'');el.innerHTML=(views[key]||views.painel)();
-}
+ if(mode!=='db'||SY.srv)orcSalva4()}
 function go(){const h=location.hash.slice(1);const[a,s]=h.split('-');area=AREAS[a]?a:'painel';const subs=AREAS[area].subs;sub=subs?(subs.find(x=>x[0]===s)||subs[0])[0]:null;render();scrollTo(0,0)}
 
 function semConexao(){return`<div class="grid"><div class="card c7"><h3>Sem conexão</h3><p>Os seus dados ainda não foram carregados neste aparelho. Conecte-se à internet: eles aparecem sozinhos.</p><p class="sm mut">Para proteger o que já está salvo na nuvem, a FALCO não monta um plano novo sem confirmar com o servidor.</p></div></div>`}
@@ -1757,12 +1805,11 @@ function auDet(a){const e=EA(a),T=e.T,R=revsDe(a),ss=e.ss,ant=e.leg?pgAntigas(a)
 views['estudo-reforco']=()=>{const f=fila();return header('Estudo','Metas de reforço',segs())+`<div class="grid"><div class="card c8">${f.length?`<ul class="list">${f.map(a=>{const p=pct(a.ac,a.q);return`<li><div><div><strong>${esc(a.nome)}</strong></div><div class="xs mut">${esc(a.m)} · ${decisao(p)}${a.abr?' · caderno por abrangência: pode incluir conteúdo ainda não estudado':''}</div></div><div class="row"><span class="pill r">${p}%</span><span class="pill">+${metaRef(p)} questões</span>${a.gran?glink(a.gran,'PDF'):''}${tlink(a.gran,'TEC')}</div></li>`}).join('')}</ul>`:'<div class="empty">Fila vazia. Todos os assuntos com volume estão em 70% ou mais.</div>'}</div>
  <div class="card c4"><h3>Como funciona</h3><ol class="steps"><li>Entra todo assunto com 10+ questões e acerto abaixo de 70%, no máximo 15. Contam só questões de fixação, revisão e reforço de aulas já estudadas: diagnóstico e treino de prova não entram.</li><li>Meta extra na semana: 20 (65–70%), 30 (60–65%) ou 40 questões (abaixo de 60%).</li><li>Registre como "Reforço" no mesmo assunto.</li><li>Sai sozinho quando o acerto passa de 70%.</li></ol></div></div>`};
 
-/* sobrecarga estrutural: só sinaliza (o limite de revisão do dia continua o da etapa 3) */
-function sobre4(){const t=today(),cd=capDias3().filter(x=>x>0),med=cd.length?cd.reduce((a,b)=>a+b,0)/cd.length:0,P=P3();
- const capRev=med>=P.minBloco+P.revMinG?Math.max(P.revMinG,Math.floor(med*P.revFrac/5)*5):Math.round(med);
- return REV4.sobrecargaR(revGrupos(t).filter(g=>g.due<t).map(g=>({atraso:REV4.difR(t,g.due),min:revMin3(g)})),capRev,P4())}
+/* nível do orçamento e sobrecarga: o que está acumulado, o nível em uso e se, mesmo com 60%, o acúmulo não cabe */
+function sobre4(){const t=today(),o=orc4(),n=orcN4(),P=P3(),capRev=Math.max(P.revMinG,Math.round(o.capN/P4().orc[0]*P.revFrac)||0);
+ const s=REV4.sobrecargaR(orcAtras4(t),capRev,P4());return{...s,n,pc:Math.round(P.revFrac*100),estr:!!o.estr}}
 views['revisao-hoje']=()=>{const G=revGrupos(),t=today(),prox=revsProx(7),so=errSolto4(t),sb=sobre4();
- return header('Revisão','Revisões espaçadas',segs())+`<div class="grid">${sb.flag?`<div class="card c12 alert"><p class="sm" style="margin:0"><b class="red">Revisões acumuladas:</b> cerca de ${hfmt(sb.min)} atrasados (a mais antiga há ${sb.atrasoMax} dias). O tempo de revisão continua limitado a 40% do dia para o edital não parar; no ritmo atual, leva cerca de ${sb.dias||'?'} dias para pôr em dia. As mais importantes vêm primeiro e nada é apagado. Se puder, aumente as horas em Ajustes.</p></div>`:''}<div class="card c8"><h3>Para hoje <span class="n ${G.length?'r':''}">${G.length}</span></h3>${G.length?`<ul class="list">${G.map(grpItem).join('')}</ul><p class="xs mut">Cada aula aparece uma vez: o que vence perto é feito junto, num único tempo, e cada trecho guarda o próprio histórico.</p>`:'<div class="empty">Nenhuma revisão vencendo hoje.</div>'}
+ return header('Revisão','Revisões espaçadas',segs())+`<div class="grid">${sb.n||sb.flag?`<div class="card c12 ${sb.estr||sb.flag?'alert':''}"><p class="sm" style="margin:0" id="orc4"><b class="${sb.estr?'red':''}">Tempo de revisão hoje: até ${sb.pc}% do dia</b>${sb.n===0?' (normal)':sb.n===1?' (acúmulo moderado)':' (acúmulo elevado)'}.${sb.min?` Atrasado: cerca de ${hfmt(sb.min)}, a mais antiga há ${sb.atrasoMax} dias; no ritmo atual, cerca de ${sb.dias||'?'} dias para pôr em dia.`:''} O restante do dia continua no edital, e o nível volta ao normal aos poucos quando o acúmulo baixar. As mais importantes vêm primeiro e nada é apagado.${sb.estr?' <b class="red">Sobrecarga estrutural:</b> mesmo com 60% do dia o acúmulo não cabe no tempo disponível. O ritmo de aulas novas já está reduzido; se puder, aumente as horas em Ajustes.':''}</p></div>`:''}<div class="card c8"><h3>Para hoje <span class="n ${G.length?'r':''}">${G.length}</span></h3>${G.length?`<ul class="list">${G.map(grpItem).join('')}</ul><p class="xs mut">Cada aula aparece uma vez: o que vence perto é feito junto, num único tempo, e cada trecho guarda o próprio histórico.</p>`:'<div class="empty">Nenhuma revisão vencendo hoje.</div>'}
  ${so.length?`<p class="sm" style="margin-top:10px"><a href="#revisao-erros">${so.length} erro${so.length>1?'s':''} do caderno para recuperar hoje</a></p>`:''}
  <h3 style="margin-top:24px">Próximos 7 dias <span class="n">${prox.length}</span></h3>${prox.length?`<ul class="list">${prox.slice(0,12).map(({a,r})=>`<li><div><span class="pill">R${r.n}</span> ${esc(a.nome)}<div class="xs mut">${esc(a.m)}${escopoRev(a,r)?' · '+esc(escopoRev(a,r)):''}${r.why&&P4().porque[r.why]?' · '+esc(P4().porque[r.why]):''}</div></div><span class="sm mut">${br(r.due)}</span></li>`).join('')}</ul>`:'<p class="mut sm">Nada agendado.</p>'}</div>
  <div class="card c4"><h3>Como revisar</h3><ol class="steps"><li>A FALCO marca a revisão de cada trecho estudado, de cada dispositivo de lei lido e de cada erro do caderno. Você não escolhe datas.</li><li>Primeiro tente lembrar sem olhar (escreva ou explique). Depois confira no material e corrija.</li><li>Se puder, resolva questões do trecho: com 10 ou mais, o acerto mede a retenção; com menos, é só um sinal.</li><li>Sem questões, diga como foi: tive dificuldade, recordei parcialmente ou recordei bem.</li><li>A próxima data sai sozinha: bom desempenho espaça aos poucos (7, 14, 30, 45, 60 dias); dificuldade antecipa.</li><li>Reler sem tentar lembrar não conta como revisão.</li></ol></div></div>`};
@@ -1773,12 +1820,12 @@ views['revisao-erros']=()=>{const t=today(),ST=new Map([...S.erros.values()].map
  const cnt={};[...S.erros.values()].filter(e=>!arq(e)).forEach(e=>cnt[e.cod]=(cnt[e.cod]||0)+1);const tot=Object.values(cnt).reduce((a,b)=>a+b,0);const nArq=[...S.erros.values()].filter(arq).length;
  const card=e=>{const st=ST.get(e.id),au=e.aid&&S.assuntos.get(e.aid);const quando=st.arq?'arquivada':st.due<=t?'recuperar hoje':'próxima: '+br(st.due);
   return`<div class="err c${esc(e.cod)}"><div class="row sp"><span class="xs mut"><strong style="color:var(--ink)">${esc(e.m)}</strong> · ${esc(au?au.nome:e.assunto)} · ${br(e.data)}</span><span class="pill ${e.cod==='C'?'r':''}">${esc(e.cod)} · ${esc(COD[e.cod]||'')}</span></div><p style="margin:8px 0 4px;font-weight:600">${esc(e.regra)}</p>${e.peg?`<p class="sm" style="margin:0 0 4px">Pegadinha: ${esc(e.peg)}</p>`:''}${e.fonte?`<p class="xs mut" style="margin:0">Fonte: ${esc(e.fonte)}</p>`:''}
-  <p class="xs mut" style="margin:6px 0 0">${st.cont}/3 recuperações válidas · <b class="${!st.arq&&st.due<=t?'red':''}">${quando}</b>${st.hist.length?' · histórico: '+st.hist.map(h=>br(h.d)+(h.ok?(h.conta?' ✓':' (antes da hora)'):' ✗')).join(', '):''}${st.leg&&!e.rec?' · registrada antes da etapa 4':''}</p>
+  <p class="xs mut" style="margin:6px 0 0">${st.cont}/3 recuperações válidas · <b class="${!st.arq&&st.due<=t?'red':''}">${quando}</b>${st.hist.length?' · histórico: '+st.hist.map(h=>br(h.d)+(h.ok?(h.conta?' ✓':' (antes da hora)'):' ✗')).join(', '):''}${st.contLeg?` · ${st.contLeg} confirmação(ões) antiga(s) sem data: contam para arquivar, mas não como recuperação espaçada comprovada`:''}</p>
   <div class="row" style="margin-top:10px">${st.arq?`<button class="sm ghost" data-a="e-no" data-id="${esc(e.id)}">Errei de novo (reativar)</button>`:`<button class="sm" data-a="e-ok" data-id="${esc(e.id)}">Recordei (${st.cont}/3)</button><button class="sm ghost" data-a="e-no" data-id="${esc(e.id)}">Errei de novo</button>`}<button class="sm ghost" data-a="e-del" data-id="${esc(e.id)}">Apagar</button></div></div>`};
  return header('Revisão','Caderno de erros',segs()+`<button class="pri" data-a="err-open">Novo erro</button>`)+`<div class="grid"><div class="c8"><div class="row" style="margin-bottom:14px"><label style="flex:1">Matéria<select id="fE"><option value="">Todas</option>${opts(MAT,fE)}</select></label><label style="flex:1">Causa<select id="fC"><option value="">Todas</option>${Object.entries(COD).map(([k,v])=>`<option value="${k}" ${k===fC?'selected':''}>${k} · ${v}</option>`).join('')}</select></label></div>
  <p class="sm"><a href="#" data-a="e-arq">${fArq?'Voltar às entradas ativas':'Ver arquivadas ('+nArq+')'}</a></p>
- ${all.length?all.map(card).join(''):`<div class="empty">${fArq?'Nenhuma entrada arquivada.':'Caderno vazio. Todo erro, chute e dúvida entra aqui.'}</div>`}</div>
- <div class="card c4"><h3>Causas dos erros</h3>${tot?Object.entries(COD).map(([k,v])=>`<div class="prog"><div class="nm"><span>${k} · ${v}</span><span class="mut">${cnt[k]||0}</span></div><div class="bar"><i class="${k==='C'?'r':''}" style="width:${(cnt[k]||0)/tot*100}%"></i></div><span class="pc">${Math.round((cnt[k]||0)/tot*100)}%</span></div>`).join('')+(((cnt.I||0)+(cnt.A||0))/tot>1/3?'<p class="red sm"><b>Mais de 1/3 dos erros é interpretação ou atenção: treine com simulados, não com mais teoria.</b></p>':''):'<p class="mut sm">Sem erros registrados.</p>'}<p class="xs mut" style="margin-top:12px">Cada entrada volta em dias diferentes, com intervalos crescentes (1, 7 e 30 dias). Três recuperações válidas arquivam; "Recordei" antes da hora fica no histórico e não conta. Errou de novo: volta no dia seguinte, mesmo se já estava arquivada.</p></div></div>`};
+ ${all.length?all.map(card).join(''):`<div class="empty">${fArq?'Nenhuma entrada arquivada.':'Caderno vazio. Registre aqui só os erros que valem a pena: os relevantes, os que se repetem e os que mostram uma lacuna importante. Não é preciso copiar todas as questões erradas.'}</div>`}</div>
+ <div class="card c4"><h3>Causas dos erros</h3>${tot?Object.entries(COD).map(([k,v])=>`<div class="prog"><div class="nm"><span>${k} · ${v}</span><span class="mut">${cnt[k]||0}</span></div><div class="bar"><i class="${k==='C'?'r':''}" style="width:${(cnt[k]||0)/tot*100}%"></i></div><span class="pc">${Math.round((cnt[k]||0)/tot*100)}%</span></div>`).join('')+(((cnt.I||0)+(cnt.A||0))/tot>1/3?'<p class="red sm"><b>Mais de 1/3 dos erros é interpretação ou atenção: treine com simulados, não com mais teoria.</b></p>':''):'<p class="mut sm">Sem erros registrados.</p>'}<p class="xs mut" style="margin-top:12px">Registre só o que vale a pena: erros relevantes, recorrentes ou de uma lacuna importante (não precisa copiar toda questão errada). Cada entrada volta em dias diferentes, com intervalos crescentes (1, 7 e 30 dias). Três recuperações válidas arquivam; "Recordei" antes da hora fica no histórico e não conta. Errou de novo: volta no dia seguinte, mesmo se já estava arquivada.</p></div></div>`};
 let wk=null;
 views['desempenho-semana']=()=>{const ini=wk||monday(today()),w=semana(ini),meta=(+cfg().horasSemana||20)*60,ant=semana(add(ini,-7));const rows=Object.entries(w.pm).sort((a,b)=>b[1].min-a[1].min);
  const cmp=(a,b,f=x=>x)=>b?`<span class="${a>=b?'okc':'red'}">${a>=b?'▲':'▼'} ${f(b)}</span> antes`:'';
@@ -1929,6 +1976,15 @@ const baseQ=a=>a.qBase==null?{qBase:+a.q||0,acBase:+a.ac||0}:{};
 /* grava uma sessão nova (ou reenvio da mesma operação, com o mesmo id) */
 /* novo erro: com aula conhecida (sessão, missão ou revisão), matéria, aula, data, sessão e fonte já vêm preenchidas.
    A regra e a pegadinha são do aluno; a causa não é deduzida. */
+/* sessão do caderno no dia: id fixo por data (os dois aparelhos escrevem na mesma), tempo estimado de errMin por
+   entrada recuperada (editável em Sessões); se a entrada já foi recuperada hoje numa revisão, não soma de novo.
+   Ligada ao item Revisão do plano de hoje, quando há, para descontar do saldo desse item. */
+async function cadSes4(e){const t=today(),id='ce'+t.replace(/-/g,''),P=P4();
+ const ja=[...S.sessoes.values()].some(s=>okSes(s)&&s.data===t&&s.id!==id&&(s.er||[]).includes(e.id));
+ const rvIt=((plano()||{}).itens||{})[t]?.find(x=>x.t==='rev'&&!x.mov&&!x.ok);
+ await mutDoc('sessoes',id,cur=>{const er=(cur&&cur.er)||[];if(er.includes(e.id))return null;
+  const base=cur||{id,v:2,x:3,data:t,ts:Date.now(),tipo:'revisao',m:e.m,assunto:'Caderno de erros',material:'',min:0,q:0,ac:0,cad:1,esc:'cad',...(rvIt?{item:rvIt.id}:{})};
+  return{...base,er:[...er,e.id],min:(+base.min||0)+(ja?0:P.errMin)}});return id}
 function erroForm(ctx){ctx=ctx||{};const M=ctx.ms?missao():null;const a=ctx.aid&&S.assuntos.get(ctx.aid);const sid=ctx.sid||(M&&M.sids&&M.sids.length?M.sids[M.sids.length-1]:null);const ss=sid&&S.sessoes.get(sid);
  const fonte=ctx.fonte||(ss?({revisao:'Revisão',questoes:'Questões',reforco:'Reforço',lei:'Lei seca',estudo:'Estudo'}[ss.tipo]||'Sessão')+' de '+br(ss.data):'');
  modal(`<h2>Novo erro</h2><p class="sm mut">No máximo 3 linhas. A regra certa, não a cópia da aula.${a?' Aula: <b>'+esc(a.nome)+'</b>.':''}</p><div class="f"><label>Matéria<select id="e-m">${opts(MAT,a?a.m:blocoAtual()?.m)}</select></label><label>Causa<select id="e-c">${Object.entries(COD).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('')}</select></label><label class="w">Assunto<input id="e-a" list="dl-a2" value="${a?esc(a.nome):''}"></label><label class="w">A regra certa, em uma frase<textarea id="e-r"></textarea></label><label class="w">A pegadinha que te pegou<input id="e-p"></label><label class="w">Fonte (artigo, súmula, questão)<input id="e-f" value="${esc(fonte)}"></label></div><datalist id="dl-a2">${[...S.assuntos.values()].map(a=>`<option value="${esc(a.nome)}">`).join('')}</datalist>`,()=>{const r=val('e-r');if(!r){toast('Escreva a regra certa.');return false}
@@ -2097,9 +2153,9 @@ const A={
  'imp-g'(){const novos=GRAN.map(([m,n,p,i,r],o)=>({m,n,p,i,r,o})).filter(x=>!findAssunto(x.m,x.n));if(!novos.length)return toast('As aulas do Gran já estão importadas.');confirmar(`Importar ${novos.length} aulas em PDF do Gran como assuntos?`,async()=>{for(const x of novos)put('assuntos',{id:uid(),m:x.m,nome:x.n,material:'Gran PDF · '+x.p+' p.',gran:x.i,res:x.r,o:x.o,q:0,ac:0,revs:[]});toast(novos.length+' aulas importadas.')})},
  'del-a'(b){confirmar('Apagar este assunto e as revisões dele?',()=>del('assuntos',b.dataset.id))},
  'err-open'(b){erroForm(b&&b.dataset&&b.dataset.aid?{aid:b.dataset.aid,ms:b.dataset.ms?1:0,sid:b.dataset.sid||null}:{})},
- 'e-ok'(b){const e=S.erros.get(b.dataset.id);if(!e)return;const x=REV4.erroMarca(e,true,today(),P4());const st=errSt4({...e,...x});put('erros',{...e,...x});
+ async 'e-ok'(b){const e0=S.erros.get(b.dataset.id);if(!e0)return;const t=today(),sid=await cadSes4(e0);const e1=await mutDoc('erros',e0.id,cur=>cur?{...cur,...REV4.erroMarca(cur,true,t,P4(),sid)}:null);if(!e1)return;const e=e1;const st=errSt4(e);
   const h=st.hist[st.hist.length-1];toast(st.arq?'Terceira recuperação válida: entrada arquivada (o histórico fica).':h&&!h.conta?`Registrado, mas ainda não conta: a próxima recuperação válida é a partir de ${br(REV4.addR(st.due,-P4().errTol[Math.min(st.cont,2)]))}.`:`Recuperação ${st.cont}/3. Próxima: ${br(st.due)}.`)},
- 'e-no'(b){const e=S.erros.get(b.dataset.id);if(!e)return;const x=REV4.erroMarca(e,false,today(),P4());put('erros',{...e,...x});toast(e.arq?'Entrada reativada: volta amanhã.':'Registrado: esta entrada volta amanhã.')},
+ async 'e-no'(b){const e=S.erros.get(b.dataset.id);if(!e)return;const t=today(),sid=await cadSes4(e);await mutDoc('erros',e.id,cur=>cur?{...cur,...REV4.erroMarca(cur,false,t,P4(),sid)}:null);toast(e.arq?'Entrada reativada: volta amanhã.':'Registrado: esta entrada volta amanhã.')},
  'e-arq'(){fArq=!fArq;render()},
  'e-del'(b){confirmar('Apagar esta entrada?',()=>del('erros',b.dataset.id))},
  'sim-open'(b,ctx){const id=uid();modal(`<h2>Novo simulado</h2><div class="f"><label>Data<input id="s-d" type="date" value="${today()}"></label><label class="w">Nome<input id="s-n" placeholder="Ex.: PMDF 2023 (prova anterior)"></label><label>Questões<input id="s-t" type="number" min="1" value="80"></label><label>Acertos<input id="s-a" type="number" min="0"></label></div>`,()=>{const t=num('s-t'),a=num('s-a');if(!t||a==null||a>t){toast('Confira questões e acertos.');return false}put('simulados',{id,data:val('s-d')||today(),nome:val('s-n')||'Simulado',total:t,ac:a});if(ctx&&ctx.item)setOk(ctx.item,1,{ref:'simulados/'+id})})},

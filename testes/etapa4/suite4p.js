@@ -24,9 +24,9 @@ run('A3b',()=>{const b=unidade(U('t2','2027-03-04',[[31,60]]),[C('t2','2027-03-0
 run('A4',()=>{const p=unidade(U('t1','2027-03-01',[[1,30]]),[C('t1','2027-03-02',{av:'bem'}),C('t1','2027-03-02',{av:'bem'},{sid:'dup'})],P);
  ok('A4 Dois registros no mesmo dia para o mesmo trecho contam como um contato',p[0].hist.length===1,J(p[0].hist))});
 run('A5',()=>{const p=unidade(U('t1','2027-03-01',[[1,40]]),[C('t1','2027-03-02',{q:10,ac:9},{pg:[[1,25]]})],P);const rv=p.find(x=>x.id==='t1'),rs=p.find(x=>x.id!=='t1');
- ok('A5 Revisão parcial (p. 1–25 de 1–40): a parte revisada segue; o resto (26–40) continua pendente com a data original',rv&&rs&&J(rv.pg)===J([[1,25]])&&J(rs.pg)===J([[26,40]])&&rs.due==='2027-03-02'&&rv.due==='2027-03-09'&&rs.id==='t1~2027-03-02',J(p.map(x=>[x.id,x.pg,x.due])))});
-run('A5b',()=>{const p=unidade(U('t1','2027-03-01',[[1,40]]),[C('t1','2027-03-02',{q:10,ac:9},{pg:[[1,25]]}),C('t1~2027-03-02','2027-03-03',{q:10,ac:9})],P);
- ok('A5b O resto revisado depois segue o próprio calendário, sem perder a identidade',p.length===2&&p.every(x=>x.hist.length===1)&&p.find(x=>x.id==='t1~2027-03-02').due==='2027-03-10',J(p.map(x=>[x.id,x.due,x.hist.length])))});
+ ok('A5 Revisão parcial (p. 1–25 de 1–40): a parte revisada segue; o resto (26–40) continua pendente com a data original',rv&&rs&&J(rv.pg)===J([[1,25]])&&J(rs.pg)===J([[26,40]])&&rs.due==='2027-03-02'&&rv.due==='2027-03-09'&&/^t1~/.test(rs.id)&&rs.id.includes(C('t1','2027-03-02',{},{pg:[[1,25]]}).sid),J(p.map(x=>[x.id,x.pg,x.due])))});
+run('A5b',()=>{const p=unidade(U('t1','2027-03-01',[[1,40]]),[C('t1','2027-03-02',{q:10,ac:9},{pg:[[1,25]]}),C('t1~'+C('t1','2027-03-02',{},{pg:[[1,25]]}).sid,'2027-03-03',{q:10,ac:9})],P);
+ ok('A5b O resto revisado depois segue o próprio calendário, sem perder a identidade',p.length===2&&p.every(x=>x.hist.length===1)&&p.find(x=>x.id!=='t1').due==='2027-03-10',J(p.map(x=>[x.id,x.due,x.hist.length])))});
 run('A5c',()=>{const p=unidade(U('t1','2027-03-01',[[1,40]]),[C('t1','2027-03-02',{q:10,ac:9},{pg:[[50,60]]})],P);
  ok('A5c Escopo revisado fora do trecho não marca nada como revisado',p.length===1&&p[0].hist.length===0,J(p))});
 run('A6',()=>{const p=unidade(U('s1','2027-03-01',[],{mat:['sint']}),[C('s1','2027-03-02',{av:'parc'})],P);
@@ -136,6 +136,39 @@ run('B23',()=>{const a=avalia({q:1,ac:1},P),b=avalia({q:2,ac:2},P),c=avalia({q:1
  ok('B23 Autoauditoria: 1–2 questões acertadas não sustentam crescimento (não verificada); 1 errada só desce um degrau; 3+ já é sinal preliminar',a.cls==='N'&&b.cls==='N'&&c.cls==='d'&&d.cls==='b',J([a.cls,b.cls,c.cls,d.cls]))});
 run('B24',()=>{const leg={s:'t',n:1,d:'2027-03-02',v4:false,k:'rev',ev:{},sid:'L1'},fx={s:'t',d:'2027-03-08',v4:true,k:'fix',ev:{q:20,ac:18},sid:'F'};const p=unidade(U('t','2027-03-01',[[1,20]]),[leg,fx],P)[0];
  ok('B24 Migração: fixação antiga não altera o calendário de um trecho que só tem revisões antigas (vencimento mantido até a 1ª revisão nova)',p.due==='2027-03-08'&&p.hist.length===1,J({due:p.due,h:p.hist.length}))});
+/* ===== correções finais da etapa 4 ===== */
+run('K1',()=>{const a=avalia({q:200,ac:119},P),b=avalia({q:200,ac:159},P),c=avalia({q:200,ac:160},P),d=avalia({q:200,ac:120},P);
+ ok('K1 Percentual exato: 119/200 = 59,5% é crítico; 159/200 = 79,5% é intermediário; 80% e 60% exatos já mudam de faixa; arredondado só na exibição',a.cls==='D'&&b.cls==='M'&&c.cls==='B'&&d.cls==='M'&&a.ret.p===60&&a.ret.pe===59.5,J([a,b].map(x=>[x.cls,x.ret.p,x.ret.pe])))});
+run('K2',()=>{const L=[{q:-5,ac:2},{q:10.5,ac:9},{q:10,ac:11},{q:10,ac:-1},{q:10,ac:8.5},{q:12,ac:null},{q:12,ac:''}].map(e=>avalia(e,P));
+ ok('K2 Registros inconsistentes (negativos, fracionários, acertos > questões) e questões sem acertos não viram desempenho (nem zero)',L.every(x=>x.cls==='N'&&x.ret.p==null),J(L.map(x=>[x.cls,x.ret.inv||0])))});
+run('K3',()=>{const g=avalia({q:12,ac:12,esc:'grupo'},P),f=avalia({q:20,ac:19,esc:'geral'},P),u=avalia({q:12,ac:12},P);const p=unidade(U('t','2027-03-01',[[1,20]]),[C('t','2027-03-02',{q:12,ac:12,esc:'grupo'})],P)[0];
+ ok('K3 Revisão agrupada ou escopo desconhecido: 10+ questões valem como evidência do conjunto (sinal), não objetiva de cada unidade; 1 → 3 dias, não 7',g.cls==='b'&&g.ret.tipo==='conj'&&f.cls==='b'&&u.cls==='B'&&p.I===3,J([g.cls,f.cls,u.cls,p.I]))});
+run('K4',()=>{const a=avalia({q:12,ac:12,lei:1,av:'parc'},P),b=avalia({q:12,ac:3,lei:1},P);
+ ok('K4 Dispositivo de lei: questões da sessão não são atribuídas a ele (só a autoavaliação)',a.cls==='m'&&a.ret.tipo==='perc'&&b.cls==='N',J([a.cls,b.cls]))});
+run('K5',()=>{const p=unidade(U('t','2027-03-01',[[1,20]]),[C('t','2027-03-01',{q:12,ac:12})],P)[0];const q=unidade(U('t','2027-03-01',[[1,20]]),[C('t','2027-03-02',{q:10,ac:9}),C('t','2027-03-04',{q:10,ac:10})],P)[0];
+ ok('K5 Contato antes da data prevista (no dia do estudo, ou longe do vencimento) conta, mas não amplia o intervalo; uma atividade não sobe vários níveis',p.I===1&&p.why==='cedo'&&p.due==='2027-03-02'&&q.I===7&&q.why==='cedo',J([[p.I,p.why],[q.I,q.why,q.due]]))});
+run('K6',()=>{const fx=(s,d)=>({s,d,v4:true,k:'fix',ev:{q:20,ac:20},sid:'fx'+d});const a=unidade(U('t','2027-03-01',[[1,20]]),[fx('*','2027-03-02')],P)[0],b=unidade(U('t','2027-03-01',[[1,20]]),[fx('t','2027-03-02')],P)[0],c=unidade(U('t','2027-03-01',[[1,20]]),[fx('outro','2027-03-02')],P)[0];
+ ok('K6 Fixação só atende a revisão da unidade indicada como escopo inequívoco; com evidência geral (1 → 3, não 7); fixação de outro trecho não beneficia',a.hist.length===0&&b.hist.length===1&&b.I===3&&b.ret.tipo==='conj'&&c.hist.length===0,J([a.hist.length,b.I,b.ret.tipo,c.hist.length]))});
+run('K7',()=>{const h='2027-05-01';const velha=R4.prioR({due:'2027-03-20',cls:'B',queda:false,err:0,I:14},h,P),nova=R4.prioR({due:'2027-04-16',cls:'D',queda:true,err:1,I:3},h,P);
+ ok('K7 Proteção contra abandono: revisão de manutenção atrasada 42 dias passa à frente de uma com dificuldade e queda atrasada 15 dias (o atraso acima de 14 dias continua somando)',velha.s>nova.s,J([velha,nova]))});
+run('K8',()=>{let st={n:0,d:null,baixo:0};const seq=[[1,'2027-03-01'],[2,'2027-03-02'],[2,'2027-03-03'],[0,'2027-03-04'],[2,'2027-03-05'],[0,'2027-03-06'],[0,'2027-03-07'],[0,'2027-03-08'],[0,'2027-03-09'],[0,'2027-03-09']];const o=[];
+ for(const[a,d]of seq){st=R4.orcR(st,a,d,P);o.push(st.n)}
+ ok('K8 Orçamento adaptativo: sobe um nível por dia (60% só depois de um dia em 50%), desce um nível a cada 2 dias seguidos abaixo, sem oscilar; a mesma data não reavalia',J(o)===J([1,2,2,2,2,2,1,1,0,0]),J(o))});
+run('K9',()=>{const capN=R4.capNR([120,0,120,0,60,0,0],P);const a=R4.alvoOrcR([{atraso:3,min:20}],capN,P),b=R4.alvoOrcR([{atraso:8,min:20}],capN,P),c=R4.alvoOrcR([{atraso:2,min:3.5*capN}],capN,P),d=R4.alvoOrcR([],capN,P);
+ ok('K9 Capacidade normal usa só dias com tempo (média 100 → 40 min/dia); alvo moderado com atraso > 7 dias ou acúmulo > 2 dias; elevado com > 3 dias ou > 14 dias; sem pendência, normal',capN===40&&a.n===0&&b.n===1&&c.n===2&&d.n===0,J([capN,a.n,b.n,c.n,d.n]))});
+run('K10',()=>{const capN=40;ok('K10 Sobrecarga estrutural só é reconhecida no nível de 60% e com acúmulo acima do que 60% cobriria',R4.estruturalR(2,[{min:200}],capN,P)&&!R4.estruturalR(2,[{min:150}],capN,P)&&!R4.estruturalR(1,[{min:400}],capN,P))});
+run('K11',()=>{const s=erroSt({id:'e',data:'2027-01-10',acertos:2},P);ok('K11 Caderno: confirmações antigas sem data ficam marcadas como legado (não como recuperações espaçadas comprovadas)',s.contLeg===2&&s.leg&&s.hist.length===0,J(s))});
+/* ===== autoauditoria das correções finais: tentativas de provocar falhas ===== */
+run('Z1',()=>{const p=unidade(U('t','2027-03-01',[[1,20]]),[C('t','2027-03-02',{q:12,ac:12}),C('t','2027-03-09',{q:10,ac:9,av:'dif'})],P)[0];
+ ok('Z1 Evidência contraditória (90% nas questões, "tive dificuldade"): não amplia (fica em 7), marcada como contraditória',p.cls==='X'&&p.I===7,J([p.cls,p.I,p.due]))});
+run('Z2',()=>{const p=unidade(U('t','2027-03-01',[[1,20]]),[C('t','2027-03-02',{q:12,ac:12}),C('t','2027-03-02',{q:12,ac:12},{sid:'b'})],P)[0];
+ ok('Z2 Dois contatos no mesmo dia (duplicata ou dois aparelhos): conta um só, sem promover dois níveis',p.hist.length===1&&p.I===7,J([p.hist.length,p.I]))});
+run('Z3',()=>{const p=unidade(U('t','2027-03-01',[[1,20]]),[C('t','2027-03-02',{q:12,ac:12}),C('t','2027-03-29',{q:12,ac:11})],P)[0];
+ ok('Z3 Atraso não é prova de esquecimento: revisão feita 20 dias depois do vencimento, com bom desempenho, sobe um degrau (7 → 14), contado do contato real',p.I===14&&p.due==='2027-04-12',J([p.I,p.due]))});
+run('Z4',()=>{const p=unidade(U('t','2027-03-01',[[1,20]]),[C('t','2027-03-02',{q:30,ac:30})],P)[0];
+ ok('Z4 Um contato excelente (30/30) não salta além da exceção 1 → 7 (nada de 1 → 14 ou 30)',p.I===7,J([p.I]))});
+run('Z5',()=>{const p=unidade(U('t','2027-03-01',[[1,20]]),[C('t','2027-03-02',{q:12,ac:12}),C('t','2027-03-09',{q:12,ac:12,esc:'grupo'})],P)[0];
+ ok('Z5 Depois de um 1 → 7 objetivo, uma revisão agrupada favorável cresce um degrau só (7 → 14), sem salto pela evidência do conjunto',p.I===14,J([p.I,p.cls]))});
 if(process.env.FALCO_FORCAR_FALHA)ok('Falha proposital',false);
 const f=R.filter(x=>!x.ok);console.log(`\n${R.length-f.length}/${R.length} aprovados`);
 fs.writeFileSync(process.env.OUT||'/tmp/e21/e4/resultado-suite4p.json',J(R,null,1));process.exit(f.length?1:0);

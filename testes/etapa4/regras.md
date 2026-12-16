@@ -54,3 +54,26 @@
   em entrada arquivada, reativa. Entradas antigas mantêm a contagem e partem da data de registro (sem inventar datas).
 
 ## Critérios de aceitação: matriz §16 (A–E), simulação §17, fluxos §18, regressão §19 — ver suítes.
+
+## Correções finais (homologação da etapa 4)
+
+**Orçamento adaptativo de revisão.** Normal 40% do dia; acúmulo moderado 50%; elevado e persistente 60%.
+- Capacidade normal de revisão (capN) = média dos próximos dias com tempo (dias sem tempo não contam) × 40%.
+- Moderado: acúmulo vencido > 2 × capN ou alguma pendência com mais de 7 dias de atraso. Elevado: > 3 × capN ou mais de 14 dias.
+- Avaliação uma vez por dia (gravada em `revOrc {n, d, baixo}`; transação: os dois aparelhos ficam com a mesma). Sobe um nível por dia; desce um nível a cada 2 avaliações seguidas abaixo. Sem pendência, não há reserva (o planejador só reserva o necessário).
+- O nível vale para o item Revisão do plano e para as revisões dentro dos blocos/missão: o que foi revisado hoje (qualquer tela, inclusive o caderno) sai do orçamento do dia; revisão além dele fica opcional (`rev-lim`), com data e prioridade originais.
+- Sobrecarga estrutural: no nível de 60%, acúmulo > 3 × capN × 1,5 (não caberia nem com 60%). A FALCO avisa; o ritmo de aulas novas já fica reduzido (40% do dia continua no edital). Não aumenta intervalos, não apaga pendências, não muda vencimentos, não exige mais horas. Nada é configurado pelo aluno.
+
+**Classificação exata.** Percentual exato (119/200 = 59,5% é crítico; 159/200 = 79,5% é intermediário); arredondado só na exibição. Registros inconsistentes (negativos, fracionários, acertos > questões) e questões sem acertos não viram desempenho (nem zero).
+
+**Escopo da evidência.**
+- Revisão com mais de uma unidade na mesma sessão: questões medem o conjunto (evidência de grupo), não cada unidade. Favorável = sinal (1 → 3, depois um degrau por contato favorável, até 30), sem o salto 1 → 7.
+- Dispositivo de lei: não recebe as questões da sessão (só a autoavaliação).
+- Fixação/reforço (TEC sem escopo por página): só vale como contato quando a aula tinha um único trecho estudado antes; e como evidência geral (não objetiva do trecho). Com dois ou mais trechos, não atende revisão nenhuma.
+- 1 → 7 é exceção autorizada só com 10+ questões válidas de uma unidade só; senão crescimento gradual.
+
+**Cronologia.** Contato antes da data prevista (fora da tolerância, inclusive no dia do estudo) conta, mas não amplia o intervalo. Um contato por unidade por dia/sessão (sem promoção de vários níveis). O resto de uma revisão parcial tem id ligado à sessão (`trecho~sessão`): editar a sessão não muda o id; apagar desfaz.
+
+**Prioridade.** Atraso acima de 14 dias continua somando sem teto (proteção contra abandono); desempate fixo: prioridade, vencimento original, ordem do edital, id.
+
+**Caderno de erros.** Recuperação direto no caderno grava uma sessão de revisão do dia (`ce<data>`, 2 min por entrada, editável), ligada ao item Revisão do plano; uma entrada já recuperada hoje numa revisão não soma minutos; marcação por transação (dois aparelhos). Confirmações antigas sem data contam para arquivar, mas aparecem como “sem data”, não como recuperação espaçada comprovada. Orientação: registrar só erros relevantes, recorrentes ou de lacuna importante.

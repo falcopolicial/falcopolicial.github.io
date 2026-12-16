@@ -17,9 +17,9 @@ OK    | S4 Aviso some | Tudo salvo e sincronizado (aluno@teste.com).
 OK    | S5 Aparelho novo sem conexão não mostra onboarding | tela de login: Sem conexão. Não deu para confirmar o seu acesso. Conecte-se à internet e abra o site de novo.Conta: aluno@teste.comSair e usar outra conta
 OK    | S5 Configuração na nuvem intacta
 OK    | S6 Dois aparelhos salvando ajustes: nenhum se perde | fase=2 horas=27
-OK    | S6 (ajuste) Dois aparelhos registrando a aula da missão: bloco em andamento, as duas sessões ligadas a ele | {"aula":"Compreensão e Interpretação de Textos","gid":"vkugTTdYiig","ref":"sessoes/mxq4z5zcrkstx","ok":0,"and":1,"ts":1797425907357}
+OK    | S6 (ajuste) Dois aparelhos registrando a aula da missão: bloco em andamento, as duas sessões ligadas a ele | {"aula":"Compreensão e Interpretação de Textos","gid":"vkugTTdYiig","ref":"sessoes/mxq9a0ltfbicf","ok":0,"and":1,"ts":1797433132062}
 OK    | S6 Concluir o mesmo bloco em 2 aparelhos avança o ciclo 1 vez | antes 0, depois 1
-OK    | S6b Plano da semana gerado uma vez só para os dois aparelhos | A=["mxq4zndtx4d4v","mxq4zndtfcfiz"] B=["mxq4zndtx4d4v","mxq4zndtfcfiz"]
+OK    | S6b Plano da semana gerado uma vez só para os dois aparelhos | A=["mxq9ahjpn1fl6","mxq9ahjpngm6f"] B=["mxq9ahjpn1fl6","mxq9ahjpngm6f"]
 OK    | S7 Registro: aula em andamento, revisão do trecho criada (etapa 4: 1 pendente, R1 no dia seguinte), plano marcado, ciclo avançou | q=10 pos=1
 OK    | S7 Edição recalcula assunto (20 questões, 15 acertos) sem duplicar | q=20 ac=15 min=70
 OK    | S7 Desempenho da semana mostra 1h10 e 20 questões | Horas1h10meta 20h · Questões20Acerto75%Dias estudados1/7meta: 5 ou mais
@@ -30,7 +30,7 @@ OK    | S7 Apagar: ciclo volta ao bloco 1 | pos=0
 OK    | S7 Apagar: bloco do plano volta a pendente
 OK    | S7 Avanço no edital volta a 0/12 em Português | Avanço no editalCada número mede uma coisa: páginas lidas não são domínio, e ace
 OK    | S8 Sessão retroativa fica na data escolhida | 2026-12-13
-OK    | S8 Estudo e revisões contam da data real (R1 = data + 1) | {"n":1,"due":"2026-12-14","done":null,"s":"mxq50hrmd3l9z","leg":false,"susp":false,"esc":"PDF (sem páginas registradas)","I":1,"why":"ini","cls":null,"k":null,"lei":null,"orf":false,"queda":false,"ret
+OK    | S8 Estudo e revisões contam da data real (R1 = data + 1) | {"n":1,"due":"2026-12-14","done":null,"s":"mxq9bb57o57c3","leg":false,"susp":false,"esc":"PDF (sem páginas registradas)","I":1,"why":"ini","cls":null,"k":null,"lei":null,"orf":false,"queda":false,"ret
 OK    | S8 Data futura é recusada
 OK    | S8 Mais de 30 dias atrás é recusado
 OK    | S9 Aviso no formulário: o ciclo não vai avançar | Atividade extra: entra no histórico, mas não conta para o bloco planejado e o ciclo não vai avançar (o bloco atual é Língua Portuguesa).
@@ -40,13 +40,13 @@ OK    | S10 Cancelar simulado: continua pendente
 OK    | S10 Cancelar redação: continua pendente
 OK    | S10 Salvar simulado: marca feito ligado ao resultado
 OK    | S10 Apagar o resultado devolve o simulado a pendente | pc t-sim 
-OK    | S11 Cópia de segurança baixa um arquivo válido | falco-copia-2026-12-16-1300.json
+OK    | S11 Cópia de segurança baixa um arquivo válido | falco-copia-2026-12-16-1500.json
 OK    | S11 Zerar: tudo zerado e catálogo mantido (111 aulas com vínculo)
 OK    | S11 Zerar baixou cópia automática antes
 OK    | S11 Restauração devolve exatamente o estado da cópia | {"antes":{"s":1,"a":2999,"e":1,"pos":0},"dep":{"s":1,"a":2999,"e":1,"pos":0}}
 OK    | S11 Cópia inválida é recusada antes de gravar
 OK    | S11 Cópia com registro sem código é recusada
-OK    | S12 Operação interrompida: aviso aparece ao abrir | Lembre-seA dificuldade de hoje é o que vai fazer a prova parecer conhecida.quarta-feira, 1
+OK    | S12 Operação interrompida: aviso aparece ao abrir | Lembre-seSeu propósito não é passar numa prova. É mudar de vida e servir. A prova é o cami
 OK    | S12 Estado pela metade confirmado antes de recuperar
 OK    | S12 "Desfazer" volta exatamente à cópia (as 3 sessões) | 3 sessões
 OK    | S12 "Concluir" termina o zerar por completo

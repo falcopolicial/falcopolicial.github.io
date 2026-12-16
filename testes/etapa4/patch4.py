@@ -197,4 +197,5 @@ function erroForm(ctx){ctx=ctx||{};const M=ctx.ms?missao():null;const a=ctx.aid&
 async function salvaSessao(sid,it){""")
 
 exec(open('/tmp/e21/e4/patch4b.py').read())
+exec(open('/tmp/e21/e4/patch4c.py').read())
 open(sys.argv[2],'w').write(s);print('ok',len(s))

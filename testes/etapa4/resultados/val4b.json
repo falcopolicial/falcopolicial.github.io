@@ -1,0 +1,62 @@
+[
+ {
+  "n": "V0 Estado inicial fictício semeado (7 aulas com estudo, 3 dispositivos de lei confirmados lidos, 6 erros no caderno); orçamento do dia normal (40%)",
+  "ok": true,
+  "det": "{\"n\":0,\"d\":\"2027-04-05\",\"baixo\":0,\"salvo\":1,\"alvo\":0,\"capN\":68,\"min\":35,\"at\":2,\"estr\":false,\"nv\":0,\"fr\":0.4}"
+ },
+ {
+  "n": "V7 Caderno: \"Recordei\" direto no caderno grava uma sessão de revisão do dia (2 min estimados, editável) e entra no tempo do dia e no orçamento de revisão; clicar de novo não soma; \"Errei de novo\" soma mais 2;",
+  "ok": true,
+  "det": "{\"ses\":[2,2,4],\"er\":[\"e1\",\"e2\"],\"min\":[0,2,4],\"orcRestante\":[65,61],\"recE1\":1}"
+ },
+ {
+  "n": "V1 119/200 = 59,5% é crítico (abaixo de 60%, sem arredondar): próxima amanhã, aviso de reforço; 159/200 = 79,5% é intermediário (3 dias). Percentual exato guardado (59,5 / 79,5), 60/80 só na exibição",
+  "ok": true,
+  "det": "{\"A1\":[\"D\",{\"tipo\":\"obj\",\"niv\":0,\"p\":60,\"pe\":59.5,\"q\":200,\"av\":null},\"2027-04-06\",1],\"toast\":\"Revisão registrada. Desempenho baixo com amostra suficiente: reforço recomendado.\",\"A2\":[\"M\",79.5,\"2027-04-08\",3]}"
+ },
+ {
+  "n": "V7b Erro do caderno recuperado dentro da revisão da aula (sessão de revisão) e marcado de novo no caderno no mesmo dia: uma recuperação só e nenhum minuto a mais",
+  "ok": true,
+  "det": "{\"rec\":[{\"d\":\"2027-04-05\",\"ok\":1,\"sid\":\"rvn230rd01ampc8\"}],\"min\":[4,4]}"
+ },
+ {
+  "n": "V2 Fixação de 20 questões (90%) numa aula com 2 trechos estudados: nenhum trecho é dado como revisado (escopo ambíguo, sem atribuir a quem não foi avaliado); na aula com 1 trecho, vale como contato com evidência geral (1 → 3 dias, não 7)",
+  "ok": true,
+  "det": "{\"C\":{\"antes\":\"[[\\\"c1\\\",\\\"2027-04-03\\\",1],[\\\"c2\\\",\\\"2027-04-04\\\",1]]\",\"depois\":\"[[\\\"c1\\\",\\\"2027-04-03\\\",1],[\\\"c2\\\",\\\"2027-04-04\\\",1]]\",\"fix\":0},\"E\":{\"fix\":[[\"b\",\"conj\"]],\"pend\":[[\"2027-04-08\",3]]}}"
+ },
+ {
+  "n": "V3 Revisão agrupada (1 trecho + 3 dispositivos, 12/12 questões, \"recordei bem\"): uma sessão com 4 unidades; o trecho recebe evidência do conjunto (favorável, 1 → 3 dias, não 7); os dispositivos não recebem as questões (só a autoavaliação)",
+  "ok": true,
+  "det": "{\"unid\":4,\"trecho\":[\"b\",{\"tipo\":\"conj\",\"niv\":2,\"p\":100,\"pe\":100,\"q\":12,\"av\":\"bem\",\"esc\":\"grupo\"}],\"lei\":[[\"b\",\"perc\"],[\"b\",\"perc\"],[\"b\",\"perc\"]],\"pend\":[[\"teo\",\"2027-04-08\",3],[\"lei\",\"2027-04-08\",3],[\"lei\",\"2027-04-08\",3],[\"lei\",\"2027-04-08\",3]]}"
+ },
+ {
+  "n": "V8 Dois aparelhos: o mesmo erro marcado ao mesmo tempo nos dois fica com uma recuperação e 2 min; erros diferentes marcados ao mesmo tempo entram os dois na mesma sessão do dia (+4 min); os dois aparelhos mostram o mesmo estado",
+  "ok": true,
+  "det": "{\"e4\":[{\"d\":\"2027-04-05\",\"ok\":1,\"sid\":\"ce20270405\"}],\"min\":[4,6,10],\"er\":[\"e1\",\"e2\",\"e3\",\"e4\",\"e5\",\"e6\"],\"iguais\":true}"
+ },
+ {
+  "n": "V9 Revisão parcial (parou na p. 25) cria o resto p. 26–40 com id ligado à sessão; editar a sessão (9 → 10 acertos) mantém o id e as páginas do resto; apagar a sessão desfaz o contato e volta a uma pendência p. 1–40 com o vencimento original",
+  "ok": true,
+  "det": "{\"parcial\":[[\"x1~rvn230s0awdms14\",[[26,40]],\"2027-04-05\"],[\"x1\",[[1,25]],\"2027-04-12\"]],\"editado\":[[\"x1~rvn230s0awdms14\",[[26,40]],\"2027-04-05\",1],[\"x1\",[[1,25]],\"2027-04-12\",7]],\"apagado\":[[\"x1\",[[1,40]],\"2027-04-05\"]]}"
+ },
+ {
+  "n": "Fase 1 sem erros de JavaScript",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "V4 Sobrecarga (7 aulas com revisão vencida há 19 dias): o orçamento sobe sozinho, um nível por dia (40% → 50% → 60%), grava o nível do dia e o plano de revisão acompanha (60 e 70 min de 120); o aviso mostra o nível e a estimativa pela capacidade do nível (cerca de 1h45 ÷ 72 min ≈ 2 dias)",
+  "ok": true,
+  "det": "{\"orc\":[{\"n\":0,\"d\":\"2027-05-03\",\"baixo\":0},{\"n\":1,\"d\":\"2027-05-04\",\"baixo\":0},{\"n\":2,\"d\":\"2027-05-05\",\"baixo\":0}],\"rev\":[60,70],\"aviso\":\"Tempo de revisão hoje: até 60% do dia (acúmulo elevado). Atrasado: cerca de 1h45, a mais antiga há 21 dias; no ritmo atual, cerca de 2 dias para pôr em dia. O restante do dia continua no edital, e o nível volta ao normal aos poucos quando o acúmulo baixar. As \"}"
+ },
+ {
+  "n": "V6 Mesmo no nível de 60%, o plano guarda 40% do dia para avançar no edital (50 de 120 min em blocos); depois de 75 min de revisão (acima dos 70 do dia), o orçamento restante é 0 e a revisão que sobra na missão fica opcional, sem tirar a teoria",
+  "ok": true,
+  "det": "{\"blocos\":50,\"restante\":0,\"recom\":[[\"rev\",\"O tempo de revisão de hoje já foi usado: esta revisão fica para o próximo dia, com a data original e a prioridade preservadas.\"],[\"pdf\",\"Continue esta aula: a teoria ainda está em andamento.\"],[\"q\",\"Questões do trecho estudado (fixação), se sobrar tempo.\"]]}"
+ },
+ {
+  "n": "V5 Depois de pôr as revisões em dia, o nível volta aos poucos: fica em 60% no dia, desce um nível a cada 2 dias sem acúmulo (60 → 60 → 50 → 50 → 40), sem oscilar",
+  "ok": true,
+  "det": "{\"pendentes\":0,\"niveis\":[2,2,1,1,0]}"
+ }
+]

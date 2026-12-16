@@ -4,6 +4,7 @@ node suite3p.js > r4-suite3p.out 2>&1; echo suite3p=$? >> reg4.rc
 node e4/suite4p.js > r4-suite4p.out 2>&1; echo suite4p=$? >> reg4.rc
 node e4/sim4.js > r4-sim4.out 2>&1; echo sim4=$? >> reg4.rc
 node e4/val4.js > r4-val4.out 2>&1; echo val4=$? >> reg4.rc
+node e4/val4b.js > r4-val4b.out 2>&1; echo val4b=$? >> reg4.rc
 node suite3.js > r4-suite3.out 2>&1; echo suite3=$? >> reg4.rc
 node encerramento3.js > r4-enc3.out 2>&1; echo enc3=$? >> reg4.rc
 node suite21.js > r4-suite21.out 2>&1; echo suite21=$? >> reg4.rc

@@ -1,15 +1,21 @@
-OK    | S1 Nenhum dia planeja mais do que o disponível (A, B, C)
-OK    | S2 Revisão não passa de 40% nos dias com tempo para teoria (exceto dias curtos com revisão atrasada)
-OK    | S3 O edital avança nos três perfis (aquisição não para) | 3218 / 3181 / 1822
-OK    | S4 Perfil A consistente: intervalos crescem (há unidades em 30+ dias no fim) | {"1":15,"3":9,"7":15,"14":21,"30":80,"45":39,"60":2}
-OK    | S5 Perfil B: dificuldades mantêm intervalos curtos (≤7) em parte relevante das unidades e há quedas detectadas e recuperadas | {"1":62,"3":32,"7":34,"14":32,"30":48,"45":9}
-OK    | S6 Perfil B: erros recorrentes recuperados em dias distintos; arquivamento só com 3 recuperações válidas | 29 erros, 67 recuperações válidas, 10 arquivados, 0 reativados
-OK    | S7 Perfil C: na ausência de 6 dias nada é feito nem apagado; na volta, as atrasadas vêm primeiro | 1º dia da volta: 9 feitas; atraso do 1º grupo 6 dias; maior atraso no período 26
-OK    | S10 Sobrecarga estrutural é sinalizada (perfil C depois da redução de horas) e não é sinalizada no começo do perfil A | C: 56 dias sinalizados; A: 27
-OK    | S11 Perfil C: estudo extra registrado em sábados alternados entra no histórico e o plano segue dentro do disponível | extra 420 min
-OK    | S8 Pendências nunca somem: toda unidade gerada continua rastreável (partes ≥ unidades)
-OK    | S9 Anti-abandono: nenhum trecho fica mais de 60 dias sem contato depois de vencer (perfis A e B) | 37 / 46
-A {"disp":10140,"plan":10134,"exe":{"rev":3299,"teo":6626,"lei":130,"err":0,"extra":0},"pg":3218,"ger":174,"feitas":530,"parc":7,"atras":33,"fut":148,"maiorAtraso":8,"gap":37,"lei":[65,10],"erros":[0,0,0,0,0]}
-B {"disp":10470,"plan":10470,"exe":{"rev":3562,"teo":6605,"lei":180,"err":194,"extra":0},"pg":3181,"ger":210,"feitas":603,"parc":7,"atras":124,"fut":93,"maiorAtraso":28,"gap":46,"lei":[90,49],"erros":[29,67,30,10,0]}
-C {"disp":5095,"plan":5095,"exe":{"rev":1591,"teo":3300,"lei":60,"err":0,"extra":420},"pg":1822,"ger":118,"feitas":267,"parc":6,"atras":80,"fut":44,"maiorAtraso":26,"gap":57,"lei":[30,20],"erros":[0,0,0,0,0]}
-11/11 verificações
+OK    | S1 Nenhum dia planeja mais do que o disponível (A, B, C, nas duas políticas)
+OK    | S2 Revisão não passa do nível do dia (40, 50 ou 60%) nos dias com tempo para teoria (exceto dias curtos com revisão atrasada); na política fixa, nunca passa de 40%
+OK    | S3 O edital avança nos três perfis, inclusive nos dias em 60% (aquisição não para) | 2973 / 2285 / 1485
+OK    | S4 Perfil A consistente: intervalos crescem (maioria das unidades em 14+ dias no fim) e o nível de 60% é raro | {"1":3,"3":6,"7":7,"14":35,"30":124} {"40%":60,"50%":28,"60%":2}
+OK    | S5 Perfil B: quedas reais detectadas antecipam a revisão (intervalo menor) e há recuperação posterior (intervalo volta a crescer) | 11 quedas, 11 antecipadas, 2 recuperadas · ex.: t2027-04-26a15: b3 → P1 → m3 → m3 | t2027-04-27a15: b3 → P1 → X1 → m3
+OK    | S6 Caderno: todo arquivamento tem 3 recuperações válidas em dias distintos, cada uma depois do intervalo mínimo (1, 7, 30 dias menos a tolerância) | 3 arquivados · 3 erros em B, 11 recuperações válidas, 0 reativados
+OK    | S7 Perfil C: na ausência de 6 dias nada é feito nem apagado; na volta, as atrasadas vêm primeiro | 1º dia da volta: 13 feitas; atraso do 1º grupo 6 dias
+OK    | S8 Pendências nunca somem: cada id original continua rastreável, e suas partes cobrem exatamente as páginas originais, sem sobreposição | 458 unidades conferidas
+OK    | S9 Intervalo sem contato e atraso são medidas diferentes: o maior intervalo sem contato não passa da escada (60) + tolerância (10) + atraso; o maior atraso depois do vencimento das revisões feitas fica abaixo de 30 dias (A e B) | sem contato A 33 / B 35 dias; atraso das feitas A 3 / B 13; atraso das pendentes A 2 / B 12
+OK    | S10 Sobrecarga: o nível sobe em C depois da redução de horas e fica normal no começo do perfil A; a sobrecarga estrutural só é reconhecida no nível de 60% | C: dias 50% 10, 60% 60, estrutural 50
+OK    | S11 Perfil C: estudo extra entra no avanço do edital (mais páginas que sem extra), reduz o saldo da semana no dia seguinte e o plano continua dentro do saldo e do disponível | extra 420 min; páginas com extra 1485 × sem extra 1296; saldo da semana no dia seguinte (com × sem): -50 × 10, -60 × 20, -40 × 37, -34 × 23, -51 × 26, -44 × 19
+OK    | S12 Registro coerente: cada revisão agrupada é uma sessão com um único resultado do conjunto (evidência de grupo, não por unidade); lei não recebe questões; minutos por modalidade somam o total, sem duplicar, e não passam do item do dia | sessões 496; problemas 0/0/0
+OK    | S13 Comparação (C, sobrecarga): o adaptativo reduz de forma material o acúmulo e os atrasos sem parar o edital | pendente 456 → 291 min; atrasadas 107 → 65; maior atraso pendente 24 → 14; páginas 1812 → 1485
+OK    | S14 Comparação (A e B): quando o atraso passa dos gatilhos, o adaptativo reduz pendências e atrasos; o edital continua avançando (A perde no máximo 10% das páginas; B, com sobrecarga persistente, avança menos, mas avança) | A: pendente 341 → 89 min, páginas 3171 → 2973; B: pendente 1016 → 655 min, páginas 3188 → 2285
+A fixo40     {"pg":3171,"atr":49,"minPend":341,"atrExe":11,"atrPend":7,"gap":40,"niv":{"40%":90,"50%":0,"60%":0},"estr":27,"t":{"revisao_teoria":3167,"revisao_lei":248,"caderno_erros":0,"teoria":6536,"extra":0}}
+A adaptativo {"pg":2973,"atr":10,"minPend":89,"atrExe":3,"atrPend":2,"gap":33,"niv":{"40%":60,"50%":28,"60%":2},"estr":0,"t":{"revisao_teoria":3533,"revisao_lei":285,"caderno_erros":0,"teoria":6119,"extra":0}}
+B fixo40     {"pg":3188,"atr":190,"minPend":1016,"atrExe":24,"atrPend":23,"gap":37,"niv":{"40%":90,"50%":0,"60%":0},"estr":70,"t":{"revisao_teoria":3197,"revisao_lei":354,"caderno_erros":30,"teoria":6619,"extra":0}}
+B adaptativo {"pg":2285,"atr":155,"minPend":655,"atrExe":13,"atrPend":12,"gap":35,"niv":{"40%":10,"50%":10,"60%":70},"estr":55,"t":{"revisao_teoria":4805,"revisao_lei":627,"caderno_erros":32,"teoria":4759,"extra":0}}
+C fixo40     {"pg":1812,"atr":107,"minPend":456,"atrExe":26,"atrPend":24,"gap":55,"niv":{"40%":90,"50%":0,"60%":0},"estr":59,"t":{"revisao_teoria":1574,"revisao_lei":56,"caderno_erros":0,"teoria":3279,"extra":420}}
+C adaptativo {"pg":1485,"atr":65,"minPend":291,"atrExe":15,"atrPend":14,"gap":25,"niv":{"40%":20,"50%":10,"60%":60},"estr":50,"t":{"revisao_teoria":2270,"revisao_lei":55,"caderno_erros":0,"teoria":2579,"extra":420}}
+14/14 verificações
