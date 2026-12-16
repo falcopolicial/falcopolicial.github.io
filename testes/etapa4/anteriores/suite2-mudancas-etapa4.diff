@@ -1,0 +1,47 @@
+--- /tmp/e21/suite2.pre4.js	2026-12-16 12:24:57.453554501 +0000
++++ /tmp/e21/suite2.js	2026-12-16 12:24:57.465328286 +0000
+@@ -48,20 +48,21 @@
+  // o exemplo do pedido: 182 páginas em 4 sessões (1-35, 36-80, 81-130, 131-182)
+  let r=await reg(p,{m:'Direito Constitucional',aid:dc,d:addD(-3),pi:1,pf:35,min:60,fim:false});
+  let e=await EA(p,dc);ok('T02 1ª sessão de teoria: páginas 1-35, teoria em andamento',r.salvou&&e.st==='ta'&&e.lidas===35&&e.cont===36,JSON.stringify(e));
+- ok('T02 A 1ª sessão abre uma série de revisões (R1, R2, R3) a partir da data real',(await RV(p,dc)).filter(x=>!x.done).map(x=>x.due).join()===[addD(-2),addD(4),addD(27)].join(),JSON.stringify(await RV(p,dc)));
++ /* etapa 4: intervalos adaptativos — só a PRÓXIMA revisão de cada trecho fica pendente (as seguintes nascem do contato real); garantia original mantida: série por trecho, desde a data real, sem herdar nem duplicar */
++ ok('T02 A 1ª sessão abre a revisão do trecho a partir da data real (R1 no dia seguinte; as próximas saem do desempenho)',(await RV(p,dc)).filter(x=>!x.done).map(x=>x.due+':'+x.why).join()===addD(-2)+':ini',JSON.stringify(await RV(p,dc)));
+  ok('T03 Parcial: aula não concluída e continua sendo a próxima da matéria',!e.tc&&(await p.evaluate(()=>window.__F.prox('Direito Constitucional')))===dc);
+  r=await reg(p,{m:'Direito Constitucional',aid:dc,d:addD(-2),pf:80,min:60,fim:false});
+  ok('T04 Retomada em outro dia: o formulário já sugere a p. 36',r.pi==='36',r.pi);
+  e=await EA(p,dc);ok('T04 Depois da 2ª sessão: 80 páginas, continuar na 81, ainda em andamento',e.lidas===80&&e.cont===81&&e.st==='ta',JSON.stringify(e));
+  {const rv=await RV(p,dc);/* 2.1 (decisão 2): antes, 1 série só; agora cada dia de páginas novas é um trecho com as suas revisões */
+- ok('T04 (2.1) Cada trecho tem as suas revisões: 2 trechos e a R1 do 2º vence 1 dia depois dele (p. 36–80), sem herdar o 1º',rv.length===6&&e.series===2&&rv.some(x=>x.n===1&&x.due===addD(-1)&&x.esc==='p. 36–80'),JSON.stringify(rv))}
++ ok('T04 (2.1/4) Cada trecho tem as suas revisões: 2 trechos e a R1 do 2º vence 1 dia depois dele (p. 36–80), sem herdar o 1º',rv.length===2&&e.series===2&&rv.some(x=>x.n===1&&x.due===addD(-1)&&x.esc==='p. 36–80'),JSON.stringify(rv))}
+  r=await reg(p,{m:'Direito Constitucional',aid:dc,d:addD(-1),pf:130,min:60,fim:false});e=await EA(p,dc);
+  ok('T05 Antes da última parte (130/182) a aula segue em andamento',e.st==='ta'&&e.lidas===130&&!e.tc,JSON.stringify(e));
+  await go(p,'painel');const mis=await p.$eval('.mission',x=>x.textContent);
+  r=await reg(p,{m:'Direito Constitucional',aid:dc,pf:182,min:60,fim:false});e=await EA(p,dc);
+  ok('T05 Ao ler a última página registrada a teoria fica concluída (todas as páginas lidas)',e.st==='tc'&&e.tc&&e.tc.por==='paginas'&&e.lidas===182&&e.cont===null,JSON.stringify(e));
+  const prox=await p.evaluate(()=>window.__F.prox('Direito Constitucional'));ok('T05 A próxima aula da matéria passa a ser outra',prox&&prox!==dc);
+- {const rv=await RV(p,dc),e5=await EA(p,dc);ok('T05 (2.1) A conclusão só cria as revisões do último trecho (4 trechos, 12 revisões, nenhuma repetida)',rv.length===12&&e5.series===4&&new Set(rv.map(x=>x.s+x.n)).size===12,JSON.stringify(rv.map(x=>[x.n,x.esc])))}
++ {const rv=await RV(p,dc),e5=await EA(p,dc);ok('T05 (2.1/4) A conclusão só cria a revisão do último trecho (4 trechos, 4 revisões pendentes, nenhuma repetida)',rv.length===4&&e5.series===4&&new Set(rv.map(x=>x.s+x.n)).size===4,JSON.stringify(rv.map(x=>[x.n,x.esc])))}
+  const s4=(await ss()).filter(s=>s.aid===dc);ok('T05 Sessões gravadas com páginas e vínculo estável à aula (id, não só o nome)',s4.length===4&&s4.every(s=>s.x===3&&s.aid===dc&&Array.isArray(s.pg)),JSON.stringify(s4.map(s=>s.pg)));
+  ok('Sem erros no console',!p.errs.length,p.errs.join(' | '));await p.ctx.close()});
+ 
+@@ -130,8 +131,8 @@
+  r=await reg(p,{aid:a,pi:36,pf:108,min:90,fim:false});const e=await EA(p,a);const rv=await RV(p,a);
+  ok('T13 Concluir o PDF com revisão parcial feita: teoria concluída',e.tc&&e.st==='tc',JSON.stringify(e));
+  /* 2.1 (decisão 2): as páginas novas não herdam a R1 feita antes delas */
+- ok('T13 (2.1) Não duplica nem herda: R1 feita só no 1º trecho; o trecho novo tem R1, R2 e R3 próprias',rv.length===6&&rv.filter(r=>r.done).length===1&&e.series===2&&rv.find(r=>r.done).esc==='p. 1–35',JSON.stringify(rv));
+- ok('T13 (2.1) Cada R2 cobre o seu trecho real (p. 1–35 e p. 36–108)',rv.filter(r=>r.n===2).map(r=>r.esc).sort().join('|')==='p. 1–35|p. 36–108',JSON.stringify(rv.filter(r=>r.n===2)));
++ ok('T13 (2.1/4) Não duplica nem herda: R1 feita só no 1º trecho (próxima = R2 dele); o trecho novo tem a sua própria R1',rv.length===3&&rv.some(r=>!r.done&&r.n===1&&r.esc==='p. 36–108')&&rv.filter(r=>r.done).length===1&&e.series===2&&rv.find(r=>r.done).esc==='p. 1–35',JSON.stringify(rv));
++ ok('T13 (2.1/4) A próxima revisão de cada trecho cobre o seu trecho real (p. 1–35 e p. 36–108)',rv.filter(r=>!r.done).map(r=>r.esc).sort().join('|')==='p. 1–35|p. 36–108',JSON.stringify(rv.filter(r=>!r.done)));
+  // sessão recusada pelo Firebase não gera revisão
+  const b2=await idDe(LP2);await delDoc('/acesso/aluno@teste.com');await sleep(500);
+  r=await reg(p,{aid:b2,pi:1,pf:20,min:30,fim:false,wait:4000});await sleep(4000);
+@@ -145,7 +146,7 @@
+  // 3 cliques no Salvar
+  await p.click('[data-a=ss-new]');await sleep(300);await p.fill('#r-pf','20');await p.fill('#r-min','30');
+  await p.evaluate(()=>{const b=document.querySelector('#dlg button[type=submit]');b.click();b.click();b.click()});await sleep(2500);
+- ok('T14 Três cliques: 1 sessão e 1 série de revisões',(await ss()).length===1&&(await RV(p,a)).length===3);await p.ctx.close()});
++ ok('T14 Três cliques: 1 sessão e 1 série de revisões (etapa 4: 1 revisão pendente do trecho)',(await ss()).length===1&&(await RV(p,a)).length===1);await p.ctx.close()});
+ 
+ await run('T15-16',async()=>{const p=await fresh(b);const a=await idDe(LP1);
+  await go(p,'painel');await p.click('.mission [data-a=reg-open]');await sleep(350);await p.fill('#r-pf','20');await p.fill('#r-min','120');/* ajuste 2.1: a conclusão do bloco não vem mais marcada por padrão */await p.check('#r-fim');await submit(p);await sleep(2500);

@@ -1,0 +1,71 @@
+OK    | T01 Aluno do zero: missão da 1ª aula da 1ª matéria do ciclo, página 1, com o motivo curto | 
+  Fase 1 – Base · bloco 1 de 8 · volta 1Língua Portuguesa2 h previstasEstudo do PDF
+  PDFCompreensão e Interpretação de TextosNão iniciado Comece na p. 1 · 108 páginas0/108 p. · 0%Abrir PDF no GranPDF sintéticoQuestões 
+OK    | T01 Sem histórico, o ritmo é “sem dados suficientes” (nada inventado) |    Como a FALCO está decidindo   (critérios internos)    Ritmo de leitura: ainda sem dados suficientes (precisa de 3 sessões de páginas novas).  Ritmo de questões: estimativa inicial de 3 min por ques
+OK    | T01 Sem revisão vencida, o plano não reserva tempo de revisão | bl,bl,bl,bl,bl,bl,bl,bl,red,bl
+OK    | T01/T03 Nenhum dia da semana passa da disponibilidade informada | []
+OK    | T32 (v2) Estado completo antes e depois de ver a semana, a projeção e a recomendação: idêntico no app e no banco | 26133/26133 24716/24716
+OK    | T32 Ver a semana e a projeção não cria sessão nem página lida | {"nS":0,"lidas":0,"st":"ni"}
+OK    | T34 Catálogo preservado no app: 111 aulas e 9.649 páginas | 111 aulas, 9649 p.
+OK    | T34 Mapa legislativo preservado (situações por aula) | {"na":25,"prov":37,"conf":41,"pend":8}
+OK    | T30 Missão, ciclo e plano apontam para o mesmo bloco e a mesma aula | {"m":"Língua Portuguesa","ciclo":"Língua Portuguesa","aid":"mxq4cwskfsxdr","prox":"mxq4cwskfsxdr","it":"mxq4cw9zwtphm","hoje":"mxq4cw9zwtphm","pj":{"t":"teo","aid":"mxq4cwskfsxdr","min":120,"pg":null,"est":0}}
+OK    | T35 Celular (375 px): painel, semana e edital sem rolagem lateral; seções “Como a FALCO decidiu/está decidindo” cabem na tela | painel:375 estudo-semana:375 estudo-edital:375 desempenho-semana:375 det 330 
+OK    | G1 Sem erros de JavaScript
+OK    | T10 Ritmo só aparece com 3 sessões válidas (0 → null, 2 → null, 3 → calculado) | {"r0":null,"r2":null,"r3":{"v":0.49166666666666664,"n":3,"desc":0,"lentas":0,"U":59,"M":120,"por":"materia"}}
+OK    | T12 Sessão atípica (50 p. em 5 min) é desconsiderada e o ritmo não muda | {"v":0.49166666666666664,"n":3,"desc":1,"lentas":0,"U":59,"M":120,"por":"materia"}
+OK    | T12 Releitura (páginas já lidas) não entra no ritmo de páginas novas | {"v":0.49166666666666664,"n":3,"desc":1,"lentas":0,"U":59,"M":120,"por":"materia"}
+OK    | T29 Excluir uma sessão recalcula o ritmo na hora (volta a “sem dados suficientes”) | null
+OK    | T11 Ritmos diferentes por disciplina: Português 60 p/h e Constitucional ~30 p/h, cada um com os próprios dados | {"rLP":{"v":1,"n":3,"desc":0,"lentas":0,"U":90,"M":90,"por":"materia"},"rDC":{"v":0.49166666666666664,"n":3,"desc":0,"lentas":0,"U":59,"M":120,"por":"materia"}}
+OK    | T05 Aula parcial: 90 de 108 páginas, em andamento, continua na p. 91 | {"st":"ta","lidas":90,"cont":91}
+OK    | T09 (v2) Projeção do bloco de hoje: termina a aula (18 p.) e põe a fixação logo depois | [{"t":"rev","aid":"mxq4dbw21vigu","min":45,"est":0},{"t":"teo","aid":"mxq4dbw21vigu","min":18,"pg":18,"fim":1,"est":0},{"t":"fix","aid":"mxq4dbw21vigu","min":27,"nq":9,"est":0},{"t":"teo","aid":"mxq4dbw45tw9n","min":30,"
+OK    | T09 (v2) A projeção cabe no bloco e só começa a próxima aula se sobrarem 20 min ou mais | usado 120 de 120; antes da próxima aula 90
+OK    | T09 Blocos de Português na semana mostram aulas diferentes (não a mesma em todos) | "2026-12-16:120,2026-12-18:60,2026-12-19:60 [\"mxq4dbw21vigu\",\"mxq4dbw45tw9n\",\"mxq4dbw45tw9n\"]"
+OK    | T09 A semana mostra a estimativa do conteúdo (“~18 p. · pode concluir a aula”) e marca o futuro como estimativa | /12Língua PortuguesaPara hoje · Compreensão e Interpretação de Textos · p. 91 · ~18 p. · pode concluir a aula + fixação → Tipologias e Gêneros Textuais2hDireito Const | ta17/12Direito ConstitucionalClassificação e Elemen
+OK    | T08 Conclusão antecipada da aula: a teoria fica concluída e a fixação pendente | {"st":"tc","tc":{"d":"2026-12-16","por":"paginas","sid":"smxq4dw4q82fpge1"},"fixPend":true}
+OK    | T09 Sobrando tempo no bloco, a missão acrescenta questões e a próxima aula (opcionais) | ["rev:A1:pend","pdf:A1:ok","q:A1:pend","pdf:A2:pend","q:A2:pend"]
+OK    | T33 Concluir a aula não avança o ciclo | 0 / 0
+OK    | T33 Encerrar o bloco avança o ciclo uma única vez (inclusive depois de recarregar) | 0 → 1 → 1
+OK    | G2 Sem erros de JavaScript
+OK    | T15 (v2) Questões feitas antes da teoria não viram desempenho da aula (são mostradas como anteriores ao estudo) | Sem questões desta aula depois do estudo (30 questões feitas antes da teoria não contam aqui).
+OK    | T15 Antes de estudar a teoria, questões erradas não viram reforço (regra 2.1 mantida)
+OK    | T15/T32 Questões sem teoria não marcam páginas nem concluem a aula | {"lidas":0,"st":"ni"}
+OK    | T15 Com a teoria estudada antes: 30 questões em 2 dias com 43% = “Desempenho crítico”, com amostra | Estimativa de domínio: Desempenho crítico · 43,3% em 30 questões, 2 dias (acumulado) · avalia só o trecho estudado (até 19% da teoria quando as questões foram feitas) · Retenção ainda não verificada · confiança media
+OK    | T15 Com a teoria iniciada e desempenho crítico, a aula entra na fila de reforço
+OK    | T16 1 questão certa: “Amostra insuficiente”, nunca “bom desempenho” | Estimativa de domínio: Amostra insuficiente · 100% em 1 questões, 1 dia (acumulado) (precisa de 30+ questões em 2+ dias) · avalia só o trecho estudado (até 8% da teoria quando as questões foram feitas) · Retenção ainda n
+OK    | T14 Aula concluída sem questões: fixação pendente, sugerida no bloco da matéria | {"fixPend":true,"rc":["rev","q","pdf","q"]}
+OK    | T18 Diagnóstico de 35 questões, 2 dias, 86%: conhecimento prévio validado | {"q":35,"ac":30,"p":86,"pe":85.71428571428571,"dias":2,"depois":0,"incerto":0,"st":"valid","em":"2026-12-14"}
+OK    | T18 A teoria continua obrigatória: a missão mantém o PDF e sugere leitura objetiva e recuperação ativa | [{"t":"rev","aid":"mxq4e4j6q4wco","why":"Revise antes de avançar: há revisão vencida desta matéria."},{"t":"q","aid":"mxq4e4j6q4wco","why":"Aula concluída: fixe com questões."},{"t":"pdf","aid":"mxq4e4j8vpg7h","why":"Com
+OK    | T18 O diagnóstico não conclui a teoria, não conta página, não cria revisão e não entra no desempenho | {"lidas":0,"st":"ni","revs":0,"dom":"sem"}
+OK    | T19 Diagnóstico de 10 questões (100%): insuficiente; a missão não fala em conhecimento prévio | {"q":10,"ac":10,"p":100,"pe":100,"dias":1,"depois":0,"incerto":0,"st":"insuf","em":"2026-12-15"}
+OK    | T20 Caderno compartilhado: o resultado fica na aula onde foi registrado e não é atribuído à aula parceira | {"x":40,"par":"sem"}
+OK    | T21 Caderno por abrangência: 25% não vira desempenho da aula nem reforço | {"abr":true,"cls":"sem","ta":"Caderno por abrangência: os resultados ficam no caderno e não medem esta aula sozinha."}
+OK    | T22 Lei confirmada: a missão inclui a lei seca da aula e a lei tem unidades a ler | {"lei":"conf","u":28,"rc":["pdf","lei","q"]}
+OK    | T23 Lei provisória: só consulta, sem etapa de lei e sem tempo de lei no plano | {"lei":"prov","u":0,"rc":["pdf","q"]}
+OK    | T24 Aula sem lei: nenhuma etapa nem tempo de lei | {"lei":"na","rc":["rev","rev","rev","ref","pdf","q"]}
+OK    | T22 Base para as futuras revisões da lei existe e começa vazia (sem leitura registrada)
+OK    | G3 Sem erros de JavaScript
+OK    | T13 Lacuna (p. 21–40) é identificada e sugerida depois do trecho atual, sem contar como pendência de páginas excluídas | {"lac":[[21,40]],"rc":["rev","pdf","q","lac21"]}
+OK    | T25 Dia perdido: a semana é replanejada sozinha e o bloco de ontem fica marcado como não feito (não apagado) | [{"id":"zz1","t":"bl","m":"Língua Portuguesa","min":120,"bi":0,"ult":true,"mov":1}]
+OK    | T25 Hoje não recebe a carga de ontem: continua dentro da disponibilidade de hoje | 180 min de 180
+OK    | T25 O ciclo continua da posição real (Português ainda não foi encerrado) | ["rev:undefined:20","bl:Língua Portuguesa:120","bl:Direito Constitucional:40"]
+OK    | T26 Mudar as horas por dia replaneja sozinho e todos os dias futuros cabem em 1 h | 12-15:0 12-16:60 12-17:60 12-18:60 12-19:60 12-20:60
+OK    | T31 O bloco da missão iniciada é preservado no replanejamento | {"it":"mxq4f3qouetsf","hoje":["mxq4f3qouetsf"]}
+OK    | T27 (v2, conferência independente) Estudo já feito hoje (lido do banco) + saldo do que falta no plano de hoje ≤ 3 h | feito 90 + saldo 80 ≤ 180
+OK    | T27 (v2) O estudo extra de hoje não é contado duas vezes: o app soma o mesmo tempo real que o banco | 90 / 90
+OK    | T27 Atividade extra não avança o ciclo
+OK    | T36 Outro aparelho recebe o mesmo plano replanejado (mesmos itens e ids) | 1198 / 1198
+OK    | T36 A versão 2.1 abre os dados gravados pela etapa 3 sem erro e sem perder sessões |  3/3
+OK    | G4 Sem erros de JavaScript
+OK    | N08 Matéria do ciclo nunca estudada (30 dias desde o início): sinalizada como “nunca estudada” | ["Língua Portuguesa","Direito Constitucional","Direito Penal","Direito Administrativo","Direito Processual Penal","Direito Penal Militar","Direito Processual Penal Militar"]
+OK    | N09 Matéria fora do ciclo por escolha: aparece separada (“fora do ciclo”), não como esquecida, e não ganha bloco | {"fora":["Legislação da PMDF","Matemática e Raciocínio Lógico","Atualidades","Criminologia","Inglês"],"nunca":7}
+OK    | N12 A missão de hoje e a projeção do mesmo bloco mostram a mesma sequência executável | {"rc":["mxq4fqpt8e1ug:pdf"],"pr":["mxq4fqpt8e1ug:pdf"]}
+OK    | N03 Estudo extra (40 min de Penal) fora da missão: a missão pendente continua a mesma e o seu tempo feito não muda | {"id":true,"f0":0,"f1":0}
+OK    | N04 Redução para 1h30 com a missão em andamento: mesma missão e mesmo bloco, histórico preservado (30 min feitos) | {"ms":true,"item":true,"fM":30}
+OK    | N04 O saldo executável de hoje encolhe: feito (70 min) + o que falta ≤ 90 min | feito 70 + saldo 20
+OK    | N05 Limite semanal de 10 h com 2 h/dia: o que resta planejado da semana não passa do saldo semanal | planejado 425 ≤ saldo 595
+OK    | N17 Questões antigas sem finalidade não viram fixação nem reforço (contadas à parte) | {"q":0,"ind":2}
+OK    | N20 Grupo de revisão muda de composição (2º trecho entra): cada revisão individual é contada uma única vez na semana | chaves 2 (únicas 2) · revisões pendentes na semana 2
+OK    | N20 O 2º trecho acrescenta no máximo o tempo de um trecho (o 1º não é contado de novo) | 1 trecho: 30 min (30,0,0,0,0,0,0) · 2 trechos: 45 min (45,0,0,0,0,0,0)
+OK    | G5 Sem erros de JavaScript
+
+TOTAL 67 verificações · 67 OK · 0 falhas

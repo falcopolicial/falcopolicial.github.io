@@ -1,0 +1,101 @@
+OK    | N01 Painel mostra o que estudar, onde retomar e o botão “Iniciar missão” | 
+  Fase 1 – Base · bloco 1 de 8 · volta 1Língua Portuguesa2 h previstasEstudo do PDF
+  PDFCompreensão e Interpretação de TextosNão iniciado Comece na p. 1 · 108 páginas0/108 p. · 0%Abrir PDF no GranPDF sintéticoQuestões 
+OK    | N01 Missão iniciada sem escolher matéria, aula ou tipo: já vem com o bloco, a aula e as etapas | {"m":"Língua Portuguesa","aid":"mxq4i0dho229m","et":["pdf","q"],"it":"mxq4hzv8dk5ng"}
+OK    | N02/N23 Atualizar a página no meio da etapa: missão, etapa ativa e tempo continuam | {"at":0,"seg":3.568}
+OK    | N02 Pausar interrompe a contagem do tempo | 3.568 → 3.568
+OK    | N03 Concluir o estudo do PDF pede só a última página e o tempo (sem matéria, aula, tipo ou questões) | <h2>Estudo do PDF · Compreensão e Interpretação de Textos</h2><p class="sm mut">Você começou na p. 1. 0 de 108 páginas já registradas.</p>
+  <div class="f"><lab
+OK    | N03 Sessão de teoria salva com a aula, as páginas 1–20, o tempo e o vínculo à missão | {"id":"smxq4i9c66by70e0","v":2,"data":"2026-12-16","ts":1797425126851,"tipo":"estudo","m":"Língua Portuguesa","assunto":"Compreensão e Interpretação de Textos","aid":"mxq4i0dho229m","material":"","min":45,"q":0,"ac":0,"i
+OK    | N03 (ajuste) A 1ª etapa deixa o bloco de hoje EM ANDAMENTO no plano (não concluído) | {"mxq4hzv8dk5ng":{"aula":"Compreensão e Interpretação de Textos","gid":"vkugTTdYiig","ref":"sessoes/smxq4i9c66by70e0","ok":0,"and":1,"ts":1797425126893}}
+OK    | N04 A etapa de questões existe para a aula com caderno no TEC
+OK    | N04 Questões pedem só quantidade, acertos e tempo (não pergunta página)
+OK    | N04 Questões salvas como fixação (a teoria já começou) sem mexer nas páginas | {"id":"smxq4i9c66by70e1","v":2,"data":"2026-12-16","ts":1797425130466,"tipo":"questoes","m":"Língua Portuguesa","assunto":"Compreensão e Interpretação de Textos","aid":"mxq4i0dho229m","material":"","min":1,"q":10,"ac":8,
+OK    | N05 Atividade extraordinária entra no histórico (Direito Penal, p. 1–10)
+OK    | N05 Ela não avança o ciclo nem marca outro bloco do plano | {"pos":0,"fimVis":false,"item":null}
+OK    | N06 (ajuste) Com a conclusão confirmada, o bloco do plano fica concluído | {"aula":"Compreensão e Interpretação de Textos","gid":"vkugTTdYiig","ref":"sessoes/smxq4i9c66by70e1","ok":1,"ts":1797425137936}
+OK    | N06 Encerrar a missão com “concluí o bloco” avança o ciclo uma vez | 1
+OK    | N06 A aula continua em andamento (o bloco acabou, a aula não) | {"st":"ta","teoSt":"ta","fixSt":"fa","fixPend":false,"leg":false,"lidas":20,"efT":108,"pp":19,"cont":21,"tc":null,"fix":1,"fxc":false,"sint":0,"lac":[],"series":1,"teo":1,"lei":{"c":"N","p":false,"sit":"na","tot":0,"lida
+OK    | N06 O avanço fica ligado a uma sessão da missão (apagar desfaz)
+OK    | N07 No próximo contato com a matéria: mesma aula, continuar na p. 21 | 
+  Fase 1 – Base · bloco 1 de 8 · volta 1Língua Portuguesa2 h previstasEstudo do PDF
+  PDFCompreensão e Interpretação de TextosTeoria em andamento Fixação em andamento Continue na p. 21 · 20 de 108 pá
+OK    | N07 A nova missão é da mesma aula
+OK    | N14 Começar e pular uma etapa, abrir a lei e fechar: nenhum registro de estudo
+OK    | Sem erros no console
+OK    | N08 Aula com lei: correspondência direta com o art. 5º da CF | {"c":"D","d":[["cf","5"]],"k":["cf:5.1","cf:5.2","cf:5.3","cf:5.4","cf:5.5","cf:5.6","cf:5.7"],"o":"Título II, Capítulo I da CF."}
+OK    | N08 O leitor mostra o texto oficial com a numeração original, a estrutura e a fonte
+OK    | N08 Só os dispositivos da aula (não traz o art. 6º)
+OK    | N09 Aula sem lei aplicável: “não aplicável” e sem botão de lei seca
+OK    | N10 Aula pendente de validação: sem botão de lei e com a pendência explicada | Teoria do Crime - IntroduçãoDireito Penal · aula do Gran · Abrir PDF · Caderno no TEC
+ EstadoNão iniciado
+ Páginas0/660% · continuar na p. 1
+ Fixação—
+ Questões
+OK    | N11 Aula ligada a várias normas: CF (art. 37) e Lei 9.784/99 (art. 2º) no mesmo leitor
+OK    | N13 Leitura da lei registrada por dispositivo | {"c":"D","p":false,"sit":"conf","tot":7,"lidas":7}
+OK    | N13 Ler a lei não mexe no PDF, não inicia a teoria e não cria revisão de trecho; gera só a revisão de cada dispositivo lido (etapa 4) | {"lidas":0,"st":"ni","rv":["L:cf:5.1","L:cf:5.2","L:cf:5.3","L:cf:5.4","L:cf:5.5","L:cf:5.6","L:cf:5.7"]}
+OK    | N12 (ajuste) Dispositivo compartilhado com aula provisória: não vira cobertura dela | {"c":"P","p":true,"sit":"prov","tot":0,"lidas":0}
+OK    | N12 Na matéria, cada dispositivo conta uma vez (sem somar duas vezes o art. 5º) | {"lL":7,"lT":221}
+OK    | N12 Reler os mesmos artigos não aumenta a cobertura
+OK    | Sem erros no console
+OK    | N15 Páginas novas estudadas 19 dias depois não herdam a R1 feita antes (têm R1 própria) | [{"n":1,"due":"2026-11-27","done":"2026-11-27","s":"t1","leg":false,"susp":false,"esc":"p. 1–35","I":null,"why":"leg","cls":"N","k":"rev","lei":null,"orf":false,"queda":false,"ret":null,"spg":null,"sid":"rvx"},{"n":2,"du
+OK    | N15 O 1º trecho segue o seu calendário (R2 em 7 dias a partir dele, já vencida)
+OK    | N16 As duas revisões que vencem viram uma atividade só, cada uma com o seu trecho | [{"id":"mxq4jcq5ier55","rs":[[2,"2026-12-03","p. 1–35"],[1,"2026-12-16","p. 36–80"]],"s":["t1","t2"],"err":[],"why":"primeira revisão do trecho","prio":13,"min":40}]
+OK    | N16 Concluir a atividade registra as duas revisões, cada uma com o escopo real | [{"s":"t1","ses":["t1"],"n":2,"done":"2026-12-16","sid":"rvmxq4jmqueaqvq","v":4,"pg":[{"de":1,"ate":35}]},{"s":"t2","ses":["t2"],"n":1,"done":"2026-12-16","sid":"rvmxq4jmqueaqvq","v":4,"pg":[{"de":36,"ate":80}]}]
+OK    | N16 Uma sessão de revisão só, ligada às duas
+OK    | Sem erros no console
+OK    | N17 Aula legada não confirmada: revisões antigas pendentes ficam suspensas (fora de “hoje”) | [{"n":1,"due":"2026-12-05","done":"2026-12-05","s":"L","leg":true,"susp":false,"esc":"","I":null,"why":null,"cls":null,"k":null,"lei":null,"orf":false,"queda":false,"ret":null,"spg":null,"sid":null},{"n":2,"due":"2026-12
+OK    | N17 Nem viram reforço (60% em 10 questões antigas)
+OK    | N17 O histórico continua (R1 feita)
+OK    | N17 Depois de confirmar onde parou, as revisões antigas voltam a valer | [{"n":1,"due":"2026-12-05","done":"2026-12-05","s":"L","leg":true,"susp":false,"esc":"","I":null,"why":null,"cls":null,"k":null,"lei":null,"orf":false,"queda":false,"ret":null,"spg":null,"sid":null},{"n":2,"due":"2026-12
+OK    | Sem erros no console
+OK    | N18 Caderno por abrangência com teoria em andamento: 40% não gera reforço da aula
+OK    | N18 Os resultados continuam guardados (20 questões, 8 acertos)
+OK    | V05 Caderno abrangente após a teoria concluída: sem reforço da aula, números guardados no caderno
+OK    | Sem erros no console
+OK    | N19 Apagar a leitura da lei tira os dispositivos lidos (de 7 para 0) | {"c":"D","p":false,"sit":"conf","tot":7,"lidas":0}
+OK    | N19 Apagar a sessão da missão: páginas e estado recalculados, ciclo volta ao bloco | {"pos0":0,"pos1":1,"pos2":0,"lidas":0}
+OK    | Sem erros no console
+OK    | N20 Iniciante sem histórico: nenhuma revisão reservada no plano da semana | 0/0
+OK    | N20 Nenhuma revisão para hoje e reforço vazio
+OK    | N20 A missão não sugere revisão para quem ainda não estudou | 
+  Fase 1 – Base · bloco 1 de 8 · volta 1Língua Portuguesa2 h previstasEstudo do PDF
+  PDFCompreensão e Interpretação de TextosNão iniciado Comece na p. 1 · 108 páginas0/108 p. · 0%Abrir PDF no GranPD
+OK    | Sem erros no console
+OK    | N21 Catálogo idêntico ao original (aulas, páginas, sintéticos, TEC, cadernos, tipos, anoMin, notas, ordem, ids) | {"aulas": 111, "paginas": 9649, "sinteticos": 15, "tec_entradas": 111, "cadernos_distintos": 100, "cadernos_compartilhados": 9, "tipos": {"E": 106, "A": 3, "S": 2}, "ano_minimo": 18, "observacoes": 16
+OK    | N21 Constantes GRAN e TEC intactas (byte a byte)
+OK    | N21 A associação LEI é separada e cobre as 111 aulas pelos ids originais | 111
+OK    | N22 Celular (390 px): missão e leitor sem rolagem lateral | {"o1":0,"o2":0,"w":354}
+OK    | N22 Tablet (820 px): leitor sem rolagem lateral
+OK    | Sem erros no console
+OK    | N24 Outro aparelho vê a leitura da lei registrada no primeiro | {"c":"D","p":false,"sit":"conf","tot":7,"lidas":7}
+OK    | N24 Sem internet: leitura fica guardada no aparelho
+OK    | N24 Volta a internet: sincroniza sem duplicar
+OK    | N24 Voltar à versão anterior preserva os dados novos (dispositivos lidos e vínculos ficam gravados) | [{"de":50,"ate":52,"mot":"Exercícios / questões comentadas"}]
+OK    | Sem erros no console
+OK    | V01 Estudo externo por 20 min: o cronômetro não pausa e conta o tempo | {"on":true,"seg":1201.754}
+OK    | V01 O tempo vem preenchido e pode ser corrigido ao concluir | 20
+OK    | V02 Estudo parcial (10 min de um bloco de horas): bloco em andamento, não concluído, ciclo parado | {"aula":"Compreensão e Interpretação de Textos","gid":"vkugTTdYiig","ref":"sessoes/smxq4mi6q0vls4e0","ok":0,"and":1,"ts":1797425319000}
+OK    | V02 Encerrar sem confirmar: a conclusão do bloco não vem marcada e o ciclo não avança
+OK    | V02 O tempo executado fica no plano e a missão continua da mesma aula | Língua PortuguesaEm andamento · 0h10 de 2h · Compreensão e Interpretação de Textos · p. 132h
+OK    | V03 Mesma matéria, outra aula: entra no histórico como extra, sem marcar o bloco nem oferecer avanço | {"item":null,"vis":false}
+OK    | V04 Mesma aula da missão: conta para o bloco planejado (em andamento), conclusão desmarcada por padrão | {"item":"mxq4m98d2w6se","vis":true,"chk":false}
+OK    | V04 Marcando a conclusão: bloco concluído e ciclo avança uma vez | {"pos":1}
+OK    | Sem erros no console
+OK    | V06 Aula com lei provisória: a missão não cria etapa de lei nem meta de cobertura | {"aid":"mxq4mzr2t5s1e","et":["rev","rev","rev","q","pdf","fixp","fixp","q"],"lei":{"c":"P","p":true,"sit":"prov","tot":0,"lidas":0}}
+OK    | V06 Ela fica disponível como consulta, com aviso discreto de abrangência não conferida
+OK    | V07 Leitura numa aula provisória fica no histórico legislativo (sessão e dispositivos lidos) | ["cf:5.1","cf:5.2","cf:5.3"]
+OK    | V07 Sem atribuir cobertura à aula provisória, nem revisões ou páginas | {"c":"P","p":true,"sit":"prov","tot":0,"lidas":0}
+OK    | V07 O leitor mostra o que já foi lido (“lido em”)
+OK    | Sem erros no console
+OK    | V08 Gran × TEC × Edital: as 111 aulas do edital apontam para o mesmo PDF, matéria e nome do catálogo | {"aulas":111,"rows":111}
+OK    | Sem erros no console
+OK    | V09 Sessões, revisões e progresso existentes preservados ao abrir a nova versão | {"lidas":35,"fix":"fa"}
+OK    | Sem erros no console
+OK    | V10 Dois aparelhos concluindo o mesmo bloco ao mesmo tempo: o ciclo avança uma vez só | antes 0, depois 1
+OK    | V10 Um registro livre depois disso não avança de novo o ciclo do bloco já concluído
+OK    | V10 Só uma sessão carrega o avanço do ciclo | 1
+OK    | Sem erros no console
+
+88/88 verificações OK

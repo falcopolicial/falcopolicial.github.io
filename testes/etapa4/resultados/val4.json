@@ -1,0 +1,122 @@
+[
+ {
+  "n": "F0 Condição inicial semeada: 6 aulas com estudo/leitura fictícios; lei confirmada em Direito Penal Militar e provisória em Direito Penal",
+  "ok": true,
+  "det": "{\"L\":\"conf\",\"P\":\"prov\",\"kL\":[\"cpm:1\",\"cpm:2\",\"cpm:3\",\"cpm:4\",\"cpm:5\"],\"kP\":[\"cp:1\"]}"
+ },
+ {
+  "n": "E1 Migração: revisões antigas continuam no histórico, o próximo vencimento antigo é mantido (R3 = estudo + 30 dias), revisões antigas da etapa 1 continuam (atrasada e futura); abrir de novo não grava nada nem muda datas",
+  "ok": true,
+  "det": "{\"x\":[[1,\"2027-01-11\",true,\"leg\"],[2,\"2027-01-17\",true,\"leg\"],[3,\"2027-02-09\",false,\"leg\"]],\"y\":[[1,\"2027-01-06\",true],[2,\"2027-01-12\",false],[3,\"2027-02-04\",false]],\"iguais\":true}"
+ },
+ {
+  "n": "F1 Aquisição (p. 1–40, 60 min) gravada; gera a 1ª revisão do trecho para amanhã, com escopo p. 1–40 e id do trecho = sessão",
+  "ok": true,
+  "det": "{\"ses\":{\"id\":\"mzl00h5shqciz\",\"pg\":[1,40],\"min\":60},\"pend\":[{\"n\":1,\"due\":\"2027-02-02\",\"done\":null,\"s\":\"mzl00h5shqciz\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–40\",\"I\":1,\"why\":\"ini\",\"cls\":null,\"k\":null,\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"nv\",\"niv\":null,\"p\":null},\"spg\":[[1,40]],\"sid\":null}],\"min\":[205,265]}"
+ },
+ {
+  "n": "F2 Dia do vencimento: plano reserva tempo de revisão, a revisão de p. 1–40 aparece agrupada (com motivo) e a missão de Português a oferece com escopo e motivo",
+  "ok": true,
+  "det": "{\"plano\":[{\"t\":\"rev\",\"min\":45},{\"t\":\"bl\",\"min\":75}],\"grupoA\":{\"id\":\"mzl00fx6bolhc\",\"rs\":[[1,\"2027-02-02\",\"p. 1–40\"]],\"s\":[\"mzl00h5shqciz\"],\"err\":[],\"why\":\"primeira revisão do trecho\",\"prio\":0,\"min\":20},\"etapa\":{\"t\":\"rev\",\"aid\":\"mzl00fx6bolhc\",\"why\":\"Revisão vencida desta matéria: faz parte do tempo de revisão do dia.\",\"est\":20,\"papel\":\"complementar\",\"cabe\":true,\"prio\":1,\"disp\":75,\"i\":0,\"st\":\"pend\",\"seg\":0},\"card\":\" Fase 1 – Base · bloco 1 de 8 · volta 1Língua PortuguesaMissão em andamento · 0h agora · bloco de 2 h0 de 4 etapas PDFCompreensão e Interpretação de TextosTeoria em andamento Continu"
+ },
+ {
+  "n": "F3 Revisão com 12 questões (92%): contato gravado (rvd v4 com escopo p. 1–30 e id da sessão), próxima em 7 dias (ampliada), histórico com retenção objetiva, tempo do dia +15",
+  "ok": true,
+  "det": "{\"rvd\":[{\"s\":\"b1\",\"ses\":[\"b1\"],\"n\":1,\"done\":\"2027-02-02\",\"sid\":\"rvmzmfgbxm0vbfg\",\"v\":4,\"pg\":[{\"de\":1,\"ate\":30}]}],\"pend\":[{\"n\":2,\"due\":\"2027-02-09\",\"done\":null,\"s\":\"b1\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–30\",\"I\":7,\"why\":\"cresce\",\"cls\":\"B\",\"k\":null,\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"obj\",\"niv\":2,\"p\":92,\"q\":12,\"av\":null},\"spg\":[[1,30]],\"sid\":null}],\"hist\":[{\"n\":1,\"due\":\"2027-02-02\",\"done\":\"2027-02-02\",\"s\":\"b1\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–30\",\"I\":7,\"why\":\"cresce\",\"cls\":\"B\",\"k\":\"rev\",\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"obj\",\"niv\":2,\"p\":92,\"q\":12,\"av\":nul"
+ },
+ {
+  "n": "F4 Revisão com \"Tive dificuldade\": percepção gravada (sem nota), próxima antecipada para amanhã com motivo de dificuldade",
+  "ok": true,
+  "det": "{\"ses\":{\"av\":\"dif\",\"q\":0,\"min\":12},\"pend\":[{\"n\":2,\"due\":\"2027-02-03\",\"done\":null,\"s\":\"c1\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–20\",\"I\":1,\"why\":\"reduz\",\"cls\":\"P\",\"k\":null,\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"perc\",\"niv\":0,\"p\":null,\"av\":\"dif\"},\"spg\":[[1,20]],\"sid\":null}]}"
+ },
+ {
+  "n": "F10 Erro registrado a partir da revisão: matéria, aula, data, sessão de origem e fonte preenchidas; causa e regra escritas pelo aluno",
+  "ok": true,
+  "det": "{\"form\":{\"m\":\"Direito Administrativo\",\"a\":\"Conceito, Origem e Princípios do Direito Administrativo\",\"f\":\"Revisão de 02/02/2027\"},\"erro\":{\"id\":\"mzmfggtz58q2z\",\"v\":4,\"data\":\"2027-02-02\",\"m\":\"Direito Administrativo\",\"cod\":\"C\",\"assunto\":\"Conceito, Origem e Princípios do Direito Administrativo\",\"regra\":\"Prazo do recurso administrativo: 10 dias, salvo lei específica\",\"peg\":\"\",\"fonte\":\"Revisão de 02/02/2027\",\"acertos\":0,\"aid\":\"mzl00fzu7n3vh\",\"sid\":\"rvmzmfgeuqesp2b\",\"_v\":1801555210295,\"_d\":\"so6qs9im\"}}"
+ },
+ {
+  "n": "F5 Revisão parcial (parou na p. 25): só p. 1–25 marcadas como revisadas; p. 26–40 continuam pendentes com o vencimento original (hoje), com id próprio",
+  "ok": true,
+  "det": "{\"rvd\":[{\"s\":\"mzl00h5shqciz\",\"ses\":[\"mzl00h5shqciz\"],\"n\":1,\"done\":\"2027-02-02\",\"sid\":\"rvmzmfgj5b1dsgx\",\"v\":4,\"pg\":[{\"de\":1,\"ate\":25}]}],\"pend\":[[\"mzl00h5shqciz~2027-02-02\",[[26,40]],\"2027-02-02\"],[\"mzl00h5shqciz\",[[1,25]],\"2027-02-09\"]]}"
+ },
+ {
+  "n": "F6 Recuperação ativa sem questões (\"Recordei bem\"): retenção registrada como percepção, crescimento moderado (3 dias), sem nota inventada",
+  "ok": true,
+  "det": "{\"pend\":[{\"n\":2,\"due\":\"2027-02-05\",\"done\":null,\"s\":\"e1\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–24\",\"I\":3,\"why\":\"cresce\",\"cls\":\"b\",\"k\":null,\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"perc\",\"niv\":2,\"p\":null,\"av\":\"bem\"},\"spg\":[[1,24]],\"sid\":null}],\"hist\":[{\"n\":1,\"due\":\"2027-02-02\",\"done\":\"2027-02-02\",\"s\":\"e1\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–24\",\"I\":3,\"why\":\"cresce\",\"cls\":\"b\",\"k\":\"rev\",\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"perc\",\"niv\":2,\"p\":null,\"av\":\"bem\"},\"spg\":null,\"sid\":\"rvmzmfgm2fr7jpj\"}]}"
+ },
+ {
+  "n": "F7 Revisão agrupada: os dois trechos aparecem juntos com um único tempo estimado; uma sessão de 20 min registra dois contatos (ids preservados), sem duplicar tempo",
+  "ok": true,
+  "det": "{\"grupo\":{\"id\":\"mzl00fy3mbirm\",\"rs\":[[1,\"2027-02-01\",\"p. 1–20\"],[1,\"2027-02-02\",\"p. 21–35\"]],\"s\":[\"g1\",\"g2\"],\"err\":[],\"why\":\"primeira revisão do trecho\",\"prio\":1,\"min\":18},\"rvd\":[{\"s\":\"g1\",\"ses\":[\"g1\"],\"n\":1,\"done\":\"2027-02-02\",\"sid\":\"rvmzmfgp02i8cry\",\"v\":4,\"pg\":[{\"de\":1,\"ate\":20}]},{\"s\":\"g2\",\"ses\":[\"g2\"],\"n\":1,\"done\":\"2027-02-02\",\"sid\":\"rvmzmfgp02i8cry\",\"v\":4,\"pg\":[{\"de\":21,\"ate\":35}]}],\"ses\":[{\"id\":\"rvmzmfgp02i8cry\",\"min\":20}],\"pend\":[[\"g1\",\"2027-02-05\",3],[\"g2\",\"2027-02-05\",3]],\"min\":[51,71]}"
+ },
+ {
+  "n": "F8 Lei confirmada: revisão por dispositivo (5 unidades \"L:\"), 4 revisados com registro rastreável e 1 continua pendente; a lei inteira não é imposta",
+  "ok": true,
+  "det": "{\"grupo\":[\"Lei: CPM · Art. 1º\",\"Lei: CPM · Art. 2º\",\"Lei: CPM · Art. 3º\",\"Lei: CPM · Art. 4º\",\"Lei: CPM · Art. 5º\"],\"rvd\":[\"L:cpm:1\",\"L:cpm:2\",\"L:cpm:3\",\"L:cpm:4\"],\"pend\":[[\"cpm:1\",\"2027-02-05\",3],[\"cpm:2\",\"2027-02-05\",3],[\"cpm:3\",\"2027-02-05\",3],[\"cpm:4\",\"2027-02-05\",3],[\"cpm:5\",\"2027-02-02\",1]]}"
+ },
+ {
+  "n": "F9 Lei provisória lida não gera revisão automática (nenhuma unidade, nenhum grupo)",
+  "ok": true,
+  "det": "{\"lu\":[\"cpm:1\",\"cpm:2\",\"cpm:3\",\"cpm:4\",\"cpm:5\"],\"kP\":[\"cp:1\"]}"
+ },
+ {
+  "n": "F11a Caderno: \"Recordei\" no mesmo dia do registro fica no histórico e não conta",
+  "ok": true,
+  "det": "{\"id\":\"mzmfggtz58q2z\",\"v\":4,\"data\":\"2027-02-02\",\"m\":\"Direito Administrativo\",\"cod\":\"C\",\"assunto\":\"Conceito, Origem e Princípios do Direito Administrativo\",\"regra\":\"Prazo do recurso administrativo: 10 dias, salvo lei específica\",\"peg\":\"\",\"fonte\":\"Revisão de 02/02/2027\",\"acertos\":0,\"aid\":\"mzl00fzu7n3vh\",\"sid\":\"rvmzmfgeuqesp2b\",\"_v\":1801555228496,\"_d\":\"so6qs9im\",\"a0\":0,\"arq0\":0,\"rec\":[{\"d\":\"2027-02-02\",\"ok\":1}],\"arq\":false}"
+ },
+ {
+  "n": "F2b Depois das revisões, a lista do dia mostra só o que falta (resto da p. 26–40 e o dispositivo pendente)",
+  "ok": true,
+  "det": "[[\"mzl00fx6bolhc\",[\"p. 26–40\"]],[\"mzl00g1gjqs1u\",[\"Lei: CPM · Art. 5º\"]]]"
+ },
+ {
+  "n": "Dia 2 sem erros de JavaScript",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "F11b Recuperação no dia seguinte conta (1/3) e a próxima vai para 7 dias",
+  "ok": true,
+  "det": "{\"e\":{\"id\":\"mzmfggtz58q2z\",\"v\":4,\"data\":\"2027-02-02\",\"m\":\"Direito Administrativo\",\"cod\":\"C\",\"assunto\":\"Conceito, Origem e Princípios do Direito Administrativo\",\"regra\":\"Prazo do recurso administrativo: 10 dias, salvo lei específica\",\"peg\":\"\",\"fonte\":\"Revisão de 02/02/2027\",\"acertos\":1,\"aid\":\"mzl00fzu7n3vh\",\"sid\":\"rvmzmfgeuqesp2b\",\"_v\":1801641602678,\"_d\":\"m4l7mdbn\",\"a0\":0,\"arq0\":0,\"rec\":[{\"d\":\"2027-02-02\",\"ok\":1},{\"d\":\"2027-02-03\",\"ok\":1}],\"arq\":false},\"st\":{\"cont\":1,\"arq\":false,\"due\":\"2027-02-10\",\"hist\":[{\"d\":\"2027-02-02\",\"ok\":1,\"conta\":false},{\"d\":\"2027-02-03\",\"ok\":1,\"conta\":true}],\"leg\":fals"
+ },
+ {
+  "n": "F12 Extra (fixação com 20 questões, um dia depois do vencimento do resto p. 26–40): conta como contato desse trecho (relação pela sessão), sem criar revisão nova; tempo do dia +30",
+  "ok": true,
+  "det": "{\"ses\":{\"id\":\"mznuw8kc6f03d\",\"fin\":\"fix\"},\"fix\":{\"n\":1,\"due\":\"2027-02-03\",\"done\":\"2027-02-03\",\"s\":\"mzl00h5shqciz~2027-02-02\",\"leg\":false,\"susp\":false,\"esc\":\"p. 26–40\",\"I\":7,\"why\":\"cresce\",\"cls\":\"B\",\"k\":\"fix\",\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"obj\",\"niv\":2,\"p\":90,\"q\":20,\"av\":null},\"spg\":null,\"sid\":\"mznuw8kc6f03d\"},\"pend\":[[\"mzl00h5shqciz\",\"2027-02-09\",7],[\"mzl00h5shqciz~2027-02-02\",\"2027-02-10\",7]]}"
+ },
+ {
+  "n": "F13a Corrigir a revisão agrupada (7 → 9 acertos de 10) recalcula a evidência e a próxima data dos dois trechos (3 → 7 dias, contado do contato real)",
+  "ok": true,
+  "det": "[[\"g1\",\"2027-02-09\",7],[\"g2\",\"2027-02-09\",7]]"
+ },
+ {
+  "n": "F13b Apagar a sessão de revisão: o aviso explica, o contato sai e a revisão volta a ficar pendente com o vencimento original (sem conclusão falsa)",
+  "ok": true,
+  "det": "{\"efe\":\"Apagar sessão02/02/2027 · Direito Constitucional · Conceito e Sentidos de ConstituiçãoO que muda:Saem 0h15 e 12 questões (11 acertos) das horas, do acerto e da sequência.A R1 de “Conceito e Sentidos d\",\"pend\":[{\"n\":1,\"due\":\"2027-02-02\",\"done\":null,\"s\":\"b1\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–30\",\"I\":1,\"why\":\"ini\",\"cls\":null,\"k\":null,\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"nv\",\"niv\":null,\"p\":null},\"spg\":[[1,30]],\"sid\":null}]}"
+ },
+ {
+  "n": "F13c Apagar a sessão de estudo de origem: a revisão feita continua no histórico (origem apagada), sem pendência nova",
+  "ok": true,
+  "det": "[{\"n\":1,\"due\":\"2027-02-02\",\"done\":\"2027-02-02\",\"s\":\"e1\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–24\",\"I\":null,\"why\":null,\"cls\":null,\"k\":null,\"lei\":null,\"orf\":true,\"queda\":false,\"ret\":null,\"spg\":null,\"sid\":\"rvmzmfgm2fr7jpj\"}]"
+ },
+ {
+  "n": "F14 Disponibilidade reduzida a 1 h/dia pela tela: saldo de hoje dentro do que resta (bloco em andamento preservado), revisões pendentes preservadas e planejadas no dia seguinte",
+  "ok": true,
+  "det": "{\"capd\":[60,60,60,60,60,60,60],\"hoje\":[{\"t\":\"bl\",\"min\":60,\"ok\":false,\"feito\":30}],\"saldo\":30,\"realizado\":30,\"amanha\":[{\"t\":\"rev\",\"min\":20},{\"t\":\"bl\",\"min\":40}],\"grupos\":[\"mzl00fzu7n3vh\",\"mzl00fy15qwg6\",\"mzl00g1gjqs1u\"]}"
+ },
+ {
+  "n": "F15 Dois aparelhos: revisão feita no 1º some do 2º sem recarregar, a próxima data é a mesma nos dois e ao reabrir; clique duplo não duplica sessão nem contato",
+  "ok": true,
+  "det": "{\"sess\":1,\"rvd\":[[\"2027-02-02\",\"rvmzmfgeuqesp2b\"],[\"2027-02-03\",\"rvmznuwuxgvau6c\"]],\"p\":[{\"n\":3,\"due\":\"2027-02-10\",\"done\":null,\"s\":\"c1\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–20\",\"I\":7,\"why\":\"cresce\",\"cls\":\"B\",\"k\":null,\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"obj\",\"niv\":2,\"p\":80,\"q\":10,\"av\":null},\"spg\":[[1,20]],\"sid\":null}],\"q\":[{\"n\":3,\"due\":\"2027-02-10\",\"done\":null,\"s\":\"c1\",\"leg\":false,\"susp\":false,\"esc\":\"p. 1–20\",\"I\":7,\"why\":\"cresce\",\"cls\":\"B\",\"k\":null,\"lei\":null,\"orf\":false,\"queda\":false,\"ret\":{\"tipo\":\"obj\",\"niv\":2,\"p\":80,\"q\":10,\"av\":null},\"spg\":[[1,20]],\"sid\":null}],\"r\":[{\"n\":3,\"d"
+ },
+ {
+  "n": "Dia 3 sem erros de JavaScript",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "F11c Recuperações válidas em 03/02, 10/02 e 12/03 (1, 7 e 30 dias): 3/3 arquiva com histórico; \"Errei de novo\" na arquivada reativa",
+  "ok": true,
+  "det": "{\"r1\":2,\"r2\":[3,true],\"r3\":{\"id\":\"mzmfggtz58q2z\",\"v\":4,\"data\":\"2027-02-02\",\"m\":\"Direito Administrativo\",\"cod\":\"C\",\"assunto\":\"Conceito, Origem e Princípios do Direito Administrativo\",\"regra\":\"Prazo do recurso administrativo: 10 dias, salvo lei específica\",\"peg\":\"\",\"fonte\":\"Revisão de 02/02/2027\",\"acertos\":0,\"aid\":\"mzl00fzu7n3vh\",\"sid\":\"rvmzmfgeuqesp2b\",\"_v\":1804924802870,\"_d\":\"36lkepi4\",\"a0\":0,\"arq0\":0,\"rec\":[{\"d\":\"2027-02-02\",\"ok\":1},{\"d\":\"2027-02-03\",\"ok\":1},{\"d\":\"2027-02-10\",\"ok\":1},{\"d\":\"2027-03-12\",\"ok\":1},{\"d\":\"2027-03-13\",\"ok\":0}],\"arq\":false}}"
+ }
+]

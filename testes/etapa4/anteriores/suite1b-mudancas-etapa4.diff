@@ -1,0 +1,11 @@
+--- /tmp/e21/suite1b.pre4.js	2026-12-16 12:30:11.238822004 +0000
++++ /tmp/e21/suite1b.js	2026-12-16 12:30:11.248945891 +0000
+@@ -88,7 +88,7 @@
+ await run('S7',async()=>{const p=await fresh(b);
+  await abreReg(p);await p.fill('#r-min','50');await p.fill('#r-q','10');await p.fill('#r-ac','7');await p.check('#r-fim');/* ajuste 2.1 */await submit(p);await sleep(2500);
+  let s=(await ss())[0];let a=(await ass()).find(x=>x.id===s.aid);let c=await cfg();
+- const eA=await p.evaluate(id=>window.__F.EA(id),a.id),rA=await p.evaluate(id=>window.__F.revs(id),a.id);ok('S7 Registro: aula em andamento, revisões, plano marcado, ciclo avançou',eA.st==='ta'&&rA.length===3&&c.pos===1&&(c.planoMarks||{})[s.item]?.ok===1,`q=${a.q} pos=${c.pos}`);
++ const eA=await p.evaluate(id=>window.__F.EA(id),a.id),rA=await p.evaluate(id=>window.__F.revs(id),a.id);/* etapa 4: só a próxima revisão do trecho fica pendente (antes R1, R2 e R3 de uma vez) */ok('S7 Registro: aula em andamento, revisão do trecho criada (etapa 4: 1 pendente, R1 no dia seguinte), plano marcado, ciclo avançou',eA.st==='ta'&&rA.length===1&&rA[0].n===1&&c.pos===1&&(c.planoMarks||{})[s.item]?.ok===1,`q=${a.q} pos=${c.pos}`);
+  await go(p,'desempenho-semana');await p.click(`[data-a=ss-ed][data-id="${s.id}"]`);await sleep(300);await p.fill('#r-q','20');await p.fill('#r-ac','15');await p.fill('#r-min','70');await submit(p);await sleep(2500);
+  a=(await ass()).find(x=>x.id===s.aid);s=(await ss())[0];
+  ok('S7 Edição recalcula assunto (20 questões, 15 acertos) sem duplicar',a.q===20&&a.ac===15&&s.min===70,`q=${a.q} ac=${a.ac} min=${s.min}`);

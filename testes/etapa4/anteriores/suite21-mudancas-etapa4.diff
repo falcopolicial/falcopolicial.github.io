@@ -1,0 +1,13 @@
+--- testes/etapa3/anteriores/suite21.js	2026-12-15 18:31:42.819685853 +0000
++++ /tmp/e21/suite21.js	2026-12-16 12:13:42.216765074 +0000
+@@ -82,7 +82,9 @@
+  // N12/N13 leitura da lei
+  const ok1=await regLei(p,dc,'Direito Constitucional',true,25);const e1=await EA(p,dc),e2=await EA(p,dc2);
+  ok('N13 Leitura da lei registrada por dispositivo',ok1&&e1.lei.lidas===e1.lei.tot&&e1.lei.tot>1,JSON.stringify(e1.lei));
+- ok('N13 Ler a lei não mexe no PDF, não inicia a teoria e não cria revisões',e1.lidas===0&&e1.st==='ni'&&(await RV(p,dc)).length===0,JSON.stringify(e1));
++ /* etapa 4 (§9): a leitura de dispositivos confirmados passa a gerar a revisão DE CADA DISPOSITIVO lido (e só deles);
++   a garantia original continua: não mexe no PDF, não inicia a teoria e não cria revisão de trecho de PDF. */
++ {const rv=await RV(p,dc);ok('N13 Ler a lei não mexe no PDF, não inicia a teoria e não cria revisão de trecho; gera só a revisão de cada dispositivo lido (etapa 4)',e1.lidas===0&&e1.st==='ni'&&rv.length===e1.lei.lidas&&rv.every(r=>r.lei&&/^L:/.test(r.s)),JSON.stringify({lidas:e1.lidas,st:e1.st,rv:rv.map(r=>r.s)}))}
+  /* ajuste 2.1: a outra aula do art. 5º (Teoria Geral) é provisória: a leitura não vira cobertura dela */
+  ok('N12 (ajuste) Dispositivo compartilhado com aula provisória: não vira cobertura dela',e2.lei.sit==='prov'&&e2.lei.tot===0&&e2.lei.lidas===0,JSON.stringify(e2.lei));
+  const av=await p.evaluate(()=>window.__F.av().find(x=>x[0]==='Direito Constitucional')[1]);
