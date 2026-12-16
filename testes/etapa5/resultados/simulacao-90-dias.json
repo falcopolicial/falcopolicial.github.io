@@ -1,0 +1,6057 @@
+{
+ "gerado": "simulação determinística (hash), dados fictícios",
+ "resultados": [
+  {
+   "perfil": "1-consistente",
+   "descricao": "3 h nos dias úteis, 4 h no sábado; desempenho bom e estável; modelo Fase 1",
+   "estrategia": "A (etapa 4)",
+   "tempo": {
+    "disponivel": 14820,
+    "teoria": 7702,
+    "fixacao": 1486,
+    "revisao": 4702,
+    "simuladosRedacao": 420,
+    "blocoSemMaterialNaPlataforma": 0
+   },
+   "paginas": 3851,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 41.2,
+   "coberturaGeral": 50.4,
+   "conteudoComQuestaoDe2018NaoIniciado": "7 de 21 aulas",
+   "revisoesAtrasadasNoFim": 7,
+   "minutosPendentesNoFim": 85,
+   "maiorAtrasoPendente": 2,
+   "diasPorNivel": {
+    "40%": 88,
+    "50%": 2,
+    "60%": 0
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 1933,
+    "Direito Constitucional": 1589,
+    "Direito Penal": 1459,
+    "Direito Administrativo": 1312,
+    "Direito Processual Penal": 1277,
+    "Direito Penal Militar": 920,
+    "Direito Processual Penal Militar": 698
+   },
+   "maiorIntervaloSemContato": {
+    "Direito Constitucional": 15,
+    "Direito Penal": 16,
+    "Língua Portuguesa": 11,
+    "Direito Administrativo": 15,
+    "Direito Processual Penal": 15,
+    "Direito Penal Militar": 16,
+    "Direito Processual Penal Militar": 29
+   },
+   "fases": [],
+   "faseFinal": 1,
+   "viabilidade": {
+    "d30": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    },
+    "d60": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    },
+    "d90": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 4,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 0,
+   "_sims": [],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 0.96,
+      "Direito Constitucional": 1.06,
+      "Direito Penal": 1.04,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 1,
+      "Direito Penal Militar": 0.97,
+      "Direito Processual Penal Militar": 0.95
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "84% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 0.99,
+      "Direito Constitucional": 1.06,
+      "Direito Penal": 1.04,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 1,
+      "Direito Penal Militar": 0.96,
+      "Direito Processual Penal Militar": 0.89
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "73% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 0.96,
+      "Direito Constitucional": 1.06,
+      "Direito Penal": 1.04,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 0.99,
+      "Direito Penal Militar": 0.94,
+      "Direito Processual Penal Militar": 1.01
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "59% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "62% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.96,
+      "Direito Constitucional": 1.08,
+      "Direito Penal": 1.06,
+      "Direito Administrativo": 1,
+      "Direito Processual Penal": 1,
+      "Direito Penal Militar": 0.96,
+      "Direito Processual Penal Militar": 0.9
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "75% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "70% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "66% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "59% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": []
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 0.93,
+      "Direito Constitucional": 1.08,
+      "Direito Penal": 1.06,
+      "Direito Administrativo": 0.98,
+      "Direito Processual Penal": 1.03,
+      "Direito Penal Militar": 1.06,
+      "Direito Processual Penal Militar": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "66% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "64% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "56% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "52% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": []
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 0.9,
+      "Direito Constitucional": 1.05,
+      "Direito Penal": 1.04,
+      "Direito Administrativo": 0.99,
+      "Direito Processual Penal": 1.11,
+      "Direito Penal Militar": 1.02,
+      "Direito Processual Penal Militar": 0.9
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "59% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "51% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "62% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [],
+      "Direito Processual Penal Militar": [
+       "28 dias sem contato"
+      ]
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  },
+  {
+   "perfil": "1-consistente",
+   "descricao": "3 h nos dias úteis, 4 h no sábado; desempenho bom e estável; modelo Fase 1",
+   "estrategia": "B (etapa 5)",
+   "tempo": {
+    "disponivel": 14820,
+    "teoria": 7434,
+    "fixacao": 1477,
+    "revisao": 4644,
+    "simuladosRedacao": 540,
+    "blocoSemMaterialNaPlataforma": 0
+   },
+   "paginas": 3717,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 39.3,
+   "coberturaGeral": 48.7,
+   "conteudoComQuestaoDe2018NaoIniciado": "7 de 21 aulas",
+   "revisoesAtrasadasNoFim": 8,
+   "minutosPendentesNoFim": 69,
+   "maiorAtrasoPendente": 1,
+   "diasPorNivel": {
+    "40%": 83,
+    "50%": 7,
+    "60%": 0
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 1898,
+    "Direito Constitucional": 1586,
+    "Direito Penal": 1434,
+    "Direito Administrativo": 1175,
+    "Direito Processual Penal": 1190,
+    "Direito Penal Militar": 930,
+    "Direito Processual Penal Militar": 698
+   },
+   "maiorIntervaloSemContato": {
+    "Direito Constitucional": 16,
+    "Direito Penal": 17,
+    "Língua Portuguesa": 11,
+    "Direito Administrativo": 16,
+    "Direito Processual Penal": 16,
+    "Direito Penal Militar": 17,
+    "Direito Processual Penal Militar": 29
+   },
+   "fases": [
+    {
+     "d": "2027-05-03",
+     "de": 1,
+     "para": 2,
+     "motivos": [
+      "cobertura 38% das páginas previstas (referência 35%)",
+      "7 de 7 matérias previstas com contato",
+      "63 dias na fase"
+     ],
+     "acao": "confirmou"
+    }
+   ],
+   "faseFinal": 2,
+   "viabilidade": {
+    "d30": {
+     "status": null,
+     "need": {
+      "lo": 9234,
+      "hi": 15390
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 14,
+      "hi": 24
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    },
+    "d60": {
+     "status": null,
+     "need": {
+      "lo": 7353,
+      "hi": 12228
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 12,
+      "hi": 19
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    },
+    "d90": {
+     "status": null,
+     "need": {
+      "lo": 5882,
+      "hi": 9803
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 11,
+      "hi": 18
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 5,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 0,
+   "_sims": [],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 0.96,
+      "Direito Constitucional": 1.06,
+      "Direito Penal": 1.04,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 1,
+      "Direito Penal Militar": 0.97,
+      "Direito Processual Penal Militar": 0.95
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "84% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 0.99,
+      "Direito Constitucional": 1.06,
+      "Direito Penal": 1.04,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 1,
+      "Direito Penal Militar": 0.96,
+      "Direito Processual Penal Militar": 0.89
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "73% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 0.96,
+      "Direito Constitucional": 1.06,
+      "Direito Penal": 1.04,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 0.99,
+      "Direito Penal Militar": 0.94,
+      "Direito Processual Penal Militar": 1.01
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "59% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "62% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.96,
+      "Direito Constitucional": 1.08,
+      "Direito Penal": 1.06,
+      "Direito Administrativo": 1,
+      "Direito Processual Penal": 1,
+      "Direito Penal Militar": 0.96,
+      "Direito Processual Penal Militar": 0.9
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "75% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "70% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "66% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "59% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": []
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 0.92,
+      "Direito Constitucional": 1.06,
+      "Direito Penal": 1.04,
+      "Direito Administrativo": 0.96,
+      "Direito Processual Penal": 1.12,
+      "Direito Penal Militar": 1.04,
+      "Direito Processual Penal Militar": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "66% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "64% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "57% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "52% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal Militar": []
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 0.89,
+      "Direito Constitucional": 1.02,
+      "Direito Penal": 1.02,
+      "Direito Administrativo": 1.09,
+      "Direito Processual Penal": 1.1,
+      "Direito Penal Militar": 0.99,
+      "Direito Processual Penal Militar": 0.89
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "59% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "57% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "63% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [],
+      "Direito Processual Penal Militar": [
+       "28 dias sem contato"
+      ]
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  },
+  {
+   "perfil": "2-dificuldades",
+   "descricao": "2h30 nos dias úteis e 5 h no sábado; dificuldade persistente em Direito Penal e Direito Constitucional; já na Fase 2 (simulado a cada 15 dias) e informa o resultado por matéria",
+   "estrategia": "A (etapa 4)",
+   "tempo": {
+    "disponivel": 14370,
+    "teoria": 4278,
+    "fixacao": 711,
+    "revisao": 5990,
+    "simuladosRedacao": 2610,
+    "blocoSemMaterialNaPlataforma": 480
+   },
+   "paginas": 2139,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 29.9,
+   "coberturaGeral": 24.1,
+   "conteudoComQuestaoDe2018NaoIniciado": "17 de 28 aulas",
+   "revisoesAtrasadasNoFim": 56,
+   "minutosPendentesNoFim": 413,
+   "maiorAtrasoPendente": 9,
+   "diasPorNivel": {
+    "40%": 21,
+    "50%": 17,
+    "60%": 52
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 888,
+    "Direito Constitucional": 714,
+    "Legislação da PMDF": 614,
+    "Direito Penal": 618,
+    "Matemática e Raciocínio Lógico": 530,
+    "Direito Administrativo": 612,
+    "Direito Processual Penal": 428,
+    "Direito Penal Militar": 324,
+    "Legislação Extravagante": 222,
+    "Direito Processual Penal Militar": 261,
+    "Redação": 258
+   },
+   "maiorIntervaloSemContato": {
+    "Direito Constitucional": 36,
+    "Legislação da PMDF": 36,
+    "Direito Penal": 38,
+    "Matemática e Raciocínio Lógico": 39,
+    "Direito Administrativo": 39,
+    "Língua Portuguesa": 20,
+    "Direito Processual Penal": 36,
+    "Direito Penal Militar": 33,
+    "Legislação Extravagante": 35,
+    "Direito Processual Penal Militar": 34,
+    "Redação": 37
+   },
+   "fases": [],
+   "faseFinal": 2,
+   "viabilidade": {
+    "d30": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    },
+    "d60": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    },
+    "d90": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 7,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 7,
+   "_sims": [
+    {
+     "d": "2027-03-06",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-03-20",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-04-03",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 4
+      }
+     ]
+    },
+    {
+     "d": "2027-04-17",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-05-01",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-05-15",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-05-29",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    }
+   ],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 0.95,
+      "Direito Constitucional": 1.12,
+      "Legislação da PMDF": 0.97,
+      "Direito Penal": 1.05,
+      "Matemática e Raciocínio Lógico": 0.95,
+      "Direito Administrativo": 0.95,
+      "Direito Processual Penal": 1.1,
+      "Direito Penal Militar": 1.1,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.1,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação da PMDF": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "93% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 0.92,
+      "Direito Constitucional": 1.12,
+      "Legislação da PMDF": 1.05,
+      "Direito Penal": 1.12,
+      "Matemática e Raciocínio Lógico": 1.05,
+      "Direito Administrativo": 1.05,
+      "Direito Processual Penal": 1.02,
+      "Direito Penal Militar": 1,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.94,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "81% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada",
+       "27 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "25 dias sem contato"
+      ],
+      "Direito Penal": [
+       "93% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada",
+       "21 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 1.01,
+      "Direito Constitucional": 1.13,
+      "Legislação da PMDF": 0.94,
+      "Direito Penal": 1.04,
+      "Matemática e Raciocínio Lógico": 0.92,
+      "Direito Administrativo": 0.96,
+      "Direito Processual Penal": 1.09,
+      "Direito Penal Militar": 1.09,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.04,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "79% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "3 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação da PMDF": [
+       "74% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "27 dias sem contato"
+      ],
+      "Direito Penal Militar": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "23 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "21 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.95,
+      "Direito Constitucional": 1.13,
+      "Legislação da PMDF": 1.03,
+      "Direito Penal": 1.13,
+      "Matemática e Raciocínio Lógico": 1.01,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 0.97,
+      "Direito Penal Militar": 0.93,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.05,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "72% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "3 aula(s) com dificuldade confirmada",
+       "27 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "74% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "78% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "34 dias sem contato"
+      ],
+      "Redação": [
+       "33 dias sem contato"
+      ]
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 0.93,
+      "Direito Constitucional": 1.13,
+      "Legislação da PMDF": 0.91,
+      "Direito Penal": 1.13,
+      "Matemática e Raciocínio Lógico": 1.06,
+      "Direito Administrativo": 1.07,
+      "Direito Processual Penal": 1.08,
+      "Direito Penal Militar": 1.03,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.92,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "3 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação da PMDF": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada",
+       "34 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "31 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "28 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "78% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 0.92,
+      "Direito Constitucional": 1.14,
+      "Legislação da PMDF": 0.97,
+      "Direito Penal": 1.14,
+      "Matemática e Raciocínio Lógico": 0.91,
+      "Direito Administrativo": 0.95,
+      "Direito Processual Penal": 1.11,
+      "Direito Penal Militar": 1.09,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.01,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "67% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "4 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação da PMDF": [
+       "62% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "81% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "35 dias sem contato"
+      ],
+      "Direito Penal Militar": [
+       "78% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "32 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "30 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "26 dias sem contato"
+      ],
+      "Redação": [
+       "24 dias sem contato"
+      ]
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  },
+  {
+   "perfil": "2-dificuldades",
+   "descricao": "2h30 nos dias úteis e 5 h no sábado; dificuldade persistente em Direito Penal e Direito Constitucional; já na Fase 2 (simulado a cada 15 dias) e informa o resultado por matéria",
+   "estrategia": "B (etapa 5)",
+   "tempo": {
+    "disponivel": 14370,
+    "teoria": 4278,
+    "fixacao": 710,
+    "revisao": 5990,
+    "simuladosRedacao": 2610,
+    "blocoSemMaterialNaPlataforma": 481
+   },
+   "paginas": 2139,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 29.9,
+   "coberturaGeral": 24.1,
+   "conteudoComQuestaoDe2018NaoIniciado": "17 de 28 aulas",
+   "revisoesAtrasadasNoFim": 56,
+   "minutosPendentesNoFim": 413,
+   "maiorAtrasoPendente": 9,
+   "diasPorNivel": {
+    "40%": 21,
+    "50%": 17,
+    "60%": 52
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 888,
+    "Direito Constitucional": 714,
+    "Legislação da PMDF": 614,
+    "Direito Penal": 618,
+    "Matemática e Raciocínio Lógico": 530,
+    "Direito Administrativo": 612,
+    "Direito Processual Penal": 428,
+    "Direito Penal Militar": 324,
+    "Legislação Extravagante": 222,
+    "Direito Processual Penal Militar": 260,
+    "Redação": 259
+   },
+   "maiorIntervaloSemContato": {
+    "Direito Constitucional": 36,
+    "Legislação da PMDF": 36,
+    "Direito Penal": 38,
+    "Matemática e Raciocínio Lógico": 39,
+    "Direito Administrativo": 39,
+    "Língua Portuguesa": 20,
+    "Direito Processual Penal": 36,
+    "Direito Penal Militar": 33,
+    "Legislação Extravagante": 35,
+    "Direito Processual Penal Militar": 34,
+    "Redação": 37
+   },
+   "fases": [],
+   "faseFinal": 2,
+   "viabilidade": {
+    "d30": {
+     "status": null,
+     "need": {
+      "lo": 11964,
+      "hi": 19940
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 22,
+      "hi": 37
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    },
+    "d60": {
+     "status": null,
+     "need": {
+      "lo": 10980,
+      "hi": 18300
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 30,
+      "hi": 50
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    },
+    "d90": {
+     "status": null,
+     "need": {
+      "lo": 10149,
+      "hi": 16888
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 28,
+      "hi": 47
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 7,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 7,
+   "_sims": [
+    {
+     "d": "2027-03-06",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-03-20",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-04-03",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 4
+      }
+     ]
+    },
+    {
+     "d": "2027-04-17",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-05-01",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-05-15",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    },
+    {
+     "d": "2027-05-29",
+     "total": 60,
+     "ac": null,
+     "mat": [
+      {
+       "m": "Língua Portuguesa",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Constitucional",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Legislação da PMDF",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal",
+       "q": 6,
+       "ac": 3
+      },
+      {
+       "m": "Matemática e Raciocínio Lógico",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Administrativo",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Processual Penal",
+       "q": 6,
+       "ac": 5
+      },
+      {
+       "m": "Direito Penal Militar",
+       "q": 6,
+       "ac": 4
+      },
+      {
+       "m": "Legislação Extravagante",
+       "q": 6,
+       "ac": null
+      },
+      {
+       "m": "Direito Processual Penal Militar",
+       "q": 6,
+       "ac": 5
+      }
+     ]
+    }
+   ],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 0.95,
+      "Direito Constitucional": 1.12,
+      "Legislação da PMDF": 0.97,
+      "Direito Penal": 1.05,
+      "Matemática e Raciocínio Lógico": 0.95,
+      "Direito Administrativo": 0.95,
+      "Direito Processual Penal": 1.1,
+      "Direito Penal Militar": 1.1,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.1,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação da PMDF": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "93% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 0.92,
+      "Direito Constitucional": 1.12,
+      "Legislação da PMDF": 1.05,
+      "Direito Penal": 1.12,
+      "Matemática e Raciocínio Lógico": 1.05,
+      "Direito Administrativo": 1.05,
+      "Direito Processual Penal": 1.02,
+      "Direito Penal Militar": 1,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.94,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "81% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada",
+       "27 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "25 dias sem contato"
+      ],
+      "Direito Penal": [
+       "93% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada",
+       "21 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 1.01,
+      "Direito Constitucional": 1.13,
+      "Legislação da PMDF": 0.94,
+      "Direito Penal": 1.04,
+      "Matemática e Raciocínio Lógico": 0.92,
+      "Direito Administrativo": 0.96,
+      "Direito Processual Penal": 1.09,
+      "Direito Penal Militar": 1.09,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.04,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "79% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "3 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação da PMDF": [
+       "74% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "27 dias sem contato"
+      ],
+      "Direito Penal Militar": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "23 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "21 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.95,
+      "Direito Constitucional": 1.13,
+      "Legislação da PMDF": 1.03,
+      "Direito Penal": 1.13,
+      "Matemática e Raciocínio Lógico": 1.01,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 0.97,
+      "Direito Penal Militar": 0.93,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.05,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "72% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "3 aula(s) com dificuldade confirmada",
+       "27 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "74% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "78% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "34 dias sem contato"
+      ],
+      "Redação": [
+       "33 dias sem contato"
+      ]
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 0.93,
+      "Direito Constitucional": 1.13,
+      "Legislação da PMDF": 0.91,
+      "Direito Penal": 1.13,
+      "Matemática e Raciocínio Lógico": 1.06,
+      "Direito Administrativo": 1.07,
+      "Direito Processual Penal": 1.08,
+      "Direito Penal Militar": 1.03,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.92,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "3 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação da PMDF": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada",
+       "34 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "31 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "28 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "78% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 0.92,
+      "Direito Constitucional": 1.14,
+      "Legislação da PMDF": 0.97,
+      "Direito Penal": 1.14,
+      "Matemática e Raciocínio Lógico": 0.91,
+      "Direito Administrativo": 0.95,
+      "Direito Processual Penal": 1.11,
+      "Direito Penal Militar": 1.09,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.01,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "67% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "4 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação da PMDF": [
+       "62% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "81% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "2 aula(s) com dificuldade confirmada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Administrativo": [
+       "76% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "35 dias sem contato"
+      ],
+      "Direito Penal Militar": [
+       "78% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "32 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "30 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "26 dias sem contato"
+      ],
+      "Redação": [
+       "24 dias sem contato"
+      ]
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  },
+  {
+   "perfil": "3-irregular",
+   "descricao": "disponibilidade irregular (ausência de 6 dias, redução de horas no dia 45); escolheu o modelo Fase 3 antigo (com Realidade de Goiás); adia a primeira recomendação de fase",
+   "estrategia": "A (etapa 4)",
+   "tempo": {
+    "disponivel": 6130,
+    "teoria": 1622,
+    "fixacao": 103,
+    "revisao": 1671,
+    "simuladosRedacao": 1500,
+    "blocoSemMaterialNaPlataforma": 122
+   },
+   "paginas": 811,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 17.9,
+   "coberturaGeral": 8.4,
+   "conteudoComQuestaoDe2018NaoIniciado": "25 de 33 aulas",
+   "revisoesAtrasadasNoFim": 41,
+   "minutosPendentesNoFim": 183,
+   "maiorAtrasoPendente": 10,
+   "diasPorNivel": {
+    "40%": 27,
+    "50%": 13,
+    "60%": 50
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 299,
+    "Direito Constitucional": 209,
+    "Legislação da PMDF": 204,
+    "Direito Penal": 234,
+    "Matemática e Raciocínio Lógico": 166,
+    "Atualidades": 50,
+    "Direito Administrativo": 192,
+    "Direito Processual Penal": 177,
+    "Criminologia": 58,
+    "Direito Penal Militar": 122,
+    "Legislação Extravagante": 122,
+    "Direito Processual Penal Militar": 14
+   },
+   "maiorIntervaloSemContato": {
+    "Língua Portuguesa": 42,
+    "Direito Constitucional": 82,
+    "Legislação da PMDF": 75,
+    "Direito Penal": 61,
+    "Matemática e Raciocínio Lógico": 57,
+    "Atualidades": 54,
+    "Direito Administrativo": 46,
+    "Direito Processual Penal": 24,
+    "Criminologia": 19,
+    "Direito Penal Militar": 10,
+    "Legislação Extravagante": 3,
+    "Direito Processual Penal Militar": 2,
+    "Inglês": 90,
+    "Realidade de Goiás": 90
+   },
+   "fases": [],
+   "faseFinal": 3,
+   "viabilidade": {
+    "d30": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    },
+    "d60": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    },
+    "d90": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 9,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 0,
+   "_sims": [],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 0.99,
+      "Direito Constitucional": 0.96,
+      "Legislação da PMDF": 0.91,
+      "Direito Penal": 1.07,
+      "Matemática e Raciocínio Lógico": 1.07,
+      "Atualidades": 1.07,
+      "Direito Administrativo": 1.07,
+      "Direito Processual Penal": 1.07,
+      "Criminologia": 1.07,
+      "Direito Penal Militar": 1.07,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.07,
+      "Inglês": 1.07,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "88% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Atualidades": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Administrativo": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 1.03,
+      "Direito Constitucional": 1.03,
+      "Legislação da PMDF": 0.97,
+      "Direito Penal": 0.92,
+      "Matemática e Raciocínio Lógico": 1.06,
+      "Atualidades": 1.06,
+      "Direito Administrativo": 1.06,
+      "Direito Processual Penal": 1.06,
+      "Criminologia": 1.06,
+      "Direito Penal Militar": 1.06,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.06,
+      "Inglês": 1.06,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "27 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "21 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Atualidades": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Administrativo": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 1.05,
+      "Direito Constitucional": 1.05,
+      "Legislação da PMDF": 1.02,
+      "Direito Penal": 1.01,
+      "Matemática e Raciocínio Lógico": 0.96,
+      "Atualidades": 0.85,
+      "Direito Administrativo": 0.93,
+      "Direito Processual Penal": 1.08,
+      "Criminologia": 1.08,
+      "Direito Penal Militar": 1.08,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.08,
+      "Inglês": 1.08,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "42 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "36 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "29 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "83% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.96,
+      "Direito Constitucional": 1.06,
+      "Legislação da PMDF": 1.04,
+      "Direito Penal": 1.06,
+      "Matemática e Raciocínio Lógico": 1.03,
+      "Atualidades": 0.93,
+      "Direito Administrativo": 1.02,
+      "Direito Processual Penal": 0.97,
+      "Criminologia": 1.09,
+      "Direito Penal Militar": 1.09,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.09,
+      "Inglês": 1.09,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "51 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "44 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "30 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "26 dias sem contato"
+      ],
+      "Atualidades": [
+       "83% da teoria ainda por estudar",
+       "23 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "98% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 1.04,
+      "Direito Constitucional": 1.06,
+      "Legislação da PMDF": 1.03,
+      "Direito Penal": 1.06,
+      "Matemática e Raciocínio Lógico": 1.02,
+      "Atualidades": 0.92,
+      "Direito Administrativo": 1.05,
+      "Direito Processual Penal": 0.99,
+      "Criminologia": 0.91,
+      "Direito Penal Militar": 0.95,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.08,
+      "Inglês": 1.08,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "21 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "66 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "59 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "45 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "41 dias sem contato"
+      ],
+      "Atualidades": [
+       "83% da teoria ainda por estudar",
+       "38 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "30 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "97% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 1.03,
+      "Direito Constitucional": 1.05,
+      "Legislação da PMDF": 1.03,
+      "Direito Penal": 1.05,
+      "Matemática e Raciocínio Lógico": 1.02,
+      "Atualidades": 0.92,
+      "Direito Administrativo": 1.05,
+      "Direito Processual Penal": 1.06,
+      "Criminologia": 0.99,
+      "Direito Penal Militar": 0.98,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.94,
+      "Inglês": 1.08,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "36 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "81 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "74 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "60 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "56 dias sem contato"
+      ],
+      "Atualidades": [
+       "83% da teoria ainda por estudar",
+       "53 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "45 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "23 dias sem contato"
+      ],
+      "Criminologia": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "97% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  },
+  {
+   "perfil": "3-irregular",
+   "descricao": "disponibilidade irregular (ausência de 6 dias, redução de horas no dia 45); escolheu o modelo Fase 3 antigo (com Realidade de Goiás); adia a primeira recomendação de fase",
+   "estrategia": "B (etapa 5)",
+   "tempo": {
+    "disponivel": 6130,
+    "teoria": 1622,
+    "fixacao": 103,
+    "revisao": 1671,
+    "simuladosRedacao": 1500,
+    "blocoSemMaterialNaPlataforma": 122
+   },
+   "paginas": 811,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 17.9,
+   "coberturaGeral": 8.4,
+   "conteudoComQuestaoDe2018NaoIniciado": "25 de 33 aulas",
+   "revisoesAtrasadasNoFim": 41,
+   "minutosPendentesNoFim": 183,
+   "maiorAtrasoPendente": 10,
+   "diasPorNivel": {
+    "40%": 27,
+    "50%": 13,
+    "60%": 50
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 299,
+    "Direito Constitucional": 209,
+    "Legislação da PMDF": 204,
+    "Direito Penal": 234,
+    "Matemática e Raciocínio Lógico": 166,
+    "Atualidades": 50,
+    "Direito Administrativo": 192,
+    "Direito Processual Penal": 177,
+    "Criminologia": 58,
+    "Direito Penal Militar": 122,
+    "Legislação Extravagante": 122,
+    "Direito Processual Penal Militar": 14
+   },
+   "maiorIntervaloSemContato": {
+    "Língua Portuguesa": 42,
+    "Direito Constitucional": 82,
+    "Legislação da PMDF": 75,
+    "Direito Penal": 61,
+    "Matemática e Raciocínio Lógico": 57,
+    "Atualidades": 54,
+    "Direito Administrativo": 46,
+    "Direito Processual Penal": 24,
+    "Criminologia": 19,
+    "Direito Penal Militar": 10,
+    "Legislação Extravagante": 3,
+    "Direito Processual Penal Militar": 2,
+    "Inglês": 90,
+    "Realidade de Goiás": 90
+   },
+   "fases": [],
+   "faseFinal": 3,
+   "viabilidade": {
+    "d30": {
+     "status": null,
+     "need": {
+      "lo": 13921,
+      "hi": 23175
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 140,
+      "hi": 232
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    },
+    "d60": {
+     "status": null,
+     "need": {
+      "lo": 13495,
+      "hi": 22465
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 1125,
+      "hi": 1873
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    },
+    "d90": {
+     "status": null,
+     "need": {
+      "lo": 13297,
+      "hi": 22135
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 1109,
+      "hi": 1845
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 9,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 0,
+   "_sims": [],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 0.99,
+      "Direito Constitucional": 0.96,
+      "Legislação da PMDF": 0.91,
+      "Direito Penal": 1.07,
+      "Matemática e Raciocínio Lógico": 1.07,
+      "Atualidades": 1.07,
+      "Direito Administrativo": 1.07,
+      "Direito Processual Penal": 1.07,
+      "Criminologia": 1.07,
+      "Direito Penal Militar": 1.07,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.07,
+      "Inglês": 1.07,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "88% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Atualidades": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Administrativo": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada",
+       "conteúdo de outro concurso"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 1.03,
+      "Direito Constitucional": 1.03,
+      "Legislação da PMDF": 0.97,
+      "Direito Penal": 0.92,
+      "Matemática e Raciocínio Lógico": 1.06,
+      "Atualidades": 1.06,
+      "Direito Administrativo": 1.06,
+      "Direito Processual Penal": 1.06,
+      "Criminologia": 1.06,
+      "Direito Penal Militar": 1.06,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.06,
+      "Inglês": 1.06,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "27 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "21 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Atualidades": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Administrativo": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada",
+       "conteúdo de outro concurso"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 1.05,
+      "Direito Constitucional": 1.05,
+      "Legislação da PMDF": 1.02,
+      "Direito Penal": 1.01,
+      "Matemática e Raciocínio Lógico": 0.96,
+      "Atualidades": 0.85,
+      "Direito Administrativo": 0.93,
+      "Direito Processual Penal": 1.08,
+      "Criminologia": 1.08,
+      "Direito Penal Militar": 1.08,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.08,
+      "Inglês": 1.08,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "42 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "36 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "29 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "83% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada",
+       "conteúdo de outro concurso"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.96,
+      "Direito Constitucional": 1.06,
+      "Legislação da PMDF": 1.04,
+      "Direito Penal": 1.06,
+      "Matemática e Raciocínio Lógico": 1.03,
+      "Atualidades": 0.93,
+      "Direito Administrativo": 1.02,
+      "Direito Processual Penal": 0.97,
+      "Criminologia": 1.09,
+      "Direito Penal Militar": 1.09,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.09,
+      "Inglês": 1.09,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "51 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "44 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "30 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "26 dias sem contato"
+      ],
+      "Atualidades": [
+       "83% da teoria ainda por estudar",
+       "23 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "98% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada",
+       "conteúdo de outro concurso"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 1.04,
+      "Direito Constitucional": 1.06,
+      "Legislação da PMDF": 1.03,
+      "Direito Penal": 1.06,
+      "Matemática e Raciocínio Lógico": 1.03,
+      "Atualidades": 0.92,
+      "Direito Administrativo": 1.05,
+      "Direito Processual Penal": 0.99,
+      "Criminologia": 0.91,
+      "Direito Penal Militar": 0.95,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.07,
+      "Inglês": 1.07,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "21 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "66 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "59 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "45 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "41 dias sem contato"
+      ],
+      "Atualidades": [
+       "83% da teoria ainda por estudar",
+       "38 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "30 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "97% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada",
+       "conteúdo de outro concurso"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 1.03,
+      "Direito Constitucional": 1.05,
+      "Legislação da PMDF": 1.03,
+      "Direito Penal": 1.06,
+      "Matemática e Raciocínio Lógico": 1.02,
+      "Atualidades": 0.92,
+      "Direito Administrativo": 1.05,
+      "Direito Processual Penal": 1.06,
+      "Criminologia": 0.99,
+      "Direito Penal Militar": 0.98,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.94,
+      "Inglês": 1.07,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "36 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "81 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "74 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "60 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "56 dias sem contato"
+      ],
+      "Atualidades": [
+       "83% da teoria ainda por estudar",
+       "53 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "45 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "23 dias sem contato"
+      ],
+      "Criminologia": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "97% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada",
+       "conteúdo de outro concurso"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  },
+  {
+   "perfil": "4-previo-desigual",
+   "descricao": "conhecimento prévio forte em Português e Inglês (lê mais rápido e acerta mais), fraco nas leis; modelo Fase 3 atual",
+   "estrategia": "A (etapa 4)",
+   "tempo": {
+    "disponivel": 12870,
+    "teoria": 3873,
+    "fixacao": 419,
+    "revisao": 4584,
+    "simuladosRedacao": 1560,
+    "blocoSemMaterialNaPlataforma": 555
+   },
+   "paginas": 2007,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 40.2,
+   "coberturaGeral": 20.8,
+   "conteudoComQuestaoDe2018NaoIniciado": "20 de 33 aulas",
+   "revisoesAtrasadasNoFim": 53,
+   "minutosPendentesNoFim": 334,
+   "maiorAtrasoPendente": 7,
+   "diasPorNivel": {
+    "40%": 27,
+    "50%": 19,
+    "60%": 44
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 719,
+    "Direito Constitucional": 362,
+    "Legislação da PMDF": 610,
+    "Direito Penal": 448,
+    "Matemática e Raciocínio Lógico": 305,
+    "Atualidades": 121,
+    "Direito Administrativo": 425,
+    "Direito Processual Penal": 430,
+    "Criminologia": 160,
+    "Direito Penal Militar": 270,
+    "Legislação Extravagante": 280,
+    "Direito Processual Penal Militar": 270,
+    "Inglês": 172,
+    "Redação": 275
+   },
+   "maiorIntervaloSemContato": {
+    "Direito Constitucional": 44,
+    "Legislação da PMDF": 35,
+    "Direito Penal": 41,
+    "Matemática e Raciocínio Lógico": 44,
+    "Atualidades": 44,
+    "Direito Administrativo": 42,
+    "Língua Portuguesa": 23,
+    "Direito Processual Penal": 43,
+    "Criminologia": 47,
+    "Direito Penal Militar": 45,
+    "Legislação Extravagante": 46,
+    "Direito Processual Penal Militar": 47,
+    "Inglês": 49,
+    "Redação": 48
+   },
+   "fases": [],
+   "faseFinal": 3,
+   "viabilidade": {
+    "d30": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    },
+    "d60": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    },
+    "d90": {
+     "status": null,
+     "obs": "sem data de prova: a versão anterior não estima"
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 9,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 0,
+   "_sims": [],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 1.01,
+      "Direito Constitucional": 1,
+      "Legislação da PMDF": 1,
+      "Direito Penal": 0.96,
+      "Matemática e Raciocínio Lógico": 0.91,
+      "Atualidades": 0.85,
+      "Direito Administrativo": 1.08,
+      "Direito Processual Penal": 1.08,
+      "Criminologia": 1.08,
+      "Direito Penal Militar": 1.08,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.08,
+      "Inglês": 1.08,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "93% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 0.94,
+      "Direito Constitucional": 1.08,
+      "Legislação da PMDF": 1.1,
+      "Direito Penal": 1.07,
+      "Matemática e Raciocínio Lógico": 1.02,
+      "Atualidades": 0.89,
+      "Direito Administrativo": 1.02,
+      "Direito Processual Penal": 0.98,
+      "Criminologia": 0.91,
+      "Direito Penal Militar": 0.95,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.1,
+      "Inglês": 1.1,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "79% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "26 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada",
+       "22 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "79% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 0.89,
+      "Direito Constitucional": 0.99,
+      "Legislação da PMDF": 1.03,
+      "Direito Penal": 1.1,
+      "Matemática e Raciocínio Lógico": 1.07,
+      "Atualidades": 0.95,
+      "Direito Administrativo": 1.1,
+      "Direito Processual Penal": 1.09,
+      "Criminologia": 1.02,
+      "Direito Penal Militar": 1.06,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1,
+      "Inglês": 0.98,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "79% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "34 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "32 dias sem contato"
+      ],
+      "Atualidades": [
+       "79% da teoria ainda por estudar",
+       "30 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "27 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Inglês": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.98,
+      "Direito Constitucional": 1.05,
+      "Legislação da PMDF": 0.99,
+      "Direito Penal": 0.99,
+      "Matemática e Raciocínio Lógico": 0.93,
+      "Atualidades": 0.85,
+      "Direito Administrativo": 1.1,
+      "Direito Processual Penal": 1.1,
+      "Criminologia": 1.03,
+      "Direito Penal Militar": 1.09,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.05,
+      "Inglês": 1.05,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "67% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "42 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "35 dias sem contato"
+      ],
+      "Criminologia": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "34 dias sem contato"
+      ],
+      "Direito Penal Militar": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "30 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "28 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "26 dias sem contato"
+      ],
+      "Inglês": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "24 dias sem contato"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 0.9,
+      "Direito Constitucional": 1.11,
+      "Legislação da PMDF": 1.08,
+      "Direito Penal": 1.09,
+      "Matemática e Raciocínio Lógico": 1.03,
+      "Atualidades": 0.89,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 0.98,
+      "Criminologia": 0.89,
+      "Direito Penal Militar": 1.1,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.07,
+      "Inglês": 1.06,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "28 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada",
+       "23 dias sem contato"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "64% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "84% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "88% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "65% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "45 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "43 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "41 dias sem contato"
+      ],
+      "Inglês": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "39 dias sem contato"
+      ],
+      "Redação": [
+       "35 dias sem contato"
+      ]
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 0.98,
+      "Direito Constitucional": 1.1,
+      "Legislação da PMDF": 0.95,
+      "Direito Penal": 1.09,
+      "Matemática e Raciocínio Lógico": 1.06,
+      "Atualidades": 0.92,
+      "Direito Administrativo": 1.08,
+      "Direito Processual Penal": 1.07,
+      "Criminologia": 0.98,
+      "Direito Penal Militar": 1.08,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.89,
+      "Inglês": 0.91,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "43 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "65% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "35 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "32 dias sem contato"
+      ],
+      "Atualidades": [
+       "64% da teoria ainda por estudar",
+       "30 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "84% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "25 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "88% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "65% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "84% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Inglês": [
+       "67% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  },
+  {
+   "perfil": "4-previo-desigual",
+   "descricao": "conhecimento prévio forte em Português e Inglês (lê mais rápido e acerta mais), fraco nas leis; modelo Fase 3 atual",
+   "estrategia": "B (etapa 5)",
+   "tempo": {
+    "disponivel": 12870,
+    "teoria": 3873,
+    "fixacao": 419,
+    "revisao": 4584,
+    "simuladosRedacao": 1560,
+    "blocoSemMaterialNaPlataforma": 555
+   },
+   "paginas": 2007,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 40.2,
+   "coberturaGeral": 20.8,
+   "conteudoComQuestaoDe2018NaoIniciado": "20 de 33 aulas",
+   "revisoesAtrasadasNoFim": 53,
+   "minutosPendentesNoFim": 334,
+   "maiorAtrasoPendente": 7,
+   "diasPorNivel": {
+    "40%": 27,
+    "50%": 19,
+    "60%": 44
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 719,
+    "Direito Constitucional": 362,
+    "Legislação da PMDF": 610,
+    "Direito Penal": 448,
+    "Matemática e Raciocínio Lógico": 305,
+    "Atualidades": 121,
+    "Direito Administrativo": 425,
+    "Direito Processual Penal": 430,
+    "Criminologia": 160,
+    "Direito Penal Militar": 270,
+    "Legislação Extravagante": 280,
+    "Direito Processual Penal Militar": 270,
+    "Inglês": 172,
+    "Redação": 275
+   },
+   "maiorIntervaloSemContato": {
+    "Direito Constitucional": 44,
+    "Legislação da PMDF": 35,
+    "Direito Penal": 41,
+    "Matemática e Raciocínio Lógico": 44,
+    "Atualidades": 44,
+    "Direito Administrativo": 42,
+    "Língua Portuguesa": 23,
+    "Direito Processual Penal": 43,
+    "Criminologia": 47,
+    "Direito Penal Militar": 45,
+    "Legislação Extravagante": 46,
+    "Direito Processual Penal Militar": 47,
+    "Inglês": 49,
+    "Redação": 48
+   },
+   "fases": [],
+   "faseFinal": 3,
+   "viabilidade": {
+    "d30": {
+     "status": null,
+     "need": {
+      "lo": 12905,
+      "hi": 21509
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 54,
+      "hi": 90
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    },
+    "d60": {
+     "status": null,
+     "need": {
+      "lo": 11940,
+      "hi": 19900
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 50,
+      "hi": 83
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    },
+    "d90": {
+     "status": null,
+     "need": {
+      "lo": 11060,
+      "hi": 18434
+     },
+     "disp": null,
+     "dias": null,
+     "semanas": {
+      "lo": 47,
+      "hi": 77
+     },
+     "naoCabem": 0,
+     "naoCabemPrevistas": 0,
+     "semMaterial": 10
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 9,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 0,
+   "_sims": [],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 1.01,
+      "Direito Constitucional": 1,
+      "Legislação da PMDF": 1,
+      "Direito Penal": 0.96,
+      "Matemática e Raciocínio Lógico": 0.91,
+      "Atualidades": 0.85,
+      "Direito Administrativo": 1.08,
+      "Direito Processual Penal": 1.08,
+      "Criminologia": 1.08,
+      "Direito Penal Militar": 1.08,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.08,
+      "Inglês": 1.08,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "93% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Processual Penal": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 0.94,
+      "Direito Constitucional": 1.08,
+      "Legislação da PMDF": 1.1,
+      "Direito Penal": 1.07,
+      "Matemática e Raciocínio Lógico": 1.02,
+      "Atualidades": 0.89,
+      "Direito Administrativo": 1.02,
+      "Direito Processual Penal": 0.98,
+      "Criminologia": 0.91,
+      "Direito Penal Militar": 0.95,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.1,
+      "Inglês": 1.1,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "79% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "26 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "83% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada",
+       "22 dias sem contato"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "79% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "91% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 0.89,
+      "Direito Constitucional": 0.99,
+      "Legislação da PMDF": 1.03,
+      "Direito Penal": 1.1,
+      "Matemática e Raciocínio Lógico": 1.07,
+      "Atualidades": 0.95,
+      "Direito Administrativo": 1.1,
+      "Direito Processual Penal": 1.09,
+      "Criminologia": 1.02,
+      "Direito Penal Militar": 1.06,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1,
+      "Inglês": 0.98,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "79% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Direito Penal": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "34 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "32 dias sem contato"
+      ],
+      "Atualidades": [
+       "79% da teoria ainda por estudar",
+       "30 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "27 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Inglês": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.98,
+      "Direito Constitucional": 1.05,
+      "Legislação da PMDF": 0.99,
+      "Direito Penal": 0.99,
+      "Matemática e Raciocínio Lógico": 0.93,
+      "Atualidades": 0.85,
+      "Direito Administrativo": 1.1,
+      "Direito Processual Penal": 1.1,
+      "Criminologia": 1.03,
+      "Direito Penal Militar": 1.09,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.05,
+      "Inglês": 1.05,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "67% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "42 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "35 dias sem contato"
+      ],
+      "Criminologia": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "34 dias sem contato"
+      ],
+      "Direito Penal Militar": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "30 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "28 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "26 dias sem contato"
+      ],
+      "Inglês": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "24 dias sem contato"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 0.9,
+      "Direito Constitucional": 1.11,
+      "Legislação da PMDF": 1.08,
+      "Direito Penal": 1.09,
+      "Matemática e Raciocínio Lógico": 1.03,
+      "Atualidades": 0.89,
+      "Direito Administrativo": 1.01,
+      "Direito Processual Penal": 0.98,
+      "Criminologia": 0.89,
+      "Direito Penal Militar": 1.1,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.07,
+      "Inglês": 1.06,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "28 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "68% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada",
+       "23 dias sem contato"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "64% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "84% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "88% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "65% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "90% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "45 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "43 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "41 dias sem contato"
+      ],
+      "Inglês": [
+       "86% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "39 dias sem contato"
+      ],
+      "Redação": [
+       "35 dias sem contato"
+      ]
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 0.98,
+      "Direito Constitucional": 1.1,
+      "Legislação da PMDF": 0.95,
+      "Direito Penal": 1.09,
+      "Matemática e Raciocínio Lógico": 1.06,
+      "Atualidades": 0.92,
+      "Direito Administrativo": 1.08,
+      "Direito Processual Penal": 1.07,
+      "Criminologia": 0.98,
+      "Direito Penal Militar": 1.08,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.89,
+      "Inglês": 0.91,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Direito Constitucional": [
+       "92% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "43 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "65% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Direito Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "35 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "32 dias sem contato"
+      ],
+      "Atualidades": [
+       "64% da teoria ainda por estudar",
+       "30 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "84% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "25 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "88% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "65% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "84% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "1 aula(s) com dificuldade confirmada"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Inglês": [
+       "67% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Redação": []
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  },
+  {
+   "perfil": "5-prova-proxima",
+   "descricao": "prova em 75 dias, edital oficial publicado no dia 5, base incompleta (30% de LP, DC e DP já lidos); modelo Fase 3 antigo; 4 h nos dias úteis",
+   "estrategia": "A (etapa 4)",
+   "tempo": {
+    "disponivel": 19440,
+    "teoria": 6164,
+    "fixacao": 1012,
+    "revisao": 7489,
+    "simuladosRedacao": 1500,
+    "blocoSemMaterialNaPlataforma": 1395
+   },
+   "paginas": 3082,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 62.9,
+   "coberturaGeral": 45.1,
+   "conteudoComQuestaoDe2018NaoIniciado": "13 de 33 aulas",
+   "revisoesAtrasadasNoFim": 50,
+   "minutosPendentesNoFim": 413,
+   "maiorAtrasoPendente": 6,
+   "diasPorNivel": {
+    "40%": 34,
+    "50%": 18,
+    "60%": 38
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 1184,
+    "Direito Constitucional": 661,
+    "Legislação da PMDF": 741,
+    "Direito Penal": 698,
+    "Matemática e Raciocínio Lógico": 486,
+    "Atualidades": 274,
+    "Direito Administrativo": 782,
+    "Direito Processual Penal": 640,
+    "Criminologia": 280,
+    "Direito Penal Militar": 542,
+    "Legislação Extravagante": 588,
+    "Direito Processual Penal Militar": 512,
+    "Inglês": 376,
+    "Realidade de Goiás": 328,
+    "Redação": 479
+   },
+   "maiorIntervaloSemContato": {
+    "Direito Constitucional": 30,
+    "Legislação da PMDF": 30,
+    "Direito Penal": 32,
+    "Matemática e Raciocínio Lógico": 32,
+    "Atualidades": 32,
+    "Direito Administrativo": 32,
+    "Língua Portuguesa": 17,
+    "Direito Processual Penal": 32,
+    "Criminologia": 35,
+    "Direito Penal Militar": 33,
+    "Legislação Extravagante": 32,
+    "Direito Processual Penal Militar": 33,
+    "Inglês": 34,
+    "Realidade de Goiás": 34,
+    "Redação": 32
+   },
+   "fases": [],
+   "faseFinal": 3,
+   "viabilidade": {
+    "d30": {
+     "need": 14022,
+     "lo": 10517,
+     "hi": 17528,
+     "disp": 5914,
+     "cabe": "nao",
+     "dias": 46,
+     "obs": "só teoria; ignora revisões, eventos e fixação"
+    },
+    "d60": {
+     "need": 12222,
+     "lo": 9167,
+     "hi": 15278,
+     "disp": 2057,
+     "cabe": "nao",
+     "dias": 16,
+     "obs": "só teoria; ignora revisões, eventos e fixação"
+    },
+    "d90": {
+     "need": 10588,
+     "lo": 7941,
+     "hi": 13235,
+     "disp": -1800,
+     "cabe": "nao",
+     "dias": -14,
+     "obs": "só teoria; ignora revisões, eventos e fixação"
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 12,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 0,
+   "_sims": [],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 0.91,
+      "Direito Constitucional": 0.99,
+      "Legislação da PMDF": 1.05,
+      "Direito Penal": 0.98,
+      "Matemática e Raciocínio Lógico": 1.04,
+      "Atualidades": 0.89,
+      "Direito Administrativo": 1.03,
+      "Direito Processual Penal": 1.06,
+      "Criminologia": 1.15,
+      "Direito Penal Militar": 1.15,
+      "Legislação Extravagante": 0.86,
+      "Direito Processual Penal Militar": 1.15,
+      "Inglês": 1.15,
+      "Realidade de Goiás": 0.86,
+      "Redação": 0.86
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "54% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "63% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "81% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "64% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "72% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 0.9,
+      "Direito Constitucional": 0.91,
+      "Legislação da PMDF": 0.99,
+      "Direito Penal": 1.08,
+      "Matemática e Raciocínio Lógico": 1.13,
+      "Atualidades": 1.01,
+      "Direito Administrativo": 1.13,
+      "Direito Processual Penal": 1.13,
+      "Criminologia": 1.07,
+      "Direito Penal Militar": 1.1,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1,
+      "Inglês": 1.04,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "64% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "24 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Atualidades": [
+       "72% da teoria ainda por estudar",
+       "21 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "93% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "78% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Inglês": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Realidade de Goiás": [],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 0.92,
+      "Direito Constitucional": 1.04,
+      "Legislação da PMDF": 1.07,
+      "Direito Penal": 1.03,
+      "Matemática e Raciocínio Lógico": 1.04,
+      "Atualidades": 0.85,
+      "Direito Administrativo": 1.06,
+      "Direito Processual Penal": 1.06,
+      "Criminologia": 0.97,
+      "Direito Penal Militar": 1.05,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.12,
+      "Inglês": 1.14,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "67% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [],
+      "Direito Administrativo": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "61% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "84% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [
+       "26 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "23 dias sem contato"
+      ],
+      "Inglês": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Realidade de Goiás": [
+       "21 dias sem contato"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.86,
+      "Direito Constitucional": 0.94,
+      "Legislação da PMDF": 1.12,
+      "Direito Penal": 1.09,
+      "Matemática e Raciocínio Lógico": 1.12,
+      "Atualidades": 0.94,
+      "Direito Administrativo": 1.13,
+      "Direito Processual Penal": 1.13,
+      "Criminologia": 1,
+      "Direito Penal Militar": 1.09,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.92,
+      "Inglês": 1.04,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "56% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "67% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "29 dias sem contato"
+      ],
+      "Direito Penal": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "27 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "24 dias sem contato"
+      ],
+      "Atualidades": [
+       "23 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "21 dias sem contato"
+      ],
+      "Direito Processual Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "56% da teoria ainda por estudar"
+      ],
+      "Direito Penal Militar": [
+       "74% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [],
+      "Inglês": [
+       "70% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Realidade de Goiás": [],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 0.88,
+      "Direito Constitucional": 1.04,
+      "Legislação da PMDF": 1.03,
+      "Direito Penal": 1,
+      "Matemática e Raciocínio Lógico": 1.03,
+      "Atualidades": 0.85,
+      "Direito Administrativo": 1.03,
+      "Direito Processual Penal": 1.15,
+      "Criminologia": 1.08,
+      "Direito Penal Militar": 1.15,
+      "Legislação Extravagante": 0.87,
+      "Direito Processual Penal Militar": 1.04,
+      "Inglês": 1.15,
+      "Realidade de Goiás": 0.87,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "52% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "54% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "51% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "61% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [],
+      "Direito Administrativo": [
+       "70% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "31 dias sem contato"
+      ],
+      "Criminologia": [
+       "56% da teoria ainda por estudar",
+       "30 dias sem contato"
+      ],
+      "Direito Penal Militar": [
+       "74% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "28 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "25 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "23 dias sem contato"
+      ],
+      "Inglês": [
+       "70% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Realidade de Goiás": [
+       "21 dias sem contato"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 0.93,
+      "Direito Constitucional": 1.08,
+      "Legislação da PMDF": 1.09,
+      "Direito Penal": 1.07,
+      "Matemática e Raciocínio Lógico": 1.1,
+      "Atualidades": 0.87,
+      "Direito Administrativo": 1.1,
+      "Direito Processual Penal": 1.1,
+      "Criminologia": 0.94,
+      "Direito Penal Militar": 1.05,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.85,
+      "Inglês": 0.98,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "52% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "29 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "54% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "25 dias sem contato"
+      ],
+      "Direito Penal": [
+       "51% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "23 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "61% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "21 dias sem contato"
+      ],
+      "Atualidades": [],
+      "Direito Administrativo": [
+       "70% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "81% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [],
+      "Direito Penal Militar": [
+       "64% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [],
+      "Inglês": [
+       "55% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Realidade de Goiás": [],
+      "Redação": []
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  },
+  {
+   "perfil": "5-prova-proxima",
+   "descricao": "prova em 75 dias, edital oficial publicado no dia 5, base incompleta (30% de LP, DC e DP já lidos); modelo Fase 3 antigo; 4 h nos dias úteis",
+   "estrategia": "B (etapa 5)",
+   "tempo": {
+    "disponivel": 19440,
+    "teoria": 6062,
+    "fixacao": 914,
+    "revisao": 6976,
+    "simuladosRedacao": 1500,
+    "blocoSemMaterialNaPlataforma": 974
+   },
+   "paginas": 3031,
+   "paginasComplementares": 0,
+   "paginasOutroConcurso": 0,
+   "coberturaPrioritaria": 60.8,
+   "coberturaGeral": 44.6,
+   "conteudoComQuestaoDe2018NaoIniciado": "14 de 33 aulas",
+   "revisoesAtrasadasNoFim": 48,
+   "minutosPendentesNoFim": 407,
+   "maiorAtrasoPendente": 6,
+   "diasPorNivel": {
+    "40%": 33,
+    "50%": 20,
+    "60%": 37
+   },
+   "minutosPorMateria": {
+    "Língua Portuguesa": 1186,
+    "Direito Constitucional": 653,
+    "Legislação da PMDF": 723,
+    "Direito Penal": 593,
+    "Matemática e Raciocínio Lógico": 554,
+    "Atualidades": 254,
+    "Direito Administrativo": 760,
+    "Direito Processual Penal": 620,
+    "Criminologia": 306,
+    "Direito Penal Militar": 578,
+    "Legislação Extravagante": 465,
+    "Direito Processual Penal Militar": 443,
+    "Inglês": 306,
+    "Realidade de Goiás": 263,
+    "Redação": 246
+   },
+   "maiorIntervaloSemContato": {
+    "Direito Constitucional": 31,
+    "Legislação da PMDF": 31,
+    "Direito Penal": 32,
+    "Matemática e Raciocínio Lógico": 32,
+    "Atualidades": 34,
+    "Direito Administrativo": 32,
+    "Língua Portuguesa": 15,
+    "Direito Processual Penal": 32,
+    "Criminologia": 34,
+    "Direito Penal Militar": 32,
+    "Legislação Extravagante": 33,
+    "Direito Processual Penal Militar": 34,
+    "Inglês": 35,
+    "Realidade de Goiás": 34,
+    "Redação": 32
+   },
+   "fases": [
+    {
+     "d": "2027-03-06",
+     "de": 3,
+     "para": 4,
+     "motivos": [
+      "edital oficial do concurso-alvo registrado"
+     ],
+     "acao": "confirmou"
+    }
+   ],
+   "faseFinal": 4,
+   "viabilidade": {
+    "d30": {
+     "status": "nao",
+     "need": {
+      "lo": 10590,
+      "hi": 17650
+     },
+     "disp": 3312,
+     "dias": 46,
+     "semanas": {
+      "lo": 22,
+      "hi": 36
+     },
+     "naoCabem": 68,
+     "naoCabemPrevistas": 66,
+     "semMaterial": 10
+    },
+    "d60": {
+     "status": "nao",
+     "need": {
+      "lo": 9368,
+      "hi": 15560
+     },
+     "disp": 960,
+     "dias": 16,
+     "semanas": {
+      "lo": 23,
+      "hi": 38
+     },
+     "naoCabem": 71,
+     "naoCabemPrevistas": 69,
+     "semMaterial": 10
+    },
+    "d90": {
+     "status": "nao",
+     "need": {
+      "lo": 8018,
+      "hi": 13363
+     },
+     "disp": 0,
+     "dias": 0,
+     "semanas": {
+      "lo": 24,
+      "hi": 40
+     },
+     "naoCabem": 71,
+     "naoCabemPrevistas": 69,
+     "semMaterial": 10
+    }
+   },
+   "aulasIniciadasNaoConcluidas": 11,
+   "aulasConcluidasSemTodasAsPaginas": 0,
+   "simulados": 0,
+   "_sims": [],
+   "ajustesDoCiclo": [
+    {
+     "d": "2027-03-15",
+     "f": {
+      "Língua Portuguesa": 0.92,
+      "Direito Constitucional": 0.99,
+      "Legislação da PMDF": 1.05,
+      "Direito Penal": 0.99,
+      "Matemática e Raciocínio Lógico": 1.05,
+      "Atualidades": 0.9,
+      "Direito Administrativo": 1.04,
+      "Direito Processual Penal": 1.06,
+      "Criminologia": 1.13,
+      "Direito Penal Militar": 1.13,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.13,
+      "Inglês": 1.13,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "57% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "63% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "81% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "64% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [
+       "72% da teoria ainda por estudar"
+      ],
+      "Direito Administrativo": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "96% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Direito Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Legislação Extravagante": [
+       "nunca estudada"
+      ],
+      "Direito Processual Penal Militar": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Inglês": [
+       "100% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "nunca estudada"
+      ],
+      "Realidade de Goiás": [
+       "nunca estudada",
+       "conteúdo de outro concurso"
+      ],
+      "Redação": [
+       "nunca estudada"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-30",
+     "f": {
+      "Língua Portuguesa": 0.91,
+      "Direito Constitucional": 0.92,
+      "Legislação da PMDF": 0.99,
+      "Direito Penal": 1.08,
+      "Matemática e Raciocínio Lógico": 1.11,
+      "Atualidades": 1.01,
+      "Direito Administrativo": 1.11,
+      "Direito Processual Penal": 1.11,
+      "Criminologia": 1.07,
+      "Direito Penal Militar": 1.1,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.01,
+      "Inglês": 1.05,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "51% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "64% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "24 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Atualidades": [
+       "72% da teoria ainda por estudar",
+       "21 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "94% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "78% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Inglês": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Realidade de Goiás": [
+       "conteúdo de outro concurso"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-14",
+     "f": {
+      "Língua Portuguesa": 0.89,
+      "Direito Constitucional": 1.03,
+      "Legislação da PMDF": 1.06,
+      "Direito Penal": 1.02,
+      "Matemática e Raciocínio Lógico": 1.03,
+      "Atualidades": 0.86,
+      "Direito Administrativo": 1.04,
+      "Direito Processual Penal": 1.06,
+      "Criminologia": 1.12,
+      "Direito Penal Militar": 1.12,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 1.11,
+      "Inglês": 1.12,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Constitucional": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "67% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [],
+      "Direito Administrativo": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "89% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "78% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "29 dias sem contato"
+      ],
+      "Direito Penal Militar": [
+       "87% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "27 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "26 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "23 dias sem contato"
+      ],
+      "Inglês": [
+       "85% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Realidade de Goiás": [
+       "21 dias sem contato",
+       "conteúdo de outro concurso"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-04-29",
+     "f": {
+      "Língua Portuguesa": 0.86,
+      "Direito Constitucional": 1.07,
+      "Legislação da PMDF": 1.1,
+      "Direito Penal": 1.08,
+      "Matemática e Raciocínio Lógico": 1.1,
+      "Atualidades": 0.95,
+      "Direito Administrativo": 1.1,
+      "Direito Processual Penal": 1.1,
+      "Criminologia": 1.03,
+      "Direito Penal Militar": 1.05,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.93,
+      "Inglês": 1.04,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "31 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "67% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "29 dias sem contato"
+      ],
+      "Direito Penal": [
+       "58% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "27 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "24 dias sem contato"
+      ],
+      "Atualidades": [
+       "23 dias sem contato"
+      ],
+      "Direito Administrativo": [
+       "80% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "88% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [
+       "59% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal Militar": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [
+       "51% da teoria ainda por estudar"
+      ],
+      "Inglês": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Realidade de Goiás": [
+       "conteúdo de outro concurso"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-05-14",
+     "f": {
+      "Língua Portuguesa": 0.97,
+      "Direito Constitucional": 1.02,
+      "Legislação da PMDF": 1.02,
+      "Direito Penal": 0.99,
+      "Matemática e Raciocínio Lógico": 0.98,
+      "Atualidades": 0.85,
+      "Direito Administrativo": 1.02,
+      "Direito Processual Penal": 1.12,
+      "Criminologia": 1.12,
+      "Direito Penal Militar": 1.12,
+      "Legislação Extravagante": 0.86,
+      "Direito Processual Penal Militar": 1.06,
+      "Inglês": 1.12,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.85
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "52% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação da PMDF": [
+       "56% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Penal": [
+       "53% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "55% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [],
+      "Direito Administrativo": [
+       "72% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "88% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "29 dias sem contato"
+      ],
+      "Criminologia": [
+       "59% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "28 dias sem contato"
+      ],
+      "Direito Penal Militar": [
+       "71% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "25 dias sem contato"
+      ],
+      "Legislação Extravagante": [
+       "23 dias sem contato"
+      ],
+      "Direito Processual Penal Militar": [
+       "51% da teoria ainda por estudar",
+       "22 dias sem contato"
+      ],
+      "Inglês": [
+       "77% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "21 dias sem contato"
+      ],
+      "Realidade de Goiás": [
+       "conteúdo de outro concurso"
+      ],
+      "Redação": []
+     }
+    },
+    {
+     "d": "2027-05-29",
+     "f": {
+      "Língua Portuguesa": 0.93,
+      "Direito Constitucional": 1.09,
+      "Legislação da PMDF": 1.09,
+      "Direito Penal": 1.09,
+      "Matemática e Raciocínio Lógico": 1.09,
+      "Atualidades": 0.89,
+      "Direito Administrativo": 1.09,
+      "Direito Processual Penal": 1.09,
+      "Criminologia": 0.92,
+      "Direito Penal Militar": 1.02,
+      "Legislação Extravagante": 0.85,
+      "Direito Processual Penal Militar": 0.85,
+      "Inglês": 1.02,
+      "Realidade de Goiás": 0.85,
+      "Redação": 0.86
+     },
+     "raz": {
+      "Língua Portuguesa": [],
+      "Direito Constitucional": [
+       "52% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "28 dias sem contato"
+      ],
+      "Legislação da PMDF": [
+       "56% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "25 dias sem contato"
+      ],
+      "Direito Penal": [
+       "53% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas",
+       "22 dias sem contato"
+      ],
+      "Matemática e Raciocínio Lógico": [
+       "55% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Atualidades": [],
+      "Direito Administrativo": [
+       "70% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Direito Processual Penal": [
+       "81% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Criminologia": [],
+      "Direito Penal Militar": [
+       "62% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Legislação Extravagante": [],
+      "Direito Processual Penal Militar": [],
+      "Inglês": [
+       "70% da teoria ainda por estudar",
+       "muitas aulas nunca estudadas"
+      ],
+      "Realidade de Goiás": [
+       "conteúdo de outro concurso"
+      ],
+      "Redação": [
+       "32 dias sem contato"
+      ]
+     }
+    }
+   ],
+   "escolhasDiferentesDaOutraEstrategia": 0,
+   "exemplosDeEscolha": []
+  }
+ ],
+ "verificacoes": [
+  {
+   "n": "S 1-consistente: mesma disponibilidade nas duas estratégias",
+   "ok": true,
+   "det": "14820"
+  },
+  {
+   "n": "S 1-consistente: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 1-consistente: B não lê mais páginas complementares/de outro concurso que A",
+   "ok": true,
+   "det": "A 0+0 · B 0+0"
+  },
+  {
+   "n": "S 1-consistente: fatores do ciclo sempre entre 0,85 e 1,15",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 1-consistente: B não muda de fase sem 7 dias de critério (ou edital oficial)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 2-dificuldades: mesma disponibilidade nas duas estratégias",
+   "ok": true,
+   "det": "14370"
+  },
+  {
+   "n": "S 2-dificuldades: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 2-dificuldades: B não lê mais páginas complementares/de outro concurso que A",
+   "ok": true,
+   "det": "A 0+0 · B 0+0"
+  },
+  {
+   "n": "S 2-dificuldades: fatores do ciclo sempre entre 0,85 e 1,15",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 2-dificuldades: B não muda de fase sem 7 dias de critério (ou edital oficial)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 3-irregular: mesma disponibilidade nas duas estratégias",
+   "ok": true,
+   "det": "6130"
+  },
+  {
+   "n": "S 3-irregular: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 3-irregular: B não lê mais páginas complementares/de outro concurso que A",
+   "ok": true,
+   "det": "A 0+0 · B 0+0"
+  },
+  {
+   "n": "S 3-irregular: fatores do ciclo sempre entre 0,85 e 1,15",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 3-irregular: B não muda de fase sem 7 dias de critério (ou edital oficial)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 4-previo-desigual: mesma disponibilidade nas duas estratégias",
+   "ok": true,
+   "det": "12870"
+  },
+  {
+   "n": "S 4-previo-desigual: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 4-previo-desigual: B não lê mais páginas complementares/de outro concurso que A",
+   "ok": true,
+   "det": "A 0+0 · B 0+0"
+  },
+  {
+   "n": "S 4-previo-desigual: fatores do ciclo sempre entre 0,85 e 1,15",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 4-previo-desigual: B não muda de fase sem 7 dias de critério (ou edital oficial)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 5-prova-proxima: mesma disponibilidade nas duas estratégias",
+   "ok": true,
+   "det": "19440"
+  },
+  {
+   "n": "S 5-prova-proxima: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 5-prova-proxima: B não lê mais páginas complementares/de outro concurso que A",
+   "ok": true,
+   "det": "A 0+0 · B 0+0"
+  },
+  {
+   "n": "S 5-prova-proxima: fatores do ciclo sempre entre 0,85 e 1,15",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 5-prova-proxima: B não muda de fase sem 7 dias de critério (ou edital oficial)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "n": "S 3-irregular: com conteúdo de outro concurso no ciclo, B dá menos minutos a Realidade de Goiás",
+   "ok": true,
+   "det": "A undefined · B undefined"
+  },
+  {
+   "n": "S 3-irregular: a primeira recomendação é adiada pelo aluno e respeitada",
+   "ok": true,
+   "det": "[]"
+  },
+  {
+   "n": "S 5-prova-proxima: edital oficial → fase 4 recomendada logo após o registro",
+   "ok": true,
+   "det": "[[\"2027-03-06\",4]]"
+  },
+  {
+   "n": "S 5-prova-proxima: viabilidade da etapa 5 inclui revisões e eventos (tempo disponível menor que a conta antiga)",
+   "ok": true,
+   "det": "A 5914 · B 3312"
+  },
+  {
+   "n": "S 2-dificuldades: sinal de simulado por matéria só com 30+ questões da matéria em 60 dias (conservador; a dificuldade já aparece pelas questões das aulas)",
+   "ok": true,
+   "det": "Direito Penal nos simulados dos últimos 60 dias: 24 questões; sinal false"
+  }
+ ]
+}

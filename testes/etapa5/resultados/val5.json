@@ -1,0 +1,22 @@
+[
+ {
+  "n": "F9a Sem data: o cartão diz quantas semanas a teoria leva no ritmo atual (faixa), sem veredito",
+  "ok": true,
+  "det": "{\"sem\":{\"lo\":18,\"hi\":29},\"st\":null}"
+ },
+ {
+  "n": "F9b Prova em 700 dias (gravada pela tela de ajustes): estimativa com prazo, faixa, revisões e atividades da fase",
+  "ok": true,
+  "det": "{\"st\":\"cabe\",\"need\":{\"lo\":12384,\"hi\":19962},\"disp\":69600}"
+ },
+ {
+  "n": "F10 Prova em 45 dias: \"Tende a não caber\", lista o que fica de fora pela prioridade (complementares entre os últimos), nada concluído",
+  "ok": true,
+  "det": "{\"falta\":69,\"compCiclo\":[\"n230r3gv7z5lk\"]}"
+ },
+ {
+  "n": "F12b Edição da data recalcula na hora (700 → 45 dias): veredito e tempo disponível mudam",
+  "ok": true,
+  "det": "45"
+ }
+]

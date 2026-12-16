@@ -1,0 +1,69 @@
+OK    | A1 Edital oficial: peso da matéria vem do documento (10 questões) e a fase 4 passa a ser recomendável | [{"q":10,"area":"g","areaQ":50,"sit":"materia"},{"ok":true,"para":4,"R":["edital oficial do concurso-alvo registrado"]}]
+OK    | A2 Sem edital novo: o alvo não tem peso (desconhecido); o edital de 2018 só dá referência histórica (8 questões de LP) | ["sem edital",{"q":null,"sit":"desconhecido"},{"q":8,"area":"basicos","areaQ":30,"sit":"materia"}]
+OK    | A3 Retificação substitui o documento anterior; o restante segue vigente | ["r1","x"]
+OK    | A4 Peso individual desconhecido: matéria listada sem quantidade fica null, com a área informada | {"q":null,"area":"especificos","areaQ":30,"sit":"area"}
+OK    | A5 Área com total (30) não é dividida entre as 6 matérias (nenhum peso individual inventado) | [null,null,null,null,null,null]
+OK    | A6 Amostra pequena: LP na prova de 2018 = numerador, denominador, 1 prova, período 2018, qualidade exploratória, sem efeito na decisão | {"num":8,"den":8,"provas":1,"ids":["pmdf-sd-2018"],"periodo":[2018,2018],"anuladas":0,"qual":"exploratoria"}
+OK    | A7 Duplicidade: o mesmo caderno em outra versão (tipo B) não dobra numerador nem denominador | [4,8,4,8]
+OK    | A8 Anuladas (17, 21, 34) ficam fora do denominador e aparecem em estatística separada | [57,3,[17,21,34]]
+OK    | A9 Questão de vários assuntos: fração documentada (0,5 + 0,5), sem contar a questão duas vezes | [{"num":1.5,"den":2,"provas":1,"ids":["x"],"periodo":null,"anuladas":0,"qual":"exploratoria"},{"num":0.5,"den":2,"provas":1,"ids":["x"],"periodo":null,"anuladas":0,"qual":"exploratoria"}]
+OK    | A10 Conteúdo de outro concurso: identificado, continua no ciclo, com menos tempo (dentro do limite de 15%) e motivo explícito | [{"ausentes":["C"],"outros":["Realidade de Goiás"]},{"A":1.075,"B":1.075,"Realidade de Goiás":0.85}]
+OK    | A11 Conteúdo previsto sem material: listado (10 itens) e informado na viabilidade, sem entrar como horas inventadas | [{"lo":150,"hi":250},10]
+OK    | A12 Sem fontes externas: peso desconhecido, incidência desconhecida (0 de 0, sem percentual), aulas na ordem do catálogo | [{"q":null,"sit":"desconhecido"},{"num":0,"den":0,"provas":0,"ids":[],"periodo":null,"anuladas":0,"qual":"desconhecida"}]
+OK    | A13 Integridade da base: 60 questões únicas da prova mapeada; 111 aulas classificadas nas classes previstas; toda questão ligada aponta para aula existente; sem texto de questão | [60,111,["parc","comp","conf","semc"],0]
+OK    | A14 Cada documento tem concurso, cargo, ano, banca, fonte, data da consulta e situação; provas não acessadas ficam declaradas como não mapeadas | ["OFC-ANT","OFC-ANT","OFC-ANT"]
+OK    | B1 Dificuldade com amostra suficiente (17/30 em 2 dias = 56,7%) é crítica | ["crit",30,17,2]
+OK    | B2 Limites exatos: 59,5% é crítico, 79,5% em desenvolvimento, 80% bom (sem arredondar para cima) | ["crit","dev","bom"]
+OK    | B2b Exatamente 60% (120/200 e 18/30) não é crítico: em desenvolvimento | ["dev","dev"]
+OK    | B3 Uma questão errada não vira dificuldade: amostra insuficiente e matéria "ainda não avaliada" | ["insuf","nao_avaliado"]
+OK    | B4 Conhecimento prévio comprovado não conclui páginas: cobertura conta só as lidas (20 de 60) | {"aulas":2,"avaliadas":1,"crit":0,"queda":0,"erros":0,"cob":0.3333333333333333,"est":"bom","prev":1,"semEv":1}
+OK    | B5 Diagnóstico de escopo desconhecido (caderno compartilhado) não dá evidência individual | {"aulas":2,"avaliadas":0,"crit":0,"queda":0,"erros":0,"cob":0,"est":"nao_avaliado","prev":0,"semEv":2}
+OK    | B6 Histórico favorável com queda recente: a queda prevalece (matéria com dificuldade) | {"aulas":2,"avaliadas":2,"crit":0,"queda":1,"erros":0,"cob":0,"est":"dificuldade","prev":0,"semEv":0}
+OK    | B7 Recuperação depois do reforço: aula volta a "bom" sem queda | {"aulas":1,"avaliadas":1,"crit":0,"queda":0,"erros":0,"cob":0,"est":"bom","prev":0,"semEv":0}
+OK    | B8 Sem acertos (0/30) é crítico; acerto ausente ou zero questões não é 0% | ["crit",null,null]
+OK    | B9 Sem evidência individual: "ainda não avaliado", sem nota zero | {"aulas":2,"avaliadas":0,"crit":0,"queda":0,"erros":0,"cob":0,"est":"nao_avaliado","prev":0,"semEv":2}
+OK    | B10 Indicadores separados: 3 avaliadas, 1 crítica, estado "dificuldade" | {"aulas":3,"avaliadas":3,"crit":1,"queda":0,"erros":0,"cob":0,"est":"dificuldade","prev":0,"semEv":0}
+OK    | C1 Relevante com desempenho baixo recebe mais tempo que outra igual sem dificuldade | {"A":1.074,"B":0.926}
+OK    | C2 Relevante com boa cobertura e sem dificuldade não ganha tempo (cede para as outras) | {"A":0.888,"B":1.056,"C":1.056}
+OK    | C3 Menos frequente na prova histórica (amostra exploratória) com desempenho baixo: a incidência não reduz o reforço | [3,3,"exploratoria",{"Criminologia":1,"B":1}]
+OK    | C4 Relevante ainda não estudada vem antes de complementar e de outro concurso | [["z","prevista"],["y","comp"],["x","outro"]]
+OK    | C5 Pré-requisito: dentro da mesma classe, a ordem do catálogo é mantida | ["a","b","c"]
+OK    | C5b Aula em andamento continua primeiro, mesmo sendo complementar ou de outro concurso (sem interromper o PDF) | [["y","continua"],["x","prevista"]]
+OK    | C6 Evidência histórica fraca não decide prioridade
+OK    | C7 Dificuldade persistente extrema fica dentro do limite (+15% / −15%) | {"A":1.15,"B":0.85}
+OK    | C8 Sem incidência e sem peso: o ajuste funciona só com os critérios homologados | {"A":1.01,"B":0.936,"C":1.054}
+OK    | C9 Total de minutos do ciclo preservado (com outro concurso e dificuldade) | [240,240]
+OK    | C10 Sem ajustes cumulativos: peso, dificuldade e outro concurso somados continuam no limite combinado de ±15% | {"A":0.925,"B":1.15,"C":0.925}
+OK    | C11 Matéria pequena protegida: nunca perde mais de 15% e não some do ciclo | [["A",184],["Pequena",26]]
+OK    | C12 Determinístico: mesma entrada em outra ordem dá os mesmos fatores | [{"A":1.075,"B":1.075,"C":0.85},{"C":0.85,"B":1.075,"A":1.075}]
+OK    | C13 Histórico curto: nenhum ajuste, nem para outro concurso (o ciclo do aluno fica intacto) | {"A":{"f":1,"raz":["histórico ainda curto para ajustar"]},"B":{"f":1,"raz":["histórico ainda curto para ajustar"]}}
+OK    | C14 Dificuldade confirmada em simulados (resultado por matéria informado) reforça a matéria, com motivo e no mesmo limite | [{"f":1.038,"raz":["dificuldade em simulados: 50% em 40 questões"]},{"f":1,"raz":[]}]
+OK    | D1 Aluno novo: nenhuma recomendação de fase | {"rec":null,"R":["0 dias com estudo","0 de 11 matérias previstas com evidência"],"seguidos":0,"falta":null}
+OK    | D2 Histórico existente (14 dias de estudo por 7 dias seguidos): recomenda a fase 1, com o motivo | {"rec":1,"R":["14 dias com estudo","0 de 11 matérias previstas com evidência"]}
+OK    | D3 Diagnóstico incompleto não é barreira: 2 de 11 matérias avaliadas e 20 dias de estudo → fase 1 | {"rec":1,"R":["20 dias com estudo","2 de 11 matérias previstas com evidência"]}
+OK    | D4 Disponibilidade abaixo do ciclo base: horas não são requisito de fase (critério cumprido com 5 h/semana) | {"ok":true,"para":2,"R":["cobertura 40% das páginas previstas (referência 35%)","11 de 11 matérias previstas com contato","30 dias na fase"]}
+OK    | D5 Recomendação justificada: cobertura, contato e tempo na fase aparecem nos motivos | {"rec":2,"R":["cobertura 36% das páginas previstas (referência 35%)","11 de 11 matérias previstas com contato","28 dias na fase"]}
+OK    | D6 "Agora não": recomendação some por 14 dias e volta depois, sem mudar nada no ciclo | [{"rec":null,"R":["14 dias com estudo","0 de 11 matérias previstas com evidência"],"adiada":true},{"rec":1,"R":["14 dias com estudo","0 de 11 matérias previstas com evidência"]}]
+OK    | D7 Sem oscilação: critério que falha em qualquer dos últimos 7 dias não gera recomendação | [null,{"rec":null,"R":["14 dias com estudo","0 de 11 matérias previstas com evidência"],"seguidos":3,"falta":"critério atendido há 3 dia(s); precisa de 7 seguidos"}]
+OK    | D8 Edital oficial com base incompleta (10%): recomenda a fase 4 imediatamente | {"rec":4,"R":["edital oficial do concurso-alvo registrado"],"adiada":false}
+OK    | D8b Já na fase 4: nenhuma nova recomendação | {"rec":null,"R":[]}
+OK    | D8c Fase 2→3 exige aulas avaliadas: sem avaliação não avança, mesmo com cobertura alta | {"rec":null,"R":["cobertura 80% (referência 70%)","nenhuma aula avaliada ainda","2 simulado(s)","40 dias na fase"],"seguidos":0,"falta":null}
+OK    | D8d Edital oficial: "Agora não" também vale para a fase 4 (some por 14 dias e volta) | [{"rec":null,"R":["edital oficial do concurso-alvo registrado"],"adiada":true},{"rec":4,"R":["edital oficial do concurso-alvo registrado"],"adiada":false}]
+OK    | D9 Simulado global: aproveitamento 70%, sem divisão por matéria e sem nota | {"aprov":0.7,"porMat":[]}
+OK    | D10 Simulado por matéria: classes por matéria (50% crítico, 70% em desenvolvimento); entrada inválida descartada | [{"m":"A","q":10,"ac":5,"cls":"crit"},{"m":"B","q":10,"ac":7,"cls":"dev"}]
+OK    | D11 Penalização confirmada: nota = certos − erros (80 − 30 = 50); sem erros e brancos, nota não é calculada | [{"aprov":0.6666666666666666,"porMat":[],"nota":50},{"aprov":0.6666666666666666,"porMat":[],"nota":null,"motivo":"faltam erros e brancos para aplicar a penalização"}]
+OK    | D12 Regra de pontuação desconhecida: só aproveitamento, sem penalização presumida | {"aprov":0.8,"porMat":[]}
+OK    | D13 Regra histórica de 2018 (sem penalização): 60 questões → nota 40 e mínimos por área; 40 questões → nota não calculada | [{"aprov":0.6666666666666666,"porMat":[],"nota":40,"areas":[{"id":"basicos","ac":22,"min":15,"ok":true},{"id":"especificos","ac":18,"min":15,"ok":true}]},{"aprov":0.75,"porMat":[],"nota":null,"motivo":"o simulado não tem a estrutura da prov
+OK    | D14 Acertos acima do total: aproveitamento não é calculado | {"aprov":null,"porMat":[]}
+OK    | E1 Data desconhecida: sem prazo e sem veredito; mostra em quantas semanas cobriria (faixa) | {"sem":false,"need":{"lo":3000,"hi":5000},"disp":null,"dias":null,"status":null,"semanas":{"lo":8,"hi":12},"falta":[],"semMaterial":0}
+OK    | E2 30/60/90 dias: o veredito melhora com o prazo (não cabe → incerto → cabe) | ["nao","incerto","cabe"]
+OK    | E3 Ritmo desconhecido: declara a limitação, sem estimativa nem veredito | {"sem":true,"need":null,"disp":3540,"dias":59,"status":null,"semanas":null,"falta":[],"semMaterial":0}
+OK    | E4 Disponibilidade reduzida: menos tempo disponível e veredito pior | [3600,"incerto",2314,"nao"]
+OK    | E5 Sobrecarga estrutural de revisão (nível 60%): o tempo da teoria cai e isso aparece na viabilidade | [3600,2400]
+OK    | E6 Tempo insuficiente: lista o que não deve caber, começando pelo fim da prioridade (nada é marcado como feito) | {"sem":false,"need":{"lo":3000,"hi":5000},"disp":1800,"dias":30,"status":"nao","semanas":{"lo":8,"hi":12},"falta":["b","c"],"semMaterial":0}
+OK    | E7 Saldo zero: disponível 0, não cabe, sem semanas estimadas | {"sem":false,"need":{"lo":3000,"hi":5000},"disp":0,"dias":59,"status":"nao","semanas":null,"falta":["a","b","c"],"semMaterial":0}
+OK    | E8 Faixa: teoria ±25% (150–250 min) mais lei e fixação pendentes (100 min) | {"lo":250,"hi":350}
+OK    | E9 Simulados, redações e outras atividades programadas descontam do disponível | [3600,3000]
+OK    | E10 Data no passado: zero dias, sem tempo disponível, sem números negativos | {"sem":false,"need":{"lo":3000,"hi":5000},"disp":0,"dias":0,"status":"nao","semanas":{"lo":8,"hi":12},"falta":["a","b","c"],"semMaterial":0}
+
+67/67 aprovados

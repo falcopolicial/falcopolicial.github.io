@@ -1,0 +1,197 @@
+[
+ {
+  "materia": "Língua Portuguesa",
+  "area": "basicos",
+  "numerador": 8,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "8/28",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Inglês",
+  "area": "basicos",
+  "numerador": 4,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "4/28",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Matemática e Raciocínio Lógico",
+  "area": "basicos",
+  "numerador": 4,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 1,
+  "naArea": "4/28",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Atualidades",
+  "area": "basicos",
+  "numerador": 3,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 1,
+  "naArea": "3/28",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Legislação da PMDF",
+  "area": "basicos",
+  "numerador": 6,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "6/28",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Criminologia",
+  "area": "basicos",
+  "numerador": 3,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "3/28",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Direito Constitucional",
+  "area": "especificos",
+  "numerador": 4,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 1,
+  "naArea": "4/29",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Direito Administrativo",
+  "area": "especificos",
+  "numerador": 5,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "5/29",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Direito Penal",
+  "area": "especificos",
+  "numerador": 4,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "4/29",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Direito Processual Penal",
+  "area": "especificos",
+  "numerador": 5,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "5/29",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": null,
+  "area": "especificos",
+  "numerador": 3,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "3/29",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Direito Penal Militar",
+  "area": "especificos",
+  "numerador": 3,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "3/29",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ },
+ {
+  "materia": "Direito Processual Penal Militar",
+  "area": "especificos",
+  "numerador": 5,
+  "denominador": 57,
+  "provas": 1,
+  "periodo": [
+   2018,
+   2018
+  ],
+  "anuladas": 0,
+  "naArea": "5/29",
+  "qualidade": "exploratoria",
+  "usaNaDecisao": false
+ }
+]

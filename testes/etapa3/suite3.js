@@ -21,7 +21,7 @@ const run=async(id,fn)=>{if(only&&!only.split(',').includes(id))return;try{await
 /* ---------- G1: aluno do zero, coerência, catálogo, responsividade ---------- */
 await run('G1',async()=>{const p=await fresh(b);const a1=await idDe(LP1);
  await go(p,'painel');const card=await p.$eval('.mission',x=>x.textContent);const rit=await F(p,()=>window.__F.ritmo('pdf'));const p3=await F(p,()=>window.__F.p3());
- ok('T01 Aluno do zero: missão da 1ª aula da 1ª matéria do ciclo, página 1, com o motivo curto',card.includes(LP1)&&/Comece na p\. 1/.test(card)&&/próxima do edital/.test(card),card.slice(0,240));
+ ok('T01 Aluno do zero: missão da 1ª aula da 1ª matéria do ciclo, página 1, com o motivo curto',card.includes(LP1)&&/Comece na p\. 1/.test(card)&&/Próxima aula desta matéria no conteúdo previsto pelo edital de referência/.test(card),card.slice(0,240));
  ok('T01 Sem histórico, o ritmo é “sem dados suficientes” (nada inventado)',rit===null&&/ainda sem dados suficientes/.test(p3),p3.replace(/<[^>]+>/g,' ').slice(0,200));
  const pl=await F(p,()=>window.__F.plano());const itens=Object.values(pl.itens).flat();
  ok('T01 Sem revisão vencida, o plano não reserva tempo de revisão',!itens.some(x=>x.t==='rev'),itens.map(x=>x.t).join(','));

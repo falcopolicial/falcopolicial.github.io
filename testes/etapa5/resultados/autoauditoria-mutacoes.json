@@ -1,0 +1,118 @@
+[
+ {
+  "mutacao": "peso inventado (área dividida entre as matérias)",
+  "detectada": true,
+  "testes_que_falharam": [
+   "A4 Peso individual desconhecido: matéria listada sem quantid",
+   "A5 Área com total (30) não é dividida entre as 6 matérias (n"
+  ]
+ },
+ {
+  "mutacao": "incidência sem fonte decidindo prioridade",
+  "detectada": true,
+  "testes_que_falharam": [
+   "A6 Amostra pequena: LP na prova de 2018 = numerador, denomin",
+   "C3 Menos frequente na prova histórica (amostra exploratória)",
+   "C6 Evidência histórica fraca não decide prioridade"
+  ]
+ },
+ {
+  "mutacao": "amostra duplicada",
+  "detectada": true,
+  "testes_que_falharam": [
+   "A7 Duplicidade: o mesmo caderno em outra versão (tipo B) não"
+  ]
+ },
+ {
+  "mutacao": "domínio falso (conhecimento prévio vira página lida)",
+  "detectada": true,
+  "testes_que_falharam": [
+   "B4 Conhecimento prévio comprovado não conclui páginas: cober"
+  ]
+ },
+ {
+  "mutacao": "dificuldade exagerada (60% exato vira crítico)",
+  "detectada": true,
+  "testes_que_falharam": [
+   "B2b Exatamente 60% (120/200 e 18/30) não é crítico: em desen"
+  ]
+ },
+ {
+  "mutacao": "conteúdo de outro concurso na frente",
+  "detectada": true,
+  "testes_que_falharam": [
+   "C4 Relevante ainda não estudada vem antes de complementar e "
+  ]
+ },
+ {
+  "mutacao": "oscilação de fase (sem estabilidade)",
+  "detectada": true,
+  "testes_que_falharam": [
+   "D7 Sem oscilação: critério que falha em qualquer dos últimos"
+  ]
+ },
+ {
+  "mutacao": "mudança de fase sem evidência",
+  "detectada": true,
+  "testes_que_falharam": [
+   "D1 Aluno novo: nenhuma recomendação de fase",
+   "D7 Sem oscilação: critério que falha em qualquer dos últimos",
+   "D8c Fase 2→3 exige aulas avaliadas: sem avaliação não avança"
+  ]
+ },
+ {
+  "mutacao": "nota errada (penalização ignorada)",
+  "detectada": true,
+  "testes_que_falharam": [
+   "D11 Penalização confirmada: nota = certos − erros (80 − 30 ="
+  ]
+ },
+ {
+  "mutacao": "projeção irreal (ignora revisões)",
+  "detectada": true,
+  "testes_que_falharam": [
+   "E2 30/60/90 dias: o veredito melhora com o prazo (não cabe →",
+   "E4 Disponibilidade reduzida: menos tempo disponível e veredi",
+   "E5 Sobrecarga estrutural de revisão (nível 60%): o tempo da ",
+   "E6 Tempo insuficiente: lista o que não deve caber, começando"
+  ]
+ },
+ {
+  "mutacao": "sobrecarga escondida (não lista o que não cabe)",
+  "detectada": true,
+  "testes_que_falharam": [
+   "E6 Tempo insuficiente: lista o que não deve caber, começando"
+  ]
+ },
+ {
+  "mutacao": "global dividido entre matérias",
+  "detectada": true,
+  "testes_que_falharam": [
+   "D9 Simulado global: aproveitamento 70%, sem divisão por maté"
+  ]
+ },
+ {
+  "mutacao": "adiamento de fase ignorado",
+  "detectada": true,
+  "testes_que_falharam": [
+   "D6 \"Agora não\": recomendação some por 14 dias e volta depois"
+  ]
+ },
+ {
+  "mutacao": "outro concurso sem redução no ciclo",
+  "detectada": true,
+  "testes_que_falharam": [
+   "A10 Conteúdo de outro concurso: identificado, continua no ci"
+  ]
+ },
+ {
+  "mutacao": "ajuste cumulativo (fatores somados fora do limite)",
+  "detectada": true,
+  "testes_que_falharam": [
+   "A10 Conteúdo de outro concurso: identificado, continua no ci",
+   "C7 Dificuldade persistente extrema fica dentro do limite (+1",
+   "C10 Sem ajustes cumulativos: peso, dificuldade e outro concu",
+   "C11 Matéria pequena protegida: nunca perde mais de 15% e não"
+  ]
+ }
+]

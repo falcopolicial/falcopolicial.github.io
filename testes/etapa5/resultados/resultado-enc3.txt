@@ -1,0 +1,25 @@
+OK    | A0 Condição inicial: aula longa (108 p.) com caderno no TEC, 50 p. estudadas ontem, teoria não concluída | {"aula":"Compreensão e Interpretação de Textos","efT":108,"lidas":50,"cont":51,"tec":[111541371,"E","",2026]}
+OK    | A1 Missão aberta: continuidade da leitura (a partir da p. 51) e recomendação de fixação do trecho já estudado | rev:Revisão vencida desta matéri:25:complementar | pdf:Continue esta aula: a teoria:67:principal | q:Fixação do trecho já estudad:28:principal
+OK    | A2 A etapa de fixação mostra o caderno correspondente da aula no TEC | {"t":"Questões ~28 min ~9 questões (referência inicial)Fixação do que você estudou · o caderno pode ter questões de páginas que você ainda não estudouQuestões no TEC · Registrar erro ComeçarPular","hrefs":["https://www.tecconcursos.com.br/questoes/cadernos/111541371","http://127.0.0.1:5055/index.htm
+OK    | A3 Leitura registrada (p. 51 a 80, 60 min): 80 p. lidas, teoria em andamento, saldo do dia baixa 60 min | {"lidas":80,"tc":null,"saldo":"120 → 60"}
+OK    | A4 O link do caderno abre a página do caderno no TEC em nova aba (no teste, a resposta do site externo é simulada) | https://www.tecconcursos.com.br/questoes/cadernos/111541371
+OK    | A5 Registro no banco: sessão de questões da aula, 15 questões, 12 acertos, 40 min, finalidade fixação | {"id":"smzmfgbtovb1woe2","tipo":"questoes","fin":"fix","q":15,"ac":12,"min":40,"data":"2027-02-02","item":"mzmfg97fg28xx"}
+OK    | A6 A fixação NÃO conclui a teoria (80 de 108 p., teoria em andamento) | {"lidas":80,"tc":null,"st":"ta"}
+OK    | A7 A fixação NÃO consolida a aula inteira: escopo parcial, “estimativa de domínio”, não consolidado | {"esc":"parcial","cobAval":0.7407407407407407,"cls":"insuf","consol":false,"conf":"baixa"} | Estimativa de domínio: Amostra insuficiente · 80% em 15 questões, 1 dia (acumulado) (precisa de 30+ questões em 2+ dias) · avalia só o trecho estudado (até 74% da teoria quando as questões foram feitas) · Retenção ainda não verificada · 
+OK    | A8 Desempenho atualizado com as 15 questões (80%) e saldo do dia baixa mais 40 min | {"q":15,"ac":12,"saldo":"60 → 20"}
+OK    | A9 Continuidade posterior: a próxima recomendação da matéria segue a leitura desta aula a partir da p. 81 | {"cont":81,"rc":[{"t":"pdf","aid":"mzl00facbyys5","why":"Continue esta aula: a teoria ainda está "},{"t":"q","aid":"mzl00facbyys5","why":"Questões do trecho estudado (fixação), s"}]}
+OK    | A10 Depois da fixação, as páginas sem fixação voltam a zero (a próxima fixação do trecho só depois de novo trecho estudado) | páginas sem fixação: 0
+OK    | A Sem erros de JavaScript
+OK    | B0 Condição inicial: aula com lei confirmada (28 dispositivos), 45 de 68 p. estudadas ontem | {"aula":"Aplicação da Lei Penal Militar","lei":"conf","dispositivos":28,"lidas":45}
+OK    | B1 A missão recomenda a etapa de lei seca da aula (dispositivos ligados ao que já foi estudado) | rev:Revisão vencida desta matéria::23:complementar | pdf:Continue esta aula: a teoria a:54:principal | q:Fixação do trecho já estudado::29:principal | lei:Lei confirmada desta aula: lei:14:complementar
+OK    | B2 O link “Lei seca” da etapa abre os dispositivos da aula (texto oficial do CPM, a partir do Art. 1º) | Lei seca · Aplicação da Lei Penal MilitarTítulo I da Parte Geral do CPM.Código Penal Militar · Decreto-Lei nº 1.001, de  … Art. 1º Não há crime sem lei anterior que o defina, nem pena sem prévia cominação lega
+OK    | B3 O formulário da etapa lista os dispositivos da aula para marcar; 5 marcados como lidos | 28 dispositivos listados; marcados: cpm:1, cpm:2, cpm:3, cpm:4, cpm:5
+OK    | B4 Registro no banco: sessão de lei seca da aula com exatamente os 5 dispositivos marcados e 15 min | {"id":"smzmfgbt9unmf0e3","tipo":"lei","ld":["cpm:1","cpm:2","cpm:3","cpm:4","cpm:5"],"min":15,"data":"2027-02-02"}
+OK    | B5 Progresso: os 5 dispositivos entram como lidos e os demais continuam pendentes | lidos 5/5 · pendentes 28 → 23
+OK    | B6 Saldo do dia baixa os 15 min da lei | 120 → 105
+OK    | B7 A etapa de lei fica concluída na missão e a teoria não é marcada como concluída | rev:pend pdf:pend q:pend lei:ok
+OK    | B Sem erros de JavaScript
+OK    | C1 Aula com legislação PROVISÓRIA (não confirmada): a missão não impõe leitura de lei (nenhuma etapa de lei obrigatória ou complementar) | {"lei":"prov","etapas":["rev:complementar","pdf:principal","q:principal"],"leiN":0}
+OK    | C Sem erros de JavaScript
+
+TOTAL 23 verificações · 23 OK · 0 falhas

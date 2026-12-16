@@ -1,0 +1,1 @@
+[["if(wm&&x.peso>0){s*=x.peso/wm;R.push('peso oficial '+x.peso)}sc[m]=s;", "if(x.simCrit){s+=0.1;R.push('dificuldade em simulados: '+x.simCrit)}if(wm&&x.peso>0){s*=x.peso/wm;R.push('peso oficial '+x.peso)}if(x.outro){s*=(P.outroFator||0.5);R.push('conteúdo de outro concurso')}sc[m]=s;"]]

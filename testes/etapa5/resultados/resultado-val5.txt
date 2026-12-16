@@ -1,0 +1,48 @@
+OK    | F1a Diagnóstico: Direito Penal com dificuldade confirmada (15/30 = 50% em 2 dias) aparece no cartão Estratégia, separado das matérias não avaliadas | {"aulas":19,"avaliadas":1,"crit":1,"queda":0,"erros":0,"cob":0.08176100628930817,"est":"dificuldade","prev":0,"semEv":18} | ESTRATÉGIA
+Fase 1 – Base
+
+Viabilidade: faltam ~7521 p. de teoria nas matérias do ciclo, mais ~16h57 de lei e fixações pendentes. Ainda sem ritmo de leitura observado (3 sessões de páginas novas): sem estimativa de tempo.
+
+Diagnóstico e prioridades
+Concurso-alvo: PMDF Soldado, sem edital publicad
+OK    | F1b A recomendação da matéria traz o reforço com o motivo | [["rev","Revisão vencida desta matéria: faz parte do tempo "],["ref","Dificuldade confirmada: 50% em 30 questões. Reforc"],["pdf","Próxima aula desta matéria no conteúdo previsto pe"],["lei","Leia a lei confirmada desta aula (a teoria já foi "],["q","Questões antes da teoria servem de diagnóstico (nã"]]
+OK    | F1c Missão executada pela interface: a etapa registrada é da matéria do bloco (Direito Penal) e grava uma sessão nova | {"x":{"t":"ref","aid":"n230r3fwyhww3","nq":13,"nqRef":true,"fin":"ref","why":"Dificuldade confirmada: 50% em 30 questões. Reforce este assunto.","est":38,"papel":"principal","cabe":true,"prio":2,"disp":150,"parc":1,"i":1,"st":"pend","seg":0},"tipo":"q","m":"Direito Penal"}
+OK    | F1d Sem erros na página | []
+OK    | F4 Reforço no ciclo: Direito Penal (50%) recebe mais tempo que Direito Constitucional (90%) semeado igual, com o motivo; limite de ±15% e total do ciclo iguais | {"DP":{"f":1.06,"raz":["97% da teoria ainda por estudar","muitas aulas nunca estudadas","1 aula(s) com dificuldade confirmada","1 pendência(s) antiga(s)"]},"DC":{"f":1.002,"raz":["98% da teoria ainda por estudar","muitas aulas nunca estudadas","1 pendência(s) antiga(s)"]},"tot":[1200,1200]}
+OK    | F2a Conhecimento prévio comprovado (27/30, 2 dias) muda só a recomendação: leitura objetiva; teoria não concluída, 0 páginas, cobertura 0% | {"pv":{"q":30,"ac":27,"p":90,"pe":90,"dias":2,"depois":0,"incerto":0,"st":"valid","em":"2027-04-03"},"lidas":0,"tc":null,"cob":0}
+OK    | F2b Leitura objetiva executada pela missão: só as páginas registradas contam (10) e a revisão nasce delas, nada dispensado | {"r":{"x":{"t":"pdf","aid":"n230r34q3ii6n","why":"Próxima aula desta matéria no conteúdo previsto pelo edital de referência (2018). Você já demonstrou conhecimento prévio (90% em 30 questões): faça uma leitura objetiva e a recuperação ativa.","est":170,"papel":"principal","cabe":true,"prio":1,"disp":170,"i":0,"st":"pend","seg":0},"tipo":"pdf","m":"Direito Constitucional"},"lidas":10,"rv":1}
+OK    | F3a Ordem das aulas de LP: as previstas antes da complementar (técnica legislativa), que fica por último | {"ultima":"n230r34ua7d7g","comp":"n230r34ua7d7g"}
+OK    | F3b Só depois das previstas a complementar vira a próxima aula, com a justificativa curta; e o cartão recomenda as matérias previstas fora do ciclo | {"why":"Conteúdo complementar (fora do edital de referência): vem depois do conteúdo previsto desta matéria."}
+OK    | F3c Edital verticalizado: a aula aparece como "complementar" (nada apagado) e a lista de conteúdos sem material é mostrada | Elementos de Ortografia e Gramática, Técnica Legislativa e Atos Normativos complementar
+PDF · TEC · lei (consulta)
+	Não 
+OK    | F3d Missão executada: as páginas entram na aula complementar só agora, sem concluir nada automaticamente | {"r":"n230r34ua7d7g","l":10}
+OK    | F5 Boa retenção (27/30): sem reforço, fora da fila, sem ganho de tempo por dificuldade; a aula continua com as revisões do calendário | {"dg":{"aulas":18,"avaliadas":1,"crit":0,"queda":0,"erros":0,"cob":0.04876543209876543,"est":"bom","prev":0,"semEv":17},"raz":["96% da teoria ainda por estudar","muitas aulas nunca estudadas","1 pendência(s) antiga(s)"]}
+OK    | F6a Simulado detalhado gravado com tipo, erros, brancos e resultado por matéria (sem dividir o global) | {"id":"n230r3wbd3ofm","data":"2027-03-28","nome":"Simulado A","total":60,"ac":36,"tipo":"simulado","erros":20,"brancos":4,"mat":[{"m":"Direito Penal","q":20,"ac":9}],"_v":1806912002722,"_d":"n3pnvc5t"}
+OK    | F6b Dois simulados com 40 questões de Direito Penal (42,5%) em 2 datas: sinal "dificuldade em simulados" no ajuste, dentro de +15% | {"sc":"42,5% em 40 questões","aj":{"f":1.013,"raz":["99% da teoria ainda por estudar","muitas aulas nunca estudadas","dificuldade em simulados: 42,5% em 40 questões"]}}
+OK    | F7a Resultado global (42/60): gravado sem matérias, aproveitamento 70%, nenhuma matéria ganha sinal por ele | {"id":"n230r9b65ry23","data":"2027-04-05","nome":"Global","total":60,"ac":42,"_v":1806912009537,"_d":"n3pnvc5t"}
+OK    | F7b Prova anterior com acertos por área: pontuação pela regra de 2018 rotulada como referência histórica, sem penalização; sem área, nenhuma nota | prova anterior · pelo critério do edital de 2018 (referência histórica, sem penalização): 40 pontos; mínimos por área básicos 22/15 atingido, específicos 18/15 atingido
+OK    | F12a Exclusão pela interface: simulado apagado, sinal de simulado some e o ajuste volta a não citar simulados | {"sc3":null,"raz":["99% da teoria ainda por estudar","muitas aulas nunca estudadas"]}
+OK    | F6c Sem erros na página | []
+OK    | F8a Fase 0 com 19 dias de estudo nos últimos 7 dias de critério: recomendação de Fase 1 com motivos e botões | {"f":0,"rec":1,"R":["20 dias com estudo","0 de 7 matérias previstas com evidência"]}
+OK    | F8b "Agora não": grava o adiamento, some a recomendação, fase e ciclo intactos | {"faseAdia":"2027-04-05","fase":0}
+OK    | F8c Depois de 15 dias, com o critério mantido, a recomendação volta | {"f":0,"rec":1,"R":["34 dias com estudo","0 de 7 matérias previstas com evidência"]}
+OK    | F8d Confirmação: fase 1 gravada com a data, sem mudar ciclo, posição ou registros; cartão mostra a nova fase e nenhuma recomendação nova | {"fase":1,"faseDesde":"2027-04-20"}
+OK    | F9a Sem data: o cartão diz quantas semanas a teoria leva no ritmo atual (faixa), sem veredito | {"sem":{"lo":18,"hi":29},"st":null}
+OK    | F9b Prova em 700 dias (gravada pela tela de ajustes): estimativa com prazo, faixa, revisões e atividades da fase | {"st":"cabe","need":{"lo":12384,"hi":19962},"disp":69600}
+OK    | F10 Prova em 45 dias: "Tende a não caber", lista o que fica de fora pela prioridade (complementares entre os últimos), nada concluído | {"falta":69,"compCiclo":["n230r32ipfgow"]}
+OK    | F12b Edição da data recalcula na hora (700 → 45 dias): veredito e tempo disponível mudam | 45
+OK    | F11 Acúmulo de revisões: orçamento sobe (nível acima de 40%), o dia ainda tem bloco do edital e o cartão mostra o nível usado na viabilidade | {"orc":{"n":1,"d":"2027-04-06","baixo":0,"salvo":1,"alvo":2,"capN":68,"min":150,"at":25,"estr":false,"nv":1,"fr":0.5},"plano":[{"t":"rev","min":85,"m":null,"ok":false},{"t":"bl","min":85,"m":"Língua Portuguesa","ok":false}],"revPct":50,"hoje":115}
+OK    | F14a Dois navegadores: o registro do edital feito no primeiro aparece no segundo, com a recomendação da Fase 4 | ESTRATÉGIA
+Fase 1 – Base
+Recomendação: passar para a Fase 4 – Pós-edital. edital oficial do concurso-alvo registrado. É uma referência de método, não garantia; o ciclo e os registros não mudam.
+Mudar para a Fase 4 – Pós-edital
+Agora não
+
+Sem data de prova: faltam ~7563 p. de teoria nas matérias do c
+OK    | F14b Confirmação no segundo navegador: fase 4 gravada e vista no primeiro; ciclo intacto | {"fase":4,"ed":{"oficial":true,"desde":"2027-04-05"}}
+OK    | F13 Reabertura no dia seguinte: fase, data da fase, edital, ciclo e registros preservados; nenhuma recomendação repetida | {"fase":4}
+OK    | F13b Desfazer o registro do edital volta a referência histórica sem mexer na fase escolhida | {"oficial":false,"desde":null}
+OK    | F13c Sem erros nas páginas | []
+
+32/32 aprovados

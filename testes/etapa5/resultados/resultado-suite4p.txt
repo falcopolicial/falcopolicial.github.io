@@ -1,0 +1,69 @@
+OK    | A1 Primeira revisão: 1 dia após a leitura, escopo p. 1–30, sem contato registrado | [{"id":"t1","pg":[[1,30]],"ini":"2027-03-01","ult":"2027-03-01","I":1,"due":"2027-03-02","hist":[],"legC":0,"v4":false,"why":"ini","cls":null,"ret":{"tipo":"nv","niv":null,"p":null},"queda":false,"n":1,"cons":false}]
+OK    | A2 Aula de 100 p. em três trechos: cada trecho tem o próprio vencimento (1–30 revisado ter → +7; 31–60 vence sex; 61–100 vence dom) | 2027-03-09 2027-03-05 2027-03-07
+OK    | A3 Revisão de terça (trecho 1–30) não é evidência do trecho 31–60 lido na quinta | {"id":"t2","pg":[[31,60]],"ini":"2027-03-04","ult":"2027-03-04","I":1,"due":"2027-03-05","hist":[],"legC":0,"v4":false,"why":"ini","cls":null,"ret":{"tipo":"nv","niv":null,"p":null},"queda":false,"n":1,"cons":false}
+OK    | A3b Contato com data anterior à aquisição é ignorado (cronologia) | {"id":"t2","pg":[[31,60]],"ini":"2027-03-04","ult":"2027-03-04","I":1,"due":"2027-03-05","hist":[],"legC":0,"v4":false,"why":"ini","cls":null,"ret":{"tipo":"nv","niv":null,"p":null},"queda":false,"n":1,"cons":false}
+OK    | A4 Dois registros no mesmo dia para o mesmo trecho contam como um contato | [{"d":"2027-03-02","sid":"dup","k":"rev","cls":"b","I":3,"why":"cresce","ret":{"tipo":"perc","niv":2,"p":null,"av":"bem"}}]
+OK    | A5 Revisão parcial (p. 1–25 de 1–40): a parte revisada segue; o resto (26–40) continua pendente com a data original | [["t1",[[1,25]],"2027-03-09"],["t1~s2027-03-02t1[[1,25]]",[[26,40]],"2027-03-02"]]
+OK    | A5b O resto revisado depois segue o próprio calendário, sem perder a identidade | [["t1","2027-03-09",1],["t1~s2027-03-02t1[[1,25]]","2027-03-10",1]]
+OK    | A5c Escopo revisado fora do trecho não marca nada como revisado | [{"id":"t1","pg":[[1,40]],"ini":"2027-03-01","ult":"2027-03-01","I":1,"due":"2027-03-02","hist":[],"legC":0,"v4":false,"why":"ini","cls":null,"ret":{"tipo":"nv","niv":null,"p":null},"queda":false,"n":1,"cons":false}]
+OK    | A6 Sintético sem páginas: revisão por unidade inteira; parcial → intervalo de 3 dias | [{"id":"s1","pg":[],"ini":"2027-03-01","ult":"2027-03-02","I":3,"due":"2027-03-05","hist":[{"d":"2027-03-02","sid":"s2027-03-02s1","k":"rev","cls":"m","I":3,"why":"medio","ret":{"tipo":"perc","niv":1,"p":null,"av":"parc"}}],"legC":0,"v4":tr
+OK    | A7 Estimativa estruturada: 30 p.×0,5 + sintético 10 + 4 dispositivos×1 + 2 erros×2 = 33 min (referência) | {"min":33,"ref":"ref"}
+OK    | A8 Estimativa limitada a 45 min por atividade e 0 quando não há o que revisar | [{"min":45,"ref":"ref"},{"min":0,"ref":"ref"}]
+OK    | A9 Ritmo próprio de revisão só com 5+ revisões com páginas (mediana 0,5 min/p.); com menos, referência | [0.5,null]
+OK    | B1 Bom desempenho consistente amplia um degrau por contato: 7, 14, 30, 45, 60, 60 | [7,14,30,45,60,60]
+OK    | B2 Desempenho intermediário: 3 a 7 dias (3, 3) | [3,3]
+OK    | B3 Desempenho baixo reduz: 7, 14 e depois 3 | [7,14,3]
+OK    | B4 Queda recente (100%, 90%, 85% e 30% com amostra suficiente): histórico preservado, queda detectada, revisão antecipada para 3 dias, média não esconde | {"I":3,"due":"2027-04-25","why":"queda","q":true,"ret":{"tipo":"obj","niv":0,"p":30,"pe":30,"q":10,"av":null}}
+OK    | B5 Recuperação gradual depois da queda: 3 → 7 → 14 (sem voltar direto a 45) | [7,14,30,3,7,14]
+OK    | B6 Uma questão errada (amostra 1) não derruba o ciclo: cai só um degrau (30 → 14) | {"I":14,"why":"reduz"}
+OK    | B7 Amostra insuficiente (<10) favorável não gera ampliação significativa: no máximo 30 dias | [3,7,14,30,30]
+OK    | B8 Questões sem acertos informados: retenção não verificada e intervalo mantido (1) | {"tipo":"nv","niv":null,"p":null}
+OK    | B9 Recuperação ativa sem questões: autoavaliação é percepção (sem nota inventada); sem avaliação = não verificada | [{"cls":"b","ret":{"tipo":"perc","niv":2,"p":null,"av":"bem"}},{"cls":"P","ret":{"tipo":"perc","niv":0,"p":null,"av":"dif"}},{"cls":"N","ret":{"tipo":"nv","niv":null,"p":null}}]
+OK    | B10 Só "Recordei bem" repetido: crescimento moderado após contatos coerentes, limitado a 30 (3, 7, 14, 30, 30) | [3,7,14,30,30]
+OK    | B11 Evidências contraditórias bloqueiam crescimento (objetiva boa + dificuldade; preliminar e percepção em extremos opostos) | ["X","X","X"]
+OK    | B12 Revisão muito atrasada não promove artificialmente: sobe um degrau (7 → 14), contado do contato real | {"I":14,"due":"2027-05-14"}
+OK    | B13 Atraso e ausência de questões não são prova de esquecimento: intervalo mantido (7) | {"I":7,"why":"mantem"}
+OK    | B14 Conteúdo consolidado entra em manutenção (60 dias) e o motivo indica manutenção | [7,14,30,45,60,60,60]
+OK    | B15 Um contato nunca sobe mais de um degrau da escada | [7,7,14,30,45,60]
+OK    | B16 Revisão feita não cria outra para o mesmo dia (próxima ≥ dia seguinte) | 2027-03-09
+OK    | B17 Revisões antigas mantêm o calendário anterior até o 1º contato novo (R2 = aquisição+7; R3 = +30; R4 = feita+45) | 2027-03-08 2027-03-31 2027-05-17
+OK    | B18 Depois do 1º contato novo, a política nova vale a partir do contato real (7 → 14) | {"I":14,"due":"2027-03-22"}
+OK    | B19 Amostra preliminar fica marcada como preliminar (não objetiva) | [{"cls":"b","ret":{"tipo":"prelim","niv":2,"p":100,"pe":100,"q":4}},{"cls":"m","ret":{"tipo":"prelim","niv":1,"p":75,"pe":75,"q":4,"av":"parc"}},{"cls":"d","ret":{"tipo":"prelim","niv":0,"p":22,"pe":22.22222222222222,"q":9}}]
+OK    | B20 Cada decisão tem um motivo curto (ampliada, mantida, antecipada, queda, contraditória) | ["cresce","mantem","medio","medio","reduz","reduz","reduz","contra","mantem"]
+OK    | B21 Fixação satisfaz a revisão só em dia posterior, com ≥10 questões e dentro da tolerância do vencimento; a relação fica rastreável | [[],[{"d":"2027-03-02","sid":"fx2027-03-02","k":"fix","cls":"b","I":3,"why":"cresce","ret":{"tipo":"conj","niv":2,"p":90,"pe":90,"q":20,"esc":"geral"}}],[],1]
+OK    | C1 Dispositivo confirmado lido gera revisão 1 dia depois | {"id":"L:cpm:1","pg":[],"ini":"2027-03-01","ult":"2027-03-01","I":1,"due":"2027-03-02","hist":[],"legC":0,"v4":false,"why":"ini","cls":null,"ret":{"tipo":"nv","niv":null,"p":null},"queda":false,"n":1,"cons":false}
+OK    | C2 Três "Recordei" no mesmo dia do registro não contam nem arquivam (clique repetido no mesmo dia fica uma vez no histórico) | {"cont":0,"arq":false,"due":"2027-03-02","hist":[{"d":"2027-03-01","ok":1,"conta":false}],"leg":false,"reat":false,"contLeg":0}
+OK    | C3 Recuperações em dias distintos e intervalos crescentes (1, 7, 30): a antecipada não conta; a 3ª válida arquiva com histórico | ["2027-03-09",1,3,true]
+OK    | C4 Recorrência depois de recuperar: zera a contagem e antecipa para o dia seguinte, sem apagar histórico | {"cont":0,"arq":false,"due":"2027-03-06","hist":[{"d":"2027-03-02","ok":1,"conta":true},{"d":"2027-03-05","ok":0}],"leg":false,"reat":false,"contLeg":0}
+OK    | C5 Entrada arquivada antes desta etapa continua arquivada; recorrência reativa (data real do erro novo) | [{"cont":3,"arq":true,"due":null,"hist":[],"leg":true,"reat":false,"contLeg":3},{"cont":0,"arq":false,"due":"2027-03-06","hist":[{"d":"2027-03-05","ok":0}],"leg":true,"reat":true,"contLeg":3}]
+OK    | C6 Entrada antiga sem histórico: mantém a contagem (1) e parte da data de registro, sem inventar datas | {"cont":1,"arq":false,"due":"2027-01-17","hist":[],"leg":true,"reat":false,"contLeg":1}
+OK    | C7 Clique repetido em "Errei de novo" no mesmo dia não duplica o histórico | [{"d":"2027-03-02","ok":0}]
+OK    | D1 Dificuldade recente relevante passa à frente de manutenção levemente atrasada, com motivo | [["b",{"s":6,"why":"dificuldade no último contato"}],["a",{"s":2,"why":"atrasada há 2 dias"}]]
+OK    | D2 Anti-abandono: revisão atrasada há mais de 14 dias sobe acima de dificuldade nova | [{"s":61,"why":"atrasada há 51 dias"},{"s":10,"why":"queda recente de desempenho"}]
+OK    | D3 Prioridade determinística: mesma entrada, mesma saída | {"s":2,"why":"atrasada há 2 dias"}
+OK    | D4 Dia sem revisões: nenhum tempo de revisão reservado
+OK    | D5 Revisões maiores que a disponibilidade: até 40% no dia, o resto passa aos dias seguintes, com déficit rastreável se sobrar | ["03-01:rev45,bl75","03-02:rev45,bl45,bl30","03-03:rev45,bl75","03-04:rev45,bl15,bl60","03-05:rev45,bl60,bl15","03-06:","03-07:"]
+OK    | D6 Dia de 10 min com revisão atrasada: atividade útil (revisão curta), sem passar de 10 min | [{"id":"i19","t":"rev","min":10}]
+OK    | D7 Proteção do avanço: revisões não tomam o bloco inteiro (avanço teórico continua na missão) | [["rev",30,true],["rev",30,false],["pdf",30,true]]
+OK    | D8 Sobrecarga estrutural sinalizada (atraso >14 dias ou acúmulo > 3 dias do limite de revisão), sem mudar o limite de 40% | [{"flag":true,"atrasoMax":16,"min":35,"dias":1},{"flag":false,"atrasoMax":2,"min":30,"dias":1},{"flag":true,"atrasoMax":6,"min":160,"dias":4}]
+OK    | B22 Migração: R1 e R2 antigas concluídas juntas no mesmo dia mantêm a R3 em aquisição+30 (sem pendência nova ao abrir) | {"due":"2027-03-31","h":2}
+OK    | B23 Autoauditoria: 1–2 questões acertadas não sustentam crescimento (não verificada); 1 errada só desce um degrau; 3+ já é sinal preliminar | ["N","N","d","b"]
+OK    | B24 Migração: fixação antiga não altera o calendário de um trecho que só tem revisões antigas (vencimento mantido até a 1ª revisão nova) | {"due":"2027-03-08","h":1}
+OK    | K1 Percentual exato: 119/200 = 59,5% é crítico; 159/200 = 79,5% é intermediário; 80% e 60% exatos já mudam de faixa; arredondado só na exibição | [["D",60,59.5],["M",80,79.5]]
+OK    | K2 Registros inconsistentes (negativos, fracionários, acertos > questões) e questões sem acertos não viram desempenho (nem zero) | [["N",1],["N",1],["N",1],["N",1],["N",1],["N",0],["N",0]]
+OK    | K3 Revisão agrupada ou escopo desconhecido: 10+ questões valem como evidência do conjunto (sinal), não objetiva de cada unidade; 1 → 3 dias, não 7 | ["b","b","B",3]
+OK    | K4 Dispositivo de lei: questões da sessão não são atribuídas a ele (só a autoavaliação) | ["m","N"]
+OK    | K5 Contato antes da data prevista (no dia do estudo, ou longe do vencimento) conta, mas não amplia o intervalo; uma atividade não sobe vários níveis | [[1,"cedo"],[7,"cedo","2027-03-11"]]
+OK    | K6 Fixação só atende a revisão da unidade indicada como escopo inequívoco; com evidência geral (1 → 3, não 7); fixação de outro trecho não beneficia | [0,3,"conj",0]
+OK    | K7 Proteção contra abandono: revisão de manutenção atrasada 42 dias passa à frente de uma com dificuldade e queda atrasada 15 dias (o atraso acima de 14 dias continua somando) | [{"s":52,"why":"atrasada há 42 dias"},{"s":37,"why":"queda recente de desempenho"}]
+OK    | K8 Orçamento adaptativo: sobe um nível por dia (60% só depois de um dia em 50%), desce um nível a cada 2 dias seguidos abaixo, sem oscilar; a mesma data não reavalia | [1,2,2,2,2,2,1,1,0,0]
+OK    | K9 Capacidade normal usa só dias com tempo (média 100 → 40 min/dia); alvo moderado com atraso > 7 dias ou acúmulo > 2 dias; elevado com > 3 dias ou > 14 dias; sem pendência, normal | [40,0,1,2,0]
+OK    | K10 Sobrecarga estrutural só é reconhecida no nível de 60% e com acúmulo acima do que 60% cobriria
+OK    | K11 Caderno: confirmações antigas sem data ficam marcadas como legado (não como recuperações espaçadas comprovadas) | {"cont":2,"arq":false,"due":"2027-02-09","hist":[],"leg":true,"reat":false,"contLeg":2}
+OK    | Z1 Evidência contraditória (90% nas questões, "tive dificuldade"): não amplia (fica em 7), marcada como contraditória | ["X",7,"2027-03-16"]
+OK    | Z2 Dois contatos no mesmo dia (duplicata ou dois aparelhos): conta um só, sem promover dois níveis | [1,7]
+OK    | Z3 Atraso não é prova de esquecimento: revisão feita 20 dias depois do vencimento, com bom desempenho, sobe um degrau (7 → 14), contado do contato real | [14,"2027-04-12"]
+OK    | Z4 Um contato excelente (30/30) não salta além da exceção 1 → 7 (nada de 1 → 14 ou 30) | [7]
+OK    | Z5 Depois de um 1 → 7 objetivo, uma revisão agrupada favorável cresce um degrau só (7 → 14), sem salto pela evidência do conjunto | [14,"b"]
+
+67/67 aprovados

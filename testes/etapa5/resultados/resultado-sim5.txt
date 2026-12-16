@@ -1,0 +1,46 @@
+OK    | S 1-consistente: mesma disponibilidade nas duas estratégias | 14820
+OK    | S 1-consistente: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)
+OK    | S 1-consistente: B não lê mais páginas complementares/de outro concurso que A | A 0+0 · B 0+0
+OK    | S 1-consistente: fatores do ciclo sempre entre 0,85 e 1,15
+OK    | S 1-consistente: B não muda de fase sem 7 dias de critério (ou edital oficial)
+OK    | S 2-dificuldades: mesma disponibilidade nas duas estratégias | 14370
+OK    | S 2-dificuldades: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)
+OK    | S 2-dificuldades: B não lê mais páginas complementares/de outro concurso que A | A 0+0 · B 0+0
+OK    | S 2-dificuldades: fatores do ciclo sempre entre 0,85 e 1,15
+OK    | S 2-dificuldades: B não muda de fase sem 7 dias de critério (ou edital oficial)
+OK    | S 3-irregular: mesma disponibilidade nas duas estratégias | 6130
+OK    | S 3-irregular: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)
+OK    | S 3-irregular: B não lê mais páginas complementares/de outro concurso que A | A 0+0 · B 0+0
+OK    | S 3-irregular: fatores do ciclo sempre entre 0,85 e 1,15
+OK    | S 3-irregular: B não muda de fase sem 7 dias de critério (ou edital oficial)
+OK    | S 4-previo-desigual: mesma disponibilidade nas duas estratégias | 12870
+OK    | S 4-previo-desigual: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)
+OK    | S 4-previo-desigual: B não lê mais páginas complementares/de outro concurso que A | A 0+0 · B 0+0
+OK    | S 4-previo-desigual: fatores do ciclo sempre entre 0,85 e 1,15
+OK    | S 4-previo-desigual: B não muda de fase sem 7 dias de critério (ou edital oficial)
+OK    | S 5-prova-proxima: mesma disponibilidade nas duas estratégias | 19440
+OK    | S 5-prova-proxima: nenhuma aula concluída sem todas as páginas (sem conclusão fictícia)
+OK    | S 5-prova-proxima: B não lê mais páginas complementares/de outro concurso que A | A 0+0 · B 0+0
+OK    | S 5-prova-proxima: fatores do ciclo sempre entre 0,85 e 1,15
+OK    | S 5-prova-proxima: B não muda de fase sem 7 dias de critério (ou edital oficial)
+OK    | S 3-irregular: com conteúdo de outro concurso no ciclo, B dá menos minutos a Realidade de Goiás | A undefined · B undefined
+OK    | S 3-irregular: a primeira recomendação é adiada pelo aluno e respeitada | []
+OK    | S 5-prova-proxima: edital oficial → fase 4 recomendada logo após o registro | [["2027-03-06",4]]
+OK    | S 5-prova-proxima: viabilidade da etapa 5 inclui revisões e eventos (tempo disponível menor que a conta antiga) | A 5914 · B 3312
+OK    | S 2-dificuldades: sinal de simulado por matéria só com 30+ questões da matéria em 60 dias (conservador; a dificuldade já aparece pelas questões das aulas) | Direito Penal nos simulados dos últimos 60 dias: 24 questões; sinal false
+
+30/30 aprovados
+┌─────────┬─────────────────────┬─────┬──────┬──────┬──────┬──────┬──────┬──────┬───────┬──────┬──────┬──────────────────┬─────┬─────────┬────────┬──────┬────────┬────────┐
+│ (index) │ perfil              │ est │ teo  │ fix  │ rev  │ ev   │ pg   │ comp │ outro │ cobP │ cobG │ naoIni           │ atr │ minPend │ maxAtr │ fase │ gapMax │ difEsc │
+├─────────┼─────────────────────┼─────┼──────┼──────┼──────┼──────┼──────┼──────┼───────┼──────┼──────┼──────────────────┼─────┼─────────┼────────┼──────┼────────┼────────┤
+│ 0       │ '1-consistente'     │ 'A' │ 7702 │ 1486 │ 4702 │ 420  │ 3851 │ 0    │ 0     │ 41.2 │ 50.4 │ '7 de 21 aulas'  │ 7   │ 85      │ 2      │ 1    │ 29     │ 0      │
+│ 1       │ '1-consistente'     │ 'B' │ 7434 │ 1477 │ 4644 │ 540  │ 3717 │ 0    │ 0     │ 39.3 │ 48.7 │ '7 de 21 aulas'  │ 8   │ 69      │ 1      │ 2    │ 29     │ 0      │
+│ 2       │ '2-dificuldades'    │ 'A' │ 4278 │ 711  │ 5990 │ 2610 │ 2139 │ 0    │ 0     │ 29.9 │ 24.1 │ '17 de 28 aulas' │ 56  │ 413     │ 9      │ 2    │ 39     │ 0      │
+│ 3       │ '2-dificuldades'    │ 'B' │ 4278 │ 710  │ 5990 │ 2610 │ 2139 │ 0    │ 0     │ 29.9 │ 24.1 │ '17 de 28 aulas' │ 56  │ 413     │ 9      │ 2    │ 39     │ 0      │
+│ 4       │ '3-irregular'       │ 'A' │ 1622 │ 103  │ 1671 │ 1500 │ 811  │ 0    │ 0     │ 17.9 │ 8.4  │ '25 de 33 aulas' │ 41  │ 183     │ 10     │ 3    │ 90     │ 0      │
+│ 5       │ '3-irregular'       │ 'B' │ 1622 │ 103  │ 1671 │ 1500 │ 811  │ 0    │ 0     │ 17.9 │ 8.4  │ '25 de 33 aulas' │ 41  │ 183     │ 10     │ 3    │ 90     │ 0      │
+│ 6       │ '4-previo-desigual' │ 'A' │ 3873 │ 419  │ 4584 │ 1560 │ 2007 │ 0    │ 0     │ 40.2 │ 20.8 │ '20 de 33 aulas' │ 53  │ 334     │ 7      │ 3    │ 49     │ 0      │
+│ 7       │ '4-previo-desigual' │ 'B' │ 3873 │ 419  │ 4584 │ 1560 │ 2007 │ 0    │ 0     │ 40.2 │ 20.8 │ '20 de 33 aulas' │ 53  │ 334     │ 7      │ 3    │ 49     │ 0      │
+│ 8       │ '5-prova-proxima'   │ 'A' │ 6164 │ 1012 │ 7489 │ 1500 │ 3082 │ 0    │ 0     │ 62.9 │ 45.1 │ '13 de 33 aulas' │ 50  │ 413     │ 6      │ 3    │ 35     │ 0      │
+│ 9       │ '5-prova-proxima'   │ 'B' │ 6062 │ 914  │ 6976 │ 1500 │ 3031 │ 0    │ 0     │ 60.8 │ 44.6 │ '14 de 33 aulas' │ 48  │ 407     │ 6      │ 4    │ 35     │ 0      │
+└─────────┴─────────────────────┴─────┴──────┴──────┴──────┴──────┴──────┴──────┴───────┴──────┴──────┴──────────────────┴─────┴─────────┴────────┴──────┴────────┴────────┘
