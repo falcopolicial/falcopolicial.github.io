@@ -1,0 +1,212 @@
+{
+ "A": {
+  "fixo40": {
+   "paginas": 3171,
+   "tempo": {
+    "revisao_teoria": 3167,
+    "revisao_lei": 248,
+    "caderno_erros": 0,
+    "teoria": 6536,
+    "extra": 0
+   },
+   "esforcoRevisao": {
+    "estimado": 3415,
+    "real": 3277
+   },
+   "revisoesAtrasadasNoFim": 49,
+   "minutosEstimadosPendentes": 341,
+   "maiorAtrasoExecutadas": 11,
+   "maiorAtrasoPendentes": 7,
+   "maiorIntervaloSemContato": 40,
+   "distribuicaoIntervalos": {
+    "1": 14,
+    "3": 13,
+    "7": 24,
+    "14": 29,
+    "30": 96,
+    "45": 2
+   },
+   "diasPorNivel": {
+    "40%": 90,
+    "50%": 0,
+    "60%": 0
+   },
+   "avancoEdital": 3171,
+   "integridade": "ok",
+   "diasSobrecargaEstrutural": 27
+  },
+  "adaptativo": {
+   "paginas": 2973,
+   "tempo": {
+    "revisao_teoria": 3533,
+    "revisao_lei": 285,
+    "caderno_erros": 0,
+    "teoria": 6119,
+    "extra": 0
+   },
+   "esforcoRevisao": {
+    "estimado": 3818,
+    "real": 3674
+   },
+   "revisoesAtrasadasNoFim": 10,
+   "minutosEstimadosPendentes": 89,
+   "maiorAtrasoExecutadas": 3,
+   "maiorAtrasoPendentes": 2,
+   "maiorIntervaloSemContato": 33,
+   "distribuicaoIntervalos": {
+    "1": 3,
+    "3": 6,
+    "7": 7,
+    "14": 35,
+    "30": 124
+   },
+   "diasPorNivel": {
+    "40%": 60,
+    "50%": 28,
+    "60%": 2
+   },
+   "avancoEdital": 2973,
+   "integridade": "ok",
+   "diasSobrecargaEstrutural": 0
+  }
+ },
+ "B": {
+  "fixo40": {
+   "paginas": 3188,
+   "tempo": {
+    "revisao_teoria": 3197,
+    "revisao_lei": 354,
+    "caderno_erros": 30,
+    "teoria": 6619,
+    "extra": 0
+   },
+   "esforcoRevisao": {
+    "estimado": 3581,
+    "real": 3485
+   },
+   "revisoesAtrasadasNoFim": 190,
+   "minutosEstimadosPendentes": 1016,
+   "maiorAtrasoExecutadas": 24,
+   "maiorAtrasoPendentes": 23,
+   "maiorIntervaloSemContato": 37,
+   "distribuicaoIntervalos": {
+    "1": 76,
+    "3": 113,
+    "7": 21,
+    "14": 5,
+    "30": 1
+   },
+   "diasPorNivel": {
+    "40%": 90,
+    "50%": 0,
+    "60%": 0
+   },
+   "avancoEdital": 3188,
+   "integridade": "ok",
+   "diasSobrecargaEstrutural": 70
+  },
+  "adaptativo": {
+   "paginas": 2285,
+   "tempo": {
+    "revisao_teoria": 4805,
+    "revisao_lei": 627,
+    "caderno_erros": 32,
+    "teoria": 4759,
+    "extra": 0
+   },
+   "esforcoRevisao": {
+    "estimado": 5464,
+    "real": 5363
+   },
+   "revisoesAtrasadasNoFim": 155,
+   "minutosEstimadosPendentes": 655,
+   "maiorAtrasoExecutadas": 13,
+   "maiorAtrasoPendentes": 12,
+   "maiorIntervaloSemContato": 35,
+   "distribuicaoIntervalos": {
+    "1": 51,
+    "3": 132,
+    "7": 12,
+    "30": 3
+   },
+   "diasPorNivel": {
+    "40%": 10,
+    "50%": 10,
+    "60%": 70
+   },
+   "avancoEdital": 2285,
+   "integridade": "ok",
+   "diasSobrecargaEstrutural": 55
+  }
+ },
+ "C": {
+  "fixo40": {
+   "paginas": 1812,
+   "tempo": {
+    "revisao_teoria": 1574,
+    "revisao_lei": 56,
+    "caderno_erros": 0,
+    "teoria": 3279,
+    "extra": 420
+   },
+   "esforcoRevisao": {
+    "estimado": 1630,
+    "real": 1551
+   },
+   "revisoesAtrasadasNoFim": 107,
+   "minutosEstimadosPendentes": 456,
+   "maiorAtrasoExecutadas": 26,
+   "maiorAtrasoPendentes": 24,
+   "maiorIntervaloSemContato": 55,
+   "distribuicaoIntervalos": {
+    "1": 36,
+    "3": 46,
+    "7": 27,
+    "14": 7,
+    "30": 9
+   },
+   "diasPorNivel": {
+    "40%": 90,
+    "50%": 0,
+    "60%": 0
+   },
+   "avancoEdital": 1812,
+   "integridade": "ok",
+   "diasSobrecargaEstrutural": 59
+  },
+  "adaptativo": {
+   "paginas": 1485,
+   "tempo": {
+    "revisao_teoria": 2270,
+    "revisao_lei": 55,
+    "caderno_erros": 0,
+    "teoria": 2579,
+    "extra": 420
+   },
+   "esforcoRevisao": {
+    "estimado": 2325,
+    "real": 2258
+   },
+   "revisoesAtrasadasNoFim": 65,
+   "minutosEstimadosPendentes": 291,
+   "maiorAtrasoExecutadas": 15,
+   "maiorAtrasoPendentes": 14,
+   "maiorIntervaloSemContato": 25,
+   "distribuicaoIntervalos": {
+    "1": 13,
+    "3": 44,
+    "7": 27,
+    "14": 5,
+    "30": 8
+   },
+   "diasPorNivel": {
+    "40%": 20,
+    "50%": 10,
+    "60%": 60
+   },
+   "avancoEdital": 1485,
+   "integridade": "ok",
+   "diasSobrecargaEstrutural": 50
+  }
+ }
+}

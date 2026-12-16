@@ -1,0 +1,770 @@
+[
+ {
+  "nome": "A estável (2 h nos dias úteis, 4 h no sábado, 15% de revisão)",
+  "porM": {
+   "Língua Portuguesa": 1885,
+   "Direito Constitucional": 1457,
+   "Direito Penal": 1459,
+   "Direito Administrativo": 1456,
+   "Direito Processual Penal": 1280,
+   "Direito Penal Militar": 866,
+   "Direito Processual Penal Militar": 866
+  },
+  "voltas": 7,
+  "voltaSnap": [
+   {
+    "dia": "2027-01-15",
+    "desvio": 0,
+    "min": {
+     "Língua Portuguesa": 240,
+     "Direito Constitucional": 180,
+     "Direito Penal": 180,
+     "Direito Administrativo": 180,
+     "Direito Processual Penal": 180,
+     "Direito Penal Militar": 120,
+     "Direito Processual Penal Militar": 120
+    }
+   },
+   {
+    "dia": "2027-01-27",
+    "desvio": 0.3,
+    "min": {
+     "Língua Portuguesa": 477,
+     "Direito Constitucional": 360,
+     "Direito Penal": 367,
+     "Direito Administrativo": 363,
+     "Direito Processual Penal": 361,
+     "Direito Penal Militar": 246,
+     "Direito Processual Penal Militar": 245
+    }
+   },
+   {
+    "dia": "2027-02-08",
+    "desvio": 0.3,
+    "min": {
+     "Língua Portuguesa": 713,
+     "Direito Constitucional": 542,
+     "Direito Penal": 546,
+     "Direito Administrativo": 549,
+     "Direito Processual Penal": 544,
+     "Direito Penal Militar": 368,
+     "Direito Processual Penal Militar": 366
+    }
+   },
+   {
+    "dia": "2027-02-20",
+    "desvio": 0.3,
+    "min": {
+     "Língua Portuguesa": 953,
+     "Direito Constitucional": 727,
+     "Direito Penal": 728,
+     "Direito Administrativo": 728,
+     "Direito Processual Penal": 730,
+     "Direito Penal Militar": 493,
+     "Direito Processual Penal Militar": 490
+    }
+   },
+   {
+    "dia": "2027-03-04",
+    "desvio": 0.5,
+    "min": {
+     "Língua Portuguesa": 1185,
+     "Direito Constitucional": 906,
+     "Direito Penal": 914,
+     "Direito Administrativo": 911,
+     "Direito Processual Penal": 912,
+     "Direito Penal Militar": 620,
+     "Direito Processual Penal Militar": 616
+    }
+   },
+   {
+    "dia": "2027-03-16",
+    "desvio": 0.5,
+    "min": {
+     "Língua Portuguesa": 1419,
+     "Direito Constitucional": 1087,
+     "Direito Penal": 1093,
+     "Direito Administrativo": 1097,
+     "Direito Processual Penal": 1095,
+     "Direito Penal Militar": 742,
+     "Direito Processual Penal Militar": 743
+    }
+   },
+   {
+    "dia": "2027-03-27",
+    "desvio": 0.5,
+    "min": {
+     "Língua Portuguesa": 1655,
+     "Direito Constitucional": 1271,
+     "Direito Penal": 1274,
+     "Direito Administrativo": 1284,
+     "Direito Processual Penal": 1280,
+     "Direito Penal Militar": 866,
+     "Direito Processual Penal Militar": 866
+    }
+   }
+  ],
+  "aj": [
+   {
+    "Língua Portuguesa": 1,
+    "Direito Constitucional": 1,
+    "Direito Penal": 1,
+    "Direito Administrativo": 1,
+    "Direito Processual Penal": 1,
+    "Direito Penal Militar": 1,
+    "Direito Processual Penal Militar": 1
+   },
+   {
+    "Língua Portuguesa": 1,
+    "Direito Constitucional": 1,
+    "Direito Penal": 1,
+    "Direito Administrativo": 1,
+    "Direito Processual Penal": 1,
+    "Direito Penal Militar": 1,
+    "Direito Processual Penal Militar": 1
+   },
+   {
+    "Língua Portuguesa": 0.975,
+    "Direito Constitucional": 0.979,
+    "Direito Penal": 1.037,
+    "Direito Administrativo": 1.017,
+    "Direito Processual Penal": 1.004,
+    "Direito Penal Militar": 1,
+    "Direito Processual Penal Militar": 0.993
+   },
+   {
+    "Língua Portuguesa": 0.985,
+    "Direito Constitucional": 1.01,
+    "Direito Penal": 0.996,
+    "Direito Administrativo": 0.977,
+    "Direito Processual Penal": 0.978,
+    "Direito Penal Militar": 1.048,
+    "Direito Processual Penal Militar": 1.041
+   },
+   {
+    "Língua Portuguesa": 0.986,
+    "Direito Constitucional": 0.975,
+    "Direito Penal": 0.978,
+    "Direito Administrativo": 1.031,
+    "Direito Processual Penal": 1.017,
+    "Direito Penal Militar": 1.016,
+    "Direito Processual Penal Militar": 1.009
+   },
+   {
+    "Língua Portuguesa": 0.999,
+    "Direito Constitucional": 1.027,
+    "Direito Penal": 1.014,
+    "Direito Administrativo": 0.993,
+    "Direito Processual Penal": 0.98,
+    "Direito Penal Militar": 0.988,
+    "Direito Processual Penal Militar": 0.992
+   },
+   {
+    "Língua Portuguesa": 0.968,
+    "Direito Constitucional": 0.993,
+    "Direito Penal": 0.979,
+    "Direito Administrativo": 0.986,
+    "Direito Processual Penal": 1.035,
+    "Direito Penal Militar": 1.044,
+    "Direito Processual Penal Militar": 1.03
+   },
+   {
+    "Língua Portuguesa": 0.971,
+    "Direito Constitucional": 0.986,
+    "Direito Penal": 1.035,
+    "Direito Administrativo": 1.015,
+    "Direito Processual Penal": 1.001,
+    "Direito Penal Militar": 1.005,
+    "Direito Processual Penal Militar": 0.999
+   },
+   {
+    "Língua Portuguesa": 0.974,
+    "Direito Constitucional": 1.008,
+    "Direito Penal": 0.994,
+    "Direito Administrativo": 0.98,
+    "Direito Processual Penal": 0.985,
+    "Direito Penal Militar": 1.055,
+    "Direito Processual Penal Militar": 1.048
+   },
+   {
+    "Língua Portuguesa": 0.974,
+    "Direito Constitucional": 0.978,
+    "Direito Penal": 0.984,
+    "Direito Administrativo": 1.035,
+    "Direito Processual Penal": 1.014,
+    "Direito Penal Militar": 1.021,
+    "Direito Processual Penal Militar": 1.014
+   },
+   {
+    "Língua Portuguesa": 0.981,
+    "Direito Constitucional": 1.025,
+    "Direito Penal": 1.004,
+    "Direito Administrativo": 0.983,
+    "Direito Processual Penal": 0.976,
+    "Direito Penal Militar": 0.994,
+    "Direito Processual Penal Militar": 1.061
+   },
+   {
+    "Língua Portuguesa": 0.956,
+    "Direito Constitucional": 0.98,
+    "Direito Penal": 0.973,
+    "Direito Administrativo": 1.037,
+    "Direito Processual Penal": 1.03,
+    "Direito Penal Militar": 1.033,
+    "Direito Processual Penal Militar": 1.026
+   },
+   {
+    "Língua Portuguesa": 0.958,
+    "Direito Constitucional": 1.036,
+    "Direito Penal": 1.028,
+    "Direito Administrativo": 1,
+    "Direito Processual Penal": 0.993,
+    "Direito Penal Militar": 0.999,
+    "Direito Processual Penal Militar": 0.999
+   }
+  ],
+  "cicloTot": [
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200
+  ],
+  "totPlan": 10907,
+  "totCap": 10920,
+  "totFeito": 10907,
+  "maxGap": {
+   "Língua Portuguesa": 6,
+   "Direito Constitucional": 10,
+   "Direito Penal": 10,
+   "Direito Administrativo": 10,
+   "Direito Processual Penal": 10,
+   "Direito Penal Militar": 11,
+   "Direito Processual Penal Militar": 10
+  },
+  "dist": {
+   "Língua Portuguesa": {
+    "ciclo": 20,
+    "real": 20.3
+   },
+   "Direito Constitucional": {
+    "ciclo": 15,
+    "real": 15.7
+   },
+   "Direito Penal": {
+    "ciclo": 15,
+    "real": 15.7
+   },
+   "Direito Administrativo": {
+    "ciclo": 15,
+    "real": 15.7
+   },
+   "Direito Processual Penal": {
+    "ciclo": 15,
+    "real": 13.8
+   },
+   "Direito Penal Militar": {
+    "ciclo": 10,
+    "real": 9.3
+   },
+   "Direito Processual Penal Militar": {
+    "ciclo": 10,
+    "real": 9.3
+   }
+  }
+ },
+ {
+  "nome": "B dificuldade persistente em Constitucional a partir da 3ª semana",
+  "porM": {
+   "Língua Portuguesa": 1844,
+   "Direito Constitucional": 1602,
+   "Direito Penal": 1431,
+   "Direito Administrativo": 1436,
+   "Direito Processual Penal": 1247,
+   "Direito Penal Militar": 854,
+   "Direito Processual Penal Militar": 846
+  },
+  "voltas": 7,
+  "voltaSnap": [
+   {
+    "dia": "2027-01-15",
+    "desvio": 0,
+    "min": {
+     "Língua Portuguesa": 240,
+     "Direito Constitucional": 180,
+     "Direito Penal": 180,
+     "Direito Administrativo": 180,
+     "Direito Processual Penal": 180,
+     "Direito Penal Militar": 120,
+     "Direito Processual Penal Militar": 120
+    }
+   },
+   {
+    "dia": "2027-01-27",
+    "desvio": 0.2,
+    "min": {
+     "Língua Portuguesa": 473,
+     "Direito Constitucional": 360,
+     "Direito Penal": 361,
+     "Direito Administrativo": 358,
+     "Direito Processual Penal": 355,
+     "Direito Penal Militar": 243,
+     "Direito Processual Penal Militar": 242
+    }
+   },
+   {
+    "dia": "2027-02-08",
+    "desvio": 0.8,
+    "min": {
+     "Língua Portuguesa": 703,
+     "Direito Constitucional": 567,
+     "Direito Penal": 536,
+     "Direito Administrativo": 538,
+     "Direito Processual Penal": 531,
+     "Direito Penal Militar": 361,
+     "Direito Processual Penal Militar": 360
+    }
+   },
+   {
+    "dia": "2027-02-20",
+    "desvio": 1.1,
+    "min": {
+     "Língua Portuguesa": 937,
+     "Direito Constitucional": 774,
+     "Direito Penal": 714,
+     "Direito Administrativo": 713,
+     "Direito Processual Penal": 713,
+     "Direito Penal Militar": 485,
+     "Direito Processual Penal Militar": 480
+    }
+   },
+   {
+    "dia": "2027-03-04",
+    "desvio": 1.3,
+    "min": {
+     "Língua Portuguesa": 1163,
+     "Direito Constitucional": 981,
+     "Direito Penal": 895,
+     "Direito Administrativo": 890,
+     "Direito Processual Penal": 889,
+     "Direito Penal Militar": 608,
+     "Direito Processual Penal Militar": 603
+    }
+   },
+   {
+    "dia": "2027-03-16",
+    "desvio": 1.4,
+    "min": {
+     "Língua Portuguesa": 1390,
+     "Direito Constitucional": 1188,
+     "Direito Penal": 1073,
+     "Direito Administrativo": 1070,
+     "Direito Processual Penal": 1067,
+     "Direito Penal Militar": 728,
+     "Direito Processual Penal Militar": 727
+    }
+   },
+   {
+    "dia": "2027-03-27",
+    "desvio": 1.5,
+    "min": {
+     "Língua Portuguesa": 1620,
+     "Direito Constitucional": 1395,
+     "Direito Penal": 1250,
+     "Direito Administrativo": 1260,
+     "Direito Processual Penal": 1247,
+     "Direito Penal Militar": 854,
+     "Direito Processual Penal Militar": 846
+    }
+   }
+  ],
+  "aj": [
+   {
+    "Língua Portuguesa": 1,
+    "Direito Constitucional": 1,
+    "Direito Penal": 1,
+    "Direito Administrativo": 1,
+    "Direito Processual Penal": 1,
+    "Direito Penal Militar": 1,
+    "Direito Processual Penal Militar": 1
+   },
+   {
+    "Língua Portuguesa": 1,
+    "Direito Constitucional": 1,
+    "Direito Penal": 1,
+    "Direito Administrativo": 1,
+    "Direito Processual Penal": 1,
+    "Direito Penal Militar": 1,
+    "Direito Processual Penal Militar": 1
+   },
+   {
+    "Língua Portuguesa": 0.946,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 1.006,
+    "Direito Administrativo": 0.987,
+    "Direito Processual Penal": 0.974,
+    "Direito Penal Militar": 0.97,
+    "Direito Processual Penal Militar": 0.963
+   },
+   {
+    "Língua Portuguesa": 0.96,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 0.972,
+    "Direito Administrativo": 0.953,
+    "Direito Processual Penal": 0.953,
+    "Direito Penal Militar": 1.022,
+    "Direito Processual Penal Militar": 1.015
+   },
+   {
+    "Língua Portuguesa": 0.956,
+    "Direito Constitucional": 1.149,
+    "Direito Penal": 0.947,
+    "Direito Administrativo": 0.999,
+    "Direito Processual Penal": 0.986,
+    "Direito Penal Militar": 0.985,
+    "Direito Processual Penal Militar": 0.979
+   },
+   {
+    "Língua Portuguesa": 0.976,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 0.991,
+    "Direito Administrativo": 0.971,
+    "Direito Processual Penal": 0.965,
+    "Direito Penal Militar": 0.966,
+    "Direito Processual Penal Militar": 0.967
+   },
+   {
+    "Língua Portuguesa": 0.941,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 0.951,
+    "Direito Administrativo": 0.956,
+    "Direito Processual Penal": 1.012,
+    "Direito Penal Militar": 1.014,
+    "Direito Processual Penal Militar": 1
+   },
+   {
+    "Língua Portuguesa": 0.942,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 1.004,
+    "Direito Administrativo": 0.984,
+    "Direito Processual Penal": 0.977,
+    "Direito Penal Militar": 0.975,
+    "Direito Processual Penal Militar": 0.968
+   },
+   {
+    "Língua Portuguesa": 0.95,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 0.969,
+    "Direito Administrativo": 0.956,
+    "Direito Processual Penal": 0.959,
+    "Direito Penal Militar": 1.028,
+    "Direito Processual Penal Militar": 1.022
+   },
+   {
+    "Língua Portuguesa": 0.943,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 0.951,
+    "Direito Administrativo": 1.002,
+    "Direito Processual Penal": 0.988,
+    "Direito Penal Militar": 0.995,
+    "Direito Processual Penal Militar": 0.982
+   },
+   {
+    "Língua Portuguesa": 0.959,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 0.98,
+    "Direito Administrativo": 0.967,
+    "Direito Processual Penal": 0.954,
+    "Direito Penal Militar": 0.97,
+    "Direito Processual Penal Militar": 1.036
+   },
+   {
+    "Língua Portuguesa": 0.925,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 0.941,
+    "Direito Administrativo": 1.01,
+    "Direito Processual Penal": 0.997,
+    "Direito Penal Militar": 1.012,
+    "Direito Processual Penal Militar": 0.992
+   },
+   {
+    "Língua Portuguesa": 0.938,
+    "Direito Constitucional": 1.15,
+    "Direito Penal": 1.008,
+    "Direito Administrativo": 0.98,
+    "Direito Processual Penal": 0.973,
+    "Direito Penal Militar": 0.979,
+    "Direito Processual Penal Militar": 0.979
+   }
+  ],
+  "cicloTot": [
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200
+  ],
+  "totPlan": 10898,
+  "totCap": 10920,
+  "totFeito": 10898,
+  "maxGap": {
+   "Língua Portuguesa": 6,
+   "Direito Constitucional": 10,
+   "Direito Penal": 10,
+   "Direito Administrativo": 10,
+   "Direito Processual Penal": 10,
+   "Direito Penal Militar": 11,
+   "Direito Processual Penal Militar": 10
+  },
+  "dist": {
+   "Língua Portuguesa": {
+    "ciclo": 20,
+    "real": 19.9
+   },
+   "Direito Constitucional": {
+    "ciclo": 15,
+    "real": 17.3
+   },
+   "Direito Penal": {
+    "ciclo": 15,
+    "real": 15.5
+   },
+   "Direito Administrativo": {
+    "ciclo": 15,
+    "real": 15.5
+   },
+   "Direito Processual Penal": {
+    "ciclo": 15,
+    "real": 13.5
+   },
+   "Direito Penal Militar": {
+    "ciclo": 10,
+    "real": 9.2
+   },
+   "Direito Processual Penal Militar": {
+    "ciclo": 10,
+    "real": 9.1
+   }
+  }
+ },
+ {
+  "nome": "C dias curtos (30 min) e 10% de faltas",
+  "porM": {
+   "Língua Portuguesa": 482,
+   "Direito Constitucional": 368,
+   "Direito Penal": 368,
+   "Direito Administrativo": 387,
+   "Direito Processual Penal": 400,
+   "Direito Penal Militar": 186,
+   "Direito Processual Penal Militar": 138
+  },
+  "voltas": 1,
+  "voltaSnap": [
+   {
+    "dia": "2027-02-23",
+    "desvio": 1.4,
+    "min": {
+     "Língua Portuguesa": 238,
+     "Direito Constitucional": 180,
+     "Direito Penal": 180,
+     "Direito Administrativo": 200,
+     "Direito Processual Penal": 208,
+     "Direito Penal Militar": 138,
+     "Direito Processual Penal Militar": 138
+    }
+   }
+  ],
+  "aj": [
+   {
+    "Língua Portuguesa": 1,
+    "Direito Constitucional": 1,
+    "Direito Penal": 1,
+    "Direito Administrativo": 1,
+    "Direito Processual Penal": 1,
+    "Direito Penal Militar": 1,
+    "Direito Processual Penal Militar": 1
+   },
+   {
+    "Língua Portuguesa": 1,
+    "Direito Constitucional": 1,
+    "Direito Penal": 1,
+    "Direito Administrativo": 1,
+    "Direito Processual Penal": 1,
+    "Direito Penal Militar": 1,
+    "Direito Processual Penal Militar": 1
+   },
+   {
+    "Língua Portuguesa": 0.917,
+    "Direito Constitucional": 0.873,
+    "Direito Penal": 0.872,
+    "Direito Administrativo": 1.11,
+    "Direito Processual Penal": 1.11,
+    "Direito Penal Militar": 1.11,
+    "Direito Processual Penal Militar": 1.11
+   },
+   {
+    "Língua Portuguesa": 0.869,
+    "Direito Constitucional": 0.917,
+    "Direito Penal": 0.882,
+    "Direito Administrativo": 1.113,
+    "Direito Processual Penal": 1.113,
+    "Direito Penal Militar": 1.113,
+    "Direito Processual Penal Militar": 1.113
+   },
+   {
+    "Língua Portuguesa": 0.909,
+    "Direito Constitucional": 0.977,
+    "Direito Penal": 0.941,
+    "Direito Administrativo": 0.889,
+    "Direito Processual Penal": 1.135,
+    "Direito Penal Militar": 1.135,
+    "Direito Processual Penal Militar": 1.135
+   },
+   {
+    "Língua Portuguesa": 0.966,
+    "Direito Constitucional": 1.017,
+    "Direito Penal": 0.999,
+    "Direito Administrativo": 0.919,
+    "Direito Processual Penal": 0.912,
+    "Direito Penal Militar": 1.15,
+    "Direito Processual Penal Militar": 1.15
+   },
+   {
+    "Língua Portuguesa": 1.017,
+    "Direito Constitucional": 1.026,
+    "Direito Penal": 1.026,
+    "Direito Administrativo": 0.97,
+    "Direito Processual Penal": 0.914,
+    "Direito Penal Militar": 0.914,
+    "Direito Processual Penal Militar": 1.15
+   },
+   {
+    "Língua Portuguesa": 1.032,
+    "Direito Constitucional": 1.035,
+    "Direito Penal": 1.035,
+    "Direito Administrativo": 1.021,
+    "Direito Processual Penal": 0.965,
+    "Direito Penal Militar": 0.931,
+    "Direito Processual Penal Militar": 0.92
+   },
+   {
+    "Língua Portuguesa": 0.918,
+    "Direito Constitucional": 1.045,
+    "Direito Penal": 1.045,
+    "Direito Administrativo": 1.044,
+    "Direito Processual Penal": 1.018,
+    "Direito Penal Militar": 0.984,
+    "Direito Processual Penal Militar": 0.953
+   },
+   {
+    "Língua Portuguesa": 0.977,
+    "Direito Constitucional": 0.932,
+    "Direito Penal": 0.94,
+    "Direito Administrativo": 1.061,
+    "Direito Processual Penal": 1.06,
+    "Direito Penal Militar": 1.044,
+    "Direito Processual Penal Militar": 1.012
+   },
+   {
+    "Língua Portuguesa": 1.001,
+    "Direito Constitucional": 0.957,
+    "Direito Penal": 0.914,
+    "Direito Administrativo": 1.039,
+    "Direito Processual Penal": 1.039,
+    "Direito Penal Militar": 1.042,
+    "Direito Processual Penal Militar": 1.035
+   },
+   {
+    "Língua Portuguesa": 0.931,
+    "Direito Constitucional": 1.026,
+    "Direito Penal": 0.968,
+    "Direito Administrativo": 0.942,
+    "Direito Processual Penal": 1.065,
+    "Direito Penal Militar": 1.068,
+    "Direito Processual Penal Militar": 1.068
+   },
+   {
+    "Língua Portuguesa": 0.974,
+    "Direito Constitucional": 1.056,
+    "Direito Penal": 1.011,
+    "Direito Administrativo": 0.94,
+    "Direito Processual Penal": 0.94,
+    "Direito Penal Militar": 1.066,
+    "Direito Processual Penal Militar": 1.066
+   }
+  ],
+  "cicloTot": [
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200,
+   1200
+  ],
+  "totPlan": 2713,
+  "totCap": 2730,
+  "totFeito": 2473,
+  "maxGap": {
+   "Língua Portuguesa": 27,
+   "Direito Constitucional": 44,
+   "Direito Penal": 43,
+   "Direito Administrativo": 44,
+   "Direito Processual Penal": 42,
+   "Direito Penal Militar": 43,
+   "Direito Processual Penal Militar": 45
+  },
+  "dist": {
+   "Língua Portuguesa": {
+    "ciclo": 20,
+    "real": 20.7
+   },
+   "Direito Constitucional": {
+    "ciclo": 15,
+    "real": 15.8
+   },
+   "Direito Penal": {
+    "ciclo": 15,
+    "real": 15.8
+   },
+   "Direito Administrativo": {
+    "ciclo": 15,
+    "real": 16.6
+   },
+   "Direito Processual Penal": {
+    "ciclo": 15,
+    "real": 17.2
+   },
+   "Direito Penal Militar": {
+    "ciclo": 10,
+    "real": 8
+   },
+   "Direito Processual Penal Militar": {
+    "ciclo": 10,
+    "real": 5.9
+   }
+  }
+ }
+]

@@ -1,0 +1,38 @@
+
+=== A estável (2 h nos dias úteis, 4 h no sábado, 15% de revisão) ===
+distribuição acumulada (% ciclo → % realizado): Língua Portuguesa 20→20.3 · D.Constitucional 15→15.7 · D.Penal 15→15.7 · D.Administrativo 15→15.7 · D.Processual Penal 15→13.8 · D.Penal Militar 10→9.3 · D.Processual Penal Militar 10→9.3
+voltas completas: 7 · maior intervalo sem contato (dias): Língua Portuguesa 6 · D.Constitucional 10 · D.Penal 10 · D.Administrativo 10 · D.Processual Penal 10 · D.Penal Militar 11 · D.Processual Penal Militar 10
+total do ciclo por semana (min): 1200 · planejado 10907 / disponível 10920
+fator de Constitucional por semana: 1 1 0.979 1.01 0.975 1.027 0.993 0.986 1.008 0.978 1.025 0.98 1.036
+OK    | A estável (2 h nos dias úteis, 4 h no sábado, 15% de revisão): o total do ciclo é preservado em todas as semanas (1.200 min) | 1200
+OK    | A estável (2 h nos dias úteis, 4 h no sábado, 15% de revisão): o plano nunca passa da disponibilidade | 10907 ≤ 10920
+OK    | A estável (2 h nos dias úteis, 4 h no sábado, 15% de revisão): todas as matérias do ciclo recebem tempo (nenhuma negligenciada) | {"Língua Portuguesa":1885,"Direito Constitucional":1457,"Direito Penal":1459,"Direito Administrativo":1456,"Direito Processual Penal":1280,"Direito Penal Militar":866,"Direito Processual Penal Militar":866}
+desvio máximo da distribuição ao fim de cada volta completa (pontos): 2027-01-15 0 · 2027-01-27 0.3 · 2027-02-08 0.3 · 2027-02-20 0.3 · 2027-03-04 0.5 · 2027-03-16 0.5 · 2027-03-27 0.5
+OK    | A estável (2 h nos dias úteis, 4 h no sábado, 15% de revisão): sem dificuldade, ao fim da última volta completa a distribuição acumulada fica próxima do ciclo (desvio máximo ≤ 5 pontos) | ao fim da volta 7 (2027-03-27): 0.5 · no dia 90, com a volta seguinte incompleta: 1.2
+OK    | A estável (2 h nos dias úteis, 4 h no sábado, 15% de revisão): o maior intervalo sem contato de cada matéria não passa de uma volta do ciclo (+3 dias) | volta ≈ 12 dias; maior 11
+
+=== B dificuldade persistente em Constitucional a partir da 3ª semana ===
+distribuição acumulada (% ciclo → % realizado): Língua Portuguesa 20→19.9 · D.Constitucional 15→17.3 · D.Penal 15→15.5 · D.Administrativo 15→15.5 · D.Processual Penal 15→13.5 · D.Penal Militar 10→9.2 · D.Processual Penal Militar 10→9.1
+voltas completas: 7 · maior intervalo sem contato (dias): Língua Portuguesa 6 · D.Constitucional 10 · D.Penal 10 · D.Administrativo 10 · D.Processual Penal 10 · D.Penal Militar 11 · D.Processual Penal Militar 10
+total do ciclo por semana (min): 1200 · planejado 10898 / disponível 10920
+fator de Constitucional por semana: 1 1 1.15 1.15 1.149 1.15 1.15 1.15 1.15 1.15 1.15 1.15 1.15
+OK    | B dificuldade persistente em Constitucional a partir da 3ª semana: o total do ciclo é preservado em todas as semanas (1.200 min) | 1200
+OK    | B dificuldade persistente em Constitucional a partir da 3ª semana: o plano nunca passa da disponibilidade | 10898 ≤ 10920
+OK    | B dificuldade persistente em Constitucional a partir da 3ª semana: todas as matérias do ciclo recebem tempo (nenhuma negligenciada) | {"Língua Portuguesa":1844,"Direito Constitucional":1602,"Direito Penal":1431,"Direito Administrativo":1436,"Direito Processual Penal":1247,"Direito Penal Militar":854,"Direito Processual Penal Militar":846}
+desvio máximo da distribuição ao fim de cada volta completa (pontos): 2027-01-15 0 · 2027-01-27 0.2 · 2027-02-08 0.8 · 2027-02-20 1.1 · 2027-03-04 1.3 · 2027-03-16 1.4 · 2027-03-27 1.5
+OK    | B dificuldade persistente em Constitucional a partir da 3ª semana: com dificuldade persistente, Constitucional ganha mais tempo, no máximo +15%, e o total não muda | fatores 1 1 1.15 1.15 1.149 1.15 1.15 1.15 1.15 1.15 1.15 1.15 1.15 | {"ciclo":15,"real":17.3}
+OK    | B dificuldade persistente em Constitucional a partir da 3ª semana: o maior intervalo sem contato de cada matéria não passa de uma volta do ciclo (+3 dias) | volta ≈ 12 dias; maior 11
+
+=== C dias curtos (30 min) e 10% de faltas ===
+distribuição acumulada (% ciclo → % realizado): Língua Portuguesa 20→20.7 · D.Constitucional 15→15.8 · D.Penal 15→15.8 · D.Administrativo 15→16.6 · D.Processual Penal 15→17.2 · D.Penal Militar 10→8 · D.Processual Penal Militar 10→5.9
+voltas completas: 1 · maior intervalo sem contato (dias): Língua Portuguesa 27 · D.Constitucional 44 · D.Penal 43 · D.Administrativo 44 · D.Processual Penal 42 · D.Penal Militar 43 · D.Processual Penal Militar 45
+total do ciclo por semana (min): 1200 · planejado 2713 / disponível 2730
+fator de Constitucional por semana: 1 1 0.873 0.917 0.977 1.017 1.026 1.035 1.045 0.932 0.957 1.026 1.056
+OK    | C dias curtos (30 min) e 10% de faltas: o total do ciclo é preservado em todas as semanas (1.200 min) | 1200
+OK    | C dias curtos (30 min) e 10% de faltas: o plano nunca passa da disponibilidade | 2713 ≤ 2730
+OK    | C dias curtos (30 min) e 10% de faltas: todas as matérias do ciclo recebem tempo (nenhuma negligenciada) | {"Língua Portuguesa":482,"Direito Constitucional":368,"Direito Penal":368,"Direito Administrativo":387,"Direito Processual Penal":400,"Direito Penal Militar":186,"Direito Processual Penal Militar":138}
+desvio máximo da distribuição ao fim de cada volta completa (pontos): 2027-02-23 1.4
+OK    | C dias curtos (30 min) e 10% de faltas: sem dificuldade, ao fim da última volta completa a distribuição acumulada fica próxima do ciclo (desvio máximo ≤ 5 pontos) | ao fim da volta 1 (2027-02-23): 1.4 · no dia 90, com a volta seguinte incompleta: 4.1
+OK    | C dias curtos (30 min) e 10% de faltas: o maior intervalo sem contato de cada matéria não passa de uma volta do ciclo (+3 dias) | volta ≈ 50 dias; maior 45
+
+TOTAL 15 verificações · 15 OK · 0 falhas

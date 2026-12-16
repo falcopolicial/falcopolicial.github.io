@@ -1,0 +1,257 @@
+[
+ {
+  "n": "A1 Primeira revisão: 1 dia após a leitura, escopo p. 1–30, sem contato registrado",
+  "ok": true,
+  "det": "[{\"id\":\"t1\",\"pg\":[[1,30]],\"ini\":\"2027-03-01\",\"ult\":\"2027-03-01\",\"I\":1,\"due\":\"2027-03-02\",\"hist\":[],\"legC\":0,\"v4\":false,\"why\":\"ini\",\"cls\":null,\"ret\":{\"tipo\":\"nv\",\"niv\":null,\"p\":null},\"queda\":false,\"n\":1,\"cons\":false}]"
+ },
+ {
+  "n": "A2 Aula de 100 p. em três trechos: cada trecho tem o próprio vencimento (1–30 revisado ter → +7; 31–60 vence sex; 61–100 vence dom)",
+  "ok": true,
+  "det": "2027-03-09 2027-03-05 2027-03-07"
+ },
+ {
+  "n": "A3 Revisão de terça (trecho 1–30) não é evidência do trecho 31–60 lido na quinta",
+  "ok": true,
+  "det": "{\"id\":\"t2\",\"pg\":[[31,60]],\"ini\":\"2027-03-04\",\"ult\":\"2027-03-04\",\"I\":1,\"due\":\"2027-03-05\",\"hist\":[],\"legC\":0,\"v4\":false,\"why\":\"ini\",\"cls\":null,\"ret\":{\"tipo\":\"nv\",\"niv\":null,\"p\":null},\"queda\":false,\"n\":1,\"cons\":false}"
+ },
+ {
+  "n": "A3b Contato com data anterior à aquisição é ignorado (cronologia)",
+  "ok": true,
+  "det": "{\"id\":\"t2\",\"pg\":[[31,60]],\"ini\":\"2027-03-04\",\"ult\":\"2027-03-04\",\"I\":1,\"due\":\"2027-03-05\",\"hist\":[],\"legC\":0,\"v4\":false,\"why\":\"ini\",\"cls\":null,\"ret\":{\"tipo\":\"nv\",\"niv\":null,\"p\":null},\"queda\":false,\"n\":1,\"cons\":false}"
+ },
+ {
+  "n": "A4 Dois registros no mesmo dia para o mesmo trecho contam como um contato",
+  "ok": true,
+  "det": "[{\"d\":\"2027-03-02\",\"sid\":\"dup\",\"k\":\"rev\",\"cls\":\"b\",\"I\":3,\"why\":\"cresce\",\"ret\":{\"tipo\":\"perc\",\"niv\":2,\"p\":null,\"av\":\"bem\"}}]"
+ },
+ {
+  "n": "A5 Revisão parcial (p. 1–25 de 1–40): a parte revisada segue; o resto (26–40) continua pendente com a data original",
+  "ok": true,
+  "det": "[[\"t1\",[[1,25]],\"2027-03-09\"],[\"t1~2027-03-02\",[[26,40]],\"2027-03-02\"]]"
+ },
+ {
+  "n": "A5b O resto revisado depois segue o próprio calendário, sem perder a identidade",
+  "ok": true,
+  "det": "[[\"t1\",\"2027-03-09\",1],[\"t1~2027-03-02\",\"2027-03-10\",1]]"
+ },
+ {
+  "n": "A5c Escopo revisado fora do trecho não marca nada como revisado",
+  "ok": true,
+  "det": "[{\"id\":\"t1\",\"pg\":[[1,40]],\"ini\":\"2027-03-01\",\"ult\":\"2027-03-01\",\"I\":1,\"due\":\"2027-03-02\",\"hist\":[],\"legC\":0,\"v4\":false,\"why\":\"ini\",\"cls\":null,\"ret\":{\"tipo\":\"nv\",\"niv\":null,\"p\":null},\"queda\":false,\"n\":1,\"cons\":false}]"
+ },
+ {
+  "n": "A6 Sintético sem páginas: revisão por unidade inteira; parcial → intervalo de 3 dias",
+  "ok": true,
+  "det": "[{\"id\":\"s1\",\"pg\":[],\"ini\":\"2027-03-01\",\"ult\":\"2027-03-02\",\"I\":3,\"due\":\"2027-03-05\",\"hist\":[{\"d\":\"2027-03-02\",\"sid\":\"s2027-03-02s1\",\"k\":\"rev\",\"cls\":\"m\",\"I\":3,\"why\":\"medio\",\"ret\":{\"tipo\":\"perc\",\"niv\":1,\"p\":null,\"av\":\"parc\"}}],\"legC\":0,\"v4\":true,\"why\":\"medio\",\"cls\":\"m\",\"ret\":{\"tipo\":\"perc\",\"niv\":1,\"p\":null,\"av\":\"parc\"},\"queda\":false,\"n\":2,\"cons\":false}]"
+ },
+ {
+  "n": "A7 Estimativa estruturada: 30 p.×0,5 + sintético 10 + 4 dispositivos×1 + 2 erros×2 = 33 min (referência)",
+  "ok": true,
+  "det": "{\"min\":33,\"ref\":\"ref\"}"
+ },
+ {
+  "n": "A8 Estimativa limitada a 45 min por atividade e 0 quando não há o que revisar",
+  "ok": true,
+  "det": "[{\"min\":45,\"ref\":\"ref\"},{\"min\":0,\"ref\":\"ref\"}]"
+ },
+ {
+  "n": "A9 Ritmo próprio de revisão só com 5+ revisões com páginas (mediana 0,5 min/p.); com menos, referência",
+  "ok": true,
+  "det": "[0.5,null]"
+ },
+ {
+  "n": "B1 Bom desempenho consistente amplia um degrau por contato: 7, 14, 30, 45, 60, 60",
+  "ok": true,
+  "det": "[7,14,30,45,60,60]"
+ },
+ {
+  "n": "B2 Desempenho intermediário: 3 a 7 dias (3, 3)",
+  "ok": true,
+  "det": "[3,3]"
+ },
+ {
+  "n": "B3 Desempenho baixo reduz: 7, 14 e depois 3",
+  "ok": true,
+  "det": "[7,14,3]"
+ },
+ {
+  "n": "B4 Queda recente (100%, 90%, 85% e 30% com amostra suficiente): histórico preservado, queda detectada, revisão antecipada para 3 dias, média não esconde",
+  "ok": true,
+  "det": "{\"I\":3,\"due\":\"2027-04-25\",\"why\":\"queda\",\"q\":true,\"ret\":{\"tipo\":\"obj\",\"niv\":0,\"p\":30,\"q\":10,\"av\":null}}"
+ },
+ {
+  "n": "B5 Recuperação gradual depois da queda: 3 → 7 → 14 (sem voltar direto a 45)",
+  "ok": true,
+  "det": "[7,14,30,3,7,14]"
+ },
+ {
+  "n": "B6 Uma questão errada (amostra 1) não derruba o ciclo: cai só um degrau (30 → 14)",
+  "ok": true,
+  "det": "{\"I\":14,\"why\":\"reduz\"}"
+ },
+ {
+  "n": "B7 Amostra insuficiente (<10) favorável não gera ampliação significativa: no máximo 30 dias",
+  "ok": true,
+  "det": "[3,7,14,30,30]"
+ },
+ {
+  "n": "B8 Questões sem acertos informados: retenção não verificada e intervalo mantido (1)",
+  "ok": true,
+  "det": "{\"tipo\":\"nv\",\"niv\":null,\"p\":null}"
+ },
+ {
+  "n": "B9 Recuperação ativa sem questões: autoavaliação é percepção (sem nota inventada); sem avaliação = não verificada",
+  "ok": true,
+  "det": "[{\"cls\":\"b\",\"ret\":{\"tipo\":\"perc\",\"niv\":2,\"p\":null,\"av\":\"bem\"}},{\"cls\":\"P\",\"ret\":{\"tipo\":\"perc\",\"niv\":0,\"p\":null,\"av\":\"dif\"}},{\"cls\":\"N\",\"ret\":{\"tipo\":\"nv\",\"niv\":null,\"p\":null}}]"
+ },
+ {
+  "n": "B10 Só \"Recordei bem\" repetido: crescimento moderado após contatos coerentes, limitado a 30 (3, 7, 14, 30, 30)",
+  "ok": true,
+  "det": "[3,7,14,30,30]"
+ },
+ {
+  "n": "B11 Evidências contraditórias bloqueiam crescimento (objetiva boa + dificuldade; preliminar e percepção em extremos opostos)",
+  "ok": true,
+  "det": "[\"X\",\"X\",\"X\"]"
+ },
+ {
+  "n": "B12 Revisão muito atrasada não promove artificialmente: sobe um degrau (7 → 14), contado do contato real",
+  "ok": true,
+  "det": "{\"I\":14,\"due\":\"2027-05-14\"}"
+ },
+ {
+  "n": "B13 Atraso e ausência de questões não são prova de esquecimento: intervalo mantido (7)",
+  "ok": true,
+  "det": "{\"I\":7,\"why\":\"mantem\"}"
+ },
+ {
+  "n": "B14 Conteúdo consolidado entra em manutenção (60 dias) e o motivo indica manutenção",
+  "ok": true,
+  "det": "[7,14,30,45,60,60,60]"
+ },
+ {
+  "n": "B15 Um contato nunca sobe mais de um degrau da escada",
+  "ok": true,
+  "det": "[7,7,14,30,45,60]"
+ },
+ {
+  "n": "B16 Revisão feita não cria outra para o mesmo dia (próxima ≥ dia seguinte)",
+  "ok": true,
+  "det": "2027-03-09"
+ },
+ {
+  "n": "B17 Revisões antigas mantêm o calendário anterior até o 1º contato novo (R2 = aquisição+7; R3 = +30; R4 = feita+45)",
+  "ok": true,
+  "det": "2027-03-08 2027-03-31 2027-05-17"
+ },
+ {
+  "n": "B18 Depois do 1º contato novo, a política nova vale a partir do contato real (7 → 14)",
+  "ok": true,
+  "det": "{\"I\":14,\"due\":\"2027-03-22\"}"
+ },
+ {
+  "n": "B19 Amostra preliminar fica marcada como preliminar (não objetiva)",
+  "ok": true,
+  "det": "[{\"cls\":\"b\",\"ret\":{\"tipo\":\"prelim\",\"niv\":2,\"p\":100,\"q\":4}},{\"cls\":\"m\",\"ret\":{\"tipo\":\"prelim\",\"niv\":1,\"p\":75,\"q\":4,\"av\":\"parc\"}},{\"cls\":\"d\",\"ret\":{\"tipo\":\"prelim\",\"niv\":0,\"p\":22,\"q\":9}}]"
+ },
+ {
+  "n": "B20 Cada decisão tem um motivo curto (ampliada, mantida, antecipada, queda, contraditória)",
+  "ok": true,
+  "det": "[\"cresce\",\"mantem\",\"medio\",\"medio\",\"reduz\",\"reduz\",\"reduz\",\"contra\",\"mantem\"]"
+ },
+ {
+  "n": "B21 Fixação satisfaz a revisão só em dia posterior, com ≥10 questões e dentro da tolerância do vencimento; a relação fica rastreável",
+  "ok": true,
+  "det": "[[],[{\"d\":\"2027-03-02\",\"sid\":\"fx2027-03-02\",\"k\":\"fix\",\"cls\":\"B\",\"I\":7,\"why\":\"cresce\",\"ret\":{\"tipo\":\"obj\",\"niv\":2,\"p\":90,\"q\":20,\"av\":null}}],[],1]"
+ },
+ {
+  "n": "C1 Dispositivo confirmado lido gera revisão 1 dia depois",
+  "ok": true,
+  "det": "{\"id\":\"L:cpm:1\",\"pg\":[],\"ini\":\"2027-03-01\",\"ult\":\"2027-03-01\",\"I\":1,\"due\":\"2027-03-02\",\"hist\":[],\"legC\":0,\"v4\":false,\"why\":\"ini\",\"cls\":null,\"ret\":{\"tipo\":\"nv\",\"niv\":null,\"p\":null},\"queda\":false,\"n\":1,\"cons\":false}"
+ },
+ {
+  "n": "C2 Três \"Recordei\" no mesmo dia do registro não contam nem arquivam (clique repetido no mesmo dia fica uma vez no histórico)",
+  "ok": true,
+  "det": "{\"cont\":0,\"arq\":false,\"due\":\"2027-03-02\",\"hist\":[{\"d\":\"2027-03-01\",\"ok\":1,\"conta\":false}],\"leg\":false,\"reat\":false}"
+ },
+ {
+  "n": "C3 Recuperações em dias distintos e intervalos crescentes (1, 7, 30): a antecipada não conta; a 3ª válida arquiva com histórico",
+  "ok": true,
+  "det": "[\"2027-03-09\",1,3,true]"
+ },
+ {
+  "n": "C4 Recorrência depois de recuperar: zera a contagem e antecipa para o dia seguinte, sem apagar histórico",
+  "ok": true,
+  "det": "{\"cont\":0,\"arq\":false,\"due\":\"2027-03-06\",\"hist\":[{\"d\":\"2027-03-02\",\"ok\":1,\"conta\":true},{\"d\":\"2027-03-05\",\"ok\":0}],\"leg\":false,\"reat\":false}"
+ },
+ {
+  "n": "C5 Entrada arquivada antes desta etapa continua arquivada; recorrência reativa (data real do erro novo)",
+  "ok": true,
+  "det": "[{\"cont\":3,\"arq\":true,\"due\":null,\"hist\":[],\"leg\":true,\"reat\":false},{\"cont\":0,\"arq\":false,\"due\":\"2027-03-06\",\"hist\":[{\"d\":\"2027-03-05\",\"ok\":0}],\"leg\":true,\"reat\":true}]"
+ },
+ {
+  "n": "C6 Entrada antiga sem histórico: mantém a contagem (1) e parte da data de registro, sem inventar datas",
+  "ok": true,
+  "det": "{\"cont\":1,\"arq\":false,\"due\":\"2027-01-17\",\"hist\":[],\"leg\":true,\"reat\":false}"
+ },
+ {
+  "n": "C7 Clique repetido em \"Errei de novo\" no mesmo dia não duplica o histórico",
+  "ok": true,
+  "det": "[{\"d\":\"2027-03-02\",\"ok\":0}]"
+ },
+ {
+  "n": "D1 Dificuldade recente relevante passa à frente de manutenção levemente atrasada, com motivo",
+  "ok": true,
+  "det": "[[\"b\",{\"s\":6,\"why\":\"dificuldade no último contato\"}],[\"a\",{\"s\":2,\"why\":\"atrasada há 2 dias\"}]]"
+ },
+ {
+  "n": "D2 Anti-abandono: revisão atrasada há mais de 14 dias sobe acima de dificuldade nova",
+  "ok": true,
+  "det": "[{\"s\":24,\"why\":\"atrasada há 51 dias\"},{\"s\":10,\"why\":\"queda recente de desempenho\"}]"
+ },
+ {
+  "n": "D3 Prioridade determinística: mesma entrada, mesma saída",
+  "ok": true,
+  "det": "{\"s\":2,\"why\":\"atrasada há 2 dias\"}"
+ },
+ {
+  "n": "D4 Dia sem revisões: nenhum tempo de revisão reservado",
+  "ok": true,
+  "det": ""
+ },
+ {
+  "n": "D5 Revisões maiores que a disponibilidade: até 40% no dia, o resto passa aos dias seguintes, com déficit rastreável se sobrar",
+  "ok": true,
+  "det": "[\"03-01:rev45,bl75\",\"03-02:rev45,bl45,bl30\",\"03-03:rev45,bl75\",\"03-04:rev45,bl15,bl60\",\"03-05:rev45,bl60,bl15\",\"03-06:\",\"03-07:\"]"
+ },
+ {
+  "n": "D6 Dia de 10 min com revisão atrasada: atividade útil (revisão curta), sem passar de 10 min",
+  "ok": true,
+  "det": "[{\"id\":\"i19\",\"t\":\"rev\",\"min\":10}]"
+ },
+ {
+  "n": "D7 Proteção do avanço: revisões não tomam o bloco inteiro (avanço teórico continua na missão)",
+  "ok": true,
+  "det": "[[\"rev\",30,true],[\"rev\",30,false],[\"pdf\",30,true]]"
+ },
+ {
+  "n": "D8 Sobrecarga estrutural sinalizada (atraso >14 dias ou acúmulo > 3 dias do limite de revisão), sem mudar o limite de 40%",
+  "ok": true,
+  "det": "[{\"flag\":true,\"atrasoMax\":16,\"min\":35,\"dias\":1},{\"flag\":false,\"atrasoMax\":2,\"min\":30,\"dias\":1},{\"flag\":true,\"atrasoMax\":6,\"min\":160,\"dias\":4}]"
+ },
+ {
+  "n": "B22 Migração: R1 e R2 antigas concluídas juntas no mesmo dia mantêm a R3 em aquisição+30 (sem pendência nova ao abrir)",
+  "ok": true,
+  "det": "{\"due\":\"2027-03-31\",\"h\":2}"
+ },
+ {
+  "n": "B23 Autoauditoria: 1–2 questões acertadas não sustentam crescimento (não verificada); 1 errada só desce um degrau; 3+ já é sinal preliminar",
+  "ok": true,
+  "det": "[\"N\",\"N\",\"d\",\"b\"]"
+ },
+ {
+  "n": "B24 Migração: fixação antiga não altera o calendário de um trecho que só tem revisões antigas (vencimento mantido até a 1ª revisão nova)",
+  "ok": true,
+  "det": "{\"due\":\"2027-03-08\",\"h\":1}"
+ }
+]

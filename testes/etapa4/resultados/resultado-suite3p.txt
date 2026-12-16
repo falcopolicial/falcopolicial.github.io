@@ -1,0 +1,152 @@
+OK    | T02 Com 30 min por dia, cada dia recebe no máximo 30 min | 30,30,30,30,30,30,30
+OK    | T02 Com 30 min, o bloco atravessa dias: A (2 h) ocupa 4 dias seguidos e só então vem B | [["A30"],["A30"],["A30"],["A30"],["B30"],["B30"],["B30"]]
+OK    | T03 Disponibilidade diferente por dia: cada dia respeita o seu limite e usa o que cabe | 60,240,0,120,30,300,90
+OK    | T04 Limite semanal de 10 h com 4 h/dia em 7 dias: os dias são reduzidos e a soma não passa de 10 h | 85,85,85,85,85,85,85
+OK    | T04 O plano da semana fica dentro do limite semanal | 595
+OK    | T04 Sem limite semanal menor que a soma, nada muda
+OK    | T06 Bloco iniciado ontem (90 de 120 min): hoje só faltam 30 min de A e depois vem B | [{"id":"i1","t":"bl","m":"A","min":30,"bi":0,"ult":true},{"id":"i2","t":"bl","m":"B","min":30,"bi":1,"ult":false}]
+OK    | T07 Mudança de semana: a semana seguinte começa no mesmo bloco e no tempo restante, sem recomeçar o ciclo | {"end":{"pos":3,"parcial":30},"ult":{"id":"i7","t":"bl","m":"D","min":30,"bi":3,"ult":false},"pri":{"id":"i1","t":"bl","m":"D","min":60,"bi":3,"ult":false}}
+OK    | T10 Duas sessões não bastam para o ritmo: estimativa indisponível (null)
+OK    | T10 Três sessões com 60+ min e 30+ páginas: ritmo calculado
+OK    | T10 Três sessões curtas (menos de 60 min no total): null
+OK    | T11 Ritmos diferentes por disciplina: A 0,5 p/min e B 0,17 p/min | 0.5 / 0.16666666666666666
+OK    | T11 Mesmo tempo, conteúdo previsto diferente: 30 p. em A e 10 p. em B | {"a":[{"t":"teo","aid":"a1","min":60,"pg":30}],"b":[{"t":"teo","aid":"b1","min":60,"pg":10}]}
+OK    | T12 Sessões inconsistentes (200 p. em 10 min, 2 p. em 2 h, 15 h) são excluídas e o ritmo fica 0,5 p/min | {"v":0.5,"n":3,"desc":3,"lentas":0,"U":60,"M":120}
+OK    | T12 (v2) Leitura lenta legítima (10 p. em 70 min, menos de 1/3 do ritmo típico) fica no ritmo e é contada como lenta | {"v":0.3684210526315789,"n":4,"desc":0,"lentas":1,"U":70,"M":190}
+OK    | T15 30 questões em 2 dias com 43%: desempenho crítico com amostra suficiente | {"q":30,"ac":13,"p":43,"pe":43.333333333333336,"dias":2,"cls":"crit","conf":"media","am":true,"esc":"desconhecido","cobAval":0,"dup":0,"semAc":0,"inv":0,"int":{"q":0,"ac":0,"pe":null,"dias":0,"cls":"sem"},"rec":{"q":15,"
+OK    | T15 70% com amostra: em desenvolvimento
+OK    | T15 30 questões em um só dia: amostra insuficiente (precisa de 2 dias)
+OK    | T16 1 questão certa (100%) não vira “bom desempenho”: amostra insuficiente, confiança baixa | {"q":1,"ac":1,"p":100,"pe":100,"dias":1,"cls":"insuf","conf":"baixa","am":false,"esc":"desconhecido","cobAval":0,"dup":0,"semAc":0,"inv":0,"int":{"q":0,"ac":0,"pe":null,"dias":0,"cls":"sem"},"rec":{"q":1,"ac":1,"pe":100}
+OK    | T17 Bom desempenho sem contato posterior: retenção não verificada e não consolidado | {"q":35,"ac":31,"p":89,"pe":88.57142857142857,"dias":2,"cls":"bom","conf":"media","am":true,"esc":"integral","cobAval":1,"dup":0,"semAc":0,"inv":0,"int":{"q":35,"ac":31,"pe":88.57142857142857,"dias":2,"cls":"bom"},"rec":
+OK    | T17 (v2) Teoria concluída e 12 questões de revisão 11 dias depois (92%): retenção confirmada e conteúdo consolidado | {"q":12,"ac":11,"p":92,"st":"ok","atual":{"q":12,"ac":11,"pe":91.66666666666666}}
+OK    | T17 Retenção baixa (42%) depois de 11 dias: não consolidado, mesmo com bom desempenho inicial | {"cls":"dev","p":77,"ret":{"q":12,"ac":5,"p":42,"st":"baixa","atual":{"q":12,"ac":5,"pe":41.66666666666667}}}
+OK    | T17 (v2) Mesmos acertos sem saber quanto da teoria foi estudado: não consolidado
+OK    | T18 Diagnóstico de 35 questões em 2 dias com 86% (sem teoria ainda): conhecimento prévio validado | {"q":35,"ac":30,"p":86,"pe":85.71428571428571,"dias":2,"depois":0,"incerto":0,"st":"valid","em":"2027-01-05"}
+OK    | T18 O diagnóstico não entra no desempenho da aula (não é fixação)
+OK    | T19 Diagnóstico com 10 questões (100%): insuficiente para validar conhecimento prévio
+OK    | T19 Sem diagnóstico: nada (null)
+OK    | T25 Dia perdido: o replanejamento a partir de quarta não soma o que faltou de segunda e terça (quarta fica com 2 h) | 2027-01-06:120 2027-01-07:120 2027-01-08:120 2027-01-09:0 2027-01-10:0
+OK    | T26 Mudança de disponibilidade: o novo plano segue os novos limites (60 nos dias úteis, 4 h no sábado) | 60,60,60,60,60,240,0
+OK    | T28 Revisões (5 h) maiores que o dia (1 h): nenhum dia passa de 1 h | 60,60,60,60,60,60,60
+OK    | T28 O que não coube fica no déficit da semana (nada é apagado) | 140 + [{"t":"rev","min":160}]
+OK    | T28 Com 3 h livres, revisão ocupa no máximo 40% do dia e o ciclo continua | ["rev70","bl110"]
+OK    | T28 Sem revisão vencida não existe reserva de tempo para revisão
+OK    | T29 Excluir uma sessão recalcula o ritmo (0,625 → 0,5 p/min) | 0.625 → 0.5
+OK    | T32 (v2) A projeção roda sobre uma cópia: o estado real (aulas, páginas, pendências) é idêntico antes e depois | {"A":{"rP":0.5,"rQ":3,"fixQ":20,"rL":null,"aulas":[{"id":"a1","rest":40,"tot":40,"cad":true,"leiN":0,"leiW":0},{"id":"a2
+OK    | T32 A projeção não contém campo de conclusão real (ok, feito, tc) | [{"t":"fixp","aid":"a0","min":20,"nq":7},{"t":"teo","aid":"a1","min":80,"pg":40,"fim":1},{"t":"fix","aid":"a1","min":20,"nq":7}]
+OK    | T32/T10 Sem ritmo, a quantidade de páginas fica em aberto e não há transição de aula
+OK    | T09 Aula termina dentro do bloco: fixação, lei e depois a próxima aula, no mesmo bloco | teoa1,fixa1,leia1,teoa2 [{"t":"teo","aid":"a1","min":40,"pg":20,"fim":1},{"t":"fix","aid":"a1","min":60,"nq":20},{"t":"lei","aid":"a1","min":10},{"t":"teo","aid":"a2","min":50,"pg":25}]
+OK    | T09 (v2) Sobram 15 min depois de concluir a aula: a aula seguinte NÃO aparece como executável | [{"t":"pdf","aid":"a1","pg":40,"fim":1,"est":80,"why":"nova","prio":1,"papel":"principal","cabe":true}]
+OK    | T09 (v2) Sobrando 25 min, a aula seguinte começa (12 p.) e o restante dela continua para o próximo bloco | {"S2":[{"t":"pdf","aid":"a1","pg":40,"fim":1,"est":80,"why":"nova","prio":1,"papel":"principal","cabe":true},{"t":"pdf","aid":"a2","pg":12,"est":25,"why":"nova","prio":2,"papel":"principal","cabe":true}],"rest":{"id":"a2
+OK    | T09 Blocos seguidos da mesma matéria mostram aulas/trechos diferentes (não a mesma aula em todos) | {"x":[{"t":"teo","aid":"a1","min":120,"pg":60}],"y":[{"t":"teo","aid":"a1","min":80,"pg":40,"fim":1},{"t":"teo","aid":"a2","min":40,"pg":20}]}
+OK    | T38 Catálogo fictício (matérias sem nome conhecido): o núcleo funciona só com ids | ["mat-x960","mat-y730","mat-x930","mat-x930","mat-y730"]
+OK    | T38 Projeção com aulas fictícias | [{"t":"teo","aid":"zz-1","min":30,"pg":30,"fim":1},{"t":"teo","aid":"zz-2","min":30,"pg":30}]
+OK    | T38 Ajuste do ciclo também só com ids fictícios | {"q1":{"f":1.15,"raz":["90% da teoria ainda por estudar","muitas aulas nunca estudadas","nunca estudada"]},"q2":{"f":0.85,"raz":[]}}
+OK    | T39 Mesmo com blocos desiguais e só 45 min em dias úteis, todas as matérias aparecem em 4 semanas | A,B,C,D,E
+OK    | T39 (v2) Tempo máximo sem contato fica dentro de uma volta do ciclo (limite pela soma das horas e pela disponibilidade) | maior intervalo 14 dias, limite 21
+OK    | T39 (v2) Dificuldade persistente (3 aulas críticas) aumenta B de forma moderada (até +15%) | {"f":1.096,"raz":["3 aula(s) com dificuldade confirmada"]}
+OK    | T39 (v2) Matéria do ciclo nunca estudada ganha prioridade e a razão aparece | {"f":1.014,"raz":["nunca estudada"]}
+OK    | T39 (v2) O total de horas do ciclo não muda com o ajuste (só a distribuição) | 6 → 6.000
+OK    | T40 Determinismo: mesmas entradas e mesma data, mesmo plano (inclusive ids)
+OK    | T40 O desempenho não depende da ordem dos registros
+OK    | T40 O ritmo não depende da ordem das sessões
+OK    | T40 (v2) Replanejamento repetido com o mesmo estado: plano idêntico (sem acumular nem deslocar)
+OK    | T40 (v2) A decisão do bloco não depende da ordem das pendências
+OK    | T02 Simulado de 4 h num sábado de 2 h não é encaixado acima do limite: fica no déficit | [{"t":"sim","min":240,"nao":1,"inc":1}]
+OK    | T37 30 dias: nenhum dia (hoje nem futuro) foi planejado acima da disponibilidade
+OK    | T37 Depois de 2 faltas seguidas, o dia seguinte não recebe a carga acumulada | [{"dt":"2027-01-05","plan":180,"feito":180},{"dt":"2027-01-06","plan":180,"feito":0},{"dt":"2027-01-07","plan":180,"feito":0},{"dt":"2027-01-08","plan":180,"feito":180},{"dt":"2027-01-09","plan":240,"feito":240}]
+OK    | T37 (v2) Progresso só com estudo registrado: páginas no estado = soma do registro de execução; nada em dia de falta | 1403 = 1403
+OK    | T37 (v2) Aula longa: B0 só termina com as 300 p. lidas, e B1 só começa depois disso | {"B0":{"id":"B0","tot":300,"lidas":256,"ini":"2027-01-04","fim":null},"B1":{"id":"B1","tot":300,"lidas":0,"ini":null,"fim":null}}
+OK    | T37 (v2) Reconciliação das revisões: geradas = feitas + vencidas pendentes + futuras (todas com estado conhecido) | geradas 51 = feitas 27 + vencidas 0 + futuras 24
+OK    | T37 (v2) Distribuição real das horas segue o ciclo (cada matéria a no máximo 8 pontos da sua parte) | A:27/28 B:20/20 C:13/13 D:27/26 E:13/13
+OK    | N01 Semana com 20 min diários: cada dia útil recebe 20 min de continuidade breve (antes: zero) | A20c A20c A20c A20c A20c
+OK    | N01 O bloco de 2 h atravessa os dias curtos sem ser dado como concluído antes
+OK    | N02 Dia com 10 min úteis: 10 min de atividade planejada | [{"id":"i1","t":"bl","m":"A","min":10,"bi":0,"ult":false,"curto":1,"prot":1}]
+OK    | N02 Com 10 min, a missão é uma continuidade breve da leitura (5 p. a 0,5 p/min), sem concluir nada | [{"t":"pdf","aid":"a1","pg":5,"est":10,"why":"nova","prio":1,"papel":"principal","cabe":true}]
+OK    | N02 Com 5 min (abaixo do mínimo útil de 10), nada é planejado
+OK    | N05 Orçamento semanal depois de mudança no meio da semana: com 200 min de saldo, o resto da semana soma no máximo 200 | 200
+OK    | N06 Dificuldade persistente muda a prioridade de forma moderada (B ganha, A perde, ambos dentro de ±15%) | {"A":{"f":0.896,"raz":[]},"B":{"f":1.104,"raz":["3 aula(s) com dificuldade confirmada"]}}
+OK    | N06 Com histórico curto (5 dias), não há ajuste | {"A":{"f":1,"raz":["histórico ainda curto para ajustar"]},"B":{"f":1,"raz":["histórico ainda curto para ajustar"]}}
+OK    | N07 Uma questão errada (0/1) não é dificuldade confirmada e não altera o ciclo | {"cls":"insuf","aj":{"A":{"f":1,"raz":[]},"B":{"f":1,"raz":[]}}}
+OK    | N08 Matéria relevante nunca estudada: sinalizada e com prioridade maior, dentro do limite | {"f":1.15,"raz":["100% da teoria ainda por estudar","muitas aulas nunca estudadas","nunca estudada"]}
+OK    | N10 Fixações antigas não são esquecidas: a mais antiga vem primeiro, como principal | fixp:velha:principal fixp:media:principal q:nova:principal pdf:a3:principal
+OK    | N10 Sem parar o edital: a teoria continua no mesmo bloco (pendências antigas usam no máximo 50%) | fixp20 fixp20 q20 pdf60
+OK    | N10 (final) Pendência recente de aula concluída vem antes de começar a aula nova, sem parar o edital (a teoria ocupa o resto do bloco) | q:nova:20 pdf:a3:40
+OK    | N11 Aula concluída sem tempo para a lei: a lei não some, fica pendente | [{"t":"leip","aid":"a1","est":16,"desde":"2027-01-04"}]
+OK    | N11 No bloco seguinte (7 dias depois), a lei pendente entra como principal antes da teoria | lei:a1:principal pdf:a2:principal
+OK    | N13 Ritmo de questões muda a estimativa da fixação (2 min/q → 40 min; 4 min/q → 80 min) | 40 / 80
+OK    | N13 Sem ritmo de questões: estimativa inicial de 25% do tempo de leitura (100 p. a 0,5 p/min → 50 min) | 50
+OK    | N14 Mesmo número de dispositivos, textos de tamanhos diferentes: esforços diferentes (20 x 10 min) | 20 / 10
+OK    | N14 Ritmo próprio de lei (200 palavras/min) reduz a estimativa (20 → 10 min) | 10
+OK    | N14 Dispositivos sem texto conhecido: estimativa conservadora de 3 min cada
+OK    | N15 Aula 30% estudada com 95% de acerto e retenção: “bom no trecho estudado”, não consolidado, confiança não é alta | {"q":52,"ac":50,"p":96,"pe":96.15384615384616,"dias":3,"cls":"bom","conf":"media","am":true,"esc":"parcial","cobAval":0,"dup":0,"semAc":0,"inv":0,"int":{"q":0,"ac":0,"pe":null,"dias":0,"cls":"sem"},"rec":{"q":12,"ac":12,
+OK    | N16 159/200 = 79,5%: “em desenvolvimento”, não “bom” (o arredondamento é só para exibir) | {"cls":"dev","pe":79.5,"p":80}
+OK    | N16 No conhecimento prévio também: 79,5% não valida | {"q":200,"ac":159,"p":80,"pe":79.5,"dias":2,"depois":0,"incerto":0,"st":"insuf","em":"2027-01-05"}
+OK    | N16 Entradas inválidas (acertos > questões, negativas, data fora do formato, fracionárias) são descartadas e contadas | {"q":10,"inv":4}
+OK    | N17 Registros idênticos no mesmo dia: possível repetição, confiança não chega a alta | {"dup":1,"conf":"media"}
+OK    | N18 Diagnóstico registrado depois da teoria não vale como conhecimento prévio | {"q":0,"ac":0,"p":null,"dias":0,"st":"depois","depois":2,"incerto":0}
+OK    | N18 Diagnóstico anterior à teoria continua valendo
+OK    | N19 Revisões acumuladas em dias curtos (30 min): nenhum dia passa de 30 min | 30,30,30,30,30,30,30
+OK    | N19 Proteção contra estagnação: nunca mais de 1 dia seguido só de revisão; o edital avança pelo menos dia sim, dia não | maior sequência sem avanço: 1 | rev30 | rev20+bl10 | rev30 | rev20+bl10 | rev30 | rev20+bl10 | rev30
+OK    | N19 A revisão que não coube continua no déficit (sem revisão fictícia, sem apagar) | 180 + déficit [{"t":"rev","min":120}]
+OK    | N19 Vindo de dias sem avanço, já o primeiro dia guarda tempo para o edital | [{"id":"i1","t":"rev","min":20},{"id":"i2","t":"bl","m":"A","min":10,"bi":0,"ult":false,"curto":1,"prot":1}]
+OK    | N21 Simulado (4h30) incompatível 3 semanas seguidas: marcado como incompatível toda semana, nunca encaixado acima do limite | [{"t":"sim","min":270,"nao":1,"inc":1}] [{"t":"sim","min":270,"nao":1,"inc":1}] [{"t":"sim","min":270,"nao":1,"inc":1}]
+OK    | N21 Alternativa compatível: treino parcial de questões (90 min no sábado), identificado como treino e não como simulado | [{"id":"i14","t":"simp","min":90,"de":"sim"},{"id":"i15","t":"bl","m":"A","min":90,"bi":0,"ult":false}]
+OK    | N21 Com um dia de 5 h, o simulado integral entra
+OK    | N21b Redação marcada para um dia sem disponibilidade (domingo): vai para o dia mais próximo com tempo (sábado), sem déficit | {"L":[{"d":"2027-01-09","id":"i14","t":"red","min":60,"orig":6}],"def":[]}
+OK    | N21b Sem nenhum dia possível na semana: fica no déficit, sem passar do disponível | [{"t":"red","min":60,"nao":1,"inc":1}]
+OK    | N25 (achado da simulação) Sobra de 9 min de um bloco: vira um item de 10 min executável que encerra o bloco, e o ciclo segue | [{"id":"i1","t":"bl","m":"A","min":10,"bi":0,"ult":true,"prot":1},{"id":"i2","t":"bl","m":"B","min":90,"bi":1,"ult":true},{"id":"i3","t":"bl","m":"C","min":20,"bi":2,"ult":false,"curto":1,"prot":1}]
+OK    | N25 Com 10 min, a missão tem uma etapa executável (não fica vazia) | [{"t":"pdf","aid":"a9","pg":5,"est":10,"why":"nova","prio":1,"papel":"principal","cabe":true}]
+OK    | N22 TAF com orçamento próprio: 2 h de TAF não tiram tempo do estudo (estudo continua 15 h) | 900 + TAF 120
+OK    | N22 TAF dentro das horas de estudo: o estudo diminui o mesmo tanto e o total respeita a disponibilidade | 780 + TAF 120
+OK    | N12 Missão e projeção do mesmo bloco: mesma sequência executável | {"ms":["rev:a0","fixp:z","teo:a1","fix:a1"],"pj":["rev:a0","fixp:z","teo:a1","fix:a1"]}
+OK    | N12 O que é executável cabe no tempo disponível; o que não cabe aparece como opcional | 120 min; rev:principal:true fixp:principal:true pdf:principal:true q:complementar:true fixp:opcional:false lei:opcional:false
+OK    | F01 PDF de 300 p. a 30 p/h em blocos de 120 min: todo bloco em que a aula não termina tem questões do trecho estudado (não vira só teoria) | fixação por bloco: 30,30,30,30,30,30 | leitura: 90,90,90,90,90,90
+OK    | F01 A leitura continua sendo a maior parte do bloco (mín. 55%) e as questões ficam em até 30% | 90,90,90,90,90,90 / 30,30,30,30,30,30
+OK    | F01 As questões são do trecho já estudado (marcadas como trecho, com número estimado pela referência inicial de 3 min/q, sem ritmo próprio) | [{"t":"pdf","aid":"a1","pg":45,"est":90,"why":"nova","prio":1,"papel":"principal","cabe":true},{"t":"q","aid":"a1","fin":"fix","est":30,"nq":10,"trecho":1,"why":"fix-trecho","prio":2,"papel":"principal","cabe":true}]
+OK    | F02 Aula com lei confirmada (12 dispositivos, ~30 min), aquisição parcial: a lei do trecho entra durante a leitura, antes de a aula terminar, como complementar e em até 15% do bloco | bloco1: nova:108 fix-trecho:12 | bloco2: continua:97 fix-trecho:12 lei-trecho:11 | bloco3: continua:108 fix-trecho:12 | bloco4: continua:97 fix-trecho:12 lei-trecho:11 | bloco5: continua:108 fix-trecho:12 | bloco6: conti
+OK    | F02 Lei feita no trecho + lei depois da conclusão = estimativa da aula (30 min), sem repetir nem perder | total 30
+OK    | F02 Sem lei confirmada na aula: nenhuma etapa de lei | nova fix-trecho
+OK    | F03 Sessão curta (20 min): não força questões depois de cada pequena sessão, só leitura | pdf20
+OK    | F03 Fixação intermediária só depois de ~40 páginas sem fixação: 1º bloco de 60 min (30 p.) só lê; o 2º (60 p. acumuladas) já fixa | continua:48 fix-trecho:12
+OK    | F04 Número de questões pelo ritmo individual (2 min/q): questões do trecho = tempo de fixação / 2 | {"t":"q","aid":"a1","fin":"fix","est":16,"nq":8,"trecho":1,"why":"fix-trecho","prio":2,"papel":"principal","cabe":true}
+OK    | F05 100/100, 100/100, 100/100 (revisão) e 0/20 (revisão em 01/03): queda recente detectada e o conteúdo deixa de estar consolidado | {"p":94,"rec":{"q":20,"ac":0,"pe":0},"ret":{"q":120,"ac":100,"p":83,"st":"baixa","atual":{"q":20,"ac":0,"pe":0}},"queda":true,"consol":false,"conf":"media"}
+OK    | F05 O acumulado continua visível (94%) separado do recente (0%) e da retenção atual | {"p":94,"rec":{"q":20,"ac":0,"pe":0},"atual":{"q":20,"ac":0,"pe":0}}
+OK    | F06 Uma questão errada depois de histórico consistente: não derruba o domínio (sem queda, continua consolidado) | {"rec":{"q":101,"ac":100,"pe":99.00990099009901},"queda":false,"consol":true}
+OK    | F06 Poucas questões erradas (8, abaixo da amostra de 10): a janela recente inclui o histórico e não há queda conclusiva | {"q":108,"ac":100,"pe":92.5925925925926}
+OK    | F07 Recuperação depois do reforço (13/15 e 9/10): a queda deixa de valer e a retenção atual volta a ser boa | {"rec":{"q":10,"ac":9,"pe":90},"ret":{"q":145,"ac":122,"p":84,"st":"ok","atual":{"q":10,"ac":9,"pe":90}},"consol":true}
+OK    | F08 Questões com 90% da aula lida (consCob 0,9) e ótimo desempenho: escopo parcial, “bom no trecho”, nunca consolidado | {"esc":"parcial","cobAval":0.9,"consol":false}
+OK    | F08 Questões de um trecho (30%) e depois a leitura avança: o trecho não consolida a aula inteira (5 questões integrais não bastam) | {"int":{"q":5,"ac":5,"pe":100,"dias":1,"cls":"insuf"},"consol":false}
+OK    | F09 O mesmo registro repetido 3 vezes no mesmo dia: conta uma vez (15 questões), marca 2 suspeitas e não vira amostra | {"q":15,"dup":2,"cls":"insuf"}
+OK    | F09 Retenção com registro suspeito de repetição: a cópia não soma e a confiança não chega a alta | {"dup":1,"ret":{"q":12,"ac":11,"p":92,"st":"ok","atual":{"q":12,"ac":11,"pe":91.66666666666666}},"conf":"media"}
+OK    | F10 30 questões sem acertos informados: não contam como erradas (percentual 80% sobre 40), ficam registradas e sinalizadas | {"q":40,"p":80,"semAc":30}
+OK    | F11 Diagnóstico sem horário no mesmo dia do 1º estudo da teoria: ordem incerta, não vale como conhecimento prévio | {"q":0,"ac":0,"p":null,"dias":0,"st":"incerto","depois":0,"incerto":2}
+OK    | F11 Diagnóstico sem horário em dias anteriores à teoria: ordem comprovada pela data, conhecimento prévio validado | {"q":40,"ac":36,"p":90,"pe":90,"dias":2,"depois":0,"incerto":0,"st":"valid","em":"2027-01-03"}
+OK    | F12 Teoria toda concluída, fixação antiga pendente (40 min) e só 10 min: a missão tem 10 min de questões executáveis | [{"t":"fixp","aid":"z","est":10,"desde":"2026-12-01","parc":1,"nq":3,"why":"pend-antiga","prio":1,"papel":"principal","cabe":true}]
+OK    | F12 O restante (30 min) continua pendente e rastreável | [{"t":"fixp","aid":"z","est":30,"desde":"2026-12-01"}]
+OK    | F13 Matéria com teoria concluída e pendências recentes (fixação e lei): o bloco executa as duas | fixp:30 lei:12
+OK    | F13 Lei parcialmente executada (15 de 40 min): o restante (25 min) fica pendente | [{"t":"leip","aid":"z","est":25,"desde":"2027-01-03"}]
+OK    | F14 Bloco protegido de 10 min (revisões pendentes no dia): o tempo é de aquisição; a revisão aparece só como opcional | rev:opcional pdf:principal
+OK    | F14 No plano, o tempo de avanço reservado num dia com revisões é marcado como protegido | [{"id":"i1","t":"rev","min":30}]
+OK    | F14 Projeção do bloco protegido = missão (só teoria) | [{"t":"teo","aid":"a1","min":10,"pg":5}]
+OK    | F15 Disponibilidade zero: nenhum item planejado; revisões e redação vão para o déficit | [{"t":"red","min":60,"nao":1,"inc":1},{"t":"rev","min":210}]
+OK    | F15 Saldo semanal zero: nada planejado
+OK    | F15 Bloco de 0 min: nenhuma etapa executável
+OK    | F16 Eventos (simulado 4h30, redação 1h) com saldo semanal de 4 h: o total não passa de 4 h e o que não cabe fica no déficit | 240 | [{"t":"red","min":60,"nao":1},{"t":"sim","min":270,"nao":1}]
+OK    | F17 Ciclo vazio com revisões e redação: revisões e evento continuam planejados | rev40 red60
+OK    | F18 Ajuste do ciclo com arredondamentos: o total de minutos do ciclo é preservado exatamente | 360 → 360 | A:102 B:78 C:129 D:51
+OK    | F19 Datas inexistentes são rejeitadas (30/02, 29/02/2027, 31/04, mês 13, formato errado); datas reais aceitas | 2027-02-30:false 2027-02-29:false 2028-02-29:true 2027-04-31:false 2027-13-01:false 2027-1-5:false 2027-12-31:true
+OK    | F19 Questões com data inexistente ou número inválido não entram e são contadas como inválidas | {"q":0,"inv":3}
+OK    | F20 Missão e projeção com bloco protegido e fixação/lei do trecho: mesma sequência e mesmos tempos | {"ms":["teo:108","fix:12"],"pj":["teo:108","fix:12"]}
+OK    | F21 (achado da validação integrada) Item de 17 min, faltam 4 p. (8 min): a sobra de 9 min vira fixação da aula, o resto da fixação fica pendente | pdf:8 q:9 | pendente [{"t":"fixp","aid":"a1","fin":"fix","est":141,"desde":"2027-01-04"}]
+OK    | F22 Sem ritmo de leitura ainda (aluno novo), 50 p. já registradas sem fixação: o bloco não vira só teoria; há questões do trecho lido e lei proporcional ao que foi lido | continua:100(páginas não estimadas) fix-trecho:10 lei-trecho:10
+OK    | F22 Sem ritmo e com só 10 p. lidas: o bloco é de leitura (nada inventado sobre páginas) | pdf:120
+OK    | F23 Aula concluída ontem com fixação (30 min) e lei (20 min) pendentes: o bloco de hoje faz a fixação e a lei (até 50% do bloco: 30 + 15 min) ANTES de começar a aula nova; os 5 min de lei que sobram continuam pendentes | q:a1:30 lei:a1:15 pdf:a2:45
+OK    | F23 Se a aula seguinte já está em andamento, a continuidade da leitura vem primeiro (a pendência recente usa a sobra ou espera) | pdf:a2:42 q:a2:18
+OK    | F23 Com revisão no mesmo bloco (60 min: 24 de revisão), a fixação da aula concluída usa até metade do que resta e a aula nova ainda começa | rev:24 q:18 pdf:18
+OK    | F24 Dificuldade confirmada na aula em andamento (PDF longo): o reforço tem parte garantida do bloco (até 25%) e a leitura continua | ref:30:principal pdf:71:principal q:19:principal
+OK    | F24 Sessão curta (20 min): não força o reforço, só leitura | pdf:20
+OK    | F24 Sinal preliminar (amostra pequena): reforço só como opcional | pdf:principal q:principal ref:opcional
+OK    | N24 A suíte sai com código 1 quando há falha (conferido por codigo-saida.sh)
+
+TOTAL 150 verificações · 150 OK · 0 falhas
